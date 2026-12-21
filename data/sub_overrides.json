@@ -6,7 +6,7 @@
   "Coast and beaches/Sandy beaches": 4,
   "Coast and beaches/Lighthouses": 7,
   "Forests/Fall colors": 9,
-  "Mountains/High peaks": 3,
+  "Mountains/High peaks": 2,
   "Mountains/Mountain overlooks": 8,
   "Mountains/Rugged mountains": 4,
   "Lakes/Scenic lakes": 8,
@@ -35,7 +35,8 @@
   "Water sports/Swimming": 5,
   "Water sports/Boating and fishing": 6,
   "History/Colonial and Revolutionary era": 3,
-  "Indigenous history and culture/Living cultures today": 3
+  "Indigenous history and culture/Living cultures today": 3,
+  "Mountains/Rolling forested mountains": 5
  },
  "arch": {
   "Geology/Natural arches and windows": 10,
@@ -821,9 +822,9 @@
   "Waterfalls/Roadside and easy-access waterfalls": 7,
   "Waterfalls/Cascades and multi-tiered falls": 8,
   "Waterfalls/Tall waterfalls": 5,
-  "Mountains/Mountain overlooks": 10,
-  "Mountains/High peaks": 5,
-  "Mountains/Rugged mountains": 6,
+  "Mountains/Mountain overlooks": 9,
+  "Mountains/High peaks": 3,
+  "Mountains/Rugged mountains": 3,
   "Mountains/Alpine meadows and basins": 2,
   "Rivers/Calm rivers": 4,
   "Rivers/River recreation": 7,
@@ -854,7 +855,8 @@
   "Water sports/Swimming": 3,
   "Water sports/Boating and fishing": 5,
   "Water sports/Kayaking and canoeing": 2,
-  "Canyons/Mountain canyons and valleys": 4
+  "Canyons/Mountain canyons and valleys": 4,
+  "Mountains/Rolling forested mountains": 10
  },
  "gumo": {
   "Mountains/High peaks": 9,
@@ -957,14 +959,14 @@
   "History/Pioneer and Western history": 4,
   "History/Presidents and famous people": 3,
   "History/Civil rights and social history": 3,
-  "Mountains/Mountain overlooks": 4,
-  "Mountains/Rugged mountains": 2,
+  "Mountains/Mountain overlooks": 3,
   "Scenic drive/Famous scenic roads": 5,
   "Scenic drive/Overlooks and pullouts": 4,
   "Camping/Drive-up campgrounds": 5,
   "Camping/RV-friendly": 5,
   "Water sports/Swimming": 2,
-  "Wildlife/Birds": 4
+  "Wildlife/Birds": 4,
+  "Mountains/Rolling forested mountains": 4
  },
  "indu": {
   "Desert/Sand dunes": 4,
@@ -1017,10 +1019,11 @@
   "Stargazing/Northern lights": 6,
   "History/Industry and engineering": 6,
   "Indigenous history and culture/Living cultures today": 4,
-  "Mountains/Rugged mountains": 3,
+  "Mountains/Rugged mountains": 2,
   "Mountains/Mountain overlooks": 4,
   "Forests/Fall colors": 5,
-  "Forests/Giant and old-growth trees": 3
+  "Forests/Giant and old-growth trees": 3,
+  "Mountains/Rolling forested mountains": 3
  },
  "jotr": {
   "Desert/Desert plants": 10,
@@ -1352,8 +1355,9 @@
   "Water sports/Swimming": 5,
   "Stargazing/Dark sky parks": 4,
   "Stargazing/Milky Way viewing": 4,
-  "Mountains/Rugged mountains": 3,
-  "Mountains/Mountain overlooks": 7
+  "Mountains/Rugged mountains": 2,
+  "Mountains/Mountain overlooks": 6,
+  "Mountains/Rolling forested mountains": 7
  },
  "noca": {
   "Mountains/Glaciers": 10,
@@ -1642,9 +1646,9 @@
  "shen": {
   "Scenic drive/Famous scenic roads": 10,
   "Scenic drive/Overlooks and pullouts": 10,
-  "Mountains/Mountain overlooks": 9,
-  "Mountains/Rugged mountains": 3,
-  "Mountains/High peaks": 2,
+  "Mountains/Mountain overlooks": 8,
+  "Mountains/Rugged mountains": 2,
+  "Mountains/High peaks": 1,
   "Forests/Fall colors": 10,
   "Forests/Giant and old-growth trees": 3,
   "Waterfalls/Waterfall hikes": 9,
@@ -1670,7 +1674,8 @@
   "Indigenous history and culture/Living cultures today": 2,
   "Snow and winter/Winter scenery": 4,
   "Snow and winter/Snowshoeing": 3,
-  "Canyons/Mountain canyons and valleys": 3
+  "Canyons/Mountain canyons and valleys": 3,
+  "Mountains/Rolling forested mountains": 9
  },
  "thro": {
   "Desert/Badlands": 9,

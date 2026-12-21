@@ -1,0 +1,54 @@
+{
+ "appa": {
+  "Mountains/Rolling forested mountains": 8,
+  "Mountains/Mountain overlooks": 7,
+  "Mountains/Rugged mountains": 5,
+  "Mountains/High peaks": 4
+ },
+ "blri": {
+  "Mountains/Rolling forested mountains": 8,
+  "Mountains/Mountain overlooks": 8,
+  "Mountains/Rugged mountains": 4,
+  "Mountains/High peaks": 4
+ },
+ "cato": {
+  "Mountains/Rolling forested mountains": 4,
+  "Mountains/High peaks": 0
+ },
+ "chch": {
+  "Mountains/Rolling forested mountains": 4,
+  "Mountains/Mountain overlooks": 4,
+  "Mountains/High peaks": 0
+ },
+ "cuga": {
+  "Mountains/Rolling forested mountains": 6,
+  "Mountains/Mountain overlooks": 6,
+  "Mountains/High peaks": 2,
+  "Mountains/Rugged mountains": 3
+ },
+ "dewa": {
+  "Mountains/Rolling forested mountains": 4
+ },
+ "hafe": {
+  "Mountains/Rolling forested mountains": 4,
+  "Mountains/Mountain overlooks": 4,
+  "Mountains/High peaks": 0
+ },
+ "kaww": {
+  "Mountains/Rolling forested mountains": 6,
+  "Mountains/Glaciers": 0,
+  "Mountains/High peaks": 5,
+  "Mountains/Mountain overlooks": 6,
+  "Mountains/Rugged mountains": 4
+ },
+ "kemo": {
+  "Mountains/Rolling forested mountains": 3,
+  "Mountains/High peaks": 0,
+  "Mountains/Rugged mountains": 0,
+  "Mountains/Mountain overlooks": 3
+ },
+ "neen": {
+  "Mountains/Rolling forested mountains": 4,
+  "Mountains/High peaks": 0
+ }
+}

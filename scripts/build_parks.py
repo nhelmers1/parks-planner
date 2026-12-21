@@ -30,6 +30,8 @@ OUT_BOUNDS = ROOT / "data" / "boundaries.geojson"
 OUT_REVIEW = ROOT / "data" / "review" / "tags_review.csv"
 OVERRIDES = ROOT / "data" / "tag_overrides.json"
 SUB_OVERRIDES = ROOT / "data" / "sub_overrides.json"
+# Hand fixes to single sub-categories of automatically scored parks (other subs stay automatic).
+SUB_PATCHES = ROOT / "data" / "sub_patches.json"
 
 # API park code -> boundary unit codes, where the two sources disagree.
 BOUNDARY_ALIASES = {
@@ -204,6 +206,7 @@ def main() -> int:
     bounds = load("nps_boundaries.geojson")["features"]
     overrides = json.loads(OVERRIDES.read_text()) if OVERRIDES.exists() else {}
     sub_overrides = json.loads(SUB_OVERRIDES.read_text()) if SUB_OVERRIDES.exists() else {}
+    sub_patches = json.loads(SUB_PATCHES.read_text()) if SUB_PATCHES.exists() else {}
 
     by_unit = {}
     for f in bounds:
@@ -244,7 +247,7 @@ def main() -> int:
         if code in sub_overrides:
             # Hand-scored parks: every sub-category is set by hand; unlisted ones are 0.
             subs = {k: 0 for k in subs}
-        for key, value in sub_overrides.get(code, {}).items():
+        for key, value in {**sub_overrides.get(code, {}), **sub_patches.get(code, {})}.items():
             subs[key] = value
             cat = key.split("/", 1)[0]
             tags[cat] = max(tags[cat], value)

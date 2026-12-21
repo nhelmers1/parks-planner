@@ -290,6 +290,7 @@ SUB_RULES = {
         "Glaciers": [(T, {"Glaciers"}, 8), (X, r"glacier", 6), (P, r"glacier", 5)],
         "High peaks": [(P, r"peak|summit|mount|\bmt\.?\b", 5), (X, r"highest|peak|summit|\b1[0-9],\d{3}\b", 4)],
         "Mountain overlooks": [(P, r"overlook|viewpoint|vista", 3), (T, {"Mountains"}, 3), (T, {"Scenic Views"}, 2)],
+        "Rolling forested mountains": [(X, r"blue ridge|appalachian|smoky|smokies|forested (ridges|mountains|slopes)|rolling (hills|mountains)|ozark|ouachita", 5)],
         "Rugged mountains": [(T, {"Mountains"}, 4), (T, {"Wilderness"}, 2), (X, r"rugged|jagged|range", 4)],
     },
     "Rivers": {
