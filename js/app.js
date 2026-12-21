@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.5.2';
+  const APP_VERSION = '0.5.3';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -329,7 +329,7 @@
     if (m.weak.length) lines.push(el('span', { class: 'small muted', text: `Not much: ${m.weak.slice(0, 3).join(', ')}` }));
     const why = el('details', { class: 'match-why' }, el('summary', { text: 'How this score works' }));
     why.appendChild(el('div', { class: 'why-row why-head' }, [
-      el('span', { text: 'Category' }), el('span', { text: 'You' }), el('span', { text: 'Park' }), el('span', { text: 'Points' }),
+      el('span', { text: 'Category' }), el('span', { text: 'Park' }), el('span', { text: 'You' }), el('span', { text: 'Points' }),
     ]));
     m.parts.forEach((x, i) => {
       if (!x.has && (i === 0 || m.parts[i - 1].has)) {
@@ -338,14 +338,15 @@
       const pts = Math.round(x.points);
       why.appendChild(el('div', { class: `why-row${x.has ? '' : ' not-counted'}` }, [
         el('span', { text: x.custom ? `${x.name} (your parts)` : x.name }),
-        el('span', { text: String(x.weight) }),
-        el('span', { text: String(Math.round(x.fit)) }),
+        el('span', { text: String(x.fit) }),
+        el('span', { text: String(Math.round(x.weight)) }),
         el('span', { class: x.has ? 'up' : '', text: x.has ? `+${pts}` : '–' }),
       ]));
     });
     why.appendChild(el('p', { class: 'muted small', text:
-      'Every category you rated counts. If the park has it, its score counts fully, weighted by how much you care, '
-      + "and the points add up to the match. Things it doesn't have count only a little, so they barely lower the match." }));
+      "Each category counts by how big it is at this park times how much you care, so the park's main "
+      + "features drive the match and small ones only nudge it. Things it doesn't have count only a little. "
+      + 'The points add up to the match.' }));
     lines.push(why);
     return el('div', { class: 'match-box' }, lines);
   }
