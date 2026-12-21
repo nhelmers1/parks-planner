@@ -156,3 +156,6 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 
 .legend { background: rgba(255,255,255,.92); padding: 6px 10px; border-radius: 8px; font-size: 12px; line-height: 1.7; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
 .lg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; border: 1.5px solid #fff; }
+
+.lg-box { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; opacity: .8; }
+.lg-note { color: #666; font-size: 11px; line-height: 1.3; margin-top: 2px; max-width: 150px; }

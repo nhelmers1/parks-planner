@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.3.0';
+  const APP_VERSION = '0.3.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -67,32 +67,41 @@
     maxZoom: 18,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map);
+  // Park colors by my status
+  const STATUS_COLORS = { none: '#2f7a42', want: '#d99a00', visited: '#2b6cb0' };
+  function statusOf(p) {
+    const mine = UserData.getPark(p.id);
+    if (mine.visited) return 'visited';
+    if (mine.want) return 'want';
+    return 'none';
+  }
+
   const legend = L.control({ position: 'bottomleft' });
   legend.onAdd = () => el('div', { class: 'legend' }, [
-    el('div', {}, [el('span', { class: 'lg-dot', style: 'background:#1d5e2c;width:12px;height:12px' }), 'National park']),
-    el('div', {}, [el('span', { class: 'lg-dot', style: 'background:#c0632b' }), 'Other NPS site']),
-    el('div', {}, [el('span', { class: 'lg-dot', style: 'background:#2b6cb0' }), 'Visited']),
-    el('div', {}, [el('span', { class: 'lg-dot', style: 'background:#c0632b;box-shadow:0 0 0 2.5px #f2b705' }), 'Want to visit']),
+    el('div', {}, [el('span', { class: 'lg-box', style: `background:${STATUS_COLORS.none}` }), 'Not visited']),
+    el('div', {}, [el('span', { class: 'lg-box', style: `background:${STATUS_COLORS.want}` }), 'Want to visit']),
+    el('div', {}, [el('span', { class: 'lg-box', style: `background:${STATUS_COLORS.visited}` }), 'Visited']),
+    el('div', { class: 'lg-note', text: 'Small sites show as dots until you zoom in' }),
   ]);
   legend.addTo(map);
+
   const outlines = L.layerGroup().addTo(map);
   const markers = L.layerGroup().addTo(map);
   const keyPoints = L.layerGroup();
   const markerById = new Map();
+  const outlineLayers = new Map();
   const keyPointLayers = new Map(); // "parkId|index" -> layer
+  const DOT_BELOW_PX = 14; // show a dot when the park outline is smaller than this on screen
 
-  function markerStyle(p) {
-    const mine = UserData.getPark(p.id);
+  function outlineStyle(p) {
+    const st = statusOf(p);
+    const c = STATUS_COLORS[st];
+    return { color: c, weight: st === 'none' ? 1.2 : 2, fillColor: c, fillOpacity: st === 'none' ? 0.18 : 0.3 };
+  }
+
+  function dotStyle(p) {
     const big = p.type === 'National Park';
-    let fill = big ? '#1d5e2c' : '#c0632b';
-    if (mine.visited) fill = '#2b6cb0';
-    return {
-      radius: big ? 7 : 5,
-      color: mine.want && !mine.visited ? '#f2b705' : '#fff',
-      weight: mine.want && !mine.visited ? 3 : 1.5,
-      fillColor: fill,
-      fillOpacity: 0.95,
-    };
+    return { radius: big ? 6 : 4.5, color: '#fff', weight: 1.5, fillColor: STATUS_COLORS[statusOf(p)], fillOpacity: 0.95 };
   }
 
   function renderMarkers() {
@@ -102,48 +111,75 @@
     keyPointLayers.clear();
     parks.forEach(p => {
       if (p.lat == null || p.lon == null) return;
-      const m = L.circleMarker([p.lat, p.lon], markerStyle(p))
+      const m = L.circleMarker([p.lat, p.lon], dotStyle(p))
         .bindTooltip(p.name)
-        .on('click', () => openDetail(p.id))
-        .addTo(markers);
+        .on('click', () => openDetail(p.id));
       markerById.set(p.id, m);
       (p.locations || []).forEach((loc, i) => {
         const layer = L.circleMarker([loc.lat, loc.lon], {
           radius: 6, color: '#fff', weight: 1.5, fillColor: KIND_COLORS[loc.kind] || '#555', fillOpacity: 0.95,
-        }).bindTooltip(`${loc.name} (${loc.kind}) · ${p.name}`).addTo(keyPoints);
+        })
+          .bindTooltip(`${loc.name} (${loc.kind}) · ${p.name}`)
+          .on('click', () => openDetail(p.id))
+          .addTo(keyPoints);
         keyPointLayers.set(`${p.id}|${i}`, layer);
       });
     });
+    outlineLayers.forEach((layer, id) => layer.setStyle(outlineStyle(parkById.get(id))));
+    updateDots();
     updateKeyPoints();
   }
 
   function refreshMarker(id) {
     const p = parkById.get(id);
+    if (!p) return;
     const m = markerById.get(id);
-    if (p && m) m.setStyle(markerStyle(p));
+    if (m) m.setStyle(dotStyle(p));
+    const o = outlineLayers.get(id);
+    if (o) o.setStyle(outlineStyle(p));
+  }
+
+  // A park gets a dot only when its outline is too small to see or click.
+  function updateDots() {
+    markerById.forEach((m, id) => {
+      const outline = outlineLayers.get(id);
+      let show = true;
+      if (outline) {
+        const b = outline.getBounds();
+        const ne = map.latLngToLayerPoint(b.getNorthEast());
+        const sw = map.latLngToLayerPoint(b.getSouthWest());
+        show = Math.max(Math.abs(ne.x - sw.x), Math.abs(ne.y - sw.y)) < DOT_BELOW_PX;
+      }
+      if (show) markers.addLayer(m);
+      else markers.removeLayer(m);
+    });
   }
 
   function updateKeyPoints() {
     if (map.getZoom() >= KEY_POINT_ZOOM) keyPoints.addTo(map);
     else keyPoints.remove();
   }
-  map.on('zoomend', updateKeyPoints);
+  map.on('zoomend', () => { updateDots(); updateKeyPoints(); });
 
-  const outlineLayers = new Map();
   async function loadOutlines() {
     try {
       const res = await fetch('data/boundaries.geojson');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const geo = await res.json();
       L.geoJSON(geo, {
-        style: { color: '#2f5d3a', weight: 1, fillColor: '#4c8a5a', fillOpacity: 0.18 },
+        style: feature => {
+          const p = parkById.get(feature.properties.id);
+          return p ? outlineStyle(p) : {};
+        },
         onEachFeature: (feature, layer) => {
           const p = parkById.get(feature.properties.id);
           if (!p) return;
           outlineLayers.set(p.id, layer);
+          layer.bindTooltip(p.name, { sticky: true });
           layer.on('click', () => openDetail(p.id));
         },
       }).addTo(outlines);
+      updateDots();
     } catch (err) {
       console.error('Could not load park outlines', err);
     }
