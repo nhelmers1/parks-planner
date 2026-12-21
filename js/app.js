@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.15.1';
+  const APP_VERSION = '0.15.2';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -382,7 +382,7 @@
     const old = dashById.get(p.id);
     if (old) { againDashes.removeLayer(old); dashById.delete(p.id); }
     const o = outlineLayers.get(p.id);
-    if (!o || statusOf(p) !== 'again') return;
+    if (!o || statusOf(p) !== 'again' || !areaNow(p)) return;
     const weight = p.id === selectedId ? 4 : 2.5;
     const dash = L.geoJSON(o.feature, {
       style: { color: STATUS_COLORS.visited, weight, dashArray: '8 8', lineCap: 'butt', fill: false },
@@ -398,6 +398,8 @@
   const keepWhenFar = p => p.type === 'National Park' || p.id === selectedId || statusOf(p) !== 'none'
     || !!(routeIds && routeIds.has(p.id));
   const onMapNow = p => isShown(p) && (map.getZoom() > FAR_ZOOM || keepWhenFar(p));
+  // Areas (outlines) wait until you zoom in; far out, parks are just their markers.
+  const areaNow = p => onMapNow(p) && (map.getZoom() > FAR_ZOOM || p.id === selectedId);
 
   // A park gets a dot only when its outline is too small to see or click.
   function updateDots() {
@@ -409,7 +411,7 @@
         const ne = map.latLngToLayerPoint(b.getNorthEast());
         const sw = map.latLngToLayerPoint(b.getSouthWest());
         // National parks always keep their star, even when their area is big on screen.
-        show = parkById.get(id).type === 'National Park'
+        show = parkById.get(id).type === 'National Park' || map.getZoom() <= FAR_ZOOM
           || Math.max(Math.abs(ne.x - sw.x), Math.abs(ne.y - sw.y)) < DOT_BELOW_PX;
       }
       if (!onMapNow(parkById.get(id))) show = false;
@@ -463,14 +465,14 @@
     if (outlineGroup) {
       outlineLayers.forEach((layer, id) => {
         const p = parkById.get(id);
-        if (onMapNow(p)) outlineGroup.addLayer(layer);
+        if (areaNow(p)) outlineGroup.addLayer(layer);
         else {
           outlineGroup.removeLayer(layer);
           const dash = dashById.get(id);
           if (dash) { againDashes.removeLayer(dash); dashById.delete(id); }
         }
       });
-      parkById.forEach(p => { if (onMapNow(p)) updateAgainDash(p); });
+      parkById.forEach(p => { if (areaNow(p)) updateAgainDash(p); });
     }
   }
 
