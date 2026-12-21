@@ -13,15 +13,15 @@
 // part, or, once every part is set, as much as the simple average of the parts
 // (which is also what the category slider then shows).
 //
-// Missing things don't cost points. The match is the average of the park's
-// best TOP_N categories (or fewer, if you rated fewer), each counted as the
-// park's score there times how much you care compared with your favorite
-// category. So a park only needs to be great at a handful of the things you
-// like; lacking the rest doesn't pull it down.
+// The match looks at what the park is best at, then asks how much you like
+// those things. It takes the park's TOP_N highest-scoring categories (its
+// highlights) and averages, for each, the park's score times how much you care
+// about it compared with your favorite category. Things the park doesn't have
+// don't cost points; highlights you don't care about do lower the match.
 //
-// Example: you rate Mountains 10, Hiking 10, Lakes 5, Canyons 8 and more.
-// A park with Mountains 10, Hiking 9, Lakes 10 (x 5/10 = 5), Waterfalls 8 (rated
-// 8: x 0.8 = 6.4) and Forests 8 (rated 7: 5.6) scores (10+9+6.4+5.6+5)/5 = 72%.
+// Example: you rate Mountains 10, Hiking 10, Forests 7, Stargazing 0. A park
+// whose top 5 are Mountains 10, Hiking 10, Forests 9 (x 0.7 = 6.3), Stargazing
+// 9 (x 0 = 0) and Lakes 8 (rated 6: 4.8) scores (10+10+6.3+0+4.8)/5 = 62%.
 (function () {
   const STRENGTH_BOOST = 4; // used when averaging the parts inside a category
   const TOP_N = 5;
@@ -89,21 +89,23 @@
     const parts = [];
     groups.forEach(g => g.categories.forEach(c => {
       const { weight, fit, custom } = categoryFit(p, c, prefs);
-      if (weight) parts.push({ name: c.name, weight, fit, custom });
+      parts.push({ name: c.name, weight, fit, custom });
     }));
-    if (!parts.length) return null;
-    const wTop = Math.max(...parts.map(x => x.weight));
+    const wTop = Math.max(0, ...parts.map(x => x.weight));
+    if (!wTop) return null;
     parts.forEach(x => { x.value = x.fit * x.weight / wTop; });
-    parts.sort((a, b) => b.value - a.value || b.weight - a.weight);
-    const n = Math.min(TOP_N, parts.length);
-    parts.forEach((x, i) => { x.counted = i < n; x.points = x.counted ? (x.value / n) * 10 : 0; });
+    // The park's highlights: its highest scores, ties broken by what you care about more.
+    parts.sort((a, b) => b.fit - a.fit || b.weight - a.weight);
+    const n = TOP_N;
+    parts.forEach((x, i) => { x.counted = i < n && x.fit > 0; x.points = x.counted ? (x.value / n) * 10 : 0; });
     const pct = parts.reduce((t, x) => t + x.points, 0);
     return {
       pct: Math.round(pct),
       topN: n,
-      strong: parts.filter(x => x.fit >= 7).sort((a, b) => b.value - a.value).map(x => x.name),
+      strong: parts.filter(x => x.counted && x.weight >= 5 && x.fit >= 7).map(x => x.name),
       weak: parts.filter(x => x.weight >= 5 && x.fit < 3).sort((a, b) => b.weight - a.weight).map(x => x.name),
-      parts,
+      // Show the highlights, then the other things you rated.
+      parts: parts.filter(x => x.counted || x.weight > 0),
     };
   }
 

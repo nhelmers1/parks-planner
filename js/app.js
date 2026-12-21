@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.5.0';
+  const APP_VERSION = '0.5.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -332,8 +332,9 @@
       el('span', { text: 'Category' }), el('span', { text: 'You' }), el('span', { text: 'Park' }), el('span', { text: 'Points' }),
     ]));
     m.parts.forEach((x, i) => {
-      if (i === m.topN && m.parts.length > m.topN) {
-        why.appendChild(el('div', { class: 'why-sep muted small', text: 'Not counted (no points taken off):' }));
+      if (i === 0 && x.counted) why.appendChild(el('div', { class: 'why-sep muted small', text: "The park's highlights:" }));
+      if (!x.counted && (i === 0 || m.parts[i - 1].counted)) {
+        why.appendChild(el('div', { class: 'why-sep muted small', text: 'Other things you rated (no points taken off):' }));
       }
       const pts = Math.round(x.points);
       why.appendChild(el('div', { class: `why-row${x.counted ? '' : ' not-counted'}` }, [
@@ -344,8 +345,8 @@
       ]));
     });
     why.appendChild(el('p', { class: 'muted small', text:
-      `The match adds up the park's best ${m.topN} categories for you. Each one counts its score `
-      + 'times how much you care about it compared with your favorite. Things the park lacks don\'t take points off.' }));
+      `The match looks at the park's ${m.topN} highest-scoring categories and how much you like each one `
+      + '(its score times how much you care, compared with your favorite). Things the park lacks don\'t take points off.' }));
     lines.push(why);
     return el('div', { class: 'match-box' }, lines);
   }
