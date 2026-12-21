@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.19.2';
+  const APP_VERSION = '0.19.3';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -1612,7 +1612,9 @@
   // Send the whole trip, every stop in order, to a maps app for turn-by-turn directions.
   function mapsLinks(points) {
     const here = pt => pt.label === 'Your location';
-    const spot = pt => (pt.parkId || here(pt) ? `${pt.lat},${pt.lon}` : pt.label);
+    // Parks go by name (plus state) so the maps app opens the park itself, not the nearest road.
+    const parkName = pt => { const p = parkById.get(pt.parkId); return p ? `${p.name}${p.states && p.states[0] ? `, ${p.states[0]}` : ''}` : pt.label; };
+    const spot = pt => (here(pt) ? `${pt.lat},${pt.lon}` : pt.parkId ? parkName(pt) : pt.label);
     const first = points[0], last = points[points.length - 1], mid = points.slice(1, -1);
     const a = new URLSearchParams();
     if (!here(first)) a.append('source', spot(first));
