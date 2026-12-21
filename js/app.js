@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.16.2';
+  const APP_VERSION = '0.16.3';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -89,7 +89,7 @@
   }
   function restyleLines() { lineSets.forEach(set => set.layer.setStyle(set.style())); }
   const isDark = () => document.documentElement.dataset.theme === 'dark';
-  addLines('data/country_borders.geojson', () => ({ color: isDark() ? '#8d9a93' : '#7d8a83', weight: 1, opacity: 0.8 }), z => z <= 4);
+  addLines('data/country_borders.geojson', () => ({ color: isDark() ? '#9aa7a0' : '#6f7c75', weight: 1.3, opacity: 0.85 }), z => z <= 8);
   addLines('data/state_borders.geojson', () => ({ color: isDark() ? '#a3aea8' : '#76817b', weight: 1.1, opacity: 0.75, dashArray: '5 4' }), z => z >= 3);
   // Interstates first; smaller highways join two zoom steps later.
   const roadStyle = () => ({ color: isDark() ? '#8a8172' : '#b39a6f', weight: 1.2, opacity: 0.6 });
