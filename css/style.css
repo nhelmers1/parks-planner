@@ -453,3 +453,4 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 :root[data-theme=dark] .warn { color: #e6c06a; }
 :root[data-theme=dark] .detail { box-shadow: -4px 0 18px rgba(0,0,0,.5); }
 :root[data-theme=dark] a { color: #8fd0a0; }
+:root[data-theme=dark] .switch:checked { background: var(--green); }

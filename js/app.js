@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.12.0';
+  const APP_VERSION = '0.12.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -109,7 +109,7 @@
     el('div', {}, [el('span', { class: 'lg-box', style: `background:${STATUS_COLORS.want}` }), 'Want to visit']),
     el('div', {}, [el('span', { class: 'lg-box', style: `background:${STATUS_COLORS.visited}` }), 'Visited']),
     el('div', {}, [el('span', { class: 'lg-box lg-stripes' }), 'Visited, want to go back']),
-    el('div', { class: 'lg-note', text: 'Small sites show as dots until you zoom in' }),
+    el('div', { class: 'lg-note', text: 'Zoom in to see the smaller sites' }),
     ]));
     L.DomEvent.disableClickPropagation(box);
     return box;
@@ -122,6 +122,7 @@
   const markerById = new Map();
   const outlineLayers = new Map();
   const keyPointLayers = new Map(); // "parkId|index" -> layer
+  const SMALL_DOTS_FROM_ZOOM = 5; // other sites get their dots back from this zoom in
   const DOT_BELOW_PX = 14; // show a dot when the park outline is smaller than this on screen
 
   // App settings (saved on this device).
@@ -235,6 +236,14 @@
     const o = outlineLayers.get(id);
     if (o) o.setStyle(outlineStyle(p));
     updateAgainDash(p);
+    queueDots();
+  }
+  // Which dots show can change with marks, selection and searches; recheck once per frame.
+  let dotsQueued = false;
+  function queueDots() {
+    if (dotsQueued) return;
+    dotsQueued = true;
+    requestAnimationFrame(() => { dotsQueued = false; updateDots(); });
   }
 
   // Blue dashes over the gold border of "visited, want to go back" parks.
@@ -265,7 +274,12 @@
         const sw = map.latLngToLayerPoint(b.getSouthWest());
         show = Math.max(Math.abs(ne.x - sw.x), Math.abs(ne.y - sw.y)) < DOT_BELOW_PX;
       }
-      if (!isShown(parkById.get(id))) show = false;
+      const p = parkById.get(id);
+      if (!isShown(p)) show = false;
+      // Zoomed out to the whole country: only national parks, parks you marked,
+      // the open park and search results keep their dots.
+      if (show && map.getZoom() <= SMALL_DOTS_FROM_ZOOM - 1 && p.type !== 'National Park' && p.id !== selectedId
+        && statusOf(p) === 'none' && !(routeIds && routeIds.has(p.id))) show = false;
       if (show) markers.addLayer(m);
       else markers.removeLayer(m);
     });
