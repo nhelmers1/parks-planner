@@ -36,6 +36,18 @@
     save(data);
   }
 
+  // prefs: { cats: {catId: 0-10}, subsOn: {catId: bool}, subs: {subId: 0-10} }
+  function getPrefs() {
+    const p = load().prefs || {};
+    return { cats: p.cats || {}, subsOn: p.subsOn || {}, subs: p.subs || {} };
+  }
+
+  function setPrefs(prefs) {
+    const data = load();
+    data.prefs = prefs;
+    save(data);
+  }
+
   function summary() {
     const parks = Object.values(load().parks);
     return {
@@ -68,5 +80,5 @@
     save({ ...empty(), ...backup.data });
   }
 
-  window.UserData = { load, save, getPark, setPark, summary, exportFile, importFile };
+  window.UserData = { load, save, getPark, setPark, getPrefs, setPrefs, summary, exportFile, importFile };
 })();

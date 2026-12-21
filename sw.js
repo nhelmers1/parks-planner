@@ -1,12 +1,13 @@
 // Keeps the app shell available offline. App files load network-first so
 // updates show up right away; when offline, the last saved copy is used.
-const CACHE = 'parks-planner-v7';
+const CACHE = 'parks-planner-v8';
 const SHELL = [
   './',
   'index.html',
   'css/style.css',
   'js/app.js',
   'js/storage.js',
+  'js/match.js',
   'vendor/leaflet/leaflet.css',
   'vendor/leaflet/leaflet.js',
   'manifest.webmanifest',

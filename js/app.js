@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.3.2';
+  const APP_VERSION = '0.4.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -59,6 +59,7 @@
     if (name === 'map') setTimeout(() => map.invalidateSize(), 0);
     if (name === 'settings') renderBackupSummary();
     if (name === 'list') renderList();
+    if (name === 'prefs') renderPrefs();
   }
 
   // ----- Map -----
@@ -320,6 +321,19 @@
     return wrap;
   }
 
+  function matchSection(p) {
+    const m = Match.score(p, UserData.getPrefs(), groups);
+    if (!m) return null;
+    const lines = [el('span', { class: `match-pill ${matchClass(m.pct)}`, text: `${m.pct}% match` })];
+    if (m.strong.length) lines.push(el('span', { class: 'small', text: `Great for: ${m.strong.slice(0, 4).join(', ')}` }));
+    if (m.weak.length) lines.push(el('span', { class: 'small muted', text: `Not much: ${m.weak.slice(0, 3).join(', ')}` }));
+    return el('div', { class: 'match-box' }, lines);
+  }
+
+  function matchClass(pct) {
+    return pct >= 70 ? 'high' : pct >= 45 ? 'mid' : 'low';
+  }
+
   function trackingSection(p) {
     const mine = UserData.getPark(p.id);
     const visited = el('input', { type: 'checkbox' });
@@ -383,6 +397,7 @@
       ]) : null,
       el('h2', { text: p.name }),
       el('p', { class: 'muted small', text: metaLine(p) }),
+      matchSection(p),
       trackingSection(p),
       p.summary ? el('p', { class: 'summary', text: p.summary }) : null,
       el('div', { class: 'buttons' }, [
@@ -412,7 +427,7 @@
   Object.values(f).forEach(input => input.addEventListener('input', renderList));
   document.getElementById('f-clear').addEventListener('click', () => {
     f.search.value = ''; f.type.value = ''; f.region.value = ''; f.state.value = ''; f.status.value = '';
-    f.sort.value = 'name';
+    f.sort.value = defaultSort();
     renderList();
   });
 
@@ -445,6 +460,10 @@
     }
   }
 
+  function defaultSort() {
+    return Match.hasAny(UserData.getPrefs(), groups) ? 'match' : 'name';
+  }
+
   function sortKey(p) {
     switch (f.sort.value) {
       case 'state': return `${STATE_NAMES[(p.states || [])[0]] || ''}|${p.name}`;
@@ -456,11 +475,23 @@
 
   function renderList() {
     const list = document.getElementById('park-list');
-    const shown = parks.filter(matches).sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
-    document.getElementById('list-status').textContent = `Showing ${shown.length} of ${parks.length} parks`;
+    const prefs = UserData.getPrefs();
+    const scores = new Map();
+    if (Match.hasAny(prefs, groups)) parks.forEach(p => scores.set(p.id, Match.score(p, prefs, groups)));
+    const shown = parks.filter(matches);
+    if (f.sort.value === 'match' && scores.size) {
+      shown.sort((a, b) => scores.get(b.id).pct - scores.get(a.id).pct || a.name.localeCompare(b.name));
+    } else {
+      shown.sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
+    }
+    let status = `Showing ${shown.length} of ${parks.length} parks`;
+    if (f.sort.value === 'match' && !scores.size) status += '. Set your Preferences to sort by best match.';
+    document.getElementById('list-status').textContent = status;
     list.replaceChildren(...shown.map(p => {
       const mine = UserData.getPark(p.id);
+      const m = scores.get(p.id);
       const badges = el('span', { class: 'badges' }, [
+        m ? el('span', { class: `badge match ${matchClass(m.pct)}`, text: `${m.pct}% match` }) : null,
         mine.visited ? el('span', { class: 'badge visited', text: 'Visited' }) : null,
         mine.want ? el('span', { class: 'badge want', text: 'Want to visit' }) : null,
         mine.notes && mine.notes.trim() ? el('span', { class: 'badge', text: 'Notes' }) : null,
@@ -472,6 +503,68 @@
       ]));
     }));
   }
+
+  // ----- Preferences -----
+  const prefsBody = document.getElementById('prefs-body');
+
+  function prefSlider(label, value, onChange, cls) {
+    const out = el('span', { class: 'pref-value', text: value ? String(value) : '–' });
+    const input = el('input', { type: 'range', min: '0', max: '10', step: '1', value: String(value), 'aria-label': label });
+    input.addEventListener('input', () => {
+      const v = Number(input.value);
+      out.textContent = v ? String(v) : '–';
+      onChange(v);
+    });
+    return el('div', { class: `pref-row ${cls || ''}` }, [el('span', { class: 'pref-label', text: label }), input, out]);
+  }
+
+  function renderPrefs() {
+    const prefs = UserData.getPrefs();
+    const save = () => UserData.setPrefs(prefs);
+    prefsBody.replaceChildren(...groups.map(g => {
+      const box = el('div', { class: 'pref-group' }, el('h3', { text: g.name }));
+      g.categories.forEach(c => {
+        const subsBox = el('div', { class: 'pref-subs' });
+        const fillSubs = () => {
+          subsBox.replaceChildren(...c.subs.map(s => prefSlider(s.name, prefs.subs[s.id] || 0, v => {
+            prefs.subs[s.id] = v; save();
+          }, 'sub')));
+        };
+        const main = prefSlider(c.name, prefs.cats[c.id] || 0, v => {
+          prefs.cats[c.id] = v;
+          // With details open, the category slider moves all its parts together.
+          if (prefs.subsOn[c.id]) { c.subs.forEach(s => { prefs.subs[s.id] = v; }); fillSubs(); }
+          save();
+        }, 'main');
+        const on = !!prefs.subsOn[c.id];
+        const toggle = el('button', { type: 'button', class: `pref-toggle${on ? ' on' : ''}`, text: on ? 'Hide details' : 'Details' });
+        toggle.addEventListener('click', () => {
+          const nowOn = !prefs.subsOn[c.id];
+          prefs.subsOn[c.id] = nowOn;
+          if (nowOn) {
+            // Sub-categories start at the category's value.
+            const start = prefs.cats[c.id] || 0;
+            c.subs.forEach(s => { if (prefs.subs[s.id] == null) prefs.subs[s.id] = start; });
+          }
+          save();
+          renderPrefs();
+        });
+        if (c.subs.length) main.appendChild(toggle);
+        if (on) fillSubs();
+        box.append(main, on ? subsBox : '');
+      });
+      return box;
+    }));
+  }
+
+  document.getElementById('prefs-reset').addEventListener('click', () => {
+    UserData.setPrefs({ cats: {}, subsOn: {}, subs: {} });
+    renderPrefs();
+  });
+  document.getElementById('prefs-to-list').addEventListener('click', () => {
+    f.sort.value = defaultSort();
+    showView('list');
+  });
 
   // ----- Data -----
   async function loadParks() {
@@ -489,6 +582,7 @@
       return;
     }
     setupFilters();
+    f.sort.value = defaultSort();
     renderMarkers();
     renderList();
     loadOutlines();

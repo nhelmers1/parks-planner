@@ -43,6 +43,7 @@
             <option value="notes">Has notes</option>
           </select>
           <select id="f-sort" aria-label="Sort by">
+            <option value="match">Sort: Best match</option>
             <option value="name">Sort: Name</option>
             <option value="state">Sort: State</option>
             <option value="region">Sort: Region</option>
@@ -58,7 +59,14 @@
     <section id="view-prefs" class="view">
       <div class="panel">
         <h2>Preferences</h2>
-        <p class="muted">Coming in Phase 3: sliders for hiking, history, waterfalls and more, used to score every park.</p>
+        <p class="muted">Slide each category to how much it matters to you. 0 means it doesn't matter.
+          Every park gets a match score from these, and the list can sort by best match.
+          Tap <strong>Details</strong> to fine-tune the parts of a category.</p>
+        <div class="prefs-actions">
+          <button id="prefs-to-list" class="primary" type="button">See best matches</button>
+          <button id="prefs-reset" class="link-button" type="button">Reset all to 0</button>
+        </div>
+        <div id="prefs-body"></div>
       </div>
     </section>
 
@@ -92,6 +100,7 @@
 
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="js/storage.js"></script>
+  <script src="js/match.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
