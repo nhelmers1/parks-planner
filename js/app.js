@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.14.0';
+  const APP_VERSION = '0.14.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -277,7 +277,8 @@
   function baseDotStyle(p) {
     const big = p.type === 'National Park';
     const z = map.getZoom();
-    const radius = z <= 4 ? (big ? 4.5 : 2.6) : z === 5 ? (big ? 5 : 3.4) : (big ? 6 : 4.5);
+    const radius = big ? (z <= 2 ? 2.4 : z === 3 ? 3 : z === 4 ? 3.7 : z === 5 ? 4.4 : 5.5)
+      : z <= 4 ? 2.6 : z === 5 ? 3.4 : 4.5;
     const thin = z <= 5;
     const st = statusOf(p);
     if (st === 'again') {
