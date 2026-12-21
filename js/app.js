@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.10.1';
+  const APP_VERSION = '0.10.2';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -559,6 +559,22 @@
           el('span', { class: 'crowd-bar', style: `height:${Math.max(2, Math.round(22 * v[i] / (maxV || 1)))}px` })))) : null,
       ].filter(Boolean)),
     ]);
+    const detail = el('p', { class: 'month-detail', text: 'Tap a month to see its numbers.' });
+    const showMonth = i => {
+      table.querySelectorAll('.picked').forEach(n => n.classList.remove('picked'));
+      table.querySelectorAll('tr').forEach(tr => { const cell = tr.children[i + 1]; if (cell) cell.classList.add('picked'); });
+      const bits = [];
+      if (c) bits.push(`highs ${c.hi[i]}°F, lows ${c.lo[i]}°F`);
+      if (c && c.rain) bits.push(`${c.rain[i]} in precip`);
+      if (showSnow && c.snow[i] >= 0.5) bits.push(`${Math.round(c.snow[i])} in snow`);
+      if (v) bits.push(`about ${v[i].toLocaleString()} visitors`);
+      detail.replaceChildren(el('strong', { text: `${MONTHS[i]}${best.has(i + 1) ? ' (a best month)' : ''}: ` }), bits.join(' · '));
+    };
+    table.addEventListener('click', e => {
+      const cell = e.target.closest('td, th');
+      if (!cell || cell.cellIndex < 1) return;
+      showMonth(cell.cellIndex - 1);
+    });
     const notes = [];
     if (c) notes.push(`Weather: 30-year averages from the ${c.station} station (${c.elevFt.toLocaleString()} ft)${c.miles ? `, ${c.miles} mi from the park` : ''}. Higher parts of the park can be much colder. Precip is rain plus melted snow.`);
     if (v) notes.push('Crowds: average visitors per month over the last 3 years.');
@@ -567,6 +583,7 @@
       el('h3', { text: 'When to go' }),
       best.size ? el('p', {}, [el('strong', { text: 'Best months: ' }), monthRanges([...best].sort((a, b) => a - b))]) : null,
       el('div', { class: 'month-wrap' }, table),
+      detail,
       el('p', { class: 'muted small', text: notes.join(' ') }),
       ...hikesBlock(p, x),
       air.length ? el('h3', { text: 'Nearest airports' }) : null,

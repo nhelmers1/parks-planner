@@ -345,3 +345,6 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 .airport-miles { font-weight: 600; white-space: nowrap; }
 .hike-list { list-style: none; padding: 0; margin: 6px 0; }
 .hike-list li { display: flex; flex-direction: column; gap: 2px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.month-table td, .month-table thead th { cursor: pointer; }
+.month-table .picked { background: var(--green-light); }
+.month-detail { font-size: 14px; margin: 4px 0 8px; min-height: 1.4em; }
