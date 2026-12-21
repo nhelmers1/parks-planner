@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.9.1';
+  const APP_VERSION = '0.10.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -473,6 +473,7 @@
         el('button', { type: 'button', class: 'primary', onclick: () => showParkOnMap(p), text: 'Show on map' }),
         safeLink(p.url, 'Official website'),
       ].filter(Boolean)),
+      visitSection(p),
       el('section', {}, [el('h3', { text: 'What it offers' }),
         el('p', { class: 'muted small', text: 'Scores from 0 to 10. Tap a category to see its details.' }),
         tagsSection(p)]),
@@ -485,6 +486,99 @@
     setSelected(p.id);
     setPanelOpen(true);
     detailBody.scrollTop = 0;
+  }
+
+  // ----- When to go and getting there -----
+  let extras = {};
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  async function loadExtras() {
+    try {
+      const res = await fetch('data/extras.json');
+      if (res.ok) extras = (await res.json()).parks || {};
+    } catch (err) { console.warn('No extras', err); }
+  }
+
+  // [4,5,6,10] -> "April to June, and October"; handles Dec-Jan wrap.
+  function monthRanges(months) {
+    if (!months || !months.length) return '';
+    if (months.length === 12) return 'any time of year';
+    const set = new Set(months);
+    let start = 1;
+    while (set.has(start) && set.has(((start + 10) % 12) + 1)) start = (start % 12) + 1;
+    const runs = [];
+    for (let i = 0; i < 12; i++) {
+      const m = ((start - 1 + i) % 12) + 1;
+      if (!set.has(m)) continue;
+      const last = runs[runs.length - 1];
+      if (last && last[1] % 12 + 1 === m) last[1] = m; else runs.push([m, m]);
+    }
+    const words = runs.map(([a, b]) => a === b ? MONTHS[a - 1] : `${MONTHS[a - 1]} to ${MONTHS[b - 1]}`);
+    return words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}` : words[0];
+  }
+
+  function hikesBlock(p, x) {
+    const hikes = x.hikes || [];
+    if (!hikes.length) {
+      return (p.tags || {}).hiking >= 3
+        ? [el('h3', { text: 'Hikes' }), el('p', { class: 'muted small', text: 'Limited trail info: the park service doesn\'t list hikes for this park yet. Check the official website.' })]
+        : [];
+    }
+    const kindWord = k => ({ 'round-trip': 'round trip', roundtrip: 'round trip', loop: 'loop', 'one-way': 'one way', 'out-and-back': 'out and back' }[k] || '');
+    return [
+      el('h3', { text: 'Hikes' }),
+      el('p', { class: 'muted small', text: x.hikeCount > hikes.length
+        ? `The park service lists ${x.hikeCount} hikes here. The ${hikes.length} longest:` : `Hikes the park service lists here, longest first:` }),
+      el('ul', { class: 'hike-list' }, hikes.map(h => el('li', {}, [
+        h.url && /^https:\/\//.test(h.url) ? el('a', { href: h.url, target: '_blank', rel: 'noopener', text: h.name }) : el('span', { text: h.name }),
+        el('span', { class: 'muted small', text: [h.miles ? `${h.miles} mi${kindWord(h.kind) ? ` ${kindWord(h.kind)}` : ''}` : null, h.time].filter(Boolean).join(' · ') || 'Distance not listed' }),
+      ]))),
+    ];
+  }
+
+  function visitSection(p) {
+    const x = extras[p.id];
+    if (!x) return null;
+    const c = x.climate, v = x.visits, scores = x.monthScores || [];
+    const best = new Set(x.bestMonths || []);
+    const maxV = v ? Math.max(...v) : 0;
+    const row = (label, cells, cls) => el('tr', { class: cls || '' }, [el('th', { text: label }), ...cells]);
+    const cells = fn => MONTHS.map((_, i) => fn(i));
+    const showSnow = c && c.snow && Math.max(...c.snow) >= 1;
+    const table = el('table', { class: 'month-table' }, [
+      el('thead', {}, row('', cells(i => el('th', { class: best.has(i + 1) ? 'best' : '', text: MONTHS[i][0] })))),
+      el('tbody', {}, [
+        row('Best', cells(i => el('td', { class: 'score-cell', title: `${MONTHS[i]}: ${scores[i]} out of 100` },
+          el('span', { class: 'score-dot', style: `opacity:${0.15 + 0.85 * (scores[i] || 0) / 100}` })))),
+        c ? row('High °F', cells(i => el('td', { text: String(c.hi[i]) })), 'temp-hi') : null,
+        c ? row('Low °F', cells(i => el('td', { text: String(c.lo[i]) })), 'temp-lo') : null,
+        c && c.rain ? row('Precip in', cells(i => el('td', { text: c.rain[i] >= 10 ? String(Math.round(c.rain[i])) : c.rain[i].toFixed(1) }))) : null,
+        showSnow ? row('Snow in', cells(i => el('td', { text: String(Math.round(c.snow[i])) }))) : null,
+        v ? row('Crowds', cells(i => el('td', { class: 'crowd-cell', title: `${MONTHS[i]}: about ${v[i].toLocaleString()} visitors` },
+          el('span', { class: 'crowd-bar', style: `height:${Math.max(2, Math.round(22 * v[i] / (maxV || 1)))}px` })))) : null,
+      ].filter(Boolean)),
+    ]);
+    const notes = [];
+    if (c) notes.push(`Weather: 30-year averages from the ${c.station} station (${c.elevFt.toLocaleString()} ft)${c.miles ? `, ${c.miles} mi from the park` : ''}. Higher parts of the park can be much colder. Precip is rain plus melted snow.`);
+    if (v) notes.push('Crowds: average visitors per month over the last 3 years.');
+    const air = x.airports || [];
+    return el('section', { class: 'visit' }, [
+      el('h3', { text: 'When to go' }),
+      best.size ? el('p', {}, [el('strong', { text: 'Best months: ' }), monthRanges([...best].sort((a, b) => a - b))]) : null,
+      el('div', { class: 'month-wrap' }, table),
+      el('p', { class: 'muted small', text: notes.join(' ') }),
+      ...hikesBlock(p, x),
+      air.length ? el('h3', { text: 'Nearest airports' }) : null,
+      air.length ? el('ul', { class: 'airport-list' }, air.map(a => el('li', {}, [
+        el('span', { class: 'airport-code', text: a.code }),
+        el('span', { class: 'airport-main' }, [
+          el('span', { text: a.name }),
+          el('span', { class: 'muted small', text: `${a.city ? `${a.city} · ` : ''}${a.size === 'major' ? 'Major airport' : a.size === 'small' ? 'Small airport' : 'Regional airport'}` }),
+        ]),
+        el('span', { class: 'airport-miles', text: a.miles < 1 ? 'At the park' : `${a.miles} mi` }),
+      ]))) : null,
+      air.length ? el('p', { class: 'muted small', text: 'Straight-line miles to the closest edge of the park. Airports with scheduled passenger flights.' }) : null,
+    ].filter(Boolean));
   }
 
   // ----- List -----
@@ -1116,4 +1210,5 @@
   }
 
   loadParks();
+  loadExtras();
 })();

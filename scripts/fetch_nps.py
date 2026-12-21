@@ -84,6 +84,41 @@ def trim_place(p: dict) -> dict:
     }
 
 
+MILES_RE = __import__("re").compile(
+    r"(\d+(?:\.\d+)?)[\s-]*(?:miles?|mi\.?)[\s-]*(?:\(?[\d.]+\s*km\)?\s*)?(round[\s-]?trip|roundtrip|loop|one[\s-]?way|out[\s-]and[\s-]back|hike|trail)",
+    __import__("re").I)
+
+
+def strip_html(text: str) -> str:
+    import html
+    import re
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text or ""))).strip()
+
+
+def trim_hike(t: dict) -> dict:
+    """A 'thing to do' that is a hike: name, time, distance when the text states it."""
+    text = strip_html(f"{t.get('shortDescription') or ''} {t.get('longDescription') or ''}")
+    m = MILES_RE.search(text)
+    return {
+        "id": t.get("id"),
+        "title": t.get("title"),
+        "parkCodes": park_codes({"relatedParks": t.get("relatedParks", [])}),
+        "duration": t.get("duration"),
+        "durationDescription": t.get("durationDescription"),
+        "miles": float(m.group(1)) if m and 0.1 <= float(m.group(1)) <= 60 else None,
+        "milesKind": m.group(2).lower().replace(" ", "-") if m else None,
+        "short": strip_html(t.get("shortDescription"))[:300],
+        "url": t.get("url"),
+        "latitude": t.get("latitude"),
+        "longitude": t.get("longitude"),
+    }
+
+
+def is_hike(t: dict) -> bool:
+    names = {a.get("name", "").lower() for a in t.get("activities", [])}
+    return bool(names & {"hiking", "backcountry hiking", "front-country hiking"})
+
+
 def save(name: str, items: list) -> None:
     out = RAW / name
     out.write_text(json.dumps({
@@ -104,6 +139,10 @@ def main() -> int:
     save("nps_parks.json", fetch_all(key, "parks"))
     save("nps_visitorcenters.json", [trim_visitor_center(v) for v in fetch_all(key, "visitorcenters")])
     save("nps_places.json", [trim_place(p) for p in fetch_all(key, "places")])
+    todo = fetch_all(key, "thingstodo")
+    if todo:
+        print("thingstodo sample keys:", sorted(todo[0].keys()))
+    save("nps_hikes.json", [trim_hike(t) for t in todo if is_hike(t)])
     return 0
 
 

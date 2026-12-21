@@ -1,6 +1,6 @@
 // Keeps the app shell available offline. App files load network-first so
 // updates show up right away; when offline, the last saved copy is used.
-const CACHE = 'parks-planner-v30';
+const CACHE = 'parks-planner-v32';
 const SHELL = [
   './',
   'index.html',
@@ -20,6 +20,7 @@ const SHELL = [
   'icons/icon-512.png',
   'data/parks.json',
   'data/boundaries.geojson',
+  'data/extras.json',
 ];
 
 self.addEventListener('install', event => {

@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PARKS = ROOT / "data" / "parks.json"
 BOUNDS = ROOT / "data" / "boundaries.geojson"
 OUT = ROOT / "data" / "extras.json"
+HIKES = ROOT / "data" / "raw" / "nps_hikes.json"
 
 AIRPORTS_URL = "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
 NORMALS_URL = ("https://noaa-normals-pds.s3.amazonaws.com/normals-monthly/1991-2020/archive/"
@@ -200,6 +201,27 @@ def load_visits(codes):
     return out
 
 
+# ---------- Hikes ----------
+def load_hikes():
+    """Hikes the park service lists, grouped by park. Longest first; distance only when stated."""
+    if not HIKES.exists():
+        return None
+    by_park = {}
+    for h in json.loads(HIKES.read_text())["data"]:
+        for code in h.get("parkCodes") or []:
+            by_park.setdefault(code, {})
+            key = (h.get("title") or "").strip().lower()
+            if key and key not in by_park[code]:
+                by_park[code][key] = h
+    out = {}
+    for code, hikes in by_park.items():
+        rows = sorted(hikes.values(), key=lambda h: (h.get("miles") is None, -(h.get("miles") or 0), h["title"]))
+        out[code] = {"count": len(rows), "list": [{k: v for k, v in {
+            "name": h["title"].strip(), "miles": h.get("miles"), "kind": h.get("milesKind"),
+            "time": (h.get("duration") or "").strip() or None, "url": h.get("url")}.items() if v} for h in rows[:8]]}
+    return out
+
+
 # ---------- Best months ----------
 def best_months(climate, visits):
     """Score each month 0-100 from comfortable daytime highs and how busy it is."""
@@ -254,6 +276,7 @@ def main():
     airports = attempt("Airports", load_airports)
     stations = attempt("Weather stations", load_stations)
     visits = attempt("Visits", lambda: load_visits([p["id"] for p in parks]))
+    hikes = attempt("Hikes", load_hikes)
 
     out = {}
     for p in parks:
@@ -263,13 +286,19 @@ def main():
         e["climate"] = nearest_station(pts, stations) if stations else prev.get("climate")
         e["visits"] = visits.get(pid) if visits is not None else prev.get("visits")
         e["monthScores"], e["bestMonths"] = best_months(e["climate"], e["visits"])
+        h = hikes.get(pid) if hikes is not None else None
+        if h is None and hikes is None:
+            e["hikes"], e["hikeCount"] = prev.get("hikes"), prev.get("hikeCount")
+        elif h:
+            e["hikes"], e["hikeCount"] = h["list"], h["count"]
         out[pid] = {k: v for k, v in e.items() if v}
     OUT.write_text(json.dumps({"generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "parks": out},
                               separators=(",", ":")))
     print(f"Wrote extras for {len(out)} parks: "
           f"{sum(1 for e in out.values() if e.get('airports'))} with airports, "
           f"{sum(1 for e in out.values() if e.get('climate'))} with weather, "
-          f"{sum(1 for e in out.values() if e.get('visits'))} with visitor counts")
+          f"{sum(1 for e in out.values() if e.get('visits'))} with visitor counts, "
+          f"{sum(1 for e in out.values() if e.get('hikes'))} with hikes")
 
 
 if __name__ == "__main__":

@@ -324,3 +324,24 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 .sync-status { font-size: 14px; margin: 8px 0; }
 .sync-status[data-state=synced]::before { content: '● '; color: var(--green); }
 .sync-status[data-state=error]::before { content: '● '; color: #b3402a; }
+
+/* When to go */
+.visit h3 { margin-top: 18px; }
+.month-wrap { overflow-x: auto; margin: 6px 0; }
+.month-table { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.month-table th, .month-table td { text-align: center; padding: 3px 1px; }
+.month-table tbody th { text-align: left; font-weight: 600; color: var(--muted); white-space: nowrap; padding-right: 6px; font-size: 11.5px; }
+.month-table thead th { color: var(--muted); font-weight: 600; }
+.month-table thead th.best { color: var(--green); font-weight: 800; }
+.score-dot { display: inline-block; width: 14px; height: 14px; border-radius: 4px; background: var(--green); }
+.temp-hi td { color: #a4452c; }
+.temp-lo td { color: #2f5f8f; }
+.crowd-cell { vertical-align: bottom; height: 26px; }
+.crowd-bar { display: inline-block; width: 12px; background: #9aa39d; border-radius: 2px 2px 0 0; }
+.airport-list { list-style: none; padding: 0; margin: 6px 0; }
+.airport-list li { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.airport-code { font-weight: 800; font-size: 13px; background: var(--green-light); color: var(--green); border-radius: 6px; padding: 3px 6px; min-width: 38px; text-align: center; }
+.airport-main { flex: 1; display: flex; flex-direction: column; }
+.airport-miles { font-weight: 600; white-space: nowrap; }
+.hike-list { list-style: none; padding: 0; margin: 6px 0; }
+.hike-list li { display: flex; flex-direction: column; gap: 2px; padding: 7px 0; border-bottom: 1px solid var(--line); }
