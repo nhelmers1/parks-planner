@@ -28,10 +28,12 @@
       <form id="route-form" class="route-bar" autocomplete="off">
         <div class="route-fields">
           <div class="place-field"><span class="place-tag">From</span>
-            <input id="route-from" class="place-input" type="text" placeholder="City or address" aria-label="From"></div>
+            <input id="route-from" class="place-input" type="text" placeholder="City or address" aria-label="From">
+            <button class="clear-x" type="button" aria-label="Clear From" data-clear="route-from">✕</button></div>
           <div id="route-stops" class="route-stops"></div>
           <div class="place-field"><span class="place-tag">To</span>
-            <input id="route-to" class="place-input" type="text" placeholder="City or address" aria-label="To"></div>
+            <input id="route-to" class="place-input" type="text" placeholder="City or address" aria-label="To">
+            <button class="clear-x" type="button" aria-label="Clear To" data-clear="route-to">✕</button></div>
           <button id="route-add-stop" class="link-button small" type="button">+ Add a stop</button>
         </div>
         <div class="route-side">
@@ -53,16 +55,10 @@
       <div class="panel">
         <div class="list-controls">
           <input id="f-search" type="search" placeholder="Search parks" aria-label="Search parks">
-          <select id="f-type" aria-label="Park type"><option value="">All types</option></select>
-          <select id="f-region" aria-label="Region"><option value="">All regions</option></select>
-          <select id="f-state" aria-label="State"><option value="">All states</option></select>
-          <select id="f-status" aria-label="My status">
-            <option value="">Visited or not</option>
-            <option value="visited">Visited</option>
-            <option value="want">Want to visit</option>
-            <option value="not-visited">Not visited yet</option>
-            <option value="notes">Has notes</option>
-          </select>
+          <div id="f-type" class="multi" data-all="All types" data-noun="types"></div>
+          <div id="f-region" class="multi" data-all="All regions" data-noun="regions"></div>
+          <div id="f-state" class="multi" data-all="All states" data-noun="states"></div>
+          <div id="f-status" class="multi" data-all="Visited or not" data-noun="statuses"></div>
           <select id="f-sort" aria-label="Sort by">
             <option value="match">Sort: Best match</option>
             <option value="name">Sort: Name</option>

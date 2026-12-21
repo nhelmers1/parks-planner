@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.7.0';
+  const APP_VERSION = '0.7.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -459,48 +459,101 @@
   }
 
   // ----- List -----
+  // A dropdown where you can tick several options. Nothing ticked = no filter.
+  function makeMulti(box, onChange) {
+    const allLabel = box.dataset.all, noun = box.dataset.noun;
+    const chosen = new Set();
+    let options = [];
+    const button = el('button', { type: 'button', class: 'multi-button', 'aria-haspopup': 'true', 'aria-expanded': 'false' });
+    const pop = el('div', { class: 'multi-pop' });
+    box.append(button, pop);
+    const close = () => { box.classList.remove('open'); button.setAttribute('aria-expanded', 'false'); };
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.multi.open').forEach(o => { if (o !== box) o.classList.remove('open'); });
+      const open = box.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', e => { if (!box.contains(e.target)) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    function label() {
+      if (!chosen.size) return allLabel;
+      if (chosen.size === 1) { const o = options.find(o => chosen.has(o.value)); return o ? o.label : allLabel; }
+      return `${chosen.size} ${noun}`;
+    }
+    function render() {
+      button.textContent = label();
+      box.classList.toggle('active', chosen.size > 0);
+      pop.replaceChildren(
+        el('button', { type: 'button', class: 'link-button small multi-none', text: 'Clear these',
+          onclick: () => { chosen.clear(); render(); onChange(); } }),
+        ...options.map(o => {
+          const cb = el('input', { type: 'checkbox' });
+          cb.checked = chosen.has(o.value);
+          cb.addEventListener('change', () => {
+            cb.checked ? chosen.add(o.value) : chosen.delete(o.value);
+            button.textContent = label();
+            box.classList.toggle('active', chosen.size > 0);
+            onChange();
+          });
+          return el('label', { class: 'multi-option' }, [cb, el('span', { text: o.label })]);
+        }));
+    }
+    render();
+    return {
+      chosen,
+      setOptions(list) { options = list; render(); },
+      reset() { chosen.clear(); render(); close(); },
+      has(v) { return !chosen.size || chosen.has(v); },
+      any(vs) { return !chosen.size || vs.some(v => chosen.has(v)); },
+    };
+  }
+
   const f = {
     search: document.getElementById('f-search'),
-    type: document.getElementById('f-type'),
-    region: document.getElementById('f-region'),
-    state: document.getElementById('f-state'),
-    status: document.getElementById('f-status'),
+    type: makeMulti(document.getElementById('f-type'), () => renderList()),
+    region: makeMulti(document.getElementById('f-region'), () => renderList()),
+    state: makeMulti(document.getElementById('f-state'), () => renderList()),
+    status: makeMulti(document.getElementById('f-status'), () => renderList()),
     sort: document.getElementById('f-sort'),
   };
-  Object.values(f).forEach(input => input.addEventListener('input', renderList));
+  f.status.setOptions([
+    { value: 'visited', label: 'Visited' },
+    { value: 'want', label: 'Want to visit' },
+    { value: 'not-visited', label: 'Not visited yet' },
+    { value: 'notes', label: 'Has notes' },
+  ]);
+  f.search.addEventListener('input', renderList);
+  f.sort.addEventListener('input', renderList);
   document.getElementById('f-clear').addEventListener('click', () => {
-    f.search.value = ''; f.type.value = ''; f.region.value = ''; f.state.value = ''; f.status.value = '';
+    f.search.value = '';
+    [f.type, f.region, f.state, f.status].forEach(m => m.reset());
     f.sort.value = defaultSort();
     renderList();
   });
 
-  function fillSelect(select, values, labelFor) {
-    values.forEach(v => select.appendChild(el('option', { value: v, text: labelFor ? labelFor(v) : v })));
-  }
-
   function setupFilters() {
     const uniq = arr => [...new Set(arr)].sort((a, b) => a.localeCompare(b));
-    fillSelect(f.type, uniq(parks.map(p => p.type)));
-    fillSelect(f.region, uniq(parks.flatMap(p => p.regions || [])));
-    fillSelect(f.state, uniq(parks.flatMap(p => p.states || [])).sort((a, b) =>
-      (STATE_NAMES[a] || a).localeCompare(STATE_NAMES[b] || b)), s => STATE_NAMES[s] || s);
+    const opts = (vals, labelFor) => vals.map(v => ({ value: v, label: labelFor ? labelFor(v) : v }));
+    f.type.setOptions(opts(uniq(parks.map(p => p.type))));
+    f.region.setOptions(opts(uniq(parks.flatMap(p => p.regions || []))));
+    f.state.setOptions(opts(uniq(parks.flatMap(p => p.states || [])).sort((a, b) =>
+      (STATE_NAMES[a] || a).localeCompare(STATE_NAMES[b] || b)), s => STATE_NAMES[s] || s));
   }
 
   function matches(p) {
     const q = f.search.value.trim().toLowerCase();
     if (q && !(`${p.name} ${p.designation} ${(p.states || []).map(s => STATE_NAMES[s] || s).join(' ')}`
       .toLowerCase().includes(q))) return false;
-    if (f.type.value && p.type !== f.type.value) return false;
-    if (f.region.value && !(p.regions || []).includes(f.region.value)) return false;
-    if (f.state.value && !(p.states || []).includes(f.state.value)) return false;
+    if (!f.type.has(p.type)) return false;
+    if (!f.region.any(p.regions || [])) return false;
+    if (!f.state.any(p.states || [])) return false;
+    if (!f.status.chosen.size) return true;
     const mine = UserData.getPark(p.id);
-    switch (f.status.value) {
-      case 'visited': return !!mine.visited;
-      case 'want': return !!mine.want;
-      case 'not-visited': return !mine.visited;
-      case 'notes': return !!(mine.notes && mine.notes.trim());
-      default: return true;
-    }
+    const status = [];
+    if (mine.visited) status.push('visited'); else status.push('not-visited');
+    if (mine.want) status.push('want');
+    if (mine.notes && mine.notes.trim()) status.push('notes');
+    return f.status.any(status);
   }
 
   function defaultSort() {
@@ -700,6 +753,12 @@
   }
 
   document.getElementById('route-add-stop').addEventListener('click', () => addStop().focus());
+  document.querySelectorAll('.clear-x').forEach(btn => btn.addEventListener('click', () => {
+    const input = document.getElementById(btn.dataset.clear);
+    input.value = ''; delete input.dataset.lat; delete input.dataset.lon;
+    input.dispatchEvent(new Event('input'));
+    input.focus();
+  }));
   attachSuggest(document.getElementById('route-from'));
   attachSuggest(document.getElementById('route-to'));
 
