@@ -241,6 +241,9 @@ def main() -> int:
         tags = score_park(p, park_places)
         tags.update(overrides.get(code, {}))
         subs, tags = score_subs(p, park_places, tags, main_is_fixed=code in overrides)
+        if code in sub_overrides:
+            # Hand-scored parks: every sub-category is set by hand; unlisted ones are 0.
+            subs = {k: 0 for k in subs}
         for key, value in sub_overrides.get(code, {}).items():
             subs[key] = value
             cat = key.split("/", 1)[0]

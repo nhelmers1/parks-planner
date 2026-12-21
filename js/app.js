@@ -116,20 +116,40 @@
   const keyPointLayers = new Map(); // "parkId|index" -> layer
   const DOT_BELOW_PX = 14; // show a dot when the park outline is smaller than this on screen
 
+  let selectedId = null;
+
   function outlineStyle(p) {
+    const base = baseOutlineStyle(p);
+    if (p.id !== selectedId) return base;
+    return { ...base, weight: 4, fillOpacity: Math.min(0.6, base.fillOpacity + 0.2), dashArray: null };
+  }
+
+  function setSelected(id) {
+    const prev = selectedId;
+    selectedId = id;
+    [prev, id].forEach(x => { if (x) refreshMarker(x); });
+  }
+
+  function baseOutlineStyle(p) {
     const st = statusOf(p);
     if (st === 'again') {
-      return { color: STATUS_COLORS.want, weight: 2.5, fillColor: 'url(#again-stripes)', fillOpacity: 0.45 };
+      return { color: STATUS_COLORS.visited, weight: 2.5, fillColor: 'url(#again-stripes)', fillOpacity: 0.45 };
     }
     const c = STATUS_COLORS[st];
     return { color: c, weight: st === 'none' ? 1.2 : 2, fillColor: c, fillOpacity: st === 'none' ? 0.18 : 0.3 };
   }
 
   function dotStyle(p) {
+    const style = baseDotStyle(p);
+    if (p.id !== selectedId) return style;
+    return { ...style, radius: style.radius + 3, color: '#1d2420', weight: 2.5 };
+  }
+
+  function baseDotStyle(p) {
     const big = p.type === 'National Park';
     const st = statusOf(p);
     if (st === 'again') {
-      return { radius: big ? 6 : 4.5, color: STATUS_COLORS.want, weight: 3, fillColor: STATUS_COLORS.visited, fillOpacity: 0.95 };
+      return { radius: big ? 6 : 4.5, color: STATUS_COLORS.visited, weight: 3, fillColor: STATUS_COLORS.want, fillOpacity: 0.95 };
     }
     return { radius: big ? 6 : 4.5, color: '#fff', weight: 1.5, fillColor: STATUS_COLORS[st], fillOpacity: 0.95 };
   }
@@ -242,6 +262,7 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
 
   function closeDetail() {
+    setSelected(null);
     detail.classList.remove('open');
     detail.setAttribute('aria-hidden', 'true');
   }
@@ -353,6 +374,7 @@
         tagsSection(p)]),
       locationsSection(p),
     ].filter(Boolean));
+    setSelected(p.id);
     detail.classList.add('open');
     detail.setAttribute('aria-hidden', 'false');
     detailBody.scrollTop = 0;

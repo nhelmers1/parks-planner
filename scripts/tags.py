@@ -421,27 +421,27 @@ def _rule_points(rules: list, park: dict, places: list) -> float:
     return total
 
 
+SUB_MIN_EVIDENCE = 3  # automatic sub-scores below this are treated as no evidence
+
+
 def score_subs(park: dict, places: list, main: dict, main_is_fixed: bool) -> tuple:
     """Return (sub_scores keyed by "Category/Sub", adjusted main scores).
 
-    A sub-category never scores above its main category when the main score
-    was set by hand. For automatic scores, a strong sub-category lifts the
-    main score, so the main score is never below its best sub-category.
-    When there is no evidence for any sub-category, each one gets 40% of the
-    main score, so a strong park still shows up for specific interests.
+    Automatic sub-scores need real evidence (a score of 3 or more from the
+    rules); anything weaker is set to 0 rather than guessed. A sub-category
+    never scores above its main category when the main score was set by hand.
+    For automatic scores, a strong sub-category lifts the main score, so the
+    main score is never below its best sub-category.
     """
     main = dict(main)
     subs = {}
     for cat, rules_by_sub in SUB_RULES.items():
         raw = {s: _rule_points(r, park, places) for s, r in rules_by_sub.items()}
+        raw = {s: (v if v >= SUB_MIN_EVIDENCE else 0) for s, v in raw.items()}
         best = max(raw.values()) if raw else 0
         if not main_is_fixed:
             main[cat] = int(max(main[cat], min(10, round(best))))
         cap = main[cat]
-        if best < 1 and cap >= 3:
-            for s in raw:
-                subs[f"{cat}/{s}"] = round(cap * 0.4)
-        else:
-            for s, v in raw.items():
-                subs[f"{cat}/{s}"] = int(min(cap, round(v)))
+        for s, v in raw.items():
+            subs[f"{cat}/{s}"] = int(min(cap, round(v)))
     return subs, main
