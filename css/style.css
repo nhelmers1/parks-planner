@@ -461,3 +461,4 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 :root[data-theme=dark] .switch:checked { background: var(--green); }
 .lg-sep { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 2px; }
 .lg-shape { display: inline-block; width: 14px; margin-right: 6px; text-align: center; color: #2f7a42; font-size: 12px; }
+.leaflet-control-attribution { font-size: 10px; }

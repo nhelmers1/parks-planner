@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.15.0';
+  const APP_VERSION = '0.15.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -64,6 +64,7 @@
 
   // ----- Map -----
   const map = L.map('map', { zoomControl: true }).setView(US_CENTER, 4);
+  map.attributionControl.setPrefix(false); // keep the credit line short
   // Background map: a clean gray one (CARTO) by default, so our green park areas stand out;
   // the detailed OpenStreetMap one (forests, land use) is a setting.
   const OSM_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
@@ -88,7 +89,7 @@
   function restyleLines() { lineSets.forEach(set => set.layer.setStyle(set.style())); }
   const isDark = () => document.documentElement.dataset.theme === 'dark';
   addLines('data/country_borders.geojson', () => ({ color: isDark() ? '#8d9a93' : '#7d8a83', weight: 1, opacity: 0.8 }), z => z <= 4);
-  addLines('data/state_borders.geojson', () => ({ color: isDark() ? '#a3aea8' : '#76817b', weight: 1.1, opacity: 0.75, dashArray: '5 4' }), z => z >= 5);
+  addLines('data/state_borders.geojson', () => ({ color: isDark() ? '#a3aea8' : '#76817b', weight: 1.1, opacity: 0.75, dashArray: '5 4' }), z => z >= 4);
   // Interstates first; smaller highways join two zoom steps later.
   const roadStyle = () => ({ color: isDark() ? '#8a8172' : '#b39a6f', weight: 1.2, opacity: 0.6 });
   addLines('data/roads.geojson', roadStyle, z => z >= 5 && z <= 11, f => f.properties.r <= 4);
@@ -97,7 +98,7 @@
   // Clean gray background: Esri's Light/Dark Gray Canvas (base + labels on top).
   // If those tiles fail to load, fall back to OpenStreetMap so the map is never blank.
   const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas';
-  const ESRI_CREDIT = 'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors';
+  const ESRI_CREDIT = '&copy; Esri, HERE, Garmin, OpenStreetMap';
   let grayFailed = false, grayErrors = 0;
   function setBasemap() {
     const dark = document.documentElement.dataset.theme === 'dark';
@@ -200,7 +201,7 @@
     },
   });
 
-  const legend = L.control({ position: 'bottomleft' });
+  const legend = L.control({ position: 'topright' });
   legend.onAdd = () => {
     const box = el('div', { class: `legend${window.matchMedia('(max-width: 640px)').matches ? ' folded' : ''}` });
     const toggle = el('button', { type: 'button', class: 'lg-toggle', text: 'Map key',
