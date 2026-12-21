@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.11.2';
+  const APP_VERSION = '0.11.3';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -128,6 +128,7 @@
   let outlineGroup = null;
 
   let selectedId = null;
+  let lastParkTap = 0; // so a tap on a park isn't also read as a tap on the route
   let routeIds = null; // when a route search is showing, parks not near it are dimmed
   const shapes = new Map(); // parkId -> boundary geometry, for route distances
 
@@ -179,7 +180,7 @@
       if (p.lat == null || p.lon == null) return;
       const m = L.circleMarker([p.lat, p.lon], dotStyle(p))
         .bindTooltip(p.name)
-        .on('click', () => openDetail(p.id));
+        .on('click', () => { lastParkTap = Date.now(); openDetail(p.id); });
       markerById.set(p.id, m);
       if (!isShown(p)) return;
       (p.locations || []).forEach((loc, i) => {
@@ -187,7 +188,7 @@
           radius: 6, color: '#fff', weight: 1.5, fillColor: KIND_COLORS[loc.kind] || '#555', fillOpacity: 0.95,
         })
           .bindTooltip(`${loc.name} (${loc.kind}) · ${p.name}`)
-          .on('click', () => openDetail(p.id, loc))
+          .on('click', () => { lastParkTap = Date.now(); openDetail(p.id, loc); })
           .addTo(keyPoints);
         keyPointLayers.set(`${p.id}|${i}`, layer);
       });
@@ -263,7 +264,7 @@
           outlineLayers.set(p.id, layer);
           shapes.set(p.id, feature.geometry);
           layer.bindTooltip(p.name, { sticky: true });
-          layer.on('click', () => openDetail(p.id));
+          layer.on('click', () => { lastParkTap = Date.now(); openDetail(p.id); });
         },
       }).addTo(outlines);
       parkById.forEach(p => updateAgainDash(p));
@@ -1112,7 +1113,7 @@
       const list = RouteSearch.parksNear([[pt.lat, pt.lon], [pt.lat, pt.lon]], parks.filter(isShown), shapes, maxMiles);
       localStorage.setItem(ROUTE_KEY, JSON.stringify({ mode: 'near', points: [pt], maxMiles }));
       drawCircle(pt, maxMiles, list);
-      routeResults = { mode: 'near', list, maxMiles, label: pt.label === 'Your location' ? 'you' : pt.label.split(',')[0] };
+      routeResults = { mode: 'near', center: { lat: pt.lat, lon: pt.lon }, list, maxMiles, label: pt.label === 'Your location' ? 'you' : pt.label.split(',')[0] };
       collapseSearch(`Near ${routeResults.label} · ${maxMiles} mi`);
       routeStatus.textContent = `${list.length} parks within ${maxMiles} miles of ${routeResults.label}.`;
       showRouteResults();
@@ -1124,12 +1125,19 @@
     }
   }
 
+  // Tapping inside the search circle (not on a park) brings the results back.
+  map.on('click', e => {
+    if (!routeResults || routeResults.mode !== 'near' || Date.now() - lastParkTap < 400) return;
+    const c = routeResults.center;
+    if (c && map.distance(e.latlng, [c.lat, c.lon]) <= routeResults.maxMiles * 1609.34) showRouteResults();
+  });
+
   function drawCircle(pt, maxMiles, list) {
     routeLayer.clearLayers();
     const circle = L.circle([pt.lat, pt.lon], { radius: maxMiles * 1609.34, color: '#5b3a8c', weight: 2.5,
       fillColor: '#5b3a8c', fillOpacity: 0.06, interactive: false }).addTo(routeLayer);
     L.circleMarker([pt.lat, pt.lon], { radius: 7, color: '#fff', weight: 2.5, fillColor: '#5b3a8c', fillOpacity: 1 })
-      .bindTooltip(pt.label).addTo(routeLayer);
+      .bindTooltip(pt.label).on('click', () => showRouteResults()).addTo(routeLayer);
     routeIds = new Set(list.map(x => x.park.id));
     parkById.forEach(p => refreshMarker(p.id));
     showView('map');
@@ -1157,10 +1165,14 @@
     routeLayer.clearLayers();
     const line = L.polyline(r.coords, { color: '#ffffff', weight: 8, opacity: 0.9, interactive: false }).addTo(routeLayer);
     L.polyline(r.coords, { color: '#5b3a8c', weight: 4.5, opacity: 0.95, interactive: false }).addTo(routeLayer);
+    // A wide invisible line on top, so the route is easy to tap: it brings the results back.
+    if (!map.getPane('routeHit')) map.createPane('routeHit').style.zIndex = 350; // below parks, so parks win taps
+    L.polyline(r.coords, { color: '#000', weight: 22, opacity: 0, pane: 'routeHit' })
+      .on('click', () => showRouteResults()).addTo(routeLayer);
     points.forEach((pt, i) => {
       const last = i === points.length - 1;
       L.circleMarker([pt.lat, pt.lon], { radius: 7, color: '#fff', weight: 2.5, fillColor: i === 0 ? '#2f7a42' : last ? '#a33a2a' : '#5b3a8c', fillOpacity: 1 })
-        .bindTooltip(`${i === 0 ? 'From' : last ? 'To' : 'Stop'}: ${pt.label}`).addTo(routeLayer);
+        .bindTooltip(`${i === 0 ? 'From' : last ? 'To' : 'Stop'}: ${pt.label}`).on('click', () => showRouteResults()).addTo(routeLayer);
     });
     routeIds = new Set(list.map(x => x.park.id));
     parkById.forEach(p => refreshMarker(p.id));
