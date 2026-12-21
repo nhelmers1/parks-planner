@@ -553,7 +553,7 @@
     // Only show hikes when the park service gives distances for at least two of them.
     const hikes = (x.hikes || []).filter(h => h.miles);
     if (hikes.length < 2) {
-      if (x.signature || x.trails) return [];
+      if (x.signature) return [];
       return (p.tags || {}).hiking >= 3 || (x.hikes || []).length
         ? [el('h3', { text: 'Hikes' }), el('p', { class: 'muted small', text: 'Limited trail info: the park service doesn\'t list hike distances for this park. Check the official website for trails.' })]
         : [];
@@ -620,7 +620,6 @@
       el('p', { class: 'muted small', text: notes.join(' ') }),
       ...signatureBlock(x),
       ...hikesBlock(p, x),
-      ...officialTrailsBlock(x),
       air.length ? el('h3', { text: 'Nearest airports' }) : null,
       air.length ? el('ul', { class: 'airport-list' }, air.map(a => el('li', {}, [
         el('span', { class: 'airport-code', text: a.code }),
