@@ -1,7 +1,8 @@
 (function () {
-  const APP_VERSION = '0.19.3';
+  const APP_VERSION = '0.19.4';
   const US_CENTER = [39.5, -98.35];
-  const KEY_POINT_ZOOM = 8;
+  const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
+  const KEY_POINT_SELECTED_ZOOM = 6; // ...or just the open park's, from further out
   const KIND_COLORS = {
     'Visitor center': '#2f5d3a', 'Entrance': '#8a4b0f', 'Trailhead': '#1f5f99',
     'Viewpoint': '#7a3d8f', 'Highlight': '#b8860b', 'Campground': '#4f6f2f',
@@ -216,7 +217,7 @@
     el('div', { class: 'lg-sep' }, [el('span', { class: 'lg-shape', text: '★' }), 'National park']),
     el('div', {}, [el('span', { class: 'lg-shape', text: '●' }), 'Nature site']),
     el('div', {}, [el('span', { class: 'lg-shape', text: '◆' }), 'History site']),
-    el('div', { class: 'lg-note', text: 'Faded = weaker match for you. Zoom in to see the smaller sites.' }),
+    el('div', { class: 'lg-note', text: 'Faded = weaker match for you. Zoom in to see the smaller sites, and visitor centers and campgrounds.' }),
     ]));
     L.DomEvent.disableClickPropagation(box);
     return box;
@@ -225,7 +226,6 @@
 
   const outlines = L.layerGroup().addTo(map);
   const markers = L.layerGroup().addTo(map);
-  const keyPoints = L.layerGroup();
   const markerById = new Map();
   const outlineLayers = new Map();
   const keyPointLayers = new Map(); // "parkId|index" -> layer
@@ -288,6 +288,7 @@
     const prev = selectedId;
     selectedId = id;
     [prev, id].forEach(x => { if (x) refreshMarker(x); });
+    if (prev !== id) updateKeyPoints();
     if (settings.minMatch) { updateDots(); applyTrailSetting(); }
   }
 
@@ -337,7 +338,7 @@
 
   function renderMarkers() {
     markers.clearLayers();
-    keyPoints.clearLayers();
+    keyPointLayers.forEach(layer => layer.remove());
     markerById.clear();
     keyPointLayers.clear();
     parks.forEach(p => {
@@ -353,7 +354,6 @@
         })
           .bindTooltip(`${loc.name} (${loc.kind}) · ${p.name}`)
           .on('click', () => { lastParkTap = Date.now(); openDetail(p.id, loc); })
-          .addTo(keyPoints);
         keyPointLayers.set(`${p.id}|${i}`, layer);
       });
     });
@@ -502,8 +502,11 @@
   finder.addTo(map);
 
   function updateKeyPoints() {
-    if (map.getZoom() >= KEY_POINT_ZOOM) keyPoints.addTo(map);
-    else keyPoints.remove();
+    const z = map.getZoom();
+    keyPointLayers.forEach((layer, key) => {
+      const show = z >= KEY_POINT_ZOOM || (z >= KEY_POINT_SELECTED_ZOOM && key.split('|')[0] === selectedId);
+      if (show && !layer._map) layer.addTo(map); else if (!show && layer._map) layer.remove();
+    });
   }
   map.on('zoomend', () => {
     markerById.forEach((m, id) => m.setStyle(dotStyle(parkById.get(id))));
