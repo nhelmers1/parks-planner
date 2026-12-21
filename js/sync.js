@@ -45,7 +45,7 @@
     if (!res.ok) throw new Error(`Could not save your synced data (${res.status}).`);
   }
 
-  const core = d => JSON.stringify({ parks: d.parks || {}, prefs: d.prefs || {}, prefsAt: d.prefsAt || 0 });
+  const core = d => JSON.stringify({ parks: d.parks || {}, prefs: d.prefs || {}, prefsAt: d.prefsAt || 0, trips: d.trips || {} });
 
   // Pull, combine, save locally if anything new arrived, push if the cloud is behind.
   async function syncNow() {

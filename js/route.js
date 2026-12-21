@@ -41,7 +41,7 @@
     'https://router.project-osrm.org/route/v1/driving/',
   ];
 
-  // points: [{lat, lon}, ...] in order. Returns { coords: [[lat, lon], ...], miles, hours }.
+  // points: [{lat, lon}, ...] in order. Returns { coords: [[lat, lon], ...], miles, hours, legs: [{miles, hours}] }.
   async function route(points) {
     const path = points.map(p => `${p.lon.toFixed(5)},${p.lat.toFixed(5)}`).join(';');
     let lastErr;
@@ -56,6 +56,7 @@
           coords: r.geometry.coordinates.map(([lon, lat]) => [lat, lon]),
           miles: r.distance / 1000 / KM_PER_MILE,
           hours: r.duration / 3600,
+          legs: (r.legs || []).map(l => ({ miles: l.distance / 1000 / KM_PER_MILE, hours: l.duration / 3600 })),
         };
       } catch (err) {
         lastErr = err;

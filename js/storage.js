@@ -6,7 +6,7 @@
   const FORMAT = 'parks-planner-backup';
 
   function empty() {
-    return { version: 1, parks: {}, prefs: {}, updatedAt: null };
+    return { version: 1, parks: {}, prefs: {}, trips: {}, updatedAt: null };
   }
 
   function load() {
@@ -14,7 +14,7 @@
       const raw = localStorage.getItem(KEY);
       if (!raw) return empty();
       const data = JSON.parse(raw);
-      return { ...empty(), ...data, parks: data.parks || {}, prefs: data.prefs || {} };
+      return { ...empty(), ...data, parks: data.parks || {}, prefs: data.prefs || {}, trips: data.trips || {} };
     } catch (err) {
       console.error('Could not read saved data', err);
       return empty();
@@ -45,10 +45,16 @@
       const mine = parks[id];
       if (!mine || (entry.t || 0) > (mine.t || 0)) parks[id] = entry;
     });
+    // Trips work the same way; a deleted trip stays as a marker so the delete syncs too.
+    const trips = { ...(a.trips || {}) };
+    Object.entries(b.trips || {}).forEach(([id, entry]) => {
+      const mine = trips[id];
+      if (!mine || (entry.t || 0) > (mine.t || 0)) trips[id] = entry;
+    });
     const aPrefs = a.prefs && Object.keys(a.prefs).length, bPrefs = b.prefs && Object.keys(b.prefs).length;
     let prefs = a.prefs, prefsAt = a.prefsAt || 0;
     if (bPrefs && (!aPrefs || (b.prefsAt || 0) > prefsAt)) { prefs = b.prefs; prefsAt = b.prefsAt || 0; }
-    return { version: 1, parks, prefs, prefsAt, updatedAt: [a.updatedAt, b.updatedAt].filter(Boolean).sort().pop() || null };
+    return { version: 1, parks, prefs, prefsAt, trips, updatedAt: [a.updatedAt, b.updatedAt].filter(Boolean).sort().pop() || null };
   }
 
   function getPark(id) {
@@ -81,6 +87,26 @@
     const data = load();
     data.prefs = prefs;
     data.prefsAt = Date.now();
+    save(data);
+  }
+
+  // Saved trips: { id: { name, points: [{label, lat, lon, parkId?}], maxMiles, t } }
+  function getTrips() {
+    return Object.entries(load().trips || {}).filter(([, t]) => !t.deleted)
+      .map(([id, t]) => ({ id, ...t })).sort((a, b) => (b.t || 0) - (a.t || 0));
+  }
+
+  function saveTrip(id, trip) {
+    const data = load();
+    id = id || `t${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+    data.trips[id] = { ...trip, t: Date.now() };
+    save(data);
+    return id;
+  }
+
+  function deleteTrip(id) {
+    const data = load();
+    data.trips[id] = { deleted: true, t: Date.now() };
     save(data);
   }
 
@@ -118,8 +144,9 @@
     const restored = { ...empty(), ...backup.data };
     Object.values(restored.parks).forEach(p => { p.t = now; });
     restored.prefsAt = now;
+    Object.values(restored.trips || {}).forEach(t => { t.t = now; });
     save(restored);
   }
 
-  window.UserData = { load, save, replace, merge, onChange, getPark, setPark, getPrefs, setPrefs, summary, exportFile, importFile };
+  window.UserData = { load, save, replace, merge, onChange, getPark, setPark, getPrefs, setPrefs, getTrips, saveTrip, deleteTrip, summary, exportFile, importFile };
 })();

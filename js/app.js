@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.18.3';
+  const APP_VERSION = '0.19.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -825,6 +825,10 @@
       p.summary ? el('p', { class: 'summary', text: p.summary }) : null,
       el('div', { class: 'buttons' }, [
         el('button', { type: 'button', class: 'primary', onclick: () => showParkOnMap(p), text: 'Show on map' }),
+        routeResults && routeResults.points ? (isStop(p.id)
+          ? el('button', { type: 'button', class: 'button', text: 'Remove from trip',
+            onclick: () => removeStop(routeResults.points.findIndex(pt => pt.parkId === p.id)) })
+          : el('button', { type: 'button', class: 'button', text: '+ Add to trip', onclick: () => addParkToTrip(p.id) })) : null,
         safeLink(p.url, 'Official website'),
       ].filter(Boolean)),
       visitSection(p),
@@ -1396,7 +1400,7 @@
     let timer = null, seq = 0;
     const hide = () => { box.replaceChildren(); box.classList.remove('open'); };
     input.addEventListener('input', () => {
-      delete input.dataset.lat; delete input.dataset.lon;
+      delete input.dataset.lat; delete input.dataset.lon; delete input.dataset.park;
       clearTimeout(timer);
       const q = input.value.trim();
       if (q.length < 3) return hide();
@@ -1430,7 +1434,7 @@
     ]);
     routeStops.appendChild(field);
     const input = field.querySelector('input');
-    if (value) { input.value = value.label; input.dataset.lat = value.lat; input.dataset.lon = value.lon; }
+    if (value) setPlace(input, value);
     attachSuggest(input);
     return input;
   }
@@ -1472,7 +1476,7 @@
   const plainName = t => (t || '').toLowerCase().split(',')[0].replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
   function isPlacePark(p, places) {
     const name = plainName(p.name);
-    return places.some(pl => pl && plainName(pl.label) === name);
+    return places.some(pl => pl && (pl.parkId === p.id || plainName(pl.label) === name));
   }
 
   function setMode(mode) {
@@ -1491,12 +1495,21 @@
   }
   document.querySelectorAll('.mode-toggle button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
 
+  function setPlace(input, pt) {
+    input.value = pt.label; input.dataset.lat = pt.lat; input.dataset.lon = pt.lon;
+    if (pt.parkId) input.dataset.park = pt.parkId; else delete input.dataset.park;
+  }
+
   function placeInputs() {
     return [document.getElementById('route-from'), ...routeStops.querySelectorAll('input'), document.getElementById('route-to')];
   }
 
   async function resolvePlace(input) {
-    if (input.dataset.lat) return { label: input.value, lat: Number(input.dataset.lat), lon: Number(input.dataset.lon) };
+    if (input.dataset.lat) {
+      const pt = { label: input.value, lat: Number(input.dataset.lat), lon: Number(input.dataset.lon) };
+      if (input.dataset.park) pt.parkId = input.dataset.park;
+      return pt;
+    }
     const found = await RouteSearch.geocode(input.value, 1);
     if (!found.length) throw new Error(`Couldn't find "${input.value}". Try a city and state.`);
     input.value = found[0].label; input.dataset.lat = found[0].lat; input.dataset.lon = found[0].lon;
@@ -1509,33 +1522,193 @@
     if (searchMode === 'near') return searchNear();
     const inputs = placeInputs().filter(i => i.value.trim());
     if (inputs.length < 2) { routeStatus.textContent = 'Enter where you are starting and where you are going.'; return; }
-    const btn = document.getElementById('route-go');
-    btn.disabled = true;
     document.querySelectorAll('.suggest').forEach(x => { x.classList.remove('open'); x.replaceChildren(); });
+    let points;
     try {
       routeStatus.textContent = 'Finding places…';
-      const points = [];
+      points = [];
       for (const i of inputs) points.push(await resolvePlace(i));
+    } catch (err) {
+      routeStatus.textContent = err.message || 'Something went wrong. Try again.';
+      return;
+    }
+    runRoute(points);
+  });
+
+  // Get the drive for these places (start, stops, end) and the parks along it.
+  async function runRoute(points, opts = {}) {
+    const btn = document.getElementById('route-go');
+    btn.disabled = true;
+    fillRouteForm(points);
+    try {
       routeStatus.textContent = 'Getting the driving route…';
       const r = await RouteSearch.route(points);
       const maxMiles = Number(milesInput.value);
-      const ends = [points[0], points[points.length - 1]];
-      const list = RouteSearch.parksNear(r.coords, parks.filter(p => isShown(p) && !isPlacePark(p, ends)), shapes, maxMiles);
-      localStorage.setItem(ROUTE_KEY, JSON.stringify({ mode: 'route', points, maxMiles }));
-      drawRoute(r, points, list);
-      routeResults = { list, miles: r.miles, hours: r.hours, maxMiles,
-        label: `${points[0].label.split(',')[0]} to ${points[points.length - 1].label.split(',')[0]}` };
-      collapseSearch(`${routeResults.label} · ${maxMiles} mi`);
+      const stopIds = new Set(points.map(pt => pt.parkId).filter(Boolean));
+      const list = RouteSearch.parksNear(r.coords, parks.filter(p => isShown(p) && !isPlacePark(p, points)), shapes, maxMiles);
+      localStorage.setItem(ROUTE_KEY, JSON.stringify({ mode: 'route', points, maxMiles, tripId: currentTrip }));
+      drawRoute(r, points, list, stopIds);
+      routeResults = { list, miles: r.miles, hours: r.hours, maxMiles, points, legs: r.legs || [], coords: r.coords,
+        label: `${shortLabel(points[0])} to ${shortLabel(points[points.length - 1])}` };
+      if (currentTrip) {
+        const t = UserData.getTrips().find(x => x.id === currentTrip);
+        if (t) UserData.saveTrip(currentTrip, { name: t.name, points, maxMiles });
+        else currentTrip = null;
+      }
+      collapseSearch(`${tripName() || routeResults.label} · ${maxMiles} mi`);
       routeStatus.textContent = `${Math.round(r.miles)} miles, about ${formatHours(r.hours)} of driving. `
-        + `${list.length} parks within ${maxMiles} miles.`;
-      showRouteResults();
+        + `${list.length} ${list.length === 1 ? 'park' : 'parks'} within ${maxMiles} miles.`;
+      if (opts.open) openDetail(opts.open); else showRouteResults();
+      renderTrips();
     } catch (err) {
       console.error(err);
       routeStatus.textContent = err.message || 'Something went wrong. Try again.';
     } finally {
       btn.disabled = false;
     }
-  });
+  }
+
+  const shortLabel = pt => (pt.label || '').split(',')[0];
+
+  // Put these places back into the From / stops / To boxes.
+  function fillRouteForm(points) {
+    if (searchMode !== 'route') setMode('route');
+    setPlace(document.getElementById('route-from'), points[0]);
+    routeStops.replaceChildren();
+    points.slice(1, -1).forEach(pt => addStop(pt));
+    setPlace(document.getElementById('route-to'), points[points.length - 1]);
+  }
+
+  // ----- Trips: a route with stops you can save, reorder and add parks to -----
+  let currentTrip = null; // id of the saved trip being shown, if any
+  const tripName = () => { const t = currentTrip && UserData.getTrips().find(x => x.id === currentTrip); return t ? t.name : ''; };
+
+  // Where to drive to for a park: its key location closest to the route, else the closest edge point.
+  function stopFor(p, near) {
+    let best = null;
+    (p.locations || []).forEach(l => {
+      if (l.lat == null) return;
+      const d = Math.hypot(l.lat - near.lat, (l.lon - near.lon) * Math.cos(near.lat * Math.PI / 180));
+      if (!best || d < best.d) best = { d, lat: l.lat, lon: l.lon };
+    });
+    const pt = best && best.d < 0.6 ? best : near;
+    return { label: p.name, lat: Number(pt.lat.toFixed(5)), lon: Number(pt.lon.toFixed(5)), parkId: p.id };
+  }
+
+  const isStop = id => !!(routeResults && routeResults.points && routeResults.points.some(pt => pt.parkId === id));
+
+  // Slot a park into the drive where it fits: between the two places it sits between along the route.
+  function addParkToTrip(id) {
+    const p = parkById.get(id);
+    if (!p || !routeResults || !routeResults.points || isStop(id)) return;
+    let x = routeResults.list.find(r => r.park.id === id);
+    if (!x) x = RouteSearch.parksNear(routeResults.coords, [p], shapes, 100000)[0];
+    if (!x) return;
+    const pts = routeResults.points;
+    let at = pts.length - 1, along = 0;
+    for (let i = 1; i < pts.length; i++) {
+      along += (routeResults.legs[i - 1] || {}).miles || 0;
+      if (along >= x.alongMiles) { at = i; break; }
+    }
+    const next = [...pts.slice(0, at), stopFor(p, x), ...pts.slice(at)];
+    runRoute(next, { keepTrip: true });
+  }
+
+  function removeStop(i) {
+    const pts = routeResults.points.slice();
+    pts.splice(i, 1);
+    runRoute(pts, { keepTrip: true });
+  }
+
+  function moveStop(i, dir) {
+    const pts = routeResults.points.slice();
+    const j = i + dir;
+    if (j <= 0 || j >= pts.length - 1) return;
+    [pts[i], pts[j]] = [pts[j], pts[i]];
+    runRoute(pts, { keepTrip: true });
+  }
+
+  // The trip box at the top of the route results: each place, the drive between them, and Save.
+  function tripSection() {
+    const pts = routeResults.points || [];
+    const legs = routeResults.legs || [];
+    const rows = [];
+    pts.forEach((pt, i) => {
+      const end = i === 0 || i === pts.length - 1;
+      rows.push(el('li', { class: 'trip-stop' + (end ? ' end' : '') }, [
+        el('span', { class: 'trip-dot ' + (i === 0 ? 'from' : i === pts.length - 1 ? 'to' : 'stop') }),
+        pt.parkId
+          ? el('button', { type: 'button', class: 'link-button trip-name', text: shortLabel(pt), onclick: () => openDetail(pt.parkId) })
+          : el('span', { class: 'trip-name', text: shortLabel(pt) }),
+        end ? null : el('span', { class: 'trip-tools' }, [
+          i > 1 ? el('button', { type: 'button', class: 'icon-button small', 'aria-label': 'Move earlier', text: '↑', onclick: () => moveStop(i, -1) }) : null,
+          i < pts.length - 2 ? el('button', { type: 'button', class: 'icon-button small', 'aria-label': 'Move later', text: '↓', onclick: () => moveStop(i, 1) }) : null,
+          el('button', { type: 'button', class: 'icon-button small', 'aria-label': 'Remove stop', text: '✕', onclick: () => removeStop(i) }),
+        ].filter(Boolean)),
+      ].filter(Boolean)));
+      const leg = legs[i];
+      if (leg && i < pts.length - 1) rows.push(el('li', { class: 'trip-leg muted small', text: `${formatHours(leg.hours)} · ${Math.round(leg.miles)} mi` }));
+    });
+
+    const saveRow = el('div', { class: 'trip-save' });
+    const showSaved = () => saveRow.replaceChildren(
+      el('span', { class: 'small', text: `✓ Saved as "${tripName()}"` }),
+      el('button', { type: 'button', class: 'link-button small', text: 'Rename', onclick: () => askName(tripName()) }));
+    const askName = (value) => {
+      const input = el('input', { type: 'text', class: 'trip-name-input', placeholder: 'Trip name', 'aria-label': 'Trip name', value: value || routeResults.label });
+      const save = () => {
+        const name = input.value.trim() || routeResults.label;
+        currentTrip = UserData.saveTrip(currentTrip, { name, points: routeResults.points, maxMiles: routeResults.maxMiles });
+        localStorage.setItem(ROUTE_KEY, JSON.stringify({ mode: 'route', points: routeResults.points, maxMiles: routeResults.maxMiles, tripId: currentTrip }));
+        collapseSearch(`${name} · ${routeResults.maxMiles} mi`);
+        renderTrips();
+        showSaved();
+      };
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); save(); } });
+      saveRow.replaceChildren(input, el('button', { type: 'button', class: 'primary small', text: 'Save', onclick: save }));
+      input.focus(); input.select();
+    };
+    if (tripName()) showSaved();
+    else saveRow.replaceChildren(el('button', { type: 'button', class: 'button small', text: 'Save this trip', onclick: () => askName() }));
+
+    return el('section', { class: 'trip-box' }, [
+      el('h3', { text: tripName() || 'Your trip' }),
+      el('ol', { class: 'trip-stops' }, rows),
+      el('p', { class: 'muted small', text: `Total: ${Math.round(routeResults.miles)} mi, about ${formatHours(routeResults.hours)} of driving.` }),
+      saveRow,
+    ]);
+  }
+
+  // Saved trips, listed under the search box.
+  const tripsBox = document.getElementById('route-trips');
+  function renderTrips() {
+    const trips = UserData.getTrips();
+    tripsBox.hidden = !trips.length;
+    tripsBox.replaceChildren(
+      el('span', { class: 'muted small', text: 'My trips:' }),
+      ...trips.map(t => {
+        const del = el('button', { type: 'button', class: 'trip-chip-x', 'aria-label': `Delete ${t.name}`, text: '✕' });
+        del.addEventListener('click', e => {
+          e.stopPropagation();
+          if (del.dataset.sure) {
+            UserData.deleteTrip(t.id);
+            if (currentTrip === t.id) currentTrip = null;
+            renderTrips();
+            if (routeResults && routeResults.points) showRouteResults();
+          } else { del.dataset.sure = '1'; del.textContent = 'Delete?'; setTimeout(() => { delete del.dataset.sure; del.textContent = '✕'; }, 3000); }
+        });
+        return el('span', { class: 'trip-chip' + (t.id === currentTrip ? ' on' : '') }, [
+          el('button', { type: 'button', class: 'trip-chip-name', text: t.name, onclick: () => openTrip(t) }), del]);
+      }),
+    );
+  }
+
+  function openTrip(t) {
+    currentTrip = t.id;
+    milesInput.value = t.maxMiles || 30;
+    milesValue.textContent = `${milesInput.value} mi`;
+    runRoute(t.points, { keepTrip: true });
+  }
 
   // After a search on a phone, fold the search box into one line; tap it to edit.
   const routeSummary = document.getElementById('route-summary');
@@ -1564,7 +1737,7 @@
       drawCircle(pt, maxMiles, list);
       routeResults = { mode: 'near', center: { lat: pt.lat, lon: pt.lon }, list, maxMiles, label: pt.label === 'Your location' ? 'you' : pt.label.split(',')[0] };
       collapseSearch(`Near ${routeResults.label} · ${maxMiles} mi`);
-      routeStatus.textContent = `${list.length} parks within ${maxMiles} miles of ${routeResults.label}.`;
+      routeStatus.textContent = `${list.length} ${list.length === 1 ? 'park' : 'parks'} within ${maxMiles} miles of ${routeResults.label}.`;
       showRouteResults();
     } catch (err) {
       console.error(err);
@@ -1609,8 +1782,9 @@
 
   document.getElementById('route-clear').addEventListener('click', () => {
     routeLayer.clearLayers();
-    routeResults = null; routeIds = null;
+    routeResults = null; routeIds = null; currentTrip = null;
     routeForm.classList.remove('collapsed');
+    renderTrips();
     parkById.forEach(p => refreshMarker(p.id));
     routeStatus.textContent = '';
     routeStops.replaceChildren();
@@ -1624,7 +1798,7 @@
     return hrs ? `${hrs} hr ${mins} min` : `${mins} min`;
   }
 
-  function drawRoute(r, points, list) {
+  function drawRoute(r, points, list, stopIds) {
     routeLayer.clearLayers();
     const line = L.polyline(r.coords, { color: '#ffffff', weight: 8, opacity: 0.9, interactive: false }).addTo(routeLayer);
     L.polyline(r.coords, { color: '#5b3a8c', weight: 4.5, opacity: 0.95, interactive: false }).addTo(routeLayer);
@@ -1635,9 +1809,9 @@
     points.forEach((pt, i) => {
       const last = i === points.length - 1;
       L.circleMarker([pt.lat, pt.lon], { radius: 7, color: '#fff', weight: 2.5, fillColor: i === 0 ? '#2f7a42' : last ? '#a33a2a' : '#5b3a8c', fillOpacity: 1 })
-        .bindTooltip(`${i === 0 ? 'From' : last ? 'To' : 'Stop'}: ${pt.label}`).on('click', () => { lastParkTap = Date.now(); showRouteResults(); }).addTo(routeLayer);
+        .bindTooltip(`${i === 0 ? 'From' : last ? 'To' : 'Stop'}: ${shortLabel(pt)}`).on('click', () => { lastParkTap = Date.now(); showRouteResults(); }).addTo(routeLayer);
     });
-    routeIds = new Set(list.map(x => x.park.id));
+    routeIds = new Set([...list.map(x => x.park.id), ...(stopIds || [])]);
     parkById.forEach(p => refreshMarker(p.id));
     showView('map');
     setTimeout(() => map.fitBounds(line.getBounds(), fitPad(30)), 260);
@@ -1660,14 +1834,16 @@
     sortSel.value = sortBy;
     sortSel.disabled = !hasPrefs;
     sortSel.addEventListener('change', () => { routeSort = sortSel.value; showRouteResults(); });
-    detailBody.replaceChildren(
+    detailBody.replaceChildren(...[
+      near ? null : tripSection(),
       el('h2', { text: near ? `Parks near ${routeResults.label}` : 'Parks along your route' }),
-      el('p', { class: 'muted small', text: near ? `${rows.length} parks within ${routeResults.maxMiles} mi`
-        : `${routeResults.label} · ${Math.round(routeResults.miles)} mi · ${rows.length} parks within ${routeResults.maxMiles} mi` }),
+      el('p', { class: 'muted small', text: near ? `${rows.length} ${rows.length === 1 ? 'park' : 'parks'} within ${routeResults.maxMiles} mi`
+        : `${routeResults.label} · ${Math.round(routeResults.miles)} mi · ${rows.length} ${rows.length === 1 ? 'park' : 'parks'} within ${routeResults.maxMiles} mi` }),
       hasPrefs ? sortSel : el('p', { class: 'muted small', text: 'Set your Preferences to rank these by match.' }),
+      near ? null : el('p', { class: 'muted small', text: 'Tap + to add a park to your trip. It goes in where it fits along the drive.' }),
       el('ul', { class: 'route-list' }, rows.map(x => {
         const mine = UserData.getPark(x.park.id);
-        return el('li', {}, el('button', { type: 'button', class: 'route-row', onclick: () => openDetail(x.park.id) }, [
+        return el('li', { class: 'route-item' }, [el('button', { type: 'button', class: 'route-row', onclick: () => openDetail(x.park.id) }, [
           el('span', { class: 'route-row-main' }, [
             el('span', { class: 'park-name', text: x.park.name }),
             el('span', { class: 'muted small', text: (near
@@ -1676,22 +1852,25 @@
               + `${mine.visited ? ' · Visited' : ''}${mine.want ? ' · Want to visit' : ''}` }),
           ]),
           x.m ? el('span', { class: `badge match ${matchClass(x.m.pct)}`, text: `${x.m.pct}%` }) : null,
-        ]));
+        ]), near ? null : el('button', { type: 'button', class: 'add-stop-btn', title: 'Add to trip', 'aria-label': `Add ${x.park.name} to trip`,
+          text: '+', onclick: () => addParkToTrip(x.park.id) })].filter(Boolean));
       })),
       ...(rows.length ? [] : [el('p', { text: `No parks that close to this ${near ? 'place' : 'route'}. Try a bigger distance.` })]),
-    );
+    ].filter(Boolean));
     setSelected(null);
-    sheetTitle.textContent = near ? `${rows.length} parks near ${routeResults.label}` : `${rows.length} parks along your route`;
+    sheetTitle.textContent = near ? `${rows.length} ${rows.length === 1 ? 'park' : 'parks'} near ${routeResults.label}` : `${rows.length} ${rows.length === 1 ? 'park' : 'parks'} along your route`;
     setPanelOpen(true, 'peek');
     detailBody.scrollTop = 0;
   }
 
   // Bring back the last search's places (without re-running it).
+  renderTrips();
   (function restoreRoute() {
     try {
       const saved = JSON.parse(localStorage.getItem(ROUTE_KEY) || 'null');
       if (!saved || !saved.points || !saved.points.length) return;
-      const set = (input, pt) => { input.value = pt.label; input.dataset.lat = pt.lat; input.dataset.lon = pt.lon; };
+      const set = setPlace;
+      if (saved.tripId && UserData.getTrips().some(t => t.id === saved.tripId)) currentTrip = saved.tripId;
       if (saved.mode === 'near') {
         setMode('near');
         set(document.getElementById('route-from'), saved.points[0]);
@@ -1903,6 +2082,7 @@
   });
   Sync.onApplied(() => {
     matchCache = null;
+    renderTrips();
     renderBackupSummary();
     renderMarkers();
     renderList();
