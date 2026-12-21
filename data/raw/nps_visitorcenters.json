@@ -1,0 +1,7156 @@
+{
+ "fetchedAt": "2026-12-21T01:24:31+00:00",
+ "total": 715,
+ "data": [
+  {
+   "id": "43CB2BD0-1913-410F-8B61-F8E7907B353C",
+   "name": "Coronado National Memorial Visitor Center",
+   "parkCodes": [
+    "coro"
+   ],
+   "latitude": "31.34625",
+   "longitude": "-110.25373",
+   "url": "http://www.nps.gov/coro/planyourvisit/placestogo.htm"
+  },
+  {
+   "id": "BAADC057-E381-40AC-AA35-1110501E1CEC",
+   "name": "Cottonwood Visitor Center",
+   "parkCodes": [
+    "jotr"
+   ],
+   "latitude": "33.7485107554",
+   "longitude": "-115.824081943",
+   "url": "http://www.nps.gov/jotr/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "27D26A38-F5DD-48F5-B71E-A685058FDE29",
+   "name": "Cowpens National Battlefield",
+   "parkCodes": [
+    "cowp"
+   ],
+   "latitude": "35.1367011463",
+   "longitude": "-81.8180292723",
+   "url": ""
+  },
+  {
+   "id": "B3CE9C66-2C24-43A1-A543-F92E67558E3D",
+   "name": "Chisos Basin Visitor Center",
+   "parkCodes": [
+    "bibe"
+   ],
+   "latitude": "29.2705194325",
+   "longitude": "-103.29934792",
+   "url": "https://www.nps.gov/bibe/planyourvisit/big-bend-visitor-centers.htm"
+  },
+  {
+   "id": "C03A92A5-92B5-46DB-8FDB-58753A1D90EC",
+   "name": "Chitina Ranger Station",
+   "parkCodes": [
+    "wrst"
+   ],
+   "latitude": "61.515949383",
+   "longitude": "-144.438231764",
+   "url": "http://www.nps.gov/wrst/planyourvisit/chitina-ranger-station.htm"
+  },
+  {
+   "id": "81EBFCFB-CC12-4143-9054-65FD678353B6",
+   "name": "Christiansted National Historic Site Visitor Center",
+   "parkCodes": [
+    "chri"
+   ],
+   "latitude": "17.74695",
+   "longitude": "-64.7017159997",
+   "url": "http://www.nps.gov/chri/"
+  },
+  {
+   "id": "E2164EAE-4A02-4872-8011-37F28A4F344C",
+   "name": "City of Rocks Visitor Center",
+   "parkCodes": [
+    "ciro"
+   ],
+   "latitude": "42.09136486929063",
+   "longitude": "-113.63252467891135",
+   "url": "https://www.nps.gov/ciro/planyourvisit/basicinfo.htm"
+  },
+  {
+   "id": "78EF94EF-D2D5-4D2F-A3A3-E592E3EB6AD8",
+   "name": "Crossville Visitor Center",
+   "parkCodes": [
+    "biso"
+   ],
+   "latitude": "35.9811319996",
+   "longitude": "-85.0089030001",
+   "url": "http://www.nps.gov/biso/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "A1A13ECE-8747-4F39-B37A-FD2445689024",
+   "name": "Cruz Bay Visitor Center",
+   "parkCodes": [
+    "viis"
+   ],
+   "latitude": "18.33277929991839",
+   "longitude": "-64.79371209998283",
+   "url": ""
+  },
+  {
+   "id": "C2B4F895-40BF-49D3-A580-6441D2EEB5E5",
+   "name": "Charles Pinckney National Historic Site Visitor Center",
+   "parkCodes": [
+    "chpi"
+   ],
+   "latitude": "32.846122",
+   "longitude": "-79.824669",
+   "url": "https://www.nps.gov/chpi/planyourvisit/indooractivities.htm"
+  },
+  {
+   "id": "AF5DCB1C-DBAD-456D-A636-E2C75772FB8D",
+   "name": "Charlestown Navy Yard Visitor Center",
+   "parkCodes": [
+    "bost"
+   ],
+   "latitude": "42.3732225",
+   "longitude": "-71.0566187",
+   "url": "https://www.nps.gov/bost/learn/historyculture/cny.htm"
+  },
+  {
+   "id": "C1027F64-986E-4FAF-BCD0-A3688A5931BB",
+   "name": "Chickamauga Battlefield Visitor Center",
+   "parkCodes": [
+    "chch"
+   ],
+   "latitude": "34.9403109997",
+   "longitude": "-85.2599410001",
+   "url": "http://www.nps.gov/chch/index.htm"
+  },
+  {
+   "id": "0D02E6EA-939F-4A14-88E7-FA16F3B2CB15",
+   "name": "Chiricahua National Park Visitor Center",
+   "parkCodes": [
+    "chir"
+   ],
+   "latitude": "32.005433119638944",
+   "longitude": "-109.35641828182577",
+   "url": "http://www.nps.gov/chir/planyourvisit/hours.htm"
+  },
+  {
+   "id": "7CA97A1E-3B89-4CBF-8AB3-A59064213BF3",
+   "name": "Chaco Culture National Historical Park Visitor Center",
+   "parkCodes": [
+    "chcu"
+   ],
+   "latitude": "36.0303253935",
+   "longitude": "-107.910589584",
+   "url": "https://www.nps.gov/chcu/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "B89E9B23-B3EC-4DE5-901B-A451308C2A40",
+   "name": "Chamizal National Memorial Cultural Center",
+   "parkCodes": [
+    "cham"
+   ],
+   "latitude": "31.7679449849",
+   "longitude": "-106.453873574",
+   "url": "http://www.nps.gov/cham/planyourvisit/hours.htm"
+  },
+  {
+   "id": "7E11B64C-A8DF-4DA2-A4E7-CBC49B4217C3",
+   "name": "Channel Islands National Park Visitor Center",
+   "parkCodes": [
+    "chis"
+   ],
+   "latitude": "34.2484535",
+   "longitude": "-119.266582",
+   "url": "http://www.nps.gov/chis/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "144C63D4-542A-4DC8-97C5-8C3BBAAA9F7A",
+   "name": "Calumet Visitor Center",
+   "parkCodes": [
+    "kewe"
+   ],
+   "latitude": "47.244",
+   "longitude": "-88.45249999999999",
+   "url": "https://www.nps.gov/kewe/calumet-visitor-center.htm"
+  },
+  {
+   "id": "7A115F58-08D9-4226-980B-072600858F52",
+   "name": "Carl Hayden Visitor Center",
+   "parkCodes": [
+    "glca"
+   ],
+   "latitude": "36.93574646743254",
+   "longitude": "-111.48559426771328",
+   "url": "http://www.nps.gov/glca/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "78B129E9-F9C3-436F-B3D7-B455F880E2EF",
+   "name": "Casa Grande Ruins National Monument",
+   "parkCodes": [
+    "cagr"
+   ],
+   "latitude": "32.9947712429",
+   "longitude": "-111.536721833",
+   "url": "http://www.nps.gov/cagr/planyourvisit/plan.htm"
+  },
+  {
+   "id": "2CF658FE-C619-48D3-96D5-9CABBE50E0BE",
+   "name": "Castolon Visitor Center",
+   "parkCodes": [
+    "bibe"
+   ],
+   "latitude": "29.134282140186286",
+   "longitude": "-103.51492166519165",
+   "url": "https://www.nps.gov/bibe/planyourvisit/big-bend-visitor-centers.htm"
+  },
+  {
+   "id": "2BDDD996-F546-4959-B2BA-58AA46A9F8C3",
+   "name": "Cedar Breaks Visitor Center",
+   "parkCodes": [
+    "cebr"
+   ],
+   "latitude": "37.612459971847365",
+   "longitude": "-112.8371096846331",
+   "url": "https://www.nps.gov/cebr/planyourvisit/hours.htm"
+  },
+  {
+   "id": "B4C827BA-6A6A-4017-8A2E-D7FC434F2D8D",
+   "name": "Canyon Rim Visitor Center",
+   "parkCodes": [
+    "neri"
+   ],
+   "latitude": "38.070050800525664",
+   "longitude": "-81.07593529999019",
+   "url": "http://www.nps.gov/neri/planyourvisit/crvc.htm"
+  },
+  {
+   "id": "93206387-13D7-4EC9-BCAB-91B7A6108CFD",
+   "name": "Canyon Rim Visitor Center",
+   "parkCodes": [
+    "gari"
+   ],
+   "latitude": "38.0700508005257",
+   "longitude": "-81.0759352999902",
+   "url": "http://www.nps.gov/neri/planyourvisit/crvc.htm"
+  },
+  {
+   "id": "FE69EE9B-2B78-4AB2-BBF1-4E776CA2F794",
+   "name": "Canyon Visitor Center - Colorado",
+   "parkCodes": [
+    "dino"
+   ],
+   "latitude": "40.243632594",
+   "longitude": "-108.972470375",
+   "url": "https://www.nps.gov/dino/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "6771EDFC-ED91-4FC0-A5F7-11C4F89AC4A9",
+   "name": "Visitor Center at Valley Forge",
+   "parkCodes": [
+    "vafo"
+   ],
+   "latitude": "40.10138234816115",
+   "longitude": "-75.42232693636538",
+   "url": "https://www.nps.gov/places/visitor-center-valley-forge.htm"
+  },
+  {
+   "id": "DB3FEB1C-D141-4B13-9386-4D86ABA2A646",
+   "name": "Visitor Center/Park Store and Information",
+   "parkCodes": [
+    "carl"
+   ],
+   "latitude": "35.27142414584161",
+   "longitude": "-82.44722277291066",
+   "url": "https://www.nps.gov/carl/learn/bookstore.htm"
+  },
+  {
+   "id": "03706C9C-F656-4B62-810C-25AF429267AD",
+   "name": "WNP Park Store",
+   "parkCodes": [
+    "gicl"
+   ],
+   "latitude": "33.229426738929",
+   "longitude": "-108.26484560966492",
+   "url": "http://www.nps.gov/gicl/planyourvisit/directions.htm"
+  },
+  {
+   "id": "A613E99D-0CB2-4B5E-8BCA-4915C927F07F",
+   "name": "Whiskeytown Visitor Center",
+   "parkCodes": [
+    "whis"
+   ],
+   "latitude": "40.6150317855",
+   "longitude": "-122.520174756",
+   "url": "https://www.nps.gov/whis/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "FD5281BB-E1F3-4D69-AA0E-32C04C21EF8B",
+   "name": "White House Visitor Center",
+   "parkCodes": [
+    "whho"
+   ],
+   "latitude": "38.8952999441",
+   "longitude": "-77.0327383024",
+   "url": "http://www.nps.gov/whho/planyourvisit/white-house-visitor-center.htm"
+  },
+  {
+   "id": "4704E234-E97F-440B-AEE8-4E72F3881230",
+   "name": "Wrangell-St. Elias Visitor Center in Copper Center",
+   "parkCodes": [
+    "wrst"
+   ],
+   "latitude": "62.02004606283073",
+   "longitude": "-145.36344408988953",
+   "url": "https://www.nps.gov/wrst/planyourvisit/wrangell-st-elias-visitor-center.htm"
+  },
+  {
+   "id": "1C29B60D-880B-46E4-AB27-552F93DF5D71",
+   "name": "Wright Brothers Visitor Center and Museum",
+   "parkCodes": [
+    "wrbr"
+   ],
+   "latitude": "36.020693",
+   "longitude": "-75.667668",
+   "url": "http://www.nps.gov/wrbr/planyourvisit/placestogo.htm"
+  },
+  {
+   "id": "B371DA04-941F-4DF3-89FB-62756B63C4BC",
+   "name": "Wupatki Visitor Center",
+   "parkCodes": [
+    "wupa"
+   ],
+   "latitude": "35.5200717464",
+   "longitude": "-111.3713264465",
+   "url": ""
+  },
+  {
+   "id": "37B07217-856E-4C6D-A29B-F90801CA1BAF",
+   "name": "Watch Hill Visitor Center",
+   "parkCodes": [
+    "fiis"
+   ],
+   "latitude": "40.69235100002052",
+   "longitude": "-72.99025969934604",
+   "url": "http://www.nps.gov/fiis/planyourvisit/watchhill.htm"
+  },
+  {
+   "id": "B99D9E12-126B-4E9F-9933-B37E5D112F6D",
+   "name": "Welcome Center",
+   "parkCodes": [
+    "waco"
+   ],
+   "latitude": "31.6067370778",
+   "longitude": "-97.1759782992",
+   "url": ""
+  },
+  {
+   "id": "EE9AC9A2-CCC0-46A7-B2FF-5C74508237D9",
+   "name": "Yorktown Battlefield Visitor Center",
+   "parkCodes": [
+    "york"
+   ],
+   "latitude": "37.23055",
+   "longitude": "-76.50269",
+   "url": "http://www.nps.gov/york/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "A8381E8D-7A15-4463-84CA-5C8141E9F40A",
+   "name": "Youngsholm",
+   "parkCodes": [
+    "chyo"
+   ],
+   "latitude": "39.7072819996766",
+   "longitude": "-83.89026218097183",
+   "url": "http://www.nps.gov/chyo/learn/historyculture/places.htm"
+  },
+  {
+   "id": "61E94BDD-50D6-4FB1-827A-06E52BEE9179",
+   "name": "Zimmerman Center for Heritage",
+   "parkCodes": [
+    "cajo"
+   ],
+   "latitude": "39.9773831865",
+   "longitude": "-76.4966440201",
+   "url": "https://susqnha.org/explore-2/zimmerman-center/"
+  },
+  {
+   "id": "32F9A7BA-2889-4FA3-B8C1-B85E90478741",
+   "name": "Wilson's Creek Visitor Center & Museum",
+   "parkCodes": [
+    "wicr"
+   ],
+   "latitude": "37.11561758600004",
+   "longitude": "-93.41972520499996",
+   "url": "http://www.nps.gov/wicr/planyourvisit/indooractivities.htm"
+  },
+  {
+   "id": "80AC6F7F-04C2-4686-9043-DA899A508F64",
+   "name": "Wind Cave Visitor Center",
+   "parkCodes": [
+    "wica"
+   ],
+   "latitude": "43.55656453579452",
+   "longitude": "-103.47830608593824",
+   "url": "https://www.nps.gov/wica/planyourvisit/placestogo.htm"
+  },
+  {
+   "id": "5EA33D1F-6B1C-47CD-A064-9BDBD52E6C69",
+   "name": "Wilderness Visitor Center",
+   "parkCodes": [
+    "fiis"
+   ],
+   "latitude": "40.7324540006",
+   "longitude": "-72.8669290005",
+   "url": "http://www.nps.gov/fiis/planyourvisit/wilderness-visitor-center.htm"
+  },
+  {
+   "id": "76BBDE3B-18BF-4341-B56D-B2EB64DD6D6C",
+   "name": "William Floyd Estate",
+   "parkCodes": [
+    "fiis"
+   ],
+   "latitude": "40.7737631994529",
+   "longitude": "-72.83001679962666",
+   "url": "http://www.nps.gov/fiis/planyourvisit/williamfloydestate.htm"
+  },
+  {
+   "id": "7AEDF278-7C0E-4703-93A4-1D9C021DB7A1",
+   "name": "William Penn Mott Jr. Presidio Visitor Center",
+   "parkCodes": [
+    "prsf"
+   ],
+   "latitude": "37.801941",
+   "longitude": "-122.45685",
+   "url": "https://www.nps.gov/prsf/planyourvisit/presidio-visitor-center.htm"
+  },
+  {
+   "id": "DE5ECAEE-6431-47DE-B3C4-9B8DD615DFC1",
+   "name": "William Penn Mott Jr. Presidio Visitor Center",
+   "parkCodes": [
+    "goga"
+   ],
+   "latitude": "37.8011953289",
+   "longitude": "-122.456077348",
+   "url": "https://www.nps.gov/prsf/planyourvisit/presidio-visitor-center.htm"
+  },
+  {
+   "id": "DA0F33E5-CFDD-4061-A2AB-891CE2E5F461",
+   "name": "Walnut Canyon Visitor Center",
+   "parkCodes": [
+    "waca"
+   ],
+   "latitude": "35.171575602",
+   "longitude": "-111.509412815",
+   "url": ""
+  },
+  {
+   "id": "1C9C0964-B936-47E8-94B9-53EED2EF947C",
+   "name": "White Sands Visitor Center",
+   "parkCodes": [
+    "whsa"
+   ],
+   "latitude": "32.7796593181",
+   "longitude": "-106.172390824",
+   "url": "https://www.nps.gov/whsa/planyourvisit/visitor-center.htm"
+  },
+  {
+   "id": "6D9F53C3-A1C6-4D66-8E8E-DC90E30D1749",
+   "name": "Wilderness Information Center",
+   "parkCodes": [
+    "noca"
+   ],
+   "latitude": "48.5384199137",
+   "longitude": "-121.448105775",
+   "url": "http://www.nps.gov/noca/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "D49FBFDC-B419-4DC5-A31E-05D5173C4AC2",
+   "name": "Sugarlands Visitor Center",
+   "parkCodes": [
+    "grsm"
+   ],
+   "latitude": "35.685629346",
+   "longitude": "-83.536602473",
+   "url": "https://www.nps.gov/grsm/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "05136139-860B-4224-A507-5D92BF087459",
+   "name": "Summit Level Visitor Center",
+   "parkCodes": [
+    "alpo"
+   ],
+   "latitude": "40.4573503091",
+   "longitude": "-78.5492999662",
+   "url": "http://www.nps.gov/alpo/planyourvisit/things2do.htm"
+  },
+  {
+   "id": "EA36BC82-8230-417A-8BC9-BBD423F5B77F",
+   "name": "Sunset Crater Volcano Visitor Center",
+   "parkCodes": [
+    "sucr"
+   ],
+   "latitude": "35.3689807426",
+   "longitude": "-111.543541135",
+   "url": ""
+  },
+  {
+   "id": "B90787E8-6F35-4C80-9350-71BF8CB94023",
+   "name": "Travertine Nature Center",
+   "parkCodes": [
+    "chic"
+   ],
+   "latitude": "34.5041060994",
+   "longitude": "-96.9494976539",
+   "url": "http://www.nps.gov/chic/planyourvisit/travertine-information-and-nature-center.htm"
+  },
+  {
+   "id": "B34EE123-1DEA-43FF-AA5F-5C205977C5E9",
+   "name": "Tule Lake Visitor Center",
+   "parkCodes": [
+    "tule"
+   ],
+   "latitude": "41.88739467850828",
+   "longitude": "-121.37703359127045",
+   "url": "https://www.nps.gov/tule/planyourvisit/hours.htm"
+  },
+  {
+   "id": "C13B4AFA-3DA8-4A4E-917C-DDE2E3A2B502",
+   "name": "Tumacácori Visitor Center and Museum",
+   "parkCodes": [
+    "tuma"
+   ],
+   "latitude": "31.5678351658",
+   "longitude": "-111.05106242",
+   "url": "http://www.nps.gov/tuma/planyourvisit/visitor-center-and-museum.htm"
+  },
+  {
+   "id": "CC22CB7A-725A-4B0B-AEC0-8C1C8D5185C3",
+   "name": "T. Stell Newman Visitor Center",
+   "parkCodes": [
+    "wapa"
+   ],
+   "latitude": "13.422416166193349",
+   "longitude": "144.67555195260695",
+   "url": "https://www.nps.gov/wapa/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "B8C832BA-74B1-41F7-BD41-998AECAE3F68",
+   "name": "Tuzigoot Visitor Center",
+   "parkCodes": [
+    "tuzi"
+   ],
+   "latitude": "34.7701859452",
+   "longitude": "-112.026316416",
+   "url": ""
+  },
+  {
+   "id": "230E3359-63AB-474B-A11C-D2726F1A1FC9",
+   "name": "Tyler Bend Visitor Center",
+   "parkCodes": [
+    "buff"
+   ],
+   "latitude": "35.986547225",
+   "longitude": "-92.7634170379",
+   "url": ""
+  },
+  {
+   "id": "26474566-57D8-446D-BA26-EA0B65249928",
+   "name": "Ulysses S. Grant National Historic Site Visitor Center",
+   "parkCodes": [
+    "ulsg"
+   ],
+   "latitude": "38.551002834",
+   "longitude": "-90.3517518004",
+   "url": "http://www.nps.gov/ulsg/planyourvisit/things2do.htm"
+  },
+  {
+   "id": "58759765-314D-48E0-8256-A8D353C31E09",
+   "name": "The American Memorial Park Visitor Center and Pacific Historic Parks Bookstore",
+   "parkCodes": [
+    "amme"
+   ],
+   "latitude": "15.2157384152",
+   "longitude": "145.720418427",
+   "url": "http://cms.nps.doi.net/commonspot/dashboard/index.html#mode=edit&url=/amme/planyourvisit/hours.htm"
+  },
+  {
+   "id": "150293E7-7EEE-48F1-9EEE-26425BEB4D0A",
+   "name": "Thomas Condon Visitor Center",
+   "parkCodes": [
+    "joda"
+   ],
+   "latitude": "44.5528073661",
+   "longitude": "-119.6463446618",
+   "url": "https://www.nps.gov/joda/planyourvisit/tcpv.htm"
+  },
+  {
+   "id": "0B8179ED-8719-49A5-A2BF-298C6B1503FA",
+   "name": "Thousand Springs Visitor Center",
+   "parkCodes": [
+    "hafo"
+   ],
+   "latitude": "42.83157944940431",
+   "longitude": "-114.89145512395027",
+   "url": "https://www.nps.gov/hafo/planyourvisit/visitorcenter.htm"
+  },
+  {
+   "id": "71B22575-6A91-43EE-91DE-6C8B75207DDC",
+   "name": "Thurmond Depot Visitor Center",
+   "parkCodes": [
+    "neri"
+   ],
+   "latitude": "37.957294",
+   "longitude": "-81.07879",
+   "url": "http://www.nps.gov/neri/planyourvisit/thurmond.htm"
+  },
+  {
+   "id": "26FE138E-F0CE-4F95-AE85-62B95E81826F",
+   "name": "Timpanogos Cave Visitor Center",
+   "parkCodes": [
+    "tica"
+   ],
+   "latitude": "40.44392979908692",
+   "longitude": "-111.7049564895367",
+   "url": "http://www.nps.gov/tica/index.htm"
+  },
+  {
+   "id": "C1752D39-1D67-453B-A16B-2C16D5EA5D71",
+   "name": "Timucuan Preserve Visitor Center at Fort Caroline",
+   "parkCodes": [
+    "timu"
+   ],
+   "latitude": "30.3861347004",
+   "longitude": "-81.4976288999",
+   "url": "http://www.nps.gov/timu/planyourvisit/timucuanpreserve_visitorcenter.htm"
+  },
+  {
+   "id": "CA9541E2-7827-463D-A0B0-F5CF26022410",
+   "name": "Devils Postpile Ranger Station",
+   "parkCodes": [
+    "depo"
+   ],
+   "latitude": "37.6299538695931",
+   "longitude": "-119.084851318313",
+   "url": ""
+  },
+  {
+   "id": "2EF259C2-D482-4ECF-BB8F-463CE8074E01",
+   "name": "Devils Tower National Monument Visitor Center",
+   "parkCodes": [
+    "deto"
+   ],
+   "latitude": "44.590497289000005",
+   "longitude": "-104.72011681100003",
+   "url": "https://www.nps.gov/deto/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "097281E1-9541-464B-BD87-7BEC00D25A82",
+   "name": "Dickey Ridge Visitor Center",
+   "parkCodes": [
+    "shen"
+   ],
+   "latitude": "38.87172417347",
+   "longitude": "-78.20465862785",
+   "url": ""
+  },
+  {
+   "id": "6C3C7D3D-896E-4426-B666-DA245B823970",
+   "name": "Fire Island Lighthouse",
+   "parkCodes": [
+    "fiis"
+   ],
+   "latitude": "40.6322740995",
+   "longitude": "-73.2185430001",
+   "url": "http://www.nps.gov/fiis/planyourvisit/fireislandlighthouse.htm"
+  },
+  {
+   "id": "A931A4ED-0CA3-4F3E-938A-2AF1286218D8",
+   "name": "Florida Keys Eco-Discovery Center - Closed until further notice (11/6/2026)",
+   "parkCodes": [
+    "drto"
+   ],
+   "latitude": "24.550749950942006",
+   "longitude": "-81.80657774370388",
+   "url": "http://floridakeys.noaa.gov/eco_discovery.html"
+  },
+  {
+   "id": "57B35A07-1A8E-4896-868F-75A7EC8DCBED",
+   "name": "Florissant Fossil Beds Visitor Center",
+   "parkCodes": [
+    "flfo"
+   ],
+   "latitude": "38.9134931341",
+   "longitude": "-105.285455055",
+   "url": ""
+  },
+  {
+   "id": "7C367D6A-AB0C-4115-8839-1E10DD6ADCF4",
+   "name": "Cumberland Gap National Historical Park Visitor Center",
+   "parkCodes": [
+    "cuga"
+   ],
+   "latitude": "36.602737100452515",
+   "longitude": "-83.69530389977439",
+   "url": "https://www.nps.gov/cuga/planyourvisit/visitorcenter.htm"
+  },
+  {
+   "id": "D2DC2732-0661-4B52-9442-97089DF25F7E",
+   "name": "Dante Fascell Visitor Center",
+   "parkCodes": [
+    "bisc"
+   ],
+   "latitude": "25.464444",
+   "longitude": "-80.334822",
+   "url": "http://www.nps.gov/bisc/planyourvisit/convoypoint.htm"
+  },
+  {
+   "id": "FB669C17-4A0C-4F32-9D26-D324B3061AB6",
+   "name": "Escalante Interagency Visitor Center",
+   "parkCodes": [
+    "glca"
+   ],
+   "latitude": "37.77288745364346",
+   "longitude": "-111.61564350128174",
+   "url": "https://www.blm.gov/visit/escalante-interagency-visitor-center"
+  },
+  {
+   "id": "BE3FD06A-6FA4-468F-9D7F-D2B00255CB9C",
+   "name": "Eugene O'Neill National Historic Site",
+   "parkCodes": [
+    "euon"
+   ],
+   "latitude": "37.826454977095956",
+   "longitude": "-122.02666316203454",
+   "url": "http://www.nps.gov/euon/planyourvisit/basicinfo.htm"
+  },
+  {
+   "id": "315E7A03-FA8E-433A-BFA5-8030FBFA1C70",
+   "name": "Exit Glacier Nature Center",
+   "parkCodes": [
+    "kefj"
+   ],
+   "latitude": "60.18832584166407",
+   "longitude": "-149.6316518248616",
+   "url": "https://www.nps.gov/kefj/planyourvisit/visitorcenters.htm#naturecenter"
+  },
+  {
+   "id": "0E2FE936-E4E5-49CB-83EC-B334CAA17C31",
+   "name": "Dock Ranger Station",
+   "parkCodes": [
+    "alca"
+   ],
+   "latitude": "37.826717",
+   "longitude": "-122.42141",
+   "url": "http://www.nps.gov/alca"
+  },
+  {
+   "id": "B579FD1C-2BDD-4793-A65A-9A3E8AB4112F",
+   "name": "Dog Canyon Ranger Station",
+   "parkCodes": [
+    "gumo"
+   ],
+   "latitude": "31.9963104473",
+   "longitude": "-104.83341809",
+   "url": ""
+  },
+  {
+   "id": "C3185C74-F146-4205-A83A-4E195F8EE202",
+   "name": "Faneuil Hall Visitor Center",
+   "parkCodes": [
+    "bost"
+   ],
+   "latitude": "42.3600623",
+   "longitude": "-71.0560024",
+   "url": "https://www.nps.gov/bost/learn/historyculture/fh.htm"
+  },
+  {
+   "id": "DD45801F-A6D6-47FF-B78D-48E5E0F36EA8",
+   "name": "El Malpais Visitor Center",
+   "parkCodes": [
+    "elma"
+   ],
+   "latitude": "35.11864976250002",
+   "longitude": "-107.8288490649312",
+   "url": "https://www.nps.gov/elma/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "58160CD2-3C4C-4EB8-8ECD-6DC9B8BECEE9",
+   "name": "El Morro Visitor Center",
+   "parkCodes": [
+    "elmo"
+   ],
+   "latitude": "35.03839471454545",
+   "longitude": "-108.34891673461374",
+   "url": "http://www.nps.gov/elmo/planyourvisit/hours.htm"
+  },
+  {
+   "id": "BE978096-EF96-48CE-86FE-CD2205D0E09D",
+   "name": "Ellis Island Information Desk",
+   "parkCodes": [
+    "elis"
+   ],
+   "latitude": "40.6989909067",
+   "longitude": "-74.0396118164",
+   "url": ""
+  },
+  {
+   "id": "3715AE46-24F1-460B-845B-A67EE868C631",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "stri"
+   ],
+   "latitude": "35.8806525",
+   "longitude": "-86.4348727",
+   "url": "http://www.nps.gov/stri/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "AFF59438-A70F-42C6-8F51-1CC4FD1F6780",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "heho"
+   ],
+   "latitude": "41.670864",
+   "longitude": "-91.345702",
+   "url": "http://www.nps.gov/heho/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "1FE688D2-EC1D-4893-832F-3F9BE5506FF4",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "waba"
+   ],
+   "latitude": "35.6167206532",
+   "longitude": "-99.6863789322",
+   "url": "http://www.nps.gov/waba/"
+  },
+  {
+   "id": "FB92C3AC-1730-40BD-BAF1-E084BBFFEBAB",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "rowi"
+   ],
+   "latitude": "41.8313267989991",
+   "longitude": "-71.41072173941667",
+   "url": "https://www.nps.gov/rowi/visitor-center.htm"
+  },
+  {
+   "id": "1598955E-8E1A-4EF4-9577-E570EA5E41BB",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "bowa"
+   ],
+   "latitude": "37.11948890020195",
+   "longitude": "-79.73165419955649",
+   "url": "http://www.nps.gov/bowa"
+  },
+  {
+   "id": "26175251-69A1-4ADD-A7F2-46716F184D0E",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "efmo"
+   ],
+   "latitude": "43.088812767000036",
+   "longitude": "-91.18553137399994",
+   "url": "https://www.nps.gov/efmo/planyourvisit/hours.htm"
+  },
+  {
+   "id": "374D9DAA-3A72-4416-8C44-12AC5836B6B7",
+   "name": "Visitor Center and View Building",
+   "parkCodes": [
+    "cabr"
+   ],
+   "latitude": "32.6748319",
+   "longitude": "-117.2394958",
+   "url": "http://www.nps.gov/cabr/planyourvisit/visitorcenter.htm"
+  },
+  {
+   "id": "8F221AB8-57F3-4458-9419-A73C6A99BDB5",
+   "name": "Visitor Center at Grant-Kohrs Ranch",
+   "parkCodes": [
+    "grko"
+   ],
+   "latitude": "46.4061345059",
+   "longitude": "-112.736707174",
+   "url": ""
+  },
+  {
+   "id": "CA153454-6835-43B3-87E2-E772E0AAC18B",
+   "name": "Visitor Center at Mission San José",
+   "parkCodes": [
+    "saan"
+   ],
+   "latitude": "29.36014983",
+   "longitude": "-98.48032539",
+   "url": "http://www.nps.gov/saan/planyourvisit/things2do.htm"
+  },
+  {
+   "id": "A028DF27-46D1-41C8-B4E1-910BDB3AB5A9",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "cave"
+   ],
+   "latitude": "32.1754814177",
+   "longitude": "-104.444223173",
+   "url": "https://www.nps.gov/cave/planyourvisit/visitor-center.htm"
+  },
+  {
+   "id": "F58D475C-501D-4C73-BFEB-20E1A85270B0",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "mono"
+   ],
+   "latitude": "39.3772210979",
+   "longitude": "-77.3956055465",
+   "url": "http://www.nps.gov/mono/planyourvisit/hours.htm"
+  },
+  {
+   "id": "134F1240-A4E8-48DB-9196-3EC866046C0F",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "guco"
+   ],
+   "latitude": "36.13138889",
+   "longitude": "-79.84638889",
+   "url": "https://www.nps.gov/guco/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "7A9397CE-1B4E-4935-9528-C440681B9BDD",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "mava"
+   ],
+   "latitude": "42.37091970080372",
+   "longitude": "-73.7020453999396",
+   "url": "http://www.nps.gov/mava"
+  },
+  {
+   "id": "7C4C45CE-ECC1-43CC-B0A9-6444B7138DAE",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "tont"
+   ],
+   "latitude": "33.64496622331095",
+   "longitude": "-111.11299003038016",
+   "url": "http://www.nps.gov/tont/planyourvisit/index.htm"
+  },
+  {
+   "id": "CE46BB9A-19C7-4AAF-BAF5-67DB1B5DFE25",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "sara"
+   ],
+   "latitude": "43.0122119",
+   "longitude": "-73.6489270987",
+   "url": "http://www.nps.gov/sara"
+  },
+  {
+   "id": "2C605043-D335-4169-9B30-0E793045BAAC",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "cach"
+   ],
+   "latitude": "36.1531557975",
+   "longitude": "-109.539037462",
+   "url": "http://www.nps.gov/cach/planyourvisit/hours.htm"
+  },
+  {
+   "id": "74C8535F-4F9C-411F-B3F1-AE14E8C14AA2",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "cato"
+   ],
+   "latitude": "39.634177737",
+   "longitude": "-77.449818488",
+   "url": "http://www.nps.gov/cato/planyourvisit/basicinfo.htm"
+  },
+  {
+   "id": "0D01FC4C-ADDD-4F0A-ACC9-65865F4E6646",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "foda"
+   ],
+   "latitude": "30.5976378339",
+   "longitude": "-103.891733398",
+   "url": "http://www.nps.gov/foda/planyourvisit/hours.htm"
+  },
+  {
+   "id": "36731A03-7A92-4AFC-979D-55B8FBF46CFB",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "vick"
+   ],
+   "latitude": "32.344187049",
+   "longitude": "-90.8516674765",
+   "url": "http://www.nps.gov/vick/planyourvisit/visitctr.htm"
+  },
+  {
+   "id": "03625A8C-42F8-4920-A88C-BB7338D26CDF",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "pevi"
+   ],
+   "latitude": "41.65349489025657",
+   "longitude": "-82.8140197480767",
+   "url": "https://www.nps.gov/pevi/planyourvisit/visitorcenter.htm"
+  },
+  {
+   "id": "B1A21721-F25C-44B7-8EF4-9A8B86489F48",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "keaq"
+   ],
+   "latitude": "38.91262444732422",
+   "longitude": "-76.94190215746971",
+   "url": "http://www.nps.gov/keaq/index.htm"
+  },
+  {
+   "id": "95FBB8A1-7928-4F95-B37C-526C7B1F1AE8",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "mocr"
+   ],
+   "latitude": "34.45789194596478",
+   "longitude": "-78.1096625715557",
+   "url": "http://www.nps.gov/mocr/planyourvisit/hours.htm"
+  },
+  {
+   "id": "E37FE073-C5B3-44DD-9AF8-5E3237DD7051",
+   "name": "Visitor Center and Park Headquarters",
+   "parkCodes": [
+    "lyjo"
+   ],
+   "latitude": "30.2742525096",
+   "longitude": "-98.4112238369",
+   "url": "http://www.nps.gov/lyjo/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "5EB81ACA-855C-4C62-B0E3-F4A2FD2C1BC1",
+   "name": "Visitor Center and Park Store",
+   "parkCodes": [
+    "npsa"
+   ],
+   "latitude": "-14.2744135115",
+   "longitude": "-170.696946766",
+   "url": ""
+  },
+  {
+   "id": "E9013457-8E28-4CDB-BDD5-E6357E45638B",
+   "name": "Visitor Center & Park Garden",
+   "parkCodes": [
+    "nebe"
+   ],
+   "latitude": "41.6357047995",
+   "longitude": "-70.9241640007",
+   "url": "http://www.nps.gov/nebe"
+  },
+  {
+   "id": "187D644B-D316-4C1C-A204-36467322E9CA",
+   "name": "Visitor Center (Secure Truman Home Tickets Here)",
+   "parkCodes": [
+    "hstr"
+   ],
+   "latitude": "39.0935989605",
+   "longitude": "-94.4154346333",
+   "url": "http://www.nps.gov/hstr/planyourvisit/things2do.htm"
+  },
+  {
+   "id": "7DF994E3-EF03-43AE-98FB-B86B9C490600",
+   "name": "Historic Jamestowne",
+   "parkCodes": [
+    "colo"
+   ],
+   "latitude": "37.211281079593796",
+   "longitude": "-76.77731915928219",
+   "url": "http://www.nps.gov/jame/index.htm"
+  },
+  {
+   "id": "B2351E95-3358-40C5-95AD-071706E8D3B2",
+   "name": "Malaquite Visitor Center",
+   "parkCodes": [
+    "pais"
+   ],
+   "latitude": "27.424191",
+   "longitude": "-97.299053",
+   "url": "https://www.nps.gov/pais/planyourvisit/visitor-center.htm"
+  },
+  {
+   "id": "DA282B50-20EE-47B6-A5A8-42D7CE8F4A52",
+   "name": "Apollo Beach Visitor Center",
+   "parkCodes": [
+    "cana"
+   ],
+   "latitude": "28.927067",
+   "longitude": "-80.82430199999999",
+   "url": "https://www.nps.gov/cana/index.htm"
+  },
+  {
+   "id": "34B5176E-9CE0-412E-826A-D9C3A0F8B25A",
+   "name": "Appalachian Trail Conservancy - Harper's Ferry Visitor Center",
+   "parkCodes": [
+    "appa"
+   ],
+   "latitude": "39.32549056403871",
+   "longitude": "-77.74054784054866",
+   "url": "http://www.appalachiantrail.org/"
+  },
+  {
+   "id": "470E782C-099C-4351-A589-0DDB7164E110",
+   "name": "Arches Visitor Center",
+   "parkCodes": [
+    "arch"
+   ],
+   "latitude": "38.61656773313003",
+   "longitude": "-109.62004230217951",
+   "url": "https://www.nps.gov/arch/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "8A7BE72C-6DC4-410E-A197-666A7C1322AE",
+   "name": "Agate Fossil Beds National Monument Visitor Center",
+   "parkCodes": [
+    "agfo"
+   ],
+   "latitude": "42.4252104811",
+   "longitude": "-103.734175665",
+   "url": "http://www.nps.gov/agfo"
+  },
+  {
+   "id": "D4B58821-C79B-4E59-8B2C-350586CE6D04",
+   "name": "Aleutian World War II National Historic Area Visitor Center",
+   "parkCodes": [
+    "aleu"
+   ],
+   "latitude": "53.895804",
+   "longitude": "-166.54079",
+   "url": "https://www.nps.gov/aleu/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "A9541118-3D0E-4E5F-A936-9AA6FF3C72E6",
+   "name": "Alibates Visitor Center",
+   "parkCodes": [
+    "alfl"
+   ],
+   "latitude": "35.5793188151",
+   "longitude": "-101.703339609",
+   "url": "http://www.nps.gov/alfl/planyourvisit/hours.htm"
+  },
+  {
+   "id": "24125158-C908-433B-A58E-BEEAEC5C7C6B",
+   "name": "Andrew Johnson NHS Visitor Center",
+   "parkCodes": [
+    "anjo"
+   ],
+   "latitude": "36.1629146461",
+   "longitude": "-82.8295418735",
+   "url": "https://www.nps.gov/anjo/planyourvisit/hours.htm"
+  },
+  {
+   "id": "D83C3B51-A52E-4432-B402-4D6E1F98E89C",
+   "name": "Antietam National Battlefield Visitor Center",
+   "parkCodes": [
+    "anti"
+   ],
+   "latitude": "39.474208050396456",
+   "longitude": "-77.74452499941674",
+   "url": "http://www.nps.gov/anti/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "254D26CE-476D-4453-B230-A4A549252157",
+   "name": "Apgar Visitor Center",
+   "parkCodes": [
+    "glac"
+   ],
+   "latitude": "48.523107",
+   "longitude": "-113.988484",
+   "url": "https://www.nps.gov/glac/planyourvisit/visitor-centers.htm"
+  },
+  {
+   "id": "DE12C438-31E6-43A8-B8F2-96D699087688",
+   "name": "American Camp Visitor Center",
+   "parkCodes": [
+    "sajh"
+   ],
+   "latitude": "48.46480369846706",
+   "longitude": "-123.02435379741706",
+   "url": "http://www.nps.gov/sajh/planyourvisit/hours.htm"
+  },
+  {
+   "id": "350FE7D6-821D-4F78-AAC9-FD303DA8344C",
+   "name": "Amistad National Recreation Area Visitor Center",
+   "parkCodes": [
+    "amis"
+   ],
+   "latitude": "29.4659997959",
+   "longitude": "-100.988411153",
+   "url": "https://www.nps.gov/amis/planyourvisit/indooractivities.htm"
+  },
+  {
+   "id": "BE84D060-A51E-4BE0-8D0E-3324E4943190",
+   "name": "Aztec Ruins National Monument Visitor Center",
+   "parkCodes": [
+    "azru"
+   ],
+   "latitude": "36.8345854962",
+   "longitude": "-108.000256921",
+   "url": "https://www.nps.gov/azru/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "A4833084-3F7E-4E72-8A39-6B3597162CE2",
+   "name": "Bandelier National Monument Visitor Center",
+   "parkCodes": [
+    "band"
+   ],
+   "latitude": "35.7791125212611",
+   "longitude": "-106.27088578018203",
+   "url": "http://www.nps.gov/band/index.htm"
+  },
+  {
+   "id": "179B5CF5-0117-4AEA-A50D-BB49BACC7AD8",
+   "name": "Acadian Cultural Center",
+   "parkCodes": [
+    "jela"
+   ],
+   "latitude": "30.21339638288027",
+   "longitude": "-91.99415688831328",
+   "url": "https://www.nps.gov/jela/planyourvisit/new-acadian-cultural-center.htm"
+  },
+  {
+   "id": "61C1A9CC-CC0D-4710-AC11-075E22B7A906",
+   "name": "Scotts Bluff National Monument Visitor Center",
+   "parkCodes": [
+    "scbl"
+   ],
+   "latitude": "41.8286895574",
+   "longitude": "-103.707290552",
+   "url": "https://www.nps.gov/scbl/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "A937DEAD-37D5-4D7C-9FFE-6CBE523F9223",
+   "name": "Sea Camp Ranger Station",
+   "parkCodes": [
+    "cuis"
+   ],
+   "latitude": "30.7643651532",
+   "longitude": "-81.470609726",
+   "url": "https://www.nps.gov/cuis/planyourvisit/on-island.htm#SeaCampRangerStation"
+  },
+  {
+   "id": "D09C7A53-7318-43BC-AA5E-0BB7E64681F0",
+   "name": "Slana Ranger Station",
+   "parkCodes": [
+    "wrst"
+   ],
+   "latitude": "62.709631",
+   "longitude": "-143.98186099999998",
+   "url": "http://www.nps.gov/wrst/planyourvisit/slana-ranger-station.htm"
+  },
+  {
+   "id": "801DE19D-8878-4241-9590-213F10E73DD2",
+   "name": "Saint Croix Island Ranger Station",
+   "parkCodes": [
+    "sacr"
+   ],
+   "latitude": "45.1241672994",
+   "longitude": "-67.147480499",
+   "url": "http://www.nps.gov/sacr/"
+  },
+  {
+   "id": "940ED587-7FED-4C17-B4FE-8D8E85F82B16",
+   "name": "Salt Pond Visitor Center",
+   "parkCodes": [
+    "caco"
+   ],
+   "latitude": "41.8372623997",
+   "longitude": "-69.9727590999",
+   "url": "https://www.nps.gov/caco/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "E73F2F4E-A4CF-41C2-8D7C-3ED1C589A689",
+   "name": "Salt River Bay NHP & EP",
+   "parkCodes": [
+    "sari"
+   ],
+   "latitude": "17.7799419458",
+   "longitude": "-64.7615199729",
+   "url": "https://www.nps.gov/sari/planyourvisit/basicinfo.htm"
+  },
+  {
+   "id": "662BA67B-8A96-461C-B11E-1174A0B8CDA7",
+   "name": "San Francisco Maritime Visitor Center",
+   "parkCodes": [
+    "safr"
+   ],
+   "latitude": "37.807482596113864",
+   "longitude": "-122.4205845594406",
+   "url": "http://www.nps.gov/safr/planyourvisit/the-visitor-center.htm"
+  },
+  {
+   "id": "E8005FBD-7135-41A6-8CD4-86D0CD489716",
+   "name": "Sandstone Visitor Center",
+   "parkCodes": [
+    "blue"
+   ],
+   "latitude": "37.7832",
+   "longitude": "-80.89778",
+   "url": "http://www.nps.gov/neri/planyourvisit/sandstone.htm"
+  },
+  {
+   "id": "692479A0-5185-4CC8-86E3-4B40E8FAD66C",
+   "name": "Red Hills Visitor Center (West)",
+   "parkCodes": [
+    "sagu"
+   ],
+   "latitude": "32.254482",
+   "longitude": "-111.197318",
+   "url": "http://www.nps.gov/sagu"
+  },
+  {
+   "id": "176E2213-D66C-4E09-AFEA-AB093C29744C",
+   "name": "Rincon Mountain Visitor Center (East)",
+   "parkCodes": [
+    "sagu"
+   ],
+   "latitude": "32.179659",
+   "longitude": "-110.736031",
+   "url": "http://www.nps.gov/sagu"
+  },
+  {
+   "id": "1E334229-4514-4CD8-B7A2-C67589318AD6",
+   "name": "River Raisin National Battlefield Park Visitor / Education Center",
+   "parkCodes": [
+    "rira"
+   ],
+   "latitude": "41.916037821160664",
+   "longitude": "-83.38035591070599",
+   "url": "http://www.nps.gov/rira/planyourvisit/index.htm"
+  },
+  {
+   "id": "5CC35373-7ADE-4A62-AB6F-18C8EBA219C7",
+   "name": "Sandstone Visitor Center",
+   "parkCodes": [
+    "neri"
+   ],
+   "latitude": "37.783199",
+   "longitude": "-80.897851",
+   "url": "http://www.nps.gov/neri/planyourvisit/sandstone.htm"
+  },
+  {
+   "id": "83391B87-D811-45EC-97F3-D81DFAEEA948",
+   "name": "Sandy Hook Visitors Center- Lighthouse Keepers Quarters",
+   "parkCodes": [
+    "gate"
+   ],
+   "latitude": "40.42669",
+   "longitude": "-73.984292",
+   "url": ""
+  },
+  {
+   "id": "E66C7F26-BAC5-4E00-BF12-38AE32F35EBD",
+   "name": "Santa Monica Mountains Anthony C. Beilenson Interagency Visitor Center",
+   "parkCodes": [
+    "samo"
+   ],
+   "latitude": "34.1028431142",
+   "longitude": "-118.707515784",
+   "url": "http://www.nps.gov/samo/planyourvisit/visitor-center.htm"
+  },
+  {
+   "id": "F06024B4-FE8E-4DC4-94EA-486529CA4E9A",
+   "name": "Satwiwa Native American Indian Culture Center",
+   "parkCodes": [
+    "samo"
+   ],
+   "latitude": "34.1504",
+   "longitude": "-118.9613",
+   "url": "https://www.nps.gov/samo/planyourvisit/satwiwa-native-american-indian-culture-center.htm"
+  },
+  {
+   "id": "D24BF720-52FA-4B6B-9146-4D6E95DD2B0A",
+   "name": "Rugby Visitor Contact Station",
+   "parkCodes": [
+    "biso"
+   ],
+   "latitude": "36.3611050004",
+   "longitude": "-84.7022270001",
+   "url": "http://www.nps.gov/biso/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "26B441A1-6075-4801-AEFA-71843B28D32E",
+   "name": "Ryan Visitor Center",
+   "parkCodes": [
+    "gate"
+   ],
+   "latitude": "40.588132",
+   "longitude": "-73.89693",
+   "url": ""
+  },
+  {
+   "id": "028752D8-BFD8-483B-AB10-0108C86DBD28",
+   "name": "Saddlehorn Visitor Center",
+   "parkCodes": [
+    "colm"
+   ],
+   "latitude": "39.1007588668",
+   "longitude": "-108.7344360352",
+   "url": "https://www.nps.gov/colm/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "5CA686D3-B293-4B3A-B340-5E7089D9212A",
+   "name": "Sailors Haven Visitor Center",
+   "parkCodes": [
+    "fiis"
+   ],
+   "latitude": "40.65688399965336",
+   "longitude": "-73.10447499901545",
+   "url": "http://www.nps.gov/fiis/planyourvisit/sailorshaven.htm"
+  },
+  {
+   "id": "BB00E7FC-7149-4E2E-BA12-9EB3BD2A630A",
+   "name": "Robert Limbert Visitor Center",
+   "parkCodes": [
+    "crmo"
+   ],
+   "latitude": "43.4620552216",
+   "longitude": "-113.561750105",
+   "url": "http://www.nps.gov/crmo/planyourvisit/visitor-center.htm"
+  },
+  {
+   "id": "05AD6BA5-5174-459D-91B3-A3948C057BE3",
+   "name": "Rosie the Riveter Visitor Education Center",
+   "parkCodes": [
+    "rori"
+   ],
+   "latitude": "37.9097205585",
+   "longitude": "-122.357319832",
+   "url": "http://www.nps.gov/rori"
+  },
+  {
+   "id": "1070B6A5-B286-4096-9D06-1F0672D2F495",
+   "name": "St. Croix River Visitor Center",
+   "parkCodes": [
+    "sacn"
+   ],
+   "latitude": "45.41615500012723",
+   "longitude": "-92.64648199944116",
+   "url": "https://www.nps.gov/sacn/planyourvisit/visitor-centers.htm"
+  },
+  {
+   "id": "44CE0C47-E859-4962-9E49-53A231732E0F",
+   "name": "St. Mary Visitor Center",
+   "parkCodes": [
+    "glac"
+   ],
+   "latitude": "48.74748440705955",
+   "longitude": "-113.43909177010931",
+   "url": "https://www.nps.gov/glac/planyourvisit/visitor-centers.htm"
+  },
+  {
+   "id": "008EFBA8-7BCE-4856-8A15-00A51CDF807A",
+   "name": "Stearns Visitor Contact Station",
+   "parkCodes": [
+    "biso"
+   ],
+   "latitude": "36.7040850452",
+   "longitude": "-84.4665869723",
+   "url": "http://www.nps.gov/biso/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "99EA284D-DDFF-429B-8D82-F2B7300EFCBA",
+   "name": "South Manitou Island Visitor Center",
+   "parkCodes": [
+    "slbe"
+   ],
+   "latitude": "45.009783",
+   "longitude": "-86.094244",
+   "url": ""
+  },
+  {
+   "id": "46B5DD61-5CE9-4B32-9601-5875F1CF4AC0",
+   "name": "Ocracoke Island Discovery Center",
+   "parkCodes": [
+    "caha"
+   ],
+   "latitude": "35.11629",
+   "longitude": "-75.98634",
+   "url": "http://www.nps.gov/caha/planyourvisit/visitor-centers.htm"
+  },
+  {
+   "id": "F2759E0A-0ABE-4CA7-B59F-3FD1381A670B",
+   "name": "Old Stone House",
+   "parkCodes": [
+    "rocr"
+   ],
+   "latitude": "38.90536720034042",
+   "longitude": "-77.060363100568",
+   "url": "https://www.nps.gov/rocr/planyourvisit/old-stone-house-visitor-center.htm"
+  },
+  {
+   "id": "1FC0274C-CC08-452B-B956-BEA7156FB778",
+   "name": "Painted Desert Visitor Center",
+   "parkCodes": [
+    "pefo"
+   ],
+   "latitude": "35.0655779315",
+   "longitude": "-109.781576685",
+   "url": "http://www.nps.gov/pefo/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "F59DBDC4-FF16-4C03-A0BE-CA4B05D19F96",
+   "name": "Palo Alto Visitor Center",
+   "parkCodes": [
+    "paal"
+   ],
+   "latitude": "26.016775",
+   "longitude": "-97.479093",
+   "url": "https://www.nps.gov/paal/planyourvisit/basicinfo.htm"
+  },
+  {
+   "id": "C5F00E54-BF45-46E1-8ACF-BBE615867B78",
+   "name": "Panther Junction Visitor Center",
+   "parkCodes": [
+    "bibe"
+   ],
+   "latitude": "29.3278272156",
+   "longitude": "-103.20588915",
+   "url": "https://www.nps.gov/bibe/planyourvisit/big-bend-visitor-centers.htm"
+  },
+  {
+   "id": "B0EFC0B5-1E92-466B-B86F-1778A5FF2891",
+   "name": "Park Headquarters",
+   "parkCodes": [
+    "lamr"
+   ],
+   "latitude": "35.64379390197017",
+   "longitude": "-101.58641220753282",
+   "url": "http://www.nps.gov/lamr/planyourvisit/hours.htm"
+  },
+  {
+   "id": "2ABBCB17-7109-4EF2-85A2-F78EDF8261A6",
+   "name": "Ninety Six National Historic Site",
+   "parkCodes": [
+    "nisi"
+   ],
+   "latitude": "34.1466337003",
+   "longitude": "-82.0232489001",
+   "url": ""
+  },
+  {
+   "id": "C4173AB3-274C-46A0-A76D-94AD4E8B9AEE",
+   "name": "Niobrara National Scenic River Visitor Center",
+   "parkCodes": [
+    "niob"
+   ],
+   "latitude": "42.8682584735",
+   "longitude": "-100.5553722382",
+   "url": "http://www.nps.gov/niob/index.htm"
+  },
+  {
+   "id": "0D42CFB3-D0DE-4B52-8CFE-FF651416DDCE",
+   "name": "Natchez Visitor Center",
+   "parkCodes": [
+    "natc"
+   ],
+   "latitude": "31.554746249490293",
+   "longitude": "-91.41209487828365",
+   "url": "https://www.nps.gov/thingstodo/natchez-visitor-center.htm"
+  },
+  {
+   "id": "2D700B8C-2377-4755-B7F1-1722F6B61986",
+   "name": "Nathaniel P. Reed Visitor Center",
+   "parkCodes": [
+    "bicy"
+   ],
+   "latitude": "25.9008080481",
+   "longitude": "-81.3259289749",
+   "url": "https://www.nps.gov/bicy/planyourvisit/npr-vc.htm"
+  },
+  {
+   "id": "AF903D22-3CBF-4A42-835C-6BFFEA8AB62A",
+   "name": "National Colonial Farm Visitor Center",
+   "parkCodes": [
+    "pisc"
+   ],
+   "latitude": "38.695161320759475",
+   "longitude": "-77.06599557602703",
+   "url": "http://www.nps.gov/pisc"
+  },
+  {
+   "id": "C72278D8-18CD-4FAE-BED5-EC15DFBD6D6E",
+   "name": "National Historic Oregon Trail Interpretive Center",
+   "parkCodes": [
+    "oreg"
+   ],
+   "latitude": "44.81471600211971",
+   "longitude": "-117.72831201553345",
+   "url": "https://www.nps.gov/places/000/national-historic-oregon-trail-interpretive-center.htm"
+  },
+  {
+   "id": "BE130925-576C-471D-8B38-41986C5B6242",
+   "name": "National Prisoner of War Museum",
+   "parkCodes": [
+    "ande"
+   ],
+   "latitude": "32.1974984",
+   "longitude": "-84.1271101999",
+   "url": "http://www.nps.gov/ande/planyourvisit/natl_pow_museum.htm"
+  },
+  {
+   "id": "8F25F4B8-C6D4-404C-9D0F-C815C06DF262",
+   "name": "North Cascades Visitor Center",
+   "parkCodes": [
+    "noca"
+   ],
+   "latitude": "48.6663",
+   "longitude": "-121.266745",
+   "url": "http://www.nps.gov/noca/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "B1E3FDC5-7272-46EF-94FE-44FC3EFD6F05",
+   "name": "Northwest Arctic Heritage Center",
+   "parkCodes": [
+    "noat"
+   ],
+   "latitude": "66.892539",
+   "longitude": "-162.605111",
+   "url": "http://www.nps.gov/noat/planyourvisit/northwest-arctic-heritage-center.htm"
+  },
+  {
+   "id": "59496994-7EF3-4A43-A76C-0F459D0F99A9",
+   "name": "Oakland Plantation Store",
+   "parkCodes": [
+    "cari"
+   ],
+   "latitude": "31.665043",
+   "longitude": "-93.001969",
+   "url": "https://www.nps.gov/cari/planyourvisit/index.htm"
+  },
+  {
+   "id": "AB72E221-F28A-43F7-AFF7-7C17E997996F",
+   "name": "Obed Visitor Center",
+   "parkCodes": [
+    "obed"
+   ],
+   "latitude": "36.10621404699341",
+   "longitude": "-84.59852197391695",
+   "url": "http://www.nps.gov/obed/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "F9C292B8-F1D4-4AC0-9390-D833D3E2A645",
+   "name": "Ocmulgee Mounds Visitor Center",
+   "parkCodes": [
+    "ocmu"
+   ],
+   "latitude": "32.8426167998",
+   "longitude": "-83.6038177994",
+   "url": "http://www.nps.gov/ocmu"
+  },
+  {
+   "id": "58AD6BD5-0BA6-4CF6-9B77-9C30D7C75DD0",
+   "name": "Oconaluftee Visitor Center",
+   "parkCodes": [
+    "grsm"
+   ],
+   "latitude": "35.51307495661485",
+   "longitude": "-83.30611892774084",
+   "url": "https://www.nps.gov/grsm/planyourvisit/visitorcenters.htm#CP_JUMP_897119"
+  },
+  {
+   "id": "131CD1A1-8AB3-4D1E-A22F-4F239741372B",
+   "name": "Olympic National Park Visitor Center",
+   "parkCodes": [
+    "olym"
+   ],
+   "latitude": "48.09941135594742",
+   "longitude": "-123.42575660012108",
+   "url": "https://www.nps.gov/olym/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "0995B830-0915-49C1-9607-8BA15648B684",
+   "name": "Oregon Caves Visitor Center",
+   "parkCodes": [
+    "orca"
+   ],
+   "latitude": "42.0982693491",
+   "longitude": "-123.407026278",
+   "url": "http://www.nps.gov/orca"
+  },
+  {
+   "id": "E95BAD12-CD72-4050-B7C1-1D71FA948EFD",
+   "name": "Outdoors Santa Barbara Visitor Center",
+   "parkCodes": [
+    "chis"
+   ],
+   "latitude": "34.4040948103",
+   "longitude": "-119.693621455",
+   "url": "http://outdoorsb.sbmm.org/"
+  },
+  {
+   "id": "D7165DF1-E453-4348-BB8B-5C9BDB5A985F",
+   "name": "Oxon Hill Farm Visitor Center",
+   "parkCodes": [
+    "oxhi"
+   ],
+   "latitude": "38.80179074992413",
+   "longitude": "-77.00798736601831",
+   "url": ""
+  },
+  {
+   "id": "AC650534-6D5D-438D-B184-C23731DD625E",
+   "name": "Northwest Arctic Heritage Center",
+   "parkCodes": [
+    "kova"
+   ],
+   "latitude": "66.892539",
+   "longitude": "-162.605111",
+   "url": "http://www.nps.gov/kova/planyourvisit/northwest-arctic-heritage-center.htm"
+  },
+  {
+   "id": "539D388D-A03C-4B77-8C38-8F640D7ACE48",
+   "name": "Northwest Arctic Heritage Center",
+   "parkCodes": [
+    "cakr"
+   ],
+   "latitude": "66.892539",
+   "longitude": "-162.605111",
+   "url": "http://www.nps.gov/kova/planyourvisit/northwest-arctic-heritage-center.htm"
+  },
+  {
+   "id": "75999634-FA3D-4FAD-AEAB-B9F994ADE442",
+   "name": "Natural Bridges Visitor Center",
+   "parkCodes": [
+    "nabr"
+   ],
+   "latitude": "37.6093541764",
+   "longitude": "-109.977023723",
+   "url": "https://www.nps.gov/nabr/planyourvisit/visitor-center.htm"
+  },
+  {
+   "id": "AAA2C491-3A8A-4E79-B3C3-A6054CE78A8C",
+   "name": "Nature Center",
+   "parkCodes": [
+    "rocr"
+   ],
+   "latitude": "38.9600469694",
+   "longitude": "-77.0517597653",
+   "url": "https://www.nps.gov/rocr/planyourvisit/nature-center-and-planetarium.htm"
+  },
+  {
+   "id": "FDB2AC3C-C6E1-4D40-8B9C-BD66F3533047",
+   "name": "Navajo Bridge Interpretive Center",
+   "parkCodes": [
+    "glca"
+   ],
+   "latitude": "36.818484505061186",
+   "longitude": "-111.63333038654116",
+   "url": "http://www.nps.gov/glca/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "6FAB939D-B4EE-40C6-8F66-EDE67F8BF9BB",
+   "name": "Navajo National Monument Visitor Center",
+   "parkCodes": [
+    "nava"
+   ],
+   "latitude": "36.6782257467",
+   "longitude": "-110.541021253",
+   "url": "http://www.nps.gov/nava"
+  },
+  {
+   "id": "C5907B32-EB83-4F46-9B6B-8287314F44FD",
+   "name": "Laboratory Complex Visitor Center",
+   "parkCodes": [
+    "edis"
+   ],
+   "latitude": "40.78398500000733",
+   "longitude": "-74.2338966996005",
+   "url": ""
+  },
+  {
+   "id": "1F905870-3635-43B2-B524-64F685F43EBD",
+   "name": "Historic Jamestowne - Trail Headquarters",
+   "parkCodes": [
+    "cajo"
+   ],
+   "latitude": "37.2114879",
+   "longitude": "-76.7765498018",
+   "url": "https://www.nps.gov/jame/index.htm"
+  },
+  {
+   "id": "4AD9A718-800F-4E61-AEF7-ECA8E76EEB32",
+   "name": "Historic Jamestowne Visitor Center",
+   "parkCodes": [
+    "jame"
+   ],
+   "latitude": "37.211281079593796",
+   "longitude": "-76.77731915928219",
+   "url": "http://www.nps.gov/jame/planyourvisit/basicinfo.htm"
+  },
+  {
+   "id": "5A32C014-1C40-4187-A04A-845AEA3730D5",
+   "name": "Hoh Rain Forest Visitor Center",
+   "parkCodes": [
+    "olym"
+   ],
+   "latitude": "47.86086245157094",
+   "longitude": "-123.93479170615859",
+   "url": "https://www.nps.gov/olym/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "CFD7EA21-F083-4F41-9F84-C12A4997FF07",
+   "name": "Hole-in-the-Wall Visitor Center",
+   "parkCodes": [
+    "moja"
+   ],
+   "latitude": "35.04254604775141",
+   "longitude": "-115.39590050367173",
+   "url": "http://www.nps.gov/moja/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "EDF14775-1205-425E-84C3-D0AF6DC25ECA",
+   "name": "Harkers Island Visitor Center",
+   "parkCodes": [
+    "calo"
+   ],
+   "latitude": "34.685654145",
+   "longitude": "-76.526237972",
+   "url": "http://www.nps.gov/calo/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "995B7397-AC56-4D73-9F03-E2213C45FEEB",
+   "name": "Harpers Ferry NHP Visitor Center",
+   "parkCodes": [
+    "hafe"
+   ],
+   "latitude": "39.31657168394498",
+   "longitude": "-77.75675365712027",
+   "url": ""
+  },
+  {
+   "id": "57D85050-3402-4259-A7BE-9076EB513E09",
+   "name": "Harriet Tubman Underground Railroad Visitor Center",
+   "parkCodes": [
+    "hatu"
+   ],
+   "latitude": "38.4490123389",
+   "longitude": "-76.1378860475",
+   "url": "http://www.nps.gov/hatu"
+  },
+  {
+   "id": "74B3E72F-FC69-46B2-902C-988CEAA2FBFF",
+   "name": "Golden Gate Bridge Welcome Center",
+   "parkCodes": [
+    "goga"
+   ],
+   "latitude": "37.807783514259285",
+   "longitude": "-122.47497975826263",
+   "url": "https://www.parksconservancy.org/services/golden-gate-bridge-welcome-center"
+  },
+  {
+   "id": "B1910A3F-1D4F-437F-9F71-9BA02DB773EA",
+   "name": "Golden West Visitor Center",
+   "parkCodes": [
+    "noca"
+   ],
+   "latitude": "48.3083579",
+   "longitude": "-120.6563682",
+   "url": "http://www.nps.gov/noca/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "909864BB-10F6-4856-AEF5-3AAFCEC6D4A6",
+   "name": "Grandview Visitor Center",
+   "parkCodes": [
+    "neri"
+   ],
+   "latitude": "37.831658",
+   "longitude": "-81.064841",
+   "url": "http://www.nps.gov/neri/planyourvisit/grandview.htm"
+  },
+  {
+   "id": "6AF41BDB-B4D6-40FE-B239-FAEFF857E134",
+   "name": "Headquarters Visitor Center",
+   "parkCodes": [
+    "hale"
+   ],
+   "latitude": "20.7594764691",
+   "longitude": "-156.246784345",
+   "url": "https://www.nps.gov/hale/learn/photosmultimedia/virtual-tours.htm"
+  },
+  {
+   "id": "E5EC9EC9-1AD2-4F66-ADA4-092E39BA98F3",
+   "name": "Helenwood Visitor Center",
+   "parkCodes": [
+    "biso"
+   ],
+   "latitude": "36.420108047",
+   "longitude": "-84.5380649744",
+   "url": "http://www.nps.gov/biso/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "CDF5D004-8642-406F-8DFE-308198E2D3A3",
+   "name": "Greenbelt Park Ranger Station",
+   "parkCodes": [
+    "gree"
+   ],
+   "latitude": "38.9792181053",
+   "longitude": "-76.8975093705",
+   "url": "http://www.nps.gov/gree"
+  },
+  {
+   "id": "A0D3B45F-4EB1-4609-843B-408471211F51",
+   "name": "Hale Ho'okipa Visitor Center",
+   "parkCodes": [
+    "kaho"
+   ],
+   "latitude": "19.6787199896",
+   "longitude": "-156.021742028",
+   "url": "https://www.nps.gov/kaho/planyourvisit/hours.htm"
+  },
+  {
+   "id": "FF956CC5-5984-49E9-A9AE-F29834DC4FB9",
+   "name": "Haleakalā Visitor Center",
+   "parkCodes": [
+    "hale"
+   ],
+   "latitude": "20.7151168141",
+   "longitude": "-156.249859217",
+   "url": "https://www.nps.gov/hale/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "36D38441-07A5-4E94-B64C-91E552398CBD",
+   "name": "Hamilton Grange National Memorial Visitor Center",
+   "parkCodes": [
+    "hagr"
+   ],
+   "latitude": "40.821427",
+   "longitude": "-73.947303",
+   "url": ""
+  },
+  {
+   "id": "1AA9449B-FFC8-4ED8-8280-260F59DE3716",
+   "name": "Great Island Cabin Office",
+   "parkCodes": [
+    "calo"
+   ],
+   "latitude": "34.76087",
+   "longitude": "-76.41223",
+   "url": "http://www.nps.gov/calo/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "36CF82B8-0B9F-4AA0-9466-69617BF21787",
+   "name": "Great Falls Park Visitor Center",
+   "parkCodes": [
+    "grfa"
+   ],
+   "latitude": "38.9968764832",
+   "longitude": "-77.2548205018",
+   "url": "https://www.nps.gov/grfa/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "BD4E1517-DB89-415E-B877-A13AB8866BCA",
+   "name": "Fort Moultrie Visitor Center",
+   "parkCodes": [
+    "fosu"
+   ],
+   "latitude": "32.76035244619513",
+   "longitude": "-79.85758787298687",
+   "url": "http://www.nps.gov/fosu/planyourvisit/fomohqdirections.htm"
+  },
+  {
+   "id": "3ECCE2DA-7B87-47D6-9D9F-DDCC3F4650A9",
+   "name": "Fort Necessity/National Road Interpretive and Education Center",
+   "parkCodes": [
+    "fone"
+   ],
+   "latitude": "39.814121",
+   "longitude": "-79.586068",
+   "url": "http://www.nps.gov/fone/planyourvisit/indooractivities.htm"
+  },
+  {
+   "id": "ADFD6475-95AF-497D-B29C-2A20D4BB2724",
+   "name": "Furnace Creek Visitor Center",
+   "parkCodes": [
+    "deva"
+   ],
+   "latitude": "36.4617962761",
+   "longitude": "-116.866672707",
+   "url": "https://www.nps.gov/thingstodo/visit-the-furnace-creek-visitor-center.htm"
+  },
+  {
+   "id": "143CF2B7-D4E5-4FE8-A54C-E5AB0A78F5B8",
+   "name": "Gallatin House",
+   "parkCodes": [
+    "frhi"
+   ],
+   "latitude": "39.7755336",
+   "longitude": "-79.9312817009",
+   "url": "http://www.nps.gov/frhi/planyourvisit/indooractivities.htm"
+  },
+  {
+   "id": "31AFC9CE-D16F-4C4A-B68A-042A977EF9D5",
+   "name": "Garden Key Visitor Center",
+   "parkCodes": [
+    "drto"
+   ],
+   "latitude": "24.6278963565",
+   "longitude": "-82.8726460834",
+   "url": "https://www.nps.gov/drto/planyourvisit/garden-key.htm"
+  },
+  {
+   "id": "16A59D90-6485-428E-A8BC-3F870DB8C8DD",
+   "name": "Gettysburg National Military Park Museum & Visitor Center",
+   "parkCodes": [
+    "eise"
+   ],
+   "latitude": "39.811631",
+   "longitude": "-77.226016",
+   "url": "https://www.nps.gov/gett/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "BD8EB579-C10A-4D38-96E4-289C2B921F95",
+   "name": "Gila Visitor Center",
+   "parkCodes": [
+    "gicl"
+   ],
+   "latitude": "33.2238206084",
+   "longitude": "-108.24170165",
+   "url": "http://www.nps.gov/gicl/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "27D6C81B-446D-4A56-83E4-500B534E5214",
+   "name": "Fort Point National Historic Site",
+   "parkCodes": [
+    "fopo"
+   ],
+   "latitude": "37.810386",
+   "longitude": "-122.476978",
+   "url": "http://www.nps.gov/fopo/index.htm"
+  },
+  {
+   "id": "A4B556E4-2C18-4027-8B75-493728172E44",
+   "name": "Fort Sumter Visitor Center at Liberty Square",
+   "parkCodes": [
+    "fosu"
+   ],
+   "latitude": "32.79051944564371",
+   "longitude": "-79.92539187340242",
+   "url": "http://www.nps.gov/fosu/planyourvisit/tourboatdeparturelocations.htm"
+  },
+  {
+   "id": "97EB5D57-AB26-4B56-A7B8-625C6107D766",
+   "name": "Fort Union National Monument Visitor Center",
+   "parkCodes": [
+    "foun"
+   ],
+   "latitude": "35.905048666265714",
+   "longitude": "-105.01152919527829",
+   "url": "http://www.nps.gov/foun/planyourvisit/basicinfo.htm"
+  },
+  {
+   "id": "104AD3AE-1242-4982-8EEB-68A73B3E22C3",
+   "name": "Gateway Arch Visitor Center",
+   "parkCodes": [
+    "jeff"
+   ],
+   "latitude": "38.625254",
+   "longitude": "-90.18732",
+   "url": "http://www.nps.gov/jeff/planyourvisit/index.htm"
+  },
+  {
+   "id": "B74292DE-2BA1-4146-A8FB-A153B33CC77D",
+   "name": "George Rogers Clark National Historical Park Visitor Center",
+   "parkCodes": [
+    "gero"
+   ],
+   "latitude": "38.67820655640862",
+   "longitude": "-87.53562927246094",
+   "url": "http://www.nps.gov/gero/planyourvisit/things2do.htm"
+  },
+  {
+   "id": "ED70620C-096B-4865-94F9-23A62780A665",
+   "name": "George Washington Carver National Monument",
+   "parkCodes": [
+    "gwca"
+   ],
+   "latitude": "36.9861450234",
+   "longitude": "-94.3546447352",
+   "url": "https://www.nps.gov/gwca/index.htm"
+  },
+  {
+   "id": "2B01F448-2631-4419-9499-F6C36ADCA2FF",
+   "name": "Fort Frederica Visitor Center",
+   "parkCodes": [
+    "fofr"
+   ],
+   "latitude": "31.2233940463",
+   "longitude": "-81.389303974",
+   "url": ""
+  },
+  {
+   "id": "0CE56C8E-1599-475F-80D2-B9F08D20224C",
+   "name": "Fort Laramie National Historic Site Visitor Center",
+   "parkCodes": [
+    "fola"
+   ],
+   "latitude": "42.203687976672164",
+   "longitude": "-104.55601867703916",
+   "url": "https://www.nps.gov/fola/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "99A5CC71-D530-43E5-94BA-F4BEB5AC5087",
+   "name": "Fort Larned Visitor Center",
+   "parkCodes": [
+    "fols"
+   ],
+   "latitude": "38.183811192",
+   "longitude": "-99.2184981686",
+   "url": "http://www.nps.gov/fols/index.htm"
+  },
+  {
+   "id": "BE9479E3-2169-47E6-B01C-30A7433013F4",
+   "name": "Fort Bowie National Historic Site Visitor Center",
+   "parkCodes": [
+    "fobo"
+   ],
+   "latitude": "32.145932599212955",
+   "longitude": "-109.43637185803686",
+   "url": "https://www.nps.gov/fobo/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "73FB1078-AF6F-4140-8D58-373E710A443C",
+   "name": "Fort Vancouver Visitor Center",
+   "parkCodes": [
+    "fova"
+   ],
+   "latitude": "45.6262024521",
+   "longitude": "-122.656637435",
+   "url": "https://www.nps.gov/fova/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "CBE34DCA-F5AB-48A5-9669-65EC02C07BD4",
+   "name": "Fort Washington Park Visitor Center",
+   "parkCodes": [
+    "fowa"
+   ],
+   "latitude": "38.71261715446612",
+   "longitude": "-77.03317219555731",
+   "url": "https://www.nps.gov/fowa/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "88CDD111-CF8F-4B6E-917E-74ADD5DBAC67",
+   "name": "Fossil Butte Visitor Center",
+   "parkCodes": [
+    "fobu"
+   ],
+   "latitude": "41.8365441313045",
+   "longitude": "-110.77037356107894",
+   "url": "http://www.nps.gov/fobu/planyourvisit/visitorcenteractivities.htm"
+  },
+  {
+   "id": "7A3D8536-D482-4C58-BCEB-0304E8A3CC8A",
+   "name": "Forest Info Center with HQ Administration Building",
+   "parkCodes": [
+    "noca"
+   ],
+   "latitude": "48.5109643596",
+   "longitude": "-122.227610517",
+   "url": "https://www.fs.usda.gov/r06/mbs/offices"
+  },
+  {
+   "id": "FD13B651-17CE-448B-A73D-FA54B46A8960",
+   "name": "John Muir National Historic Site Visitor Center",
+   "parkCodes": [
+    "jomu"
+   ],
+   "latitude": "37.99217049931682",
+   "longitude": "-122.13101258726056",
+   "url": "https://www.nps.gov/jomu/planyourvisit/directions.htm"
+  },
+  {
+   "id": "68B63572-982C-4651-95CE-F48353FE7528",
+   "name": "Johnstown Flood National Memorial Visitor Center",
+   "parkCodes": [
+    "jofl"
+   ],
+   "latitude": "40.3498079995",
+   "longitude": "-78.7712280007",
+   "url": "http://www.nps.gov/jofl/planyourvisit/lake-view-visitor-center.htm"
+  },
+  {
+   "id": "6B114330-167A-4792-B52A-BF98035E9D7F",
+   "name": "Joshua Tree Visitor Center",
+   "parkCodes": [
+    "jotr"
+   ],
+   "latitude": "34.13387197423593",
+   "longitude": "-116.31545986179077",
+   "url": "http://www.nps.gov/jotr/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "7B570FEB-479E-4B29-BD2E-8DC63017033D",
+   "name": "Kalaloch Ranger Station",
+   "parkCodes": [
+    "olym"
+   ],
+   "latitude": "47.602878078471015",
+   "longitude": "-124.36967655606401",
+   "url": "https://www.nps.gov/olym/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "D621F413-541B-478E-8A1D-1D2E7548222B",
+   "name": "Kelso Depot Visitor Center",
+   "parkCodes": [
+    "moja"
+   ],
+   "latitude": "35.012179116168035",
+   "longitude": "-115.65315311771019",
+   "url": "http://www.nps.gov/moja/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "56CD1004-0404-4578-91DF-0AEA97E28ED1",
+   "name": "Kenai Fjords National Park Visitor Center",
+   "parkCodes": [
+    "kefj"
+   ],
+   "latitude": "60.1162744861",
+   "longitude": "-149.439743423",
+   "url": "http://www.nps.gov/kefj/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "E3FE269C-539B-4611-AF2F-0A25036D8D9B",
+   "name": "Kennecott Visitor Center",
+   "parkCodes": [
+    "wrst"
+   ],
+   "latitude": "61.483335",
+   "longitude": "-142.887817",
+   "url": "http://www.nps.gov/wrst/planyourvisit/kennecott-visitor-center.htm"
+  },
+  {
+   "id": "CFA3379F-8492-44C2-85D5-A6901FDA2332",
+   "name": "Jacksonville State University Little River Canyon Center",
+   "parkCodes": [
+    "liri"
+   ],
+   "latitude": "34.3989183002",
+   "longitude": "-85.6339174002",
+   "url": "http://www.jsu.edu/epic/canyoncenter/"
+  },
+  {
+   "id": "5129675D-403E-4C2E-887B-5DD5C8863E07",
+   "name": "Jamaica Bay Wildlife Refuge Visitor Center",
+   "parkCodes": [
+    "gate"
+   ],
+   "latitude": "40.616787",
+   "longitude": "-73.824831",
+   "url": ""
+  },
+  {
+   "id": "36BF4E3B-7576-4843-8C8C-164A13394F93",
+   "name": "Illinois Valley Visitor Center",
+   "parkCodes": [
+    "orca"
+   ],
+   "latitude": "42.161845024622096",
+   "longitude": "-123.64468598190615",
+   "url": ""
+  },
+  {
+   "id": "F1B63D16-C113-4471-B321-1F348EF0F921",
+   "name": "Independence Visitor Center",
+   "parkCodes": [
+    "inde"
+   ],
+   "latitude": "39.951402",
+   "longitude": "-75.15003000000002",
+   "url": "https://www.nps.gov/inde/planyourvisit/independencevisitorcenter.htm"
+  },
+  {
+   "id": "FE0C0AA2-F347-4CB2-902F-DBBD9D6E234F",
+   "name": "Hovenweep Visitor Center",
+   "parkCodes": [
+    "hove"
+   ],
+   "latitude": "37.38580419830155",
+   "longitude": "-109.07540125788728",
+   "url": "https://www.nps.gov/hove/planyourvisit/visitor-center.htm"
+  },
+  {
+   "id": "53F4CED7-5328-4767-A467-646CC8D146A4",
+   "name": "Hubbell Trading Post NHS Visitor Center",
+   "parkCodes": [
+    "hutr"
+   ],
+   "latitude": "35.7093719417",
+   "longitude": "-109.558485989",
+   "url": "http://nps.gov/hutr"
+  },
+  {
+   "id": "F883328E-C78E-468C-BE07-E8C23F70C033",
+   "name": "Kenneth C. Patrick Visitor Center",
+   "parkCodes": [
+    "pore"
+   ],
+   "latitude": "38.0279741247",
+   "longitude": "-122.961693825",
+   "url": "https://www.nps.gov/pore/planyourvisit/visitorcenters.htm#kenpatrickvc"
+  },
+  {
+   "id": "FB29F768-9938-4A7F-8D21-D678E1B177B4",
+   "name": "Kohm Yah-mah-nee Visitor Center",
+   "parkCodes": [
+    "lavo"
+   ],
+   "latitude": "40.4377782526",
+   "longitude": "-121.533838401",
+   "url": "http://www.nps.gov/lavo/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "4250A7E2-43C2-4346-A2E8-DF84A7200C0A",
+   "name": "Kris Eggle Visitor Center",
+   "parkCodes": [
+    "orpi"
+   ],
+   "latitude": "31.9548998956",
+   "longitude": "-112.801219552",
+   "url": "http://www.nps.gov/orpi/planyourvisit/hours.htm"
+  },
+  {
+   "id": "8800994D-88AD-4058-A5A8-D6B826FECC70",
+   "name": "Kuwohi Visitor Center",
+   "parkCodes": [
+    "grsm"
+   ],
+   "latitude": "35.55744395735922",
+   "longitude": "-83.4960401058197",
+   "url": "https://www.nps.gov/grsm/planyourvisit/visitorcenters.htm#CP_JUMP_899351"
+  },
+  {
+   "id": "E23AC4B3-199D-4FEE-AD6E-7AF890B56272",
+   "name": "Kīpahulu Visitor Center",
+   "parkCodes": [
+    "hale"
+   ],
+   "latitude": "20.6616606317",
+   "longitude": "-156.044543068",
+   "url": ""
+  },
+  {
+   "id": "3E40E62D-EEA3-48CB-9C70-EFE868405975",
+   "name": "Little Rock Central High School National Historic Site Visitor Center",
+   "parkCodes": [
+    "chsc"
+   ],
+   "latitude": "34.73801759287234",
+   "longitude": "-92.29739157441182",
+   "url": "http://www.nps.gov/chsc"
+  },
+  {
+   "id": "FC631A2D-3EF3-4D4B-9FBD-3A6D86348034",
+   "name": "Lookout Mountain Battlefield Visitor Center",
+   "parkCodes": [
+    "chch"
+   ],
+   "latitude": "35.009645047",
+   "longitude": "-85.343861974",
+   "url": "http://www.nps.gov/chch/index.htm"
+  },
+  {
+   "id": "36EC2488-81DE-44D3-A18E-AECFD3A4232E",
+   "name": "Liberty Island Information Center",
+   "parkCodes": [
+    "stli"
+   ],
+   "latitude": "40.690448",
+   "longitude": "-74.046425",
+   "url": "https://www.nps.gov/stli/planyourvisit/things2do.htm"
+  },
+  {
+   "id": "DCA5BBA2-242E-42A6-97F1-FFECFC115468",
+   "name": "Light Station Visitor Center",
+   "parkCodes": [
+    "calo"
+   ],
+   "latitude": "34.62415",
+   "longitude": "-76.5234",
+   "url": "http://www.nps.gov/calo/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "54302464-0FB2-40BE-B6C9-53549CCEC6CA",
+   "name": "Lindsay Warren Visitor Center",
+   "parkCodes": [
+    "fora"
+   ],
+   "latitude": "35.936954",
+   "longitude": "-75.708939",
+   "url": "http://www.nps.gov/fora/planyourvisit/placestogo.htm"
+  },
+  {
+   "id": "D4E6AC7E-1C3D-456E-9634-605D8EBACEA7",
+   "name": "Lands End Lookout Visitor Center",
+   "parkCodes": [
+    "goga"
+   ],
+   "latitude": "37.7797300961",
+   "longitude": "-122.511611527",
+   "url": "http://www.nps.gov/goga/planyourvisit/landsend.htm"
+  },
+  {
+   "id": "60343563-6332-4454-9968-32F9BE4A3A64",
+   "name": "Lava Beds Visitor Center",
+   "parkCodes": [
+    "labe"
+   ],
+   "latitude": "41.71419836838832",
+   "longitude": "-121.50986194610594",
+   "url": ""
+  },
+  {
+   "id": "5D451348-13D2-42D4-A51C-4C1DAC5485AD",
+   "name": "Lewis and Clark National Historic Trail Visitor Center",
+   "parkCodes": [
+    "lecl"
+   ],
+   "latitude": "41.264808",
+   "longitude": "-95.92437699999999",
+   "url": "https://www.nps.gov/lecl/planyourvisit/lecl_headquarters.htm"
+  },
+  {
+   "id": "FA506BBC-3999-4358-91DD-B7F0BC6BA2CB",
+   "name": "Klondike Gold Rush Visitor Center",
+   "parkCodes": [
+    "klse"
+   ],
+   "latitude": "47.5993687",
+   "longitude": "-122.3319686",
+   "url": "https://www.nps.gov/klse/planyourvisit/visitor-center.htm"
+  },
+  {
+   "id": "4D305775-CCEE-4F1A-9D91-DA1888FD1A68",
+   "name": "Knife River Indian Villages National Historic Site Visitor Center",
+   "parkCodes": [
+    "knri"
+   ],
+   "latitude": "47.33150417300004",
+   "longitude": "-101.38547069499998",
+   "url": "https://www.nps.gov/knri/learn/historyculture/index.htm"
+  },
+  {
+   "id": "D4D752CD-844B-47E0-9C1C-0813C60FA577",
+   "name": "Kings Mountain National Military Park",
+   "parkCodes": [
+    "kimo"
+   ],
+   "latitude": "35.1413218004",
+   "longitude": "-81.3771457001",
+   "url": "http://www.nps.gov/kimo/index.htm"
+  },
+  {
+   "id": "5D4240B7-9B5C-47AC-B930-BECDEFE59B45",
+   "name": "Kingsley Plantation Visitor Contact Station",
+   "parkCodes": [
+    "timu"
+   ],
+   "latitude": "30.440053972694074",
+   "longitude": "-81.43830406698538",
+   "url": "http://www.nps.gov/timu/learn/historyculture/kp_visiting.htm"
+  },
+  {
+   "id": "B2411AA9-8E7D-4E6A-B377-FEC29814AAE1",
+   "name": "Lower Town Information Center",
+   "parkCodes": [
+    "hafe"
+   ],
+   "latitude": "39.32261033616703",
+   "longitude": "-77.7303553522969",
+   "url": ""
+  },
+  {
+   "id": "5F79896B-E120-469E-9BB8-BE2E44DCEE9E",
+   "name": "Lyndon B. Johnson State Park and Historic Site Visitor Center",
+   "parkCodes": [
+    "lyjo"
+   ],
+   "latitude": "30.237460250493513",
+   "longitude": "-98.62622141156436",
+   "url": "http://www.nps.gov/lyjo/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "9E702F42-1153-4C94-8C88-E2D802A13DF1",
+   "name": "Buffalo Point Visitor Contact Station",
+   "parkCodes": [
+    "buff"
+   ],
+   "latitude": "36.0787703988",
+   "longitude": "-92.5738843833",
+   "url": ""
+  },
+  {
+   "id": "99D549B5-8B45-4BD5-B0D4-820588EB36C8",
+   "name": "Bullfrog Visitor Center",
+   "parkCodes": [
+    "glca"
+   ],
+   "latitude": "37.52834527681197",
+   "longitude": "-110.7197478904732",
+   "url": "http://www.nps.gov/glca/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "EC2F137C-9E73-48DA-A350-3EC954E6454E",
+   "name": "Bear Valley Visitor Center",
+   "parkCodes": [
+    "pore"
+   ],
+   "latitude": "38.0411221378",
+   "longitude": "-122.800335703",
+   "url": "https://www.nps.gov/pore/planyourvisit/visitorcenters.htm#bearvalleyvc"
+  },
+  {
+   "id": "5DB1BAD8-D5E4-4D82-B5A6-5AAA8B3EC957",
+   "name": "Big Thicket Visitor Center",
+   "parkCodes": [
+    "bith"
+   ],
+   "latitude": "30.4583344542",
+   "longitude": "-94.387404184",
+   "url": "https://www.nps.gov/bith/planyourvisit/visitor-center.htm"
+  },
+  {
+   "id": "6F0BBAF7-685F-4BAD-AF59-FAC0A3E84537",
+   "name": "Bodie Island Visitor Center",
+   "parkCodes": [
+    "caha"
+   ],
+   "latitude": "35.81826",
+   "longitude": "-75.56399799999997",
+   "url": ""
+  },
+  {
+   "id": "AED09A89-CA84-4CAE-9949-9591688B05FC",
+   "name": "Boston Mill Visitor Center",
+   "parkCodes": [
+    "cuva"
+   ],
+   "latitude": "41.26258795",
+   "longitude": "-81.56030814000002",
+   "url": ""
+  },
+  {
+   "id": "28560415-1FA6-4D48-86B2-D229A0029702",
+   "name": "Bourgeois House Visitor Center",
+   "parkCodes": [
+    "fous"
+   ],
+   "latitude": "47.999466",
+   "longitude": "-104.040525",
+   "url": "http://www.nps.gov/fous/planyourvisit/hours.htm"
+  },
+  {
+   "id": "5E311C9F-3320-4F60-9DC7-2D33F5B329BA",
+   "name": "Black Rock Nature Center",
+   "parkCodes": [
+    "jotr"
+   ],
+   "latitude": "34.07335886247938",
+   "longitude": "-116.39063817010287",
+   "url": "http://www.nps.gov/jotr/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "5C0D0031-D575-4773-9B3E-2C3827E5F9D6",
+   "name": "Blue Heron Interpretive Center",
+   "parkCodes": [
+    "biso"
+   ],
+   "latitude": "36.67079404672183",
+   "longitude": "-84.54764797368892",
+   "url": "http://www.nps.gov/biso/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "1E04E918-D951-4F6F-B7EF-F4BDAF21D756",
+   "name": "Bandy Creek Visitor Center",
+   "parkCodes": [
+    "biso"
+   ],
+   "latitude": "36.4877129002",
+   "longitude": "-84.6974761999",
+   "url": "http://www.nps.gov/biso/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "AD3E8059-208A-4237-B786-FCD6F9EBD6C0",
+   "name": "Barataria Preserve",
+   "parkCodes": [
+    "jela"
+   ],
+   "latitude": "29.78395414779424",
+   "longitude": "-90.11552593624504",
+   "url": "https://www.nps.gov/jela/planyourvisit/barataria-preserve.htm"
+  },
+  {
+   "id": "F6D61B5D-FCCD-4214-95BB-50F12B5B84FC",
+   "name": "Cades Cove Visitor Center",
+   "parkCodes": [
+    "grsm"
+   ],
+   "latitude": "35.5849678472",
+   "longitude": "-83.8430866741",
+   "url": ""
+  },
+  {
+   "id": "3B1AB564-9CB7-466D-82D7-A6DCA3DB8F0A",
+   "name": "Burlingham House Visitor Center",
+   "parkCodes": [
+    "wefa"
+   ],
+   "latitude": "41.2565091995",
+   "longitude": "-73.4564454996",
+   "url": "http://www.nps.gov/wefa/planyourvisit/things2do.htm"
+  },
+  {
+   "id": "395ED700-D3DC-4B59-B5AA-10A7378CFF0D",
+   "name": "Port Alsworth Visitor Center",
+   "parkCodes": [
+    "lacl"
+   ],
+   "latitude": "60.1973725818",
+   "longitude": "-154.322665453",
+   "url": "https://www.nps.gov/lacl/planyourvisit/port-alsworth.htm"
+  },
+  {
+   "id": "5206DFA4-5867-489B-8B26-E9441CAF2E66",
+   "name": "Portsmouth Visitor Center",
+   "parkCodes": [
+    "calo"
+   ],
+   "latitude": "35.0697900996",
+   "longitude": "-76.0639169997",
+   "url": "http://www.nps.gov/calo/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "43275964-BEB3-49AF-BB4A-9FC79250F0C0",
+   "name": "Prince William Forest Park Visitor Center",
+   "parkCodes": [
+    "prwi"
+   ],
+   "latitude": "38.55991491753911",
+   "longitude": "-77.34714249976196",
+   "url": "https://www.nps.gov/prwi"
+  },
+  {
+   "id": "3FC30159-7B5C-4538-BF21-4F1F563ADF4A",
+   "name": "Province Lands Visitor Center",
+   "parkCodes": [
+    "caco"
+   ],
+   "latitude": "42.0740345003",
+   "longitude": "-70.2052577002",
+   "url": "https://www.nps.gov/caco/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "9C384EC8-219D-4DA2-831F-E17658B443D8",
+   "name": "Pavilion Visitor Center",
+   "parkCodes": [
+    "vama"
+   ],
+   "latitude": "41.79783999942871",
+   "longitude": "-73.94178600054943",
+   "url": ""
+  },
+  {
+   "id": "CAE2B879-0F8A-41EE-98FD-87601AE316D0",
+   "name": "Pea Ridge National Military Park",
+   "parkCodes": [
+    "peri"
+   ],
+   "latitude": "36.4437472036",
+   "longitude": "-94.0254863646",
+   "url": ""
+  },
+  {
+   "id": "B06FE851-3764-4F51-9359-5285B1B95F6D",
+   "name": "Petroglyph Information Center",
+   "parkCodes": [
+    "petr"
+   ],
+   "latitude": "35.1385",
+   "longitude": "-106.710801",
+   "url": ""
+  },
+  {
+   "id": "21568D77-B254-4430-8B3D-463EA2948E90",
+   "name": "Philip A. Hart Visitor Center",
+   "parkCodes": [
+    "slbe"
+   ],
+   "latitude": "44.81153454723621",
+   "longitude": "-86.05620324611664",
+   "url": "http://www.nps.gov/slbe/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "AF14F6D0-70ED-4815-963E-E87564F1135C",
+   "name": "Pine Springs Visitor Center",
+   "parkCodes": [
+    "gumo"
+   ],
+   "latitude": "31.8936224",
+   "longitude": "-104.8220597",
+   "url": ""
+  },
+  {
+   "id": "E6DD78B5-5DB6-426A-A016-7D191BBB6663",
+   "name": "Pipe Spring Visitor Center and Cultural Museum",
+   "parkCodes": [
+    "pisp"
+   ],
+   "latitude": "36.8625540285",
+   "longitude": "-112.737358266",
+   "url": ""
+  },
+  {
+   "id": "683ABC17-A371-4482-80E1-244FC8715A10",
+   "name": "Quarry Visitor Center - Utah",
+   "parkCodes": [
+    "dino"
+   ],
+   "latitude": "40.4381752425",
+   "longitude": "-109.30700298",
+   "url": "http://www.nps.gov/dino/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "97A7FD63-11F7-4D5D-800F-3CA42FAB6BEA",
+   "name": "Quinault Rain Forest Ranger Station",
+   "parkCodes": [
+    "olym"
+   ],
+   "latitude": "47.504958647694224",
+   "longitude": "-123.82085380179683",
+   "url": "https://www.nps.gov/olym/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "F942575B-8515-4F7B-9F3F-8CBFC7939217",
+   "name": "Rainbow Forest Museum",
+   "parkCodes": [
+    "pefo"
+   ],
+   "latitude": "34.8151527674",
+   "longitude": "-109.865823355",
+   "url": "http://www.nps.gov/pefo/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "DED1317D-A15B-459A-8513-C683A3178BF9",
+   "name": "Ranger Station",
+   "parkCodes": [
+    "wotr"
+   ],
+   "latitude": "38.93707147414266",
+   "longitude": "-77.2656335005417",
+   "url": ""
+  },
+  {
+   "id": "CB2F5FF6-6976-4D49-823A-E5663EFB4E5A",
+   "name": "Pu'ukoholā Heiau National Historic Site",
+   "parkCodes": [
+    "puhe"
+   ],
+   "latitude": "20.025568505713622",
+   "longitude": "-155.82178265001664",
+   "url": "https://www.nps.gov/puhe/index.htm"
+  },
+  {
+   "id": "4AF5742A-1E8B-43F6-9180-6132E43E6C4E",
+   "name": "Puʻuhonua o Hōnaunau National Historical Park Visitor Center",
+   "parkCodes": [
+    "puho"
+   ],
+   "latitude": "19.421490919767205",
+   "longitude": "-155.91053366661072",
+   "url": "https://www.nps.gov/puho/planyourvisit/visitorcenter.htm"
+  },
+  {
+   "id": "74A33DD2-D8E4-410B-BA58-E84624EA4CCC",
+   "name": "Pecos National Historical Park Visitor Center",
+   "parkCodes": [
+    "peco"
+   ],
+   "latitude": "35.55040794557632",
+   "longitude": "-105.68622101360268",
+   "url": "http://www.nps.gov/peco/planyourvisit/basicinfo.htm"
+  },
+  {
+   "id": "1AE3CF6A-698F-4293-A7AF-CE988EFE176B",
+   "name": "Peirce Mill",
+   "parkCodes": [
+    "rocr"
+   ],
+   "latitude": "38.94039196562685",
+   "longitude": "-77.0519157820698",
+   "url": "https://www.nps.gov/rocr/planyourvisit/peirce-mill-visitor-center.htm"
+  },
+  {
+   "id": "8A1B0CBB-A862-4658-8587-D282A756CCB3",
+   "name": "Persimmon Gap Visitor Center",
+   "parkCodes": [
+    "bibe"
+   ],
+   "latitude": "29.6600395847",
+   "longitude": "-103.173613475",
+   "url": "https://www.nps.gov/bibe/planyourvisit/big-bend-visitor-centers.htm"
+  },
+  {
+   "id": "18EA7634-7E98-40F2-A70A-EE8F7D6FB074",
+   "name": "Mainland Museum",
+   "parkCodes": [
+    "cuis"
+   ],
+   "latitude": "30.7214589999",
+   "longitude": "-81.548574",
+   "url": "https://www.nps.gov/cuis/planyourvisit/on-mainland.htm#Museum"
+  },
+  {
+   "id": "5602DB9C-13F6-4FFD-804B-59E14EBAF279",
+   "name": "Mainland Visitor Center",
+   "parkCodes": [
+    "cuis"
+   ],
+   "latitude": "30.720262",
+   "longitude": "-81.549745999",
+   "url": "https://www.nps.gov/cuis/planyourvisit/on-mainland.htm"
+  },
+  {
+   "id": "9E997722-5AC4-4FE1-917D-0FD51607E302",
+   "name": "Mammoth Cave Visitor Center",
+   "parkCodes": [
+    "maca"
+   ],
+   "latitude": "37.18702160097143",
+   "longitude": "-86.10107059957153",
+   "url": "https://www.nps.gov/maca/planyourvisit/mammoth-cave-visitor-center.htm"
+  },
+  {
+   "id": "9D4E0A8D-747F-49AF-AB8B-BEE81144B34F",
+   "name": "Minidoka Visitor Center",
+   "parkCodes": [
+    "miin"
+   ],
+   "latitude": "42.679057",
+   "longitude": "-114.24358999999998",
+   "url": ""
+  },
+  {
+   "id": "09148079-EB98-44F7-8BA6-048A5CEF7CC7",
+   "name": "Minuteman Missile NHS Visitor Center",
+   "parkCodes": [
+    "mimi"
+   ],
+   "latitude": "43.844506640113046",
+   "longitude": "-101.90127362433805",
+   "url": "http://www.nps.gov/mimi/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "6282BD24-EAA2-43B0-A356-7E23891BB0C2",
+   "name": "Muir Woods Visitor Center",
+   "parkCodes": [
+    "muwo"
+   ],
+   "latitude": "37.8928429",
+   "longitude": "-122.5724517",
+   "url": "https://www.nps.gov/muwo/index.htm"
+  },
+  {
+   "id": "335266BB-BDDC-4CC5-9FCF-085AAC07B34E",
+   "name": "Museum of the Sea",
+   "parkCodes": [
+    "caha"
+   ],
+   "latitude": "35.2511112083",
+   "longitude": "-75.5297223111",
+   "url": "http://www.nps.gov/caha/planyourvisit/visitor-centers.htm"
+  },
+  {
+   "id": "54DFAA1A-1115-4E20-9B8B-63A7B237071B",
+   "name": "Namekagon River Visitor Center",
+   "parkCodes": [
+    "sacn"
+   ],
+   "latitude": "45.90482200049896",
+   "longitude": "-91.81650500000347",
+   "url": "https://www.nps.gov/sacn/planyourvisit/visitor-centers.htm"
+  },
+  {
+   "id": "49A8266D-97E3-460F-81E9-136B581AC494",
+   "name": "Natchez Trace Parkway Visitor Center",
+   "parkCodes": [
+    "brcr"
+   ],
+   "latitude": "34.33017",
+   "longitude": "-88.70992",
+   "url": "http://www.nps.gov/natr/planyourvisit/hours.htm"
+  },
+  {
+   "id": "2294AF34-F8C8-4373-A1E3-41E942BC74A5",
+   "name": "Natchez Trace Parkway Visitor Center",
+   "parkCodes": [
+    "tupe"
+   ],
+   "latitude": "34.329895",
+   "longitude": "-88.709616",
+   "url": "http://www.nps.gov/natr/planyourvisit/hours.htm"
+  },
+  {
+   "id": "981C5972-37A4-4914-9972-747BEBC2DD64",
+   "name": "Martin Luther King, Jr. National Historical Park Visitor Center",
+   "parkCodes": [
+    "malu"
+   ],
+   "latitude": "33.7563109004",
+   "longitude": "-84.3733811",
+   "url": "http://www.nps.gov/malu/planyourvisit/visitor_center.htm"
+  },
+  {
+   "id": "342962CC-9D9A-4BCD-AC99-DEA34D8566E6",
+   "name": "Mound City Group Visitor Center",
+   "parkCodes": [
+    "hocu"
+   ],
+   "latitude": "39.3759933216",
+   "longitude": "-83.0065438716",
+   "url": "https://www.nps.gov/places/mcg.htm"
+  },
+  {
+   "id": "A5C593DD-0F13-4157-935B-B1F878084CA4",
+   "name": "Mount Washington Tavern",
+   "parkCodes": [
+    "fone"
+   ],
+   "latitude": "39.8178451989",
+   "longitude": "-79.587580701",
+   "url": ""
+  },
+  {
+   "id": "3AC45A0A-B853-450C-8F76-B12255DA6CE8",
+   "name": "Memorial Visitor Center",
+   "parkCodes": [
+    "libo"
+   ],
+   "latitude": "38.112945",
+   "longitude": "-86.996072",
+   "url": "https://www.nps.gov/libo/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "D9FC0A7C-DEAF-47FE-8590-1E9AF99278E1",
+   "name": "Montezuma Castle Visitor Center",
+   "parkCodes": [
+    "moca"
+   ],
+   "latitude": "34.6117752905",
+   "longitude": "-111.839796941",
+   "url": "https://www.nps.gov/moca/planyourvisit/basicinfo.htm"
+  },
+  {
+   "id": "3466E307-1DFA-4A99-B517-B35AE95AD25F",
+   "name": "Bering Land Bridge Heritage Center",
+   "parkCodes": [
+    "bela"
+   ],
+   "latitude": "64.4978328633",
+   "longitude": "-165.408249173",
+   "url": "http://www.nps.gov/bela/planyourvisit/bering-land-bridge-visitor-center.htm"
+  },
+  {
+   "id": "05A84B1E-71EC-4A0A-A221-47AF442F3890",
+   "name": "Capitol Reef National Park Visitor Center",
+   "parkCodes": [
+    "care"
+   ],
+   "latitude": "38.2914727474",
+   "longitude": "-111.262039763",
+   "url": "http://www.nps.gov/care"
+  },
+  {
+   "id": "FD4403C1-5F9C-4E03-9AF5-3FB6005298A6",
+   "name": "Springfield Armory National Historic Site Visitor Center and Museum",
+   "parkCodes": [
+    "spar"
+   ],
+   "latitude": "42.1089906011",
+   "longitude": "-72.5809334998",
+   "url": "https://www.nps.gov/spar"
+  },
+  {
+   "id": "6B18BE7A-923E-47F6-88D2-A66E24C06B04",
+   "name": "César E. Chávez National Monument Visitor Center",
+   "parkCodes": [
+    "cech"
+   ],
+   "latitude": "35.22401001",
+   "longitude": "-118.559205585",
+   "url": "http://www.nps.gov/cech/planyourvisit/basicinfo.htm"
+  },
+  {
+   "id": "69CF10A4-11C2-4FAE-A320-55704CEB9F22",
+   "name": "Loomis Museum",
+   "parkCodes": [
+    "lavo"
+   ],
+   "latitude": "40.5361249158",
+   "longitude": "-121.563149108",
+   "url": "https://www.nps.gov/lavo/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "A34F5343-2429-47C9-8F20-AF4E41042907",
+   "name": "Harry F. Byrd Sr. Visitor Center",
+   "parkCodes": [
+    "shen"
+   ],
+   "latitude": "38.5178703",
+   "longitude": "-78.4368108",
+   "url": ""
+  },
+  {
+   "id": "B2DA98C9-F0D2-4C9B-8D65-6AB36FEDDC66",
+   "name": "Shiloh Battlefield Visitor Center",
+   "parkCodes": [
+    "shil"
+   ],
+   "latitude": "35.151312699640116",
+   "longitude": "-88.32233939959838",
+   "url": "https://www.nps.gov/shil/index.htm"
+  },
+  {
+   "id": "9CB4ABA6-6E36-473A-803C-A9F9F5AA241D",
+   "name": "Corinth Civil War Interpretive Center",
+   "parkCodes": [
+    "shil"
+   ],
+   "latitude": "34.93835",
+   "longitude": "-88.52807",
+   "url": "https://www.nps.gov/shil/planyourvisit/corinth.htm"
+  },
+  {
+   "id": "22BC35A4-727E-4A4D-A251-538C02A11A81",
+   "name": "Tallgrass Prairie National Preserve Visitor Center",
+   "parkCodes": [
+    "tapr"
+   ],
+   "latitude": "38.43221402186521",
+   "longitude": "-96.55830340244674",
+   "url": "https://www.nps.gov/tapr/planyourvisit/visitor-center.htm"
+  },
+  {
+   "id": "18C3CBC0-556A-4E4F-8486-16723DF55255",
+   "name": "Canal Exploration Center",
+   "parkCodes": [
+    "cuva"
+   ],
+   "latitude": "41.37258205",
+   "longitude": "-81.61302897999997",
+   "url": ""
+  },
+  {
+   "id": "E92EA080-1DAB-47C5-B8C5-4A21533A6FE0",
+   "name": "Hunt House",
+   "parkCodes": [
+    "cuva"
+   ],
+   "latitude": "41.200817",
+   "longitude": "-81.57199000000003",
+   "url": ""
+  },
+  {
+   "id": "277C3595-2557-460B-ADA1-616F134D5706",
+   "name": "Point Reyes Lighthouse Visitor Center",
+   "parkCodes": [
+    "pore"
+   ],
+   "latitude": "37.99650455087688",
+   "longitude": "-123.02047591110698",
+   "url": "https://www.nps.gov/pore/planyourvisit/lighthouse.htm#lhvc"
+  },
+  {
+   "id": "5E860C32-0345-4C70-A73B-1C984ED6C96A",
+   "name": "Visitor Center, Gallows, and Commissary",
+   "parkCodes": [
+    "fosm"
+   ],
+   "latitude": "35.388161",
+   "longitude": "-94.42987700000003",
+   "url": ""
+  },
+  {
+   "id": "8BCDFDF2-1757-4E6D-9616-868AAAB34289",
+   "name": "Adams National Historical Park Visitor Center",
+   "parkCodes": [
+    "adam"
+   ],
+   "latitude": "42.25218300056556",
+   "longitude": "-71.00359799954816",
+   "url": "https://www.nps.gov/adam/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "094927DC-7F49-475A-901C-C43F54E5220F",
+   "name": "De Soto National Memorial Visitor Center",
+   "parkCodes": [
+    "deso"
+   ],
+   "latitude": "27.52383828962574",
+   "longitude": "-82.64392375946045",
+   "url": "http://www.nps.gov/deso"
+  },
+  {
+   "id": "35E77922-F40E-4E5C-BB39-F8F5DB8166E6",
+   "name": "Bryce Canyon Visitor Center",
+   "parkCodes": [
+    "brca"
+   ],
+   "latitude": "37.6403873677938",
+   "longitude": "-112.169642330719",
+   "url": "https://shop.brycecanyon.org/"
+  },
+  {
+   "id": "9317E0F8-93FE-4F32-A86C-F066FA4C23C3",
+   "name": "Mesa Verde Visitor and Research Center",
+   "parkCodes": [
+    "meve"
+   ],
+   "latitude": "37.3359733613",
+   "longitude": "-108.408172039",
+   "url": "https://www.nps.gov/meve/planyourvisit/meve_vc.htm"
+  },
+  {
+   "id": "E0B5CD5D-8710-45D6-BFE6-99D0C0435AD5",
+   "name": "Prairie Acadian Cultural Center",
+   "parkCodes": [
+    "jela"
+   ],
+   "latitude": "30.493148925996298",
+   "longitude": "-92.41730894065739",
+   "url": "https://www.nps.gov/jela/planyourvisit/prairie-acadian-cultural-center-eunice.htm"
+  },
+  {
+   "id": "C59ACEB5-4536-43B9-96C2-4F26DD731E3C",
+   "name": "Wetlands Acadian Cultural Center",
+   "parkCodes": [
+    "jela"
+   ],
+   "latitude": "29.79618851282566",
+   "longitude": "-90.8249508997958",
+   "url": "https://www.nps.gov/jela/planyourvisit/wetlands-acadian-cultural-center.htm"
+  },
+  {
+   "id": "47C74550-8E03-4F2A-99CA-622EEBD12A74",
+   "name": "Mississippi River Visitor Center",
+   "parkCodes": [
+    "miss"
+   ],
+   "latitude": "44.9427789547",
+   "longitude": "-93.0985013276",
+   "url": "https://www.nps.gov/thingstodo/visit-the-mississippi-river-visitor-center.htm"
+  },
+  {
+   "id": "0CB69C0C-DDA3-44F5-8EE0-297DDA359002",
+   "name": "French Quarter Visitor Center",
+   "parkCodes": [
+    "jela"
+   ],
+   "latitude": "29.95474004943224",
+   "longitude": "-90.0646977766894",
+   "url": "https://www.nps.gov/jela/planyourvisit/french-quarter-site.htm"
+  },
+  {
+   "id": "3789F7AB-B6E7-4FD7-BD03-33F47F81B387",
+   "name": "Chalmette Battlefield and Chalmette National Cemetery",
+   "parkCodes": [
+    "jela"
+   ],
+   "latitude": "29.94213464896627",
+   "longitude": "-89.99435227703322",
+   "url": "https://www.nps.gov/jela/planyourvisit/chalmette-battlefield.htm"
+  },
+  {
+   "id": "5D31006E-4D08-44CD-A3F4-5BD6B3E25C24",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "sitk"
+   ],
+   "latitude": "57.0486247838",
+   "longitude": "-135.319062635",
+   "url": "https://www.nps.gov/sitk/planyourvisit/basicinfo.htm"
+  },
+  {
+   "id": "7F3A1E3D-21B4-428B-9A46-E5CDB165D315",
+   "name": "Old Orchard Museum and Visitor Center",
+   "parkCodes": [
+    "sahi"
+   ],
+   "latitude": "40.886060000277865",
+   "longitude": "-73.49604599964954",
+   "url": "http://www.nps.gov/sahi/planyourvisit/hours.htm"
+  },
+  {
+   "id": "AA369D81-0B05-49AE-86A4-8101836A9E41",
+   "name": "Christiansted National Historic Site Bookstore and Welcome Center",
+   "parkCodes": [
+    "chri"
+   ],
+   "latitude": "17.746931",
+   "longitude": "-64.703022",
+   "url": "https://www.nps.gov/chri/learn/bookstore"
+  },
+  {
+   "id": "1512F052-7FFB-4048-96C7-9C3B93B5C05E",
+   "name": "Craig Thomas Discovery & Visitor Center",
+   "parkCodes": [
+    "grte"
+   ],
+   "latitude": "43.65338065019318",
+   "longitude": "-110.71860628331888",
+   "url": "https://www.nps.gov/grte/planyourvisit/ctdvc.htm"
+  },
+  {
+   "id": "D6CF54C2-4FFD-46B9-B440-926FFC1D205F",
+   "name": "Chimborazo Medical Museum",
+   "parkCodes": [
+    "rich"
+   ],
+   "latitude": "37.52681660119179",
+   "longitude": "-77.41221919980887",
+   "url": "http://www.nps.gov/rich/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "AC1AA971-827A-442E-BE54-4B9B81525885",
+   "name": "Capulin Volcano Visitor Center",
+   "parkCodes": [
+    "cavo"
+   ],
+   "latitude": "36.77869847042733",
+   "longitude": "-103.9800076906156",
+   "url": "https://www.nps.gov/cavo/planyourvisit/indooractivities.htm"
+  },
+  {
+   "id": "1BF288E9-65FC-431B-8D1D-3AF3002CC4C4",
+   "name": "Carter G. Woodson Home NHS Visitor Center",
+   "parkCodes": [
+    "cawo"
+   ],
+   "latitude": "38.91087589916733",
+   "longitude": "-77.02419698238373",
+   "url": "https://www.nps.gov/cawo/index.htm"
+  },
+  {
+   "id": "416F15B7-661A-474A-A2DB-A94CF07ECE74",
+   "name": "Castle Clinton NM",
+   "parkCodes": [
+    "cacl"
+   ],
+   "latitude": "40.7034544",
+   "longitude": "-74.0165614",
+   "url": "http://www.nps.gov/cacl"
+  },
+  {
+   "id": "52672481-853B-44B5-9314-0B9842CFD7CA",
+   "name": "Volcano Discovery Center",
+   "parkCodes": [
+    "vall"
+   ],
+   "latitude": "35.86438952202784",
+   "longitude": "-106.51895703889164",
+   "url": ""
+  },
+  {
+   "id": "8E7BDA2D-6B00-4214-A9AA-3C187788265D",
+   "name": "Whalebone Junction Information Center",
+   "parkCodes": [
+    "caha"
+   ],
+   "latitude": "35.9041668444",
+   "longitude": "-75.5975001528",
+   "url": "https://www.nps.gov/caha/planyourvisit/visitor-centers.htm"
+  },
+  {
+   "id": "555609D0-A95F-46E5-97E8-A14CD08C793A",
+   "name": "Women's Rights National Historical Park Visitor Center",
+   "parkCodes": [
+    "wori"
+   ],
+   "latitude": "42.91066633719735",
+   "longitude": "-76.80014860000232",
+   "url": ""
+  },
+  {
+   "id": "22EDBF1F-56F9-4D06-8FA0-4384B0EACA51",
+   "name": "Wright-Dunbar Interpretive Center",
+   "parkCodes": [
+    "daav"
+   ],
+   "latitude": "39.7557853053",
+   "longitude": "-84.2116754793",
+   "url": "https://www.nps.gov/places/wdic.htm"
+  },
+  {
+   "id": "767A4F1D-DD5C-4174-8B3B-7DB94BCD1150",
+   "name": "Yorktown Battlefield",
+   "parkCodes": [
+    "colo"
+   ],
+   "latitude": "37.22810814402446",
+   "longitude": "-76.4969145914982",
+   "url": "https://www.nps.gov/york/index.htm"
+  },
+  {
+   "id": "378AF0F6-F593-496E-890E-3C5B5AF07D58",
+   "name": "Waterrock Knob Visitor Center (Milepost 451.2)",
+   "parkCodes": [
+    "blri"
+   ],
+   "latitude": "35.460514420752666",
+   "longitude": "-83.14114187313666",
+   "url": "http://www.nps.gov/blri/planyourvisit/waterrock-knob-mp-451-2.htm"
+  },
+  {
+   "id": "E8610AC4-B20D-4F1A-BFA3-E9DB2CF3A1DE",
+   "name": "Yosemite Valley Welcome Center",
+   "parkCodes": [
+    "yose"
+   ],
+   "latitude": "37.7465082901842",
+   "longitude": "-119.58444974044363",
+   "url": ""
+  },
+  {
+   "id": "774A69FB-32DF-4A52-A5C9-E9B29F754B51",
+   "name": "Zion Canyon Visitor Center",
+   "parkCodes": [
+    "zion"
+   ],
+   "latitude": "37.20007883740497",
+   "longitude": "-112.98688895601737",
+   "url": "https://www.nps.gov/zion/learn/nature/zion-canyon-visitor-center.htm"
+  },
+  {
+   "id": "123F628D-2D54-400F-8763-72C63E5752F9",
+   "name": "William M. Colmer Visitor Center",
+   "parkCodes": [
+    "guis"
+   ],
+   "latitude": "30.391964049",
+   "longitude": "-88.790993477",
+   "url": "http://www.nps.gov/guis/planyourvisit/davis-bayou-area.htm"
+  },
+  {
+   "id": "59AE8D56-E3CE-4E10-9989-F276D1002E63",
+   "name": "Whitman Mission Visitor Center",
+   "parkCodes": [
+    "whmi"
+   ],
+   "latitude": "46.041368928",
+   "longitude": "-118.463934118",
+   "url": ""
+  },
+  {
+   "id": "262859F8-FE13-46C0-A1DE-F8C8F6810BD0",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "thrb"
+   ],
+   "latitude": "40.738672",
+   "longitude": "-73.98896200000001",
+   "url": ""
+  },
+  {
+   "id": "559CE15C-571F-4FF3-B0B5-F7C442BCED7D",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "jofi"
+   ],
+   "latitude": "42.3469218788",
+   "longitude": "-71.1232443551",
+   "url": ""
+  },
+  {
+   "id": "9C8FB164-2028-4D28-B4DD-BE906611548D",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "till"
+   ],
+   "latitude": "33.9710286373146",
+   "longitude": "-90.36967612379476",
+   "url": "https://www.nps.gov/till/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "8F99342A-6FA4-4223-A5A0-B26D8CDAB3B3",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "saga"
+   ],
+   "latitude": "43.5007439994",
+   "longitude": "-72.3676092003",
+   "url": ""
+  },
+  {
+   "id": "2870A10A-4F52-4BFA-A703-7D2DA978BCE2",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "sair"
+   ],
+   "latitude": "42.46860283086272",
+   "longitude": "-71.00900278532026",
+   "url": "https://www.nps.gov/thingstodo/visit-broadhearth-visitor-center.htm"
+  },
+  {
+   "id": "E7F1712D-BB8B-4E77-9837-3E91DA44160E",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "foma"
+   ],
+   "latitude": "29.7149169472",
+   "longitude": "-81.2345966736",
+   "url": "https://www.nps.gov/foma/planyourvisit/basicinfo.htm"
+  },
+  {
+   "id": "F26AC3D1-F434-4DEE-A86B-B30CF2C298DE",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "long"
+   ],
+   "latitude": "42.377221575907974",
+   "longitude": "-71.12632395860011",
+   "url": ""
+  },
+  {
+   "id": "1CFE1CA3-FBD0-4DC4-BE10-11DB9635BDED",
+   "name": "Tuskegee Airmen NHS Visitor Center",
+   "parkCodes": [
+    "tuai"
+   ],
+   "latitude": "32.457379044964654",
+   "longitude": "-85.68047706082662",
+   "url": "https://www.nps.gov/tuai/planyourvisit/indooractivities.htm"
+  },
+  {
+   "id": "92D35349-3F95-49E0-8E21-A30264EAAF31",
+   "name": "Taft Education Center",
+   "parkCodes": [
+    "wiho"
+   ],
+   "latitude": "39.119681",
+   "longitude": "-84.50839",
+   "url": "https://www.nps.gov/thingstodo/explore-the-tec.htm"
+  },
+  {
+   "id": "DFD9F702-93D8-498F-9BBC-E5DDD60AC75F",
+   "name": "Temporary Port Chicago Visitor Center",
+   "parkCodes": [
+    "poch"
+   ],
+   "latitude": "37.99234",
+   "longitude": "-122.1309",
+   "url": "http://www.nps.gov/jomu"
+  },
+  {
+   "id": "6EF6B037-A330-4FA1-A4A3-ACED5000CCD9",
+   "name": "USS Cairo Museum",
+   "parkCodes": [
+    "vick"
+   ],
+   "latitude": "",
+   "longitude": "",
+   "url": "https://www.nps.gov/vick/u-s-s-cairo-gunboat.htm"
+  },
+  {
+   "id": "BA0CE7AC-C9F8-4D75-978D-3ACED4F1B261",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "loea"
+   ],
+   "latitude": "40.718784",
+   "longitude": "-73.990027",
+   "url": "https://www.tenement.org/"
+  },
+  {
+   "id": "DBD50CC6-6DEF-44DD-94AB-AA7C22ED819F",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "thco"
+   ],
+   "latitude": "42.225546087",
+   "longitude": "-73.8607621193",
+   "url": "https://thomascole.org/visitor-center/"
+  },
+  {
+   "id": "49DB16B8-8E19-4509-8800-26FE55C25BF6",
+   "name": "The California Trail Interpretive Center",
+   "parkCodes": [
+    "cali"
+   ],
+   "latitude": "40.762860980620495",
+   "longitude": "-115.93201303468959",
+   "url": "https://www.nps.gov/places/the-california-trail-interpretive-center.htm"
+  },
+  {
+   "id": "46C6D8C3-3874-4BC5-8762-CBC5C0758E62",
+   "name": "Township Hall and Visitor Center",
+   "parkCodes": [
+    "nico"
+   ],
+   "latitude": "39.39346",
+   "longitude": "-99.61494",
+   "url": "http://www.nps.gov/NICO"
+  },
+  {
+   "id": "7B8CA398-88FA-4BB6-9A95-E3F8DEAAF26A",
+   "name": "Thomas H. Kuchel Visitor Center",
+   "parkCodes": [
+    "redw"
+   ],
+   "latitude": "41.2868094650739",
+   "longitude": "-124.09093463367094",
+   "url": ""
+  },
+  {
+   "id": "9C498D57-8EBA-4283-8F6E-9DD65CF68A0F",
+   "name": "Thomas Stone Visitor Center",
+   "parkCodes": [
+    "thst"
+   ],
+   "latitude": "38.53023752176617",
+   "longitude": "-77.03608722890806",
+   "url": ""
+  },
+  {
+   "id": "6225ECFE-E1A6-453E-875E-0D141365B39E",
+   "name": "Thompson Memorial A.M.E. Zion Church and Parsonage",
+   "parkCodes": [
+    "hart"
+   ],
+   "latitude": "42.92341854402549",
+   "longitude": "-76.57577562338702",
+   "url": ""
+  },
+  {
+   "id": "94A3F9BD-1327-4B8A-9AE6-E4BE1C98A297",
+   "name": "Stone Cottage Visitor Center",
+   "parkCodes": [
+    "elro"
+   ],
+   "latitude": "41.76274433905035",
+   "longitude": "-73.89937212771616",
+   "url": "https://www.nps.gov/thingstodo/stone-cottage-visitor-center.htm"
+  },
+  {
+   "id": "47885DAA-7483-40F5-A513-1126F950362D",
+   "name": "Stonewall National Monument Visitor Center",
+   "parkCodes": [
+    "ston"
+   ],
+   "latitude": "40.7338279433916",
+   "longitude": "-74.00215834976729",
+   "url": "https://stonewallvisitorcenter.org/"
+  },
+  {
+   "id": "2C90E839-1F91-4087-9F74-AA53B3778F0D",
+   "name": "Denali Visitor Center",
+   "parkCodes": [
+    "dena"
+   ],
+   "latitude": "63.730911668111766",
+   "longitude": "-148.91712815669547",
+   "url": "http://www.nps.gov/dena/planyourvisit/the-denali-visitor-center.htm"
+  },
+  {
+   "id": "C0F9BD14-3339-4C64-9B25-6A319F20DBEA",
+   "name": "Flight 93 Visitor Center",
+   "parkCodes": [
+    "flni"
+   ],
+   "latitude": "40.0573423746",
+   "longitude": "-78.9058756827",
+   "url": "https://www.nps.gov/flni/planyourvisit/vc.htm"
+  },
+  {
+   "id": "3A4AA8E4-23A7-4546-9DFF-3A38FB6D720C",
+   "name": "Cruz Bay Visitor Center",
+   "parkCodes": [
+    "vicr"
+   ],
+   "latitude": "18.3327793",
+   "longitude": "-64.7937121",
+   "url": "https://www.nps.gov/vicr/planyourvisit/visitorcenter.htm"
+  },
+  {
+   "id": "1A1935E8-7043-44A9-89D1-017C6B929321",
+   "name": "Dorothy Buell Memorial Visitor Center (Indiana Dunes Visitor Center)",
+   "parkCodes": [
+    "indu"
+   ],
+   "latitude": "41.63321511133379",
+   "longitude": "-87.05431747075113",
+   "url": "http://www.nps.gov/indu/planyourvisit/idnlvc.htm"
+  },
+  {
+   "id": "E7D8CE0B-A7C3-4886-B584-D0F12157E16E",
+   "name": "Eastern Front Visitor Center",
+   "parkCodes": [
+    "pete"
+   ],
+   "latitude": "37.24376507688345",
+   "longitude": "-77.3569040463363",
+   "url": ""
+  },
+  {
+   "id": "E77368D7-4851-4C01-9869-8B54D07BC0CC",
+   "name": "Fairbanks Alaska Public Lands Information Center",
+   "parkCodes": [
+    "yuch"
+   ],
+   "latitude": "64.846092",
+   "longitude": "-147.712711",
+   "url": "http://www.AlaskaCenters.gov"
+  },
+  {
+   "id": "3746742E-BE39-4B55-9F1F-BA7DFA278DC3",
+   "name": "Fairbanks Alaska Public Lands Information Center",
+   "parkCodes": [
+    "gaar"
+   ],
+   "latitude": "64.846092",
+   "longitude": "-147.712711",
+   "url": "https://www.alaskacenters.gov/visitors-centers/fairbanks"
+  },
+  {
+   "id": "51B8BFC2-0367-4E41-A070-B101A9B0C6D9",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "frla"
+   ],
+   "latitude": "42.325408043283886",
+   "longitude": "-71.13237082958221",
+   "url": ""
+  },
+  {
+   "id": "66C26F56-C4C3-4B1A-8A35-8EA93FB8F3E1",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "feha"
+   ],
+   "latitude": "40.707294",
+   "longitude": "-74.01024100000001",
+   "url": ""
+  },
+  {
+   "id": "E5D71F16-344C-4356-8243-3AFFDA2F0A7F",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "pipe"
+   ],
+   "latitude": "44.013558",
+   "longitude": "-96.325693",
+   "url": "https://www.nps.gov/pipe/planyourvisit/indooractivities.htm"
+  },
+  {
+   "id": "BD18762D-0663-470E-8EE2-BF63CD96A163",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "fila"
+   ],
+   "latitude": "40.797588",
+   "longitude": "-81.375218",
+   "url": "https://www.nps.gov/fila/planyourvisit/education-center.htm"
+  },
+  {
+   "id": "C5FDFE96-6F82-4C5E-9BE7-4426AF9D9823",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "fosc"
+   ],
+   "latitude": "37.843197",
+   "longitude": "-94.705244",
+   "url": "http://www.nps.gov/fosc"
+  },
+  {
+   "id": "5388174C-A877-470B-86E1-775B7E945766",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "mawa"
+   ],
+   "latitude": "37.5478",
+   "longitude": "-77.4373",
+   "url": ""
+  },
+  {
+   "id": "C009E888-0FC4-405A-B855-95FE74096308",
+   "name": "Visitor Center and Park Store",
+   "parkCodes": [
+    "stea"
+   ],
+   "latitude": "41.407860711077916",
+   "longitude": "-75.67159652709961",
+   "url": "http://www.nps.gov/stea"
+  },
+  {
+   "id": "7E56ADFE-6ADD-4395-8BB8-196956D128F3",
+   "name": "Visitor Center Anacapa Island",
+   "parkCodes": [
+    "chis"
+   ],
+   "latitude": "34.015499",
+   "longitude": "-119.36376",
+   "url": "https://www.nps.gov/chis/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "C021D187-1DB9-457E-A79A-84C7ED030200",
+   "name": "The Wing Luke Museum of the Asian Pacific American Experience",
+   "parkCodes": [
+    "wing"
+   ],
+   "latitude": "47.598591",
+   "longitude": "-122.322983",
+   "url": ""
+  },
+  {
+   "id": "0BB1777B-AAAD-489B-9F66-B557F6D73220",
+   "name": "Appalachian Trail Conservancy - Damascus Trail Center",
+   "parkCodes": [
+    "appa"
+   ],
+   "latitude": "36.63540293251084",
+   "longitude": "-81.79005226204549",
+   "url": "https://appalachiantrail.org/our-work/about-us/contact-us/damascus-trail-center/"
+  },
+  {
+   "id": "935C2839-426C-4E10-8098-13F870FC2883",
+   "name": "Appomattox Court House Visitor Center",
+   "parkCodes": [
+    "apco"
+   ],
+   "latitude": "37.3775204806404",
+   "longitude": "-78.7959814139942",
+   "url": ""
+  },
+  {
+   "id": "B6256553-5074-4FC1-893F-435542226CF3",
+   "name": "Arkansas Post Visitor Center",
+   "parkCodes": [
+    "arpo"
+   ],
+   "latitude": "34.0165748386",
+   "longitude": "-91.345107954",
+   "url": "https://www.nps.gov/arpo/planyourvisit/things2do.htm"
+  },
+  {
+   "id": "19A31B21-6E63-45C4-BE43-0F8B8CD937E8",
+   "name": "African Burial Ground National Monument Visitor Center",
+   "parkCodes": [
+    "afbg"
+   ],
+   "latitude": "40.714997",
+   "longitude": "-74.005446",
+   "url": ""
+  },
+  {
+   "id": "5B898714-DD56-4893-AB0A-A3BD95BCB1B0",
+   "name": "Anchorage Alaska Public Lands Information Center",
+   "parkCodes": [
+    "anch"
+   ],
+   "latitude": "61.218585",
+   "longitude": "-149.89403",
+   "url": ""
+  },
+  {
+   "id": "1D1669FB-1BE7-4FA1-B490-03CF1831A571",
+   "name": "Anniston Greyhound Bus Depot",
+   "parkCodes": [
+    "frri"
+   ],
+   "latitude": "33.657977704771184",
+   "longitude": "-85.83127403532046",
+   "url": "https://www.nps.gov/frri/planyourvisit/hours.htm"
+  },
+  {
+   "id": "F0A10213-1C42-469C-AA8F-A91509C8A5CC",
+   "name": "Alley General Store",
+   "parkCodes": [
+    "ozar"
+   ],
+   "latitude": "37.153108",
+   "longitude": "-91.443694",
+   "url": ""
+  },
+  {
+   "id": "A9144723-9096-4A21-9553-236B7A7BE10E",
+   "name": "Assateague Island Visitor Center",
+   "parkCodes": [
+    "asis"
+   ],
+   "latitude": "38.2478717",
+   "longitude": "-75.1545833",
+   "url": "http://www.nps.gov/asis/planyourvisit/hours.htm"
+  },
+  {
+   "id": "F2629D08-AB75-4EF6-BAFE-E74E869D8ECD",
+   "name": "Bainbridge Island Japanese American Exclusion Memorial",
+   "parkCodes": [
+    "klse"
+   ],
+   "latitude": "47.61449",
+   "longitude": "-122.508886",
+   "url": "http://bijaema.org/"
+  },
+  {
+   "id": "21636EE2-A6F0-46F7-B30A-CD2CCFB2BF3D",
+   "name": "Acadian Archives/Archives Acadiennes",
+   "parkCodes": [
+    "maac"
+   ],
+   "latitude": "47.250079886456945",
+   "longitude": "-68.58917753390386",
+   "url": "https://www.umfk.edu/offices/archives/"
+  },
+  {
+   "id": "EB0CD0E2-B74D-44B2-AEB2-7EB351DE49F1",
+   "name": "Salem Armory",
+   "parkCodes": [
+    "sama"
+   ],
+   "latitude": "42.522549208000044",
+   "longitude": "-70.89195351999996",
+   "url": "https://www.nps.gov/sama/planyourvisit/salem-armory.htm"
+  },
+  {
+   "id": "D3352236-6A6C-4A8B-903A-5840158ACDE2",
+   "name": "San Juan NHS Visitor Center",
+   "parkCodes": [
+    "saju"
+   ],
+   "latitude": "18.466557",
+   "longitude": "-66.110949",
+   "url": ""
+  },
+  {
+   "id": "A404A3CC-6704-4BBA-95F6-9E395181F9D2",
+   "name": "Reconstruction Era National Historical Park Visitor Center",
+   "parkCodes": [
+    "reer"
+   ],
+   "latitude": "32.4324618179",
+   "longitude": "-80.6706762314",
+   "url": "https://www.nps.gov/reer/planyourvisit/hours.htm"
+  },
+  {
+   "id": "4BE03F6A-7757-45E7-83EE-A16B60AEF2A1",
+   "name": "Rio Grande Village Visitor Center",
+   "parkCodes": [
+    "bibe"
+   ],
+   "latitude": "29.185260594",
+   "longitude": "-102.962224896",
+   "url": "https://www.nps.gov/bibe/planyourvisit/big-bend-visitor-centers.htm"
+  },
+  {
+   "id": "2309A869-171A-4B7E-BDBF-BBBD7D795919",
+   "name": "Rio Grande Village Visitor Center",
+   "parkCodes": [
+    "rigr"
+   ],
+   "latitude": "29.1852524975273",
+   "longitude": "-102.96220260443",
+   "url": "http://www.nps.gov/bibe/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "BE6E6C34-033F-4559-87D1-4E07C177D1DA",
+   "name": "Santa Monica Mountains Anthony C. Beilenson Interagency Visitor Center",
+   "parkCodes": [
+    "juba"
+   ],
+   "latitude": "34.1028431142",
+   "longitude": "-118.707515784",
+   "url": "https://www.nps.gov/samo/planyourvisit/visitor-center.htm"
+  },
+  {
+   "id": "DF78D240-A1BA-4F65-A229-4ACD2EF6D002",
+   "name": "Russian Bishop's House",
+   "parkCodes": [
+    "sitk"
+   ],
+   "latitude": "57.05169008016678",
+   "longitude": "-135.3310628306815",
+   "url": ""
+  },
+  {
+   "id": "C33EF229-8D84-454B-B150-28FE7DCACCE2",
+   "name": "Springfield Armory NHS",
+   "parkCodes": [
+    "neen"
+   ],
+   "latitude": "42.107249270812055",
+   "longitude": "-72.58158445358276",
+   "url": "https://www.nps.gov/spar/index.htm"
+  },
+  {
+   "id": "22D08EEB-1C9E-40DC-B791-E1DB29646EE7",
+   "name": "Steel Creek Ranger Station",
+   "parkCodes": [
+    "buff"
+   ],
+   "latitude": "36.0385239433",
+   "longitude": "-93.3383237801",
+   "url": "https://www.nps.gov/buff/planyourvisit/hours.htm"
+  },
+  {
+   "id": "7460E6D0-874F-4912-B645-ADD6153FD920",
+   "name": "Old Courthouse",
+   "parkCodes": [
+    "jeff"
+   ],
+   "latitude": "38.62570259859479",
+   "longitude": "-90.18930948191928",
+   "url": "https://www.nps.gov/jeff/planyourvisit/och.htm"
+  },
+  {
+   "id": "946BCBD8-5CAA-48BE-928C-4B002D28A39E",
+   "name": "Old Slater Mill Visitor Center",
+   "parkCodes": [
+    "blrv"
+   ],
+   "latitude": "41.877713",
+   "longitude": "-71.38252999999997",
+   "url": ""
+  },
+  {
+   "id": "44179BCE-EAA9-4BD2-B525-4FBFC0F7CE20",
+   "name": "New Orleans Jazz National Historical Park",
+   "parkCodes": [
+    "jazz"
+   ],
+   "latitude": "29.954813705989217",
+   "longitude": "-90.0647485256195",
+   "url": "https://www.nps.gov/jazz/index.htm"
+  },
+  {
+   "id": "30567361-5528-40C1-9157-6E213615DED9",
+   "name": "Nez Perce National Historical Park Visitor Center",
+   "parkCodes": [
+    "nepe"
+   ],
+   "latitude": "46.447434",
+   "longitude": "-116.823005",
+   "url": "https://www.nps.gov/nepe/planyourvisit/nez-perce-nhp-visitor-center.htm"
+  },
+  {
+   "id": "B41483E4-3B56-41BB-9FD1-BE90833421C7",
+   "name": "Natchez Trace Parkway Visitor Center",
+   "parkCodes": [
+    "natt"
+   ],
+   "latitude": "34.329895",
+   "longitude": "-88.709616",
+   "url": "http://www.nps.gov/natr/planyourvisit/hours.htm"
+  },
+  {
+   "id": "83BCB322-15AF-4E3C-880A-0F6541B56B98",
+   "name": "North Bridge Visitor Center",
+   "parkCodes": [
+    "mima"
+   ],
+   "latitude": "42.47075260010907",
+   "longitude": "-71.3523385006352",
+   "url": "https://www.nps.gov/mima/planyourvisit/north-bridge-visitor-center.htm"
+  },
+  {
+   "id": "C9958AEB-179B-42E8-BB11-7312495576A9",
+   "name": "North Unit Visitor Center",
+   "parkCodes": [
+    "thro"
+   ],
+   "latitude": "47.6",
+   "longitude": "-103.2601",
+   "url": "http://www.nps.gov/thro/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "1AB6C3BB-02F7-4A9A-90E5-45275DDD4F82",
+   "name": "Painted Desert Inn",
+   "parkCodes": [
+    "pefo"
+   ],
+   "latitude": "35.08383266588456",
+   "longitude": "-109.78882312774658",
+   "url": "https://www.nps.gov/pefo/learn/historyculture/pdi.htm"
+  },
+  {
+   "id": "791F672C-6F67-4A8E-8389-14A80C25AC12",
+   "name": "National Trails Office Regions 6, 7, & 8",
+   "parkCodes": [
+    "buov"
+   ],
+   "latitude": "35.667801139666274",
+   "longitude": "-105.92235446041741",
+   "url": "https://www.nps.gov/buov/planyourvisit/placestogo.htm"
+  },
+  {
+   "id": "80CB3F8B-F567-4061-BF3F-129367850DD3",
+   "name": "Historic Cant Ranch Museum",
+   "parkCodes": [
+    "joda"
+   ],
+   "latitude": "44.5551398592",
+   "longitude": "-119.644747376",
+   "url": "https://www.nps.gov/joda/learn/historyculture/cant-ranch.htm"
+  },
+  {
+   "id": "DF6B9AD5-0DB2-48BE-81E2-A23C2F9925F2",
+   "name": "Hangar Visitor Center",
+   "parkCodes": [
+    "lyjo"
+   ],
+   "latitude": "30.241749",
+   "longitude": "-98.625007",
+   "url": ""
+  },
+  {
+   "id": "27EA6116-4C93-413A-A20A-07C5B63F76DE",
+   "name": "Harry Hampton Visitor Center",
+   "parkCodes": [
+    "cong"
+   ],
+   "latitude": "33.8296192003",
+   "longitude": "-80.8233726996",
+   "url": "https://www.nps.gov/cong/planyourvisit/hours.htm"
+  },
+  {
+   "id": "409E1AA2-1B1E-44E3-984F-E3827BBEF4B9",
+   "name": "Glen Canyon Conservancy Flagship",
+   "parkCodes": [
+    "glca"
+   ],
+   "latitude": "36.919573171487016",
+   "longitude": "-111.46057176708823",
+   "url": "https://www.canyonconservancy.org/"
+  },
+  {
+   "id": "3581F5FB-C717-410D-8CE6-B0E993BA2981",
+   "name": "Grand Canyon Visitor Center (South Rim)",
+   "parkCodes": [
+    "grca"
+   ],
+   "latitude": "36.05921",
+   "longitude": "-112.10928295932486",
+   "url": "https://www.nps.gov/grca/planyourvisit/grand-canyon-visitor-center.htm"
+  },
+  {
+   "id": "C97F05B9-75A3-41F3-94A6-850FE1AF4D63",
+   "name": "Great Sand Dunes Visitor Center",
+   "parkCodes": [
+    "grsa"
+   ],
+   "latitude": "37.733207337419934",
+   "longitude": "-105.51212883205153",
+   "url": "https://www.nps.gov/grsa/planyourvisit/visitor-center.htm"
+  },
+  {
+   "id": "F2B17986-A98E-4ACC-91A5-0DE231EB163A",
+   "name": "Hanford Visitor Center",
+   "parkCodes": [
+    "mapr"
+   ],
+   "latitude": "46.31855499344233",
+   "longitude": "-119.30042005517134",
+   "url": "https://www.nps.gov/mapr/planyourvisit/hours.htm#CP_JUMP_5178032"
+  },
+  {
+   "id": "E7D21BA7-923B-4A14-B52F-A2D6FDB517AB",
+   "name": "Henry A. Wallace Visitor Center",
+   "parkCodes": [
+    "hofr"
+   ],
+   "latitude": "41.76995399500004",
+   "longitude": "-73.93354664099996",
+   "url": "https://www.nps.gov/thingstodo/start-at-the-henry-a-wallace-visitor-center.htm"
+  },
+  {
+   "id": "40444970-EC8B-4356-8F79-CE526C8CB95F",
+   "name": "Henry Hill Visitor Center",
+   "parkCodes": [
+    "mana"
+   ],
+   "latitude": "38.8130827052",
+   "longitude": "-77.5216349384",
+   "url": "https://www.nps.gov/mana/planyourvisit/index.htm"
+  },
+  {
+   "id": "2AD50BE5-00E6-4ADC-865D-145D2F6F91D8",
+   "name": "Heritage Center",
+   "parkCodes": [
+    "home"
+   ],
+   "latitude": "40.28573515168458",
+   "longitude": "-96.82677324985298",
+   "url": "http://www.nps.gov/home/heritagecenter.htm"
+  },
+  {
+   "id": "E57EC8DF-3931-48AD-ADDA-A11A18654D91",
+   "name": "Fort McHenry National Monument and Historic Shrine",
+   "parkCodes": [
+    "stsp"
+   ],
+   "latitude": "39.265367",
+   "longitude": "-76.579686",
+   "url": "https://www.nps.gov/fomc/planyourvisit/basicinfo.htm"
+  },
+  {
+   "id": "F3BECC39-61B7-402C-A8AB-F7B3BB0E654B",
+   "name": "Fort Monroe Visitor & Education Center",
+   "parkCodes": [
+    "fomr"
+   ],
+   "latitude": "37.00201",
+   "longitude": "-76.31099",
+   "url": "https://fortmonroe.org/place_to_visit/visitor-education-center/"
+  },
+  {
+   "id": "9AB4331D-856F-4CB0-8A09-31FC50039679",
+   "name": "Frederick Douglass NHS Visitor Center",
+   "parkCodes": [
+    "frdo"
+   ],
+   "latitude": "38.86343464276205",
+   "longitude": "-76.98519700295012",
+   "url": "https://www.nps.gov/frdo/index.htm"
+  },
+  {
+   "id": "183EDED4-0899-436D-B503-F5F60F643710",
+   "name": "Fredericksburg Battlefield Bookstore",
+   "parkCodes": [
+    "frsp"
+   ],
+   "latitude": "38.2942156949593",
+   "longitude": "-77.46730459360992",
+   "url": ""
+  },
+  {
+   "id": "41F25F1A-9125-4F28-9D3E-28B464ABB093",
+   "name": "Gilbert Grosvenor Visitor Center",
+   "parkCodes": [
+    "ruca"
+   ],
+   "latitude": "34.9786490475",
+   "longitude": "-85.8099173746",
+   "url": "https://www.nps.gov/ruca/planyourvisit/basicinfo.htm"
+  },
+  {
+   "id": "050FE6D4-1DAD-47C6-80BC-B4C5F9B1CD33",
+   "name": "Glacier Bay National Park Visitor Center",
+   "parkCodes": [
+    "glba"
+   ],
+   "latitude": "58.4547",
+   "longitude": "-135.8827",
+   "url": "http://www.nps.gov/glba/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "F4FE4655-5BBD-40B5-A395-24FD4C7BDA58",
+   "name": "Fort Pulaski Visitor Center",
+   "parkCodes": [
+    "fopu"
+   ],
+   "latitude": "32.027151447",
+   "longitude": "-80.892722874",
+   "url": "https://www.nps.gov/fopu/index.htm"
+  },
+  {
+   "id": "42BE4A4F-D080-4C2D-AA5D-E0D8EA1EB3B6",
+   "name": "Fort Spokane Visitor Center and Museum",
+   "parkCodes": [
+    "laro"
+   ],
+   "latitude": "47.90399080408405",
+   "longitude": "-118.30837108801967",
+   "url": "https://www.nps.gov/laro/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "253AF536-FC87-4E62-85C9-6672748FF02C",
+   "name": "Fort Clatsop Visitor Center",
+   "parkCodes": [
+    "lewi"
+   ],
+   "latitude": "46.13446882119664",
+   "longitude": "-123.88021825584269",
+   "url": "https://www.nps.gov/lewi/planyourvisit/fortclatsop.htm"
+  },
+  {
+   "id": "ADBB683F-5393-423A-ADD0-04B80061F47C",
+   "name": "Fort Wadsworth Visitor Center",
+   "parkCodes": [
+    "gate"
+   ],
+   "latitude": "40.603837",
+   "longitude": "-74.058047",
+   "url": ""
+  },
+  {
+   "id": "7506D754-4D1B-4A70-9043-EC66EBC3906B",
+   "name": "Foothills Visitor Center",
+   "parkCodes": [
+    "seki"
+   ],
+   "latitude": "36.4910724125",
+   "longitude": "-118.825590743",
+   "url": "http://www.nps.gov/seki/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "86D45DB8-D316-4A49-AA5A-591F127F35AE",
+   "name": "Fordyce Bathhouse Visitor Center and Museum",
+   "parkCodes": [
+    "hosp"
+   ],
+   "latitude": "34.5137634186",
+   "longitude": "-93.0534056622",
+   "url": "https://www.nps.gov/hosp/learn/historyculture/fordyce-bathhouse.htm"
+  },
+  {
+   "id": "C635C878-C530-4A0C-B97A-1BF5175F0D23",
+   "name": "Jewel Cave National Monument - Visitor Center",
+   "parkCodes": [
+    "jeca"
+   ],
+   "latitude": "43.7298476222",
+   "longitude": "-103.829500854",
+   "url": "https://www.nps.gov/jeca/index.htm"
+  },
+  {
+   "id": "05FFB311-E35C-4489-A03B-4F5830E0D3D2",
+   "name": "Jockey Hollow Visitor Center",
+   "parkCodes": [
+    "morr"
+   ],
+   "latitude": "40.7626989998",
+   "longitude": "-74.5426330005",
+   "url": "https://www.nps.gov/morr/learn/historyculture/jockey-hollow.htm"
+  },
+  {
+   "id": "A61F3A76-8CBB-4706-AAA1-F585B80106AE",
+   "name": "Joshua Tree National Park Visitor Center",
+   "parkCodes": [
+    "jotr"
+   ],
+   "latitude": "34.13488358033109",
+   "longitude": "-116.05708122253418",
+   "url": ""
+  },
+  {
+   "id": "39AA761F-8DBD-433C-B703-D341A115C22D",
+   "name": "Keller Interpretive Center, Abingdon Muster Ground",
+   "parkCodes": [
+    "ovvi"
+   ],
+   "latitude": "36.70407247816026",
+   "longitude": "-81.9938850402832",
+   "url": ""
+  },
+  {
+   "id": "88FD5D1E-E43C-448A-A31F-373CB21737FD",
+   "name": "Island Ford Visitor Center",
+   "parkCodes": [
+    "chat"
+   ],
+   "latitude": "33.9872510465",
+   "longitude": "-84.324627974",
+   "url": ""
+  },
+  {
+   "id": "41175EFE-E730-4A95-BBED-4A2720E8B3D0",
+   "name": "Island in the Sky Visitor Center",
+   "parkCodes": [
+    "cany"
+   ],
+   "latitude": "38.459905868",
+   "longitude": "-109.82099489699999",
+   "url": ""
+  },
+  {
+   "id": "27E85EA6-C1C3-4B84-A134-23C85488F63A",
+   "name": "James A. Garfield National Historic Site Visitor Center",
+   "parkCodes": [
+    "jaga"
+   ],
+   "latitude": "41.66521765925013",
+   "longitude": "-81.35071421025643",
+   "url": ""
+  },
+  {
+   "id": "E46D8AA7-28DF-420D-94CC-5A8086FBAC62",
+   "name": "Information Center",
+   "parkCodes": [
+    "beol"
+   ],
+   "latitude": "38.043228569191626",
+   "longitude": "-103.43193411827087",
+   "url": ""
+  },
+  {
+   "id": "F49D06DD-3519-4CB3-845B-E50DA0CC0A44",
+   "name": "Hopewell Furnace National Historic Site Visitor Center - 2 Mark Bird Lane, Elverson, PA 19520",
+   "parkCodes": [
+    "hofu"
+   ],
+   "latitude": "40.20671755720824",
+   "longitude": "-75.77384143082361",
+   "url": "https://www.nps.gov/hofu/planyourvisit/visitorcenter.htm"
+  },
+  {
+   "id": "60BB055B-FD09-41DD-8C29-A842DE94418F",
+   "name": "Horseshoe Bend National Military Park Visitor Center",
+   "parkCodes": [
+    "hobe"
+   ],
+   "latitude": "32.982281448348225",
+   "longitude": "-85.73535547538359",
+   "url": "https://www.nps.gov/hobe/planyourvisit/index.htm"
+  },
+  {
+   "id": "A15F45B3-125A-4683-87DD-33BF60963450",
+   "name": "Houghton Visitor Center",
+   "parkCodes": [
+    "isro"
+   ],
+   "latitude": "47.122935730970674",
+   "longitude": "-88.56367707252502",
+   "url": "https://www.nps.gov/isro/planyourvisit/houghton.htm"
+  },
+  {
+   "id": "2DC6EAAC-3718-4438-9630-85E55A3DA496",
+   "name": "Hulls Cove Visitor Center",
+   "parkCodes": [
+    "acad"
+   ],
+   "latitude": "44.4085418988",
+   "longitude": "-68.2461366995",
+   "url": "https://www.nps.gov/acad/planyourvisit/hours.htm"
+  },
+  {
+   "id": "30FCBA69-55A9-40F4-A345-2E1F68C621EE",
+   "name": "Hurricane Ridge Visitor Contact Station",
+   "parkCodes": [
+    "olym"
+   ],
+   "latitude": "47.96969053085606",
+   "longitude": "-123.49659562110901",
+   "url": ""
+  },
+  {
+   "id": "B92F1C19-3523-4574-97E9-C9382D96CBFB",
+   "name": "Kennesaw Mountain National Battlefield Park Visitor Center",
+   "parkCodes": [
+    "kemo"
+   ],
+   "latitude": "33.9830763468",
+   "longitude": "-84.5780439742",
+   "url": ""
+  },
+  {
+   "id": "56D20661-18F5-4A49-8615-BE3209C43C49",
+   "name": "King Salmon Visitor Center",
+   "parkCodes": [
+    "katm"
+   ],
+   "latitude": "58.682832130142586",
+   "longitude": "-156.66850733522955",
+   "url": "https://www.nps.gov/katm/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "DBD5CCD7-0550-47DB-8E3C-33914F1228F7",
+   "name": "King Salmon Visitor Center",
+   "parkCodes": [
+    "alag"
+   ],
+   "latitude": "58.682802",
+   "longitude": "-156.668708",
+   "url": "https://www.nps.gov/alag/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "4574CA53-4A17-427C-8C0C-307606DD80FA",
+   "name": "Logan Pass Visitor Center",
+   "parkCodes": [
+    "glac"
+   ],
+   "latitude": "48.695279798616156",
+   "longitude": "-113.71792615101242",
+   "url": "https://www.nps.gov/glac/planyourvisit/visitor-centers.htm"
+  },
+  {
+   "id": "BFE62EC7-392E-4EF7-BC01-E409D1FC5CE8",
+   "name": "Longmire Museum",
+   "parkCodes": [
+    "mora"
+   ],
+   "latitude": "46.7497616262962",
+   "longitude": "-121.812359610396",
+   "url": "http://www.nps.gov/mora/planyourvisit/longmire.htm"
+  },
+  {
+   "id": "AB856735-B829-4053-8BB2-9A27BC193084",
+   "name": "Lincoln Borglum Visitor Center",
+   "parkCodes": [
+    "moru"
+   ],
+   "latitude": "43.87716969931604",
+   "longitude": "-103.45615439963132",
+   "url": "https://www.nps.gov/moru/planyourvisit/placestogo.htm"
+  },
+  {
+   "id": "F856EDCC-0AFB-48CB-8714-30141974DEDB",
+   "name": "Lincoln Home Visitor Center",
+   "parkCodes": [
+    "liho"
+   ],
+   "latitude": "39.797466",
+   "longitude": "-89.646174",
+   "url": "https://www.nps.gov/liho/planyourvisit/basicinfo.htm"
+  },
+  {
+   "id": "D62DE222-E2CB-4898-B7AE-AB4578B46C7D",
+   "name": "Little Bighorn Battlefield Visitor Center",
+   "parkCodes": [
+    "libi"
+   ],
+   "latitude": "45.570039459461746",
+   "longitude": "-107.43009053045938",
+   "url": "https://www.nps.gov/libi/planyourvisit/visitor-center-construction.htm"
+  },
+  {
+   "id": "21307216-10A0-42C0-A21E-991CB6B917DF",
+   "name": "Lake Mead Visitor Center",
+   "parkCodes": [
+    "lake"
+   ],
+   "latitude": "36.0100506879",
+   "longitude": "-114.796778762",
+   "url": "http://www.nps.gov/lake/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "CCED8CFF-93CC-47CC-A9A6-DAB2D03614C3",
+   "name": "Lehman Caves Visitor Center",
+   "parkCodes": [
+    "grba"
+   ],
+   "latitude": "39.0056911269",
+   "longitude": "-114.219904098",
+   "url": "https://nps.gov/grba/planyourvisit/visitor-centers.htm"
+  },
+  {
+   "id": "B801E059-5FE5-4016-8B87-3E76B337E4CB",
+   "name": "Klondike Gold Rush Visitor Center",
+   "parkCodes": [
+    "klgo"
+   ],
+   "latitude": "59.453486011",
+   "longitude": "-135.318493192",
+   "url": "http://www.nps.gov/klgo/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "7418D402-D480-4021-B1FD-BA90C7A15E37",
+   "name": "King Salmon Visitor Center",
+   "parkCodes": [
+    "ania"
+   ],
+   "latitude": "58.682802",
+   "longitude": "-156.668708",
+   "url": "https://www.nps.gov/ania/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "A012F615-D067-4CBF-8BCC-9EA531AA76AC",
+   "name": "Brunswick Visitor Center",
+   "parkCodes": [
+    "choh"
+   ],
+   "latitude": "39.3130023342",
+   "longitude": "-77.6280245278",
+   "url": "http://www.nps.gov/choh/planyourvisit/brunswickvisitorcenter.htm"
+  },
+  {
+   "id": "1A7F6346-612F-4167-A838-E391AC755952",
+   "name": "Buck Island Reef National Monument",
+   "parkCodes": [
+    "buis"
+   ],
+   "latitude": "17.746806",
+   "longitude": "-64.701884",
+   "url": "http://www.nps.gov/buis/"
+  },
+  {
+   "id": "DBD786AB-4914-493A-A7FA-5EEA8EB7E3C9",
+   "name": "Bayfield Headquarters",
+   "parkCodes": [
+    "apis"
+   ],
+   "latitude": "46.812314",
+   "longitude": "-90.819953",
+   "url": "https://www.nps.gov/apis/planyourvisit/hours.htm"
+  },
+  {
+   "id": "C30C296C-7D70-4008-9D5A-AB7E692524BB",
+   "name": "Ben Reifel Visitor Center",
+   "parkCodes": [
+    "badl"
+   ],
+   "latitude": "43.74908",
+   "longitude": "-101.94166100000001",
+   "url": "https://www.nps.gov/thingstodo/visit-ben-reifel.htm"
+  },
+  {
+   "id": "9A8B2A3F-A3BC-49EC-9B1C-1CD6727C186C",
+   "name": "Boston Harbor Islands Welcome Center",
+   "parkCodes": [
+    "boha"
+   ],
+   "latitude": "42.360224",
+   "longitude": "-71.052466",
+   "url": ""
+  },
+  {
+   "id": "864F02B6-AEC8-444F-80B1-3BA5502FD8ED",
+   "name": "Barstow Headquarters Information Desk",
+   "parkCodes": [
+    "moja"
+   ],
+   "latitude": "34.8713783704",
+   "longitude": "-117.020246573",
+   "url": ""
+  },
+  {
+   "id": "B5D4E759-875C-45AB-80C7-D294625246AD",
+   "name": "Cal S. Taggart Bighorn Canyon Visitor Center (Lovell, WY)",
+   "parkCodes": [
+    "bica"
+   ],
+   "latitude": "44.837479952208064",
+   "longitude": "-108.37667249937681",
+   "url": "https://www.nps.gov/bica/planyourvisit/bighorn-canyon-visitor-center.htm"
+  },
+  {
+   "id": "27EBF851-37AB-4F4E-AA50-9BEDD914F0CC",
+   "name": "Bunker Hill Museum",
+   "parkCodes": [
+    "bost"
+   ],
+   "latitude": "42.37562841351394",
+   "longitude": "-71.0613888502121",
+   "url": "https://www.nps.gov/bost/planyourvisit/bhm.htm"
+  },
+  {
+   "id": "CD5AFE6F-0DF6-406B-ADA1-76540C9BE9CA",
+   "name": "Plains High School Visitor Center and Museum",
+   "parkCodes": [
+    "jica"
+   ],
+   "latitude": "32.03662",
+   "longitude": "-84.392788",
+   "url": "https://www.nps.gov/jica/planyourvisit/plains-hs.htm"
+  },
+  {
+   "id": "C390A6AA-497B-44F2-BDFD-5D74CB9FF948",
+   "name": "Port Oneida Heritage Center",
+   "parkCodes": [
+    "slbe"
+   ],
+   "latitude": "44.93623003132944",
+   "longitude": "-85.94050835465441",
+   "url": "https://phsb.org/"
+  },
+  {
+   "id": "68DC7734-E502-4B8F-9DE4-8AFB5E7B966B",
+   "name": "Poverty Point World Heritage Site",
+   "parkCodes": [
+    "popo"
+   ],
+   "latitude": "32.63616034877824",
+   "longitude": "-91.40321897712829",
+   "url": "https://www.povertypoint.us/"
+  },
+  {
+   "id": "833E99A6-CD99-4CAB-B8C1-1CD75BD0F5CF",
+   "name": "President William Jefferson Clinton Birthplace Home National Historic Site Visitor Center",
+   "parkCodes": [
+    "wicl"
+   ],
+   "latitude": "33.667711140800485",
+   "longitude": "-93.59596252441406",
+   "url": "https://www.nps.gov/wicl"
+  },
+  {
+   "id": "462B1EFF-88DD-4F58-8A20-463C69B1FEA7",
+   "name": "Parkway Visitor Center Milepost 266",
+   "parkCodes": [
+    "natr"
+   ],
+   "latitude": "34.329895",
+   "longitude": "-88.709616",
+   "url": "http://www.nps.gov/natr/planyourvisit/hours.htm"
+  },
+  {
+   "id": "40EFBCBE-9244-4ABF-9BB6-B7AE77944007",
+   "name": "Quarry Exhibit Hall - Utah",
+   "parkCodes": [
+    "dino"
+   ],
+   "latitude": "40.440492001720706",
+   "longitude": "-109.30127612598824",
+   "url": "https://www.nps.gov/dino/planyourvisit/quarry-exhibit-hall.htm"
+  },
+  {
+   "id": "A6F91658-CC0E-42FD-A8CD-1E436817E537",
+   "name": "Pearl Harbor National Memorial Visitor Center",
+   "parkCodes": [
+    "valr"
+   ],
+   "latitude": "21.3672635",
+   "longitude": "-157.9392957",
+   "url": "https://www.nps.gov/valr/"
+  },
+  {
+   "id": "4B3F916E-22DC-49D2-B419-0BE93566E96C",
+   "name": "Magnolia Plantation Store",
+   "parkCodes": [
+    "cari"
+   ],
+   "latitude": "31.550318",
+   "longitude": "-92.941731",
+   "url": ""
+  },
+  {
+   "id": "0E88721C-73CC-45E1-9364-1620A80B4AD2",
+   "name": "Manzanar Visitor Center",
+   "parkCodes": [
+    "manz"
+   ],
+   "latitude": "36.7275135006",
+   "longitude": "-118.148236746",
+   "url": "https://www.nps.gov/manz/planyourvisit/visitor-center-block-14-exhibits.htm"
+  },
+  {
+   "id": "A3B269E3-6688-4A68-B5B6-0A3F8FFAD9FE",
+   "name": "Mill Springs Battlefield Visitor Center and Museum",
+   "parkCodes": [
+    "misp"
+   ],
+   "latitude": "37.06888",
+   "longitude": "-84.736124",
+   "url": "https://www.nps.gov/misp/planyourvisit/things2do.htm"
+  },
+  {
+   "id": "4D2ED7A5-DCD9-4EBB-A7C2-156B31AE5970",
+   "name": "Museum Information Desk",
+   "parkCodes": [
+    "bepa"
+   ],
+   "latitude": "38.89205",
+   "longitude": "77.0038",
+   "url": "https://www.nps.gov/bepa/index.htm"
+  },
+  {
+   "id": "BEE131C6-F142-4441-8B8F-99AB3422F495",
+   "name": "Museum and Visitor Center",
+   "parkCodes": [
+    "gett"
+   ],
+   "latitude": "39.8115764564",
+   "longitude": "-77.2260164295",
+   "url": ""
+  },
+  {
+   "id": "478E3702-231F-41E2-8B47-75757417DAE4",
+   "name": "NPS Visitor Center",
+   "parkCodes": [
+    "cebe"
+   ],
+   "latitude": "39.031054",
+   "longitude": "-78.274967",
+   "url": "http://www.nps.gov/cebe/planyourvisit/basicinfo.htm"
+  },
+  {
+   "id": "BF3FCCCF-574F-4187-9EC4-95E7FDD8CA80",
+   "name": "Maritime Museum",
+   "parkCodes": [
+    "safr"
+   ],
+   "latitude": "37.80642571348321",
+   "longitude": "-122.42369743649328",
+   "url": ""
+  },
+  {
+   "id": "982A05AB-229D-43D7-905B-F230D655586A",
+   "name": "McKittrick Canyon Contact Station",
+   "parkCodes": [
+    "gumo"
+   ],
+   "latitude": "31.977485",
+   "longitude": "-104.752101",
+   "url": ""
+  },
+  {
+   "id": "DA13D649-3E1B-42EE-A92E-B00D1AB6C723",
+   "name": "Melrose Visitor Center",
+   "parkCodes": [
+    "natc"
+   ],
+   "latitude": "31.5431623493",
+   "longitude": "-91.383117677",
+   "url": "https://www.nps.gov/natc/index.htm"
+  },
+  {
+   "id": "B7A717F6-5D13-472B-9B23-F1A920B5B7A5",
+   "name": "Muir Woods National Monument Visitor Center",
+   "parkCodes": [
+    "goga"
+   ],
+   "latitude": "37.892847799638666",
+   "longitude": "-122.57246498975496",
+   "url": "https://www.nps.gov/muwo/index.htm"
+  },
+  {
+   "id": "232AA269-C75B-427D-ABE0-133B4901E1C2",
+   "name": "Mesa Verde Museum",
+   "parkCodes": [
+    "meve"
+   ],
+   "latitude": "37.18453",
+   "longitude": "-108.488294",
+   "url": "https://www.nps.gov/meve/planyourvisit/museum.htm"
+  },
+  {
+   "id": "20CE3C09-C7D6-41EE-A773-0B853BE207B6",
+   "name": "Mission San Juan Museum",
+   "parkCodes": [
+    "saan"
+   ],
+   "latitude": "29.33211659964604",
+   "longitude": "-98.45535770031688",
+   "url": ""
+  },
+  {
+   "id": "ABCB0B8D-BB42-41E5-83DC-2A3095744E23",
+   "name": "Missouri National Recreational River Headquarters",
+   "parkCodes": [
+    "mnrr"
+   ],
+   "latitude": "42.869044806232104",
+   "longitude": "-97.3846685886383",
+   "url": ""
+  },
+  {
+   "id": "EFB4C489-4801-419C-B4D6-809BCA1F2F07",
+   "name": "Fort Donelson Visitor Center",
+   "parkCodes": [
+    "fodo"
+   ],
+   "latitude": "36.48905532082032",
+   "longitude": "-87.83666544659576",
+   "url": "http://www.nps.gov/fodo/planyourvisit/hours.htm"
+  },
+  {
+   "id": "CD008D50-1E7C-4B69-86CD-480E83A9AE3D",
+   "name": "Parker's Crossroads Battlefield Visitor Center",
+   "parkCodes": [
+    "shil"
+   ],
+   "latitude": "35.786603818000756",
+   "longitude": "-88.39308771974747",
+   "url": "http://www.parkerscrossroads.org"
+  },
+  {
+   "id": "926D8213-7B08-48CD-A81E-4F88E6A6AD81",
+   "name": "Rainy Lake Visitor Center",
+   "parkCodes": [
+    "voya"
+   ],
+   "latitude": "48.58470942839927",
+   "longitude": "-93.16114640169695",
+   "url": ""
+  },
+  {
+   "id": "2010AE0C-1A5A-46EF-8B65-631BF5D53852",
+   "name": "Albright Visitor Center",
+   "parkCodes": [
+    "yell"
+   ],
+   "latitude": "44.976369049265756",
+   "longitude": "-110.69953498336167",
+   "url": "http://www.nps.gov/yell/planyourvisit/albright-visitor-center.htm"
+  },
+  {
+   "id": "CF1B1E39-C608-4B86-B67A-DF0F76D9A9D2",
+   "name": "Paul S. Sarbanes Visitor and Education Center",
+   "parkCodes": [
+    "fomc"
+   ],
+   "latitude": "39.2655",
+   "longitude": "-76.5796",
+   "url": ""
+  },
+  {
+   "id": "D0065F69-A55B-478B-9749-DB5A99EC3C1F",
+   "name": "Ernest F. Coe Visitor Center",
+   "parkCodes": [
+    "ever"
+   ],
+   "latitude": "25.39531233008781",
+   "longitude": "-80.58310645939491",
+   "url": "http://www.nps.gov/ever/planyourvisit/coedirections.htm"
+  },
+  {
+   "id": "7BFCBFA5-95B4-48AC-8523-0E09F8E29041",
+   "name": "South Rim Visitor Center",
+   "parkCodes": [
+    "blca"
+   ],
+   "latitude": "38.55499145224056",
+   "longitude": "-107.68658383354136",
+   "url": "http://www.nps.gov/blca"
+  },
+  {
+   "id": "C8CC7670-8FFD-494D-984F-AE8F45CEFDFE",
+   "name": "Heritage Center",
+   "parkCodes": [
+    "grpo"
+   ],
+   "latitude": "47.96068779984491",
+   "longitude": "-89.68656720069367",
+   "url": "https://www.nps.gov/grpo/planyourvisit/grand-portage-national-monument-heritage-center.htm"
+  },
+  {
+   "id": "593C4E0B-88AE-4CE3-8150-DC1EE862ADA2",
+   "name": "Information Office",
+   "parkCodes": [
+    "romo"
+   ],
+   "latitude": "40.366209433716016",
+   "longitude": "-105.56138991611078",
+   "url": "https://www.nps.gov/romo/contacts.htm"
+  },
+  {
+   "id": "9BF1696F-B1E2-4DBF-B681-039C18BF7D5E",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "hamp"
+   ],
+   "latitude": "39.416",
+   "longitude": "-76.5904",
+   "url": ""
+  },
+  {
+   "id": "FEFF3739-9337-412C-A9E6-D9A29387FE93",
+   "name": "Connecticut Forest & Park Association",
+   "parkCodes": [
+    "neen"
+   ],
+   "latitude": "41.54925050537695",
+   "longitude": "-72.69630789756775",
+   "url": "https://ctwoodlands.org/about/who-we-are/visit-cfpa/"
+  },
+  {
+   "id": "EC05B5B8-E833-4006-9F8A-FB85239C25DF",
+   "name": "Cold Harbor Battlefield Visitor Center",
+   "parkCodes": [
+    "rich"
+   ],
+   "latitude": "37.585332347000076",
+   "longitude": "-77.28687513399996",
+   "url": ""
+  },
+  {
+   "id": "30BB1373-E57F-48AD-8955-1119F76F2CD0",
+   "name": "Chancellorsville Battlefield Visitor Center",
+   "parkCodes": [
+    "frsp"
+   ],
+   "latitude": "38.3111533997",
+   "longitude": "-77.6499274997",
+   "url": "https://www.nps.gov/frsp/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "8FD81248-8C1F-42B3-97FD-9CAB2A70100D",
+   "name": "Calhoun County Chamber of Commerce",
+   "parkCodes": [
+    "frri"
+   ],
+   "latitude": "33.662103387344885",
+   "longitude": "-85.8272123336792",
+   "url": "https://cms.nps.gov/frri/planyourvisit/hours.htm"
+  },
+  {
+   "id": "DFA4333D-C302-46D2-89BF-3EB5E98C0116",
+   "name": "Camp Nelson National Monument Visitor Center, Museum, and Barracks",
+   "parkCodes": [
+    "cane"
+   ],
+   "latitude": "37.797005",
+   "longitude": "-84.600577",
+   "url": "https://www.nps.gov/cane/index.htm"
+  },
+  {
+   "id": "7487617B-0577-4127-9AD3-24144B335D09",
+   "name": "Visitor Information Station - Backcountry Office",
+   "parkCodes": [
+    "glba"
+   ],
+   "latitude": "58.45432067340542",
+   "longitude": "-135.88515642953357",
+   "url": "http://www.nps.gov/glba/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "1F2D644F-E79B-40F5-90E7-E111A9B17F16",
+   "name": "White River Visitor Center",
+   "parkCodes": [
+    "badl"
+   ],
+   "latitude": "43.511612",
+   "longitude": "-102.49656099999999",
+   "url": "https://www.nps.gov/thingstodo/white-river-vc.htm"
+  },
+  {
+   "id": "F60280BB-5FBE-405C-8C11-6D6A433DD8DB",
+   "name": "Yakutat",
+   "parkCodes": [
+    "wrst"
+   ],
+   "latitude": "59.54886697245585",
+   "longitude": "-139.72877357191362",
+   "url": "https://www.nps.gov/wrst/planyourvisit/yakutat-and-coast.htm"
+  },
+  {
+   "id": "F5446CA3-5F8B-4DA1-A02E-C76472B3BCD3",
+   "name": "Wawona Visitor Center at Hill's Studio",
+   "parkCodes": [
+    "yose"
+   ],
+   "latitude": "37.5371543215042",
+   "longitude": "-119.655392118492",
+   "url": ""
+  },
+  {
+   "id": "07EAF461-10E1-478F-B3BD-A54C910F6A4B",
+   "name": "Zion Nature Center",
+   "parkCodes": [
+    "zion"
+   ],
+   "latitude": "37.20534626106819",
+   "longitude": "-112.98241674900055",
+   "url": "https://www.nps.gov/places/zion-nature-center.htm"
+  },
+  {
+   "id": "B18C1C66-1E54-4AE2-B525-E711DBFB6D77",
+   "name": "William Johnson House Visitor Center",
+   "parkCodes": [
+    "natc"
+   ],
+   "latitude": "31.560092707731588",
+   "longitude": "-91.40582327982997",
+   "url": "https://www.nps.gov/thingstodo/visit-william-johnson-house.htm"
+  },
+  {
+   "id": "D831862F-D43D-4ED3-BE25-3040842FCB24",
+   "name": "William Penn Mott, Jr. Presidio Visitor Center",
+   "parkCodes": [
+    "juba"
+   ],
+   "latitude": "37.8019962948",
+   "longitude": "-122.456857244",
+   "url": "https://www.nps.gov/prsf/planyourvisit/presidio-visitor-center.htm"
+  },
+  {
+   "id": "CE76F611-A038-4AF7-986A-E6176F042269",
+   "name": "Waite & Peirce",
+   "parkCodes": [
+    "sama"
+   ],
+   "latitude": "42.5208869030001",
+   "longitude": "-70.8878996179999",
+   "url": "https://www.nps.gov/sama/planyourvisit/waite-peirce.htm"
+  },
+  {
+   "id": "637BCB17-4F14-429F-83F4-F7DC6BDF8AA2",
+   "name": "Washington's Headquarters Museum",
+   "parkCodes": [
+    "morr"
+   ],
+   "latitude": "40.7972510003",
+   "longitude": "-74.4671130009",
+   "url": ""
+  },
+  {
+   "id": "19060041-E0CA-424D-968D-A65FF6047DF1",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "gewa"
+   ],
+   "latitude": "38.1829706",
+   "longitude": "-76.9179594",
+   "url": ""
+  },
+  {
+   "id": "E452C979-9950-448F-802D-872FBA1EE2F3",
+   "name": "Sycamore Shoals State Historic Park Visitor Center",
+   "parkCodes": [
+    "ovvi"
+   ],
+   "latitude": "36.34345829110336",
+   "longitude": "-82.25204229354858",
+   "url": ""
+  },
+  {
+   "id": "6A32C6FC-D14F-4107-894C-8B79CA334F24",
+   "name": "Temporary Building Closure",
+   "parkCodes": [
+    "nico"
+   ],
+   "latitude": "39.39337417748706",
+   "longitude": "-99.61465426975964",
+   "url": ""
+  },
+  {
+   "id": "30F6B903-6EC6-45DE-85D6-B8725FDF0017",
+   "name": "Texas and Pacific Railway Depot",
+   "parkCodes": [
+    "cari"
+   ],
+   "latitude": "31.761658636572296",
+   "longitude": "-93.09394955692369",
+   "url": "https://www.nps.gov/cari/learn/historyculture/texas-and-pacific-railway-depot.htm"
+  },
+  {
+   "id": "866EE786-71ED-4C7C-B917-C452433C2811",
+   "name": "Verkamp's Visitor Center (South Rim)",
+   "parkCodes": [
+    "grca"
+   ],
+   "latitude": "36.057664089376054",
+   "longitude": "-112.13567272715773",
+   "url": "https://www.nps.gov/grca/planyourvisit/verkamps.htm"
+  },
+  {
+   "id": "208BD658-63B3-455B-BFB1-257148E89A29",
+   "name": "Stovepipe Wells Ranger Station",
+   "parkCodes": [
+    "deva"
+   ],
+   "latitude": "36.6079778574",
+   "longitude": "-117.144519695",
+   "url": ""
+  },
+  {
+   "id": "C49D086E-7D96-4F74-95A1-4B8E777D55D0",
+   "name": "Darrah Hall",
+   "parkCodes": [
+    "reer"
+   ],
+   "latitude": "32.387100987",
+   "longitude": "-80.5786657333",
+   "url": "https://www.nps.gov/reer/planyourvisit/penn-center.htm"
+  },
+  {
+   "id": "A140D8CF-C0BE-4561-9689-E79F0A2EC82B",
+   "name": "David Wills House",
+   "parkCodes": [
+    "gett"
+   ],
+   "latitude": "39.83078932411578",
+   "longitude": "-77.23060369491577",
+   "url": "https://www.nps.gov/gett/planyourvisit/david-wills-house.htm"
+  },
+  {
+   "id": "5D182E5A-4F8B-4AC3-85C2-61F91E5A246F",
+   "name": "Faneuil Hall Visitor Center",
+   "parkCodes": [
+    "boaf"
+   ],
+   "latitude": "42.36005778533481",
+   "longitude": "-71.05625188347403",
+   "url": "https://www.nps.gov/bost/learn/historyculture/fh.htm"
+  },
+  {
+   "id": "2CC8287D-C54E-4AFF-B47D-F5BACEFD9E6C",
+   "name": "Five Forks Visitor Contact Station",
+   "parkCodes": [
+    "pete"
+   ],
+   "latitude": "37.138296242",
+   "longitude": "-77.622345686",
+   "url": ""
+  },
+  {
+   "id": "F207710A-4F81-4CC1-A391-BC9196BE1DC6",
+   "name": "Cumberland Visitor Center",
+   "parkCodes": [
+    "choh"
+   ],
+   "latitude": "39.6497108249",
+   "longitude": "-78.7635724196",
+   "url": "http://www.nps.gov/choh/planyourvisit/cumberlandvisitorcenter.htm"
+  },
+  {
+   "id": "8FC47985-5612-4A68-81F6-953EAA8E86BC",
+   "name": "Daniel Boone Visitor Information Station",
+   "parkCodes": [
+    "cuga"
+   ],
+   "latitude": "36.601864176024876",
+   "longitude": "-83.66001427173615",
+   "url": ""
+  },
+  {
+   "id": "4354DAB3-7A88-450B-86B0-104134506343",
+   "name": "Eagle Visitor Center",
+   "parkCodes": [
+    "yuch"
+   ],
+   "latitude": "64.7901817279",
+   "longitude": "-141.203541229",
+   "url": "https://www.nps.gov/yuch/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "ECC4904F-FB21-4FB0-8802-7480A0A349F4",
+   "name": "Fairbanks Alaska Public Lands Information Center",
+   "parkCodes": [
+    "anch"
+   ],
+   "latitude": "64.845405",
+   "longitude": "-147.713319",
+   "url": ""
+  },
+  {
+   "id": "D27BE956-FF88-4467-B0C8-A50E8457C422",
+   "name": "Fall River Visitor Center",
+   "parkCodes": [
+    "romo"
+   ],
+   "latitude": "40.40180853344195",
+   "longitude": "-105.58649259838529",
+   "url": ""
+  },
+  {
+   "id": "654CBDAE-96B2-4423-A463-DE3612086A79",
+   "name": "Education Center",
+   "parkCodes": [
+    "home"
+   ],
+   "latitude": "40.29123331",
+   "longitude": "-96.8356934692",
+   "url": "https://www.nps.gov/home/planyourvisit/educationcenter.htm"
+  },
+  {
+   "id": "9F52D99B-399D-422B-AD43-04EF868C4843",
+   "name": "Entrance Station",
+   "parkCodes": [
+    "grsa"
+   ],
+   "latitude": "37.72511596720632",
+   "longitude": "-105.51924164307951",
+   "url": "https://www.nps.gov/grsa/planyourvisit/fees.htm"
+  },
+  {
+   "id": "5AEE8FB6-2BF7-4261-83C5-04E85BD3A956",
+   "name": "Visitor Center at Abraham Lincoln Birthplace",
+   "parkCodes": [
+    "abli"
+   ],
+   "latitude": "37.53090244631183",
+   "longitude": "-85.73592437396144",
+   "url": "https://www.nps.gov/abli/planyourvisit/basicinfo.htm"
+  },
+  {
+   "id": "230E7540-C673-439C-94D0-12EBAF19E9C3",
+   "name": "Visitor Center",
+   "parkCodes": [
+    "brvb"
+   ],
+   "latitude": "39.03798",
+   "longitude": "-95.67646",
+   "url": "http://www.nps.gov/BRVB"
+  },
+  {
+   "id": "EC7DDD04-0934-4C0D-B100-58BB35BBE605",
+   "name": "Visitor Center Museum",
+   "parkCodes": [
+    "klgo"
+   ],
+   "latitude": "59.45350120994589",
+   "longitude": "-135.31852799721253",
+   "url": "https://www.nps.gov/klgo/planyourvisit/hours.htm"
+  },
+  {
+   "id": "9A60F0C9-26E4-4971-937B-5B4E1792EBFF",
+   "name": "Appalachian Trail Conservancy - Monson Visitor Center",
+   "parkCodes": [
+    "appa"
+   ],
+   "latitude": "45.28602292229646",
+   "longitude": "-69.49966458587062",
+   "url": "https://appalachiantrail.org/our-work/about-us/contact-us/monson-visitor-center/"
+  },
+  {
+   "id": "CA752C71-AFF4-4599-AE84-DEDFE0A21EAA",
+   "name": "Sieur de Monts Nature Center",
+   "parkCodes": [
+    "acad"
+   ],
+   "latitude": "44.36210912130982",
+   "longitude": "-68.20784837007523",
+   "url": "http://www.nps.gov/acad/planyourvisit/hours.htm"
+  },
+  {
+   "id": "8A7D93E5-DFAE-4844-BE04-B0415C093DC2",
+   "name": "Rim Visitor Center",
+   "parkCodes": [
+    "crla"
+   ],
+   "latitude": "42.9111713531",
+   "longitude": "-122.143525906",
+   "url": "http://www.nps.gov/crla/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "4D827F6F-A880-4BB8-AD28-802797993ECE",
+   "name": "Santa Barbara Island Visitor Center",
+   "parkCodes": [
+    "chis"
+   ],
+   "latitude": "33.4806962333",
+   "longitude": "-119.029582707",
+   "url": ""
+  },
+  {
+   "id": "85F20452-DE8F-4EA1-AE55-80F381838DAE",
+   "name": "Rock Harbor Visitor Center",
+   "parkCodes": [
+    "isro"
+   ],
+   "latitude": "48.145944902483436",
+   "longitude": "-88.4862631559372",
+   "url": "https://www.nps.gov/isro/planyourvisit/rock-harbor.htm"
+  },
+  {
+   "id": "55732930-493C-4AD7-852B-CE649F82AA8D",
+   "name": "Ste. Genevieve Welcome Center",
+   "parkCodes": [
+    "stge"
+   ],
+   "latitude": "37.97930074772547",
+   "longitude": "-90.0427267624907",
+   "url": "https://www.nps.gov/stge/index.htm"
+  },
+  {
+   "id": "AAFEF26B-FF98-4BA9-8150-35293FD5DCF2",
+   "name": "South Unit Visitor Center",
+   "parkCodes": [
+    "thro"
+   ],
+   "latitude": "46.9164980360001",
+   "longitude": "-103.526209062",
+   "url": "http://www.nps.gov/thro/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "97C18629-EA79-4B69-A002-AD85281E0A27",
+   "name": "Oasis Visitor Center",
+   "parkCodes": [
+    "bicy"
+   ],
+   "latitude": "25.857293048500917",
+   "longitude": "-81.03258097408633",
+   "url": ""
+  },
+  {
+   "id": "9A9582D2-34EB-4E58-878F-0B4486F8102B",
+   "name": "The Needles Visitor Center",
+   "parkCodes": [
+    "cany"
+   ],
+   "latitude": "38.168096753",
+   "longitude": "-109.75941037899997",
+   "url": ""
+  },
+  {
+   "id": "97F54F5A-F952-45CE-8BE6-1656A9C75DF2",
+   "name": "Hatteras Island Weather Bureau Station",
+   "parkCodes": [
+    "caha"
+   ],
+   "latitude": "35.2200002194",
+   "longitude": "-75.6902778667",
+   "url": "https://www.nps.gov/caha/planyourvisit/uswbs.htm"
+  },
+  {
+   "id": "907915C0-2ADB-4D82-A45D-D5A7754354A2",
+   "name": "Guy Bradley Visitor Center (at Flamingo)",
+   "parkCodes": [
+    "ever"
+   ],
+   "latitude": "25.140881158121363",
+   "longitude": "-80.92410195274584",
+   "url": "https://www.nps.gov/ever/planyourvisit/gbvc.htm"
+  },
+  {
+   "id": "E8E12D49-D2E3-47D9-BC3E-9BE1372B6F79",
+   "name": "Henry M Jackson Memorial Visitor Center",
+   "parkCodes": [
+    "mora"
+   ],
+   "latitude": "46.7858581359299",
+   "longitude": "-121.736707706863",
+   "url": "http://www.nps.gov/mora/planyourvisit/paradise.htm"
+  },
+  {
+   "id": "0C8663B4-98FF-4841-AD40-8D8E76BC4542",
+   "name": "Herbert H. Bateman Educational and Administrative Center",
+   "parkCodes": [
+    "asis"
+   ],
+   "latitude": "37.908616299422604",
+   "longitude": "-75.35618969977247",
+   "url": "http://www.nps.gov/asis/planyourvisit/hours.htm"
+  },
+  {
+   "id": "5ABF27C7-74FF-490E-ACE8-709DEBF0AA42",
+   "name": "Great Basin Visitor Center",
+   "parkCodes": [
+    "grba"
+   ],
+   "latitude": "39.0152052818",
+   "longitude": "-114.126570101",
+   "url": "https://nps.gov/grba/planyourvisit/visitor-centers.htm"
+  },
+  {
+   "id": "2B402F30-B155-4E22-B1D4-DE13D83F0032",
+   "name": "Giant Forest Museum",
+   "parkCodes": [
+    "seki"
+   ],
+   "latitude": "36.56468778866104",
+   "longitude": "-118.7726831068016",
+   "url": "http://www.nps.gov/seki/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "53E85D4E-E8D3-40A0-939F-8BB693AED244",
+   "name": "General Grant National Memorial Visitor Center and Overlook Pavilion",
+   "parkCodes": [
+    "gegr"
+   ],
+   "latitude": "40.8137160005",
+   "longitude": "-73.9637749987",
+   "url": ""
+  },
+  {
+   "id": "D3334DF1-C9FA-43BA-A3F8-0C52940715F4",
+   "name": "Fort Kent Historical Society",
+   "parkCodes": [
+    "maac"
+   ],
+   "latitude": "47.25741745784675",
+   "longitude": "-68.58964312505537",
+   "url": "https://www.facebook.com/fortkenthistorical/"
+  },
+  {
+   "id": "B7286E53-9125-4228-9A1A-B82696765523",
+   "name": "Fort Barrancas Visitor Center",
+   "parkCodes": [
+    "guis"
+   ],
+   "latitude": "30.349035448",
+   "longitude": "-87.298030176",
+   "url": "http://www.nps.gov/guis/planyourvisit/fort-barrancas.htm"
+  },
+  {
+   "id": "C86E557E-106B-423F-A277-D766310F5361",
+   "name": "Kabetogama Lake Visitor Center",
+   "parkCodes": [
+    "voya"
+   ],
+   "latitude": "48.44499867851171",
+   "longitude": "-93.02999338665637",
+   "url": "http://www.nps.gov/voya/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "4E099441-DADE-4D32-BABA-9A0441FC4387",
+   "name": "Information Center",
+   "parkCodes": [
+    "moru"
+   ],
+   "latitude": "43.87598070052282",
+   "longitude": "-103.45410299955398",
+   "url": "https://www.nps.gov/moru/planyourvisit/placestogo.htm"
+  },
+  {
+   "id": "51B13A7E-38E1-493C-BA53-4F0712CEF5F0",
+   "name": "Information Center",
+   "parkCodes": [
+    "sand"
+   ],
+   "latitude": "38.54422633820582",
+   "longitude": "-102.50369832709907",
+   "url": "https://www.nps.gov/sand/planyourvisit/visitor-contact-station.htm"
+  },
+  {
+   "id": "89272C25-2E40-41EC-A032-9CC2ABC8A0B0",
+   "name": "Huffman Prairie Interpretive Center",
+   "parkCodes": [
+    "daav"
+   ],
+   "latitude": "39.7938642924",
+   "longitude": "-84.0884985154",
+   "url": "https://www.nps.gov/places/hpic.htm"
+  },
+  {
+   "id": "37E5F9A4-6ABE-4E4B-991B-9AF1B35DC245",
+   "name": "Little Sand Bay Visitor Center",
+   "parkCodes": [
+    "apis"
+   ],
+   "latitude": "46.94650256533929",
+   "longitude": "-90.88957902689309",
+   "url": "https://www.nps.gov/apis/planyourvisit/hours.htm"
+  },
+  {
+   "id": "3480D6C2-1E72-459F-9F05-6679DA4BDB3E",
+   "name": "Lake Mead Headquarters Information Kiosk",
+   "parkCodes": [
+    "lake"
+   ],
+   "latitude": "35.9763519883",
+   "longitude": "-114.83846099",
+   "url": ""
+  },
+  {
+   "id": "9A0E7D27-22A3-4AA7-B0ED-FDBC6559708B",
+   "name": "Laurance S. Rockefeller Preserve Center",
+   "parkCodes": [
+    "grte"
+   ],
+   "latitude": "43.6264160495",
+   "longitude": "-110.775228384",
+   "url": "https://www.nps.gov/grte/planyourvisit/lsrpvc.htm"
+  },
+  {
+   "id": "BA834B00-2FF1-411D-BBA8-5315FB47A0DB",
+   "name": "Brooks Camp Visitor Center",
+   "parkCodes": [
+    "katm"
+   ],
+   "latitude": "58.5561368671",
+   "longitude": "-155.778221157",
+   "url": "https://www.nps.gov/katm/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "520955F6-DF1A-499A-946F-F182798E1E20",
+   "name": "Belle Grove Welcome Center",
+   "parkCodes": [
+    "cebe"
+   ],
+   "latitude": "39.02147594601894",
+   "longitude": "-78.30430269241333",
+   "url": "https://bellegrove.org"
+  },
+  {
+   "id": "6BF5B826-9CDA-4975-9893-1818FB6749ED",
+   "name": "Bettles Ranger Station and Visitor Center",
+   "parkCodes": [
+    "gaar"
+   ],
+   "latitude": "66.91921",
+   "longitude": "-151.514073",
+   "url": "https://www.nps.gov/gaar/planyourvisit/bettles.htm"
+  },
+  {
+   "id": "6F6DB69A-905B-4C9F-8018-FF2FC9B0D287",
+   "name": "Big Spring Entrance Station",
+   "parkCodes": [
+    "ozar"
+   ],
+   "latitude": "36.947673229367595",
+   "longitude": "-91.00137339949832",
+   "url": "https://www.nps.gov/ozar/planyourvisit/big-spring.htm"
+  },
+  {
+   "id": "4AA14C5E-3C12-4A86-A8B9-353AA9061CA5",
+   "name": "Brawner Farm Interpretive Center",
+   "parkCodes": [
+    "mana"
+   ],
+   "latitude": "38.81332553041789",
+   "longitude": "-77.56514448969916",
+   "url": ""
+  },
+  {
+   "id": "75451E4F-F234-4565-9396-C1290FA184C7",
+   "name": "Block 14",
+   "parkCodes": [
+    "manz"
+   ],
+   "latitude": "36.728058773736805",
+   "longitude": "-118.14967632293701",
+   "url": "https://www.nps.gov/manz/planyourvisit/visitor-center-block-14-exhibits.htm"
+  },
+  {
+   "id": "72C788FB-B248-454E-A6E2-E728210B913D",
+   "name": "Blue Ridge Parkway Visitor Center (Milepost 384)",
+   "parkCodes": [
+    "blri"
+   ],
+   "latitude": "35.56582264608358",
+   "longitude": "-82.48632347368624",
+   "url": "http://www.nps.gov/blri/planyourvisit/blue-ridge-parkway-visitor-center.htm"
+  },
+  {
+   "id": "AC7F88D9-C09A-4B0E-8ABB-A0DD60FCADA9",
+   "name": "Prairie Creek Visitor Center",
+   "parkCodes": [
+    "redw"
+   ],
+   "latitude": "41.3638220800563",
+   "longitude": "-124.02315393383401",
+   "url": "https://home.nps.gov/redw/planyourvisit/visitorcenters.htm#CP_JUMP_281936"
+  },
+  {
+   "id": "3390479C-43D0-4C16-93B8-46E7C7263B60",
+   "name": "Pinnacles Park Store",
+   "parkCodes": [
+    "pinn"
+   ],
+   "latitude": "36.4937342562",
+   "longitude": "-121.146455694",
+   "url": "https://store.wnpa.org/park-stores/pinnacles-national-park.html"
+  },
+  {
+   "id": "AC8A60A0-3D3E-4170-A867-39667C74BE48",
+   "name": "Minute Man Visitor Center",
+   "parkCodes": [
+    "mima"
+   ],
+   "latitude": "42.44876789954837",
+   "longitude": "-71.26950940005008",
+   "url": "https://www.nps.gov/mima/planyourvisit/minute-man-visitor-center.htm"
+  },
+  {
+   "id": "5898EC63-9480-47DF-829E-D7CE89B21A86",
+   "name": "Munising Falls Visitor Center",
+   "parkCodes": [
+    "piro"
+   ],
+   "latitude": "46.423706501849196",
+   "longitude": "-86.62383313060127",
+   "url": "https://www.nps.gov/piro/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "C8FDF1D2-0753-4DB0-A4B3-61EB55FE0D60",
+   "name": "Murie Science and Learning Center",
+   "parkCodes": [
+    "dena"
+   ],
+   "latitude": "63.7335528488",
+   "longitude": "-148.917718027",
+   "url": "http://www.nps.gov/rlc/murie/index.htm"
+  },
+  {
+   "id": "9FFD2B11-FD5B-4BEF-8383-36C3BC556CB7",
+   "name": "Mount Locust Information Center Milepost 15.5",
+   "parkCodes": [
+    "natr"
+   ],
+   "latitude": "31.686908249",
+   "longitude": "-91.1891445771",
+   "url": "http://www.nps.gov/natr/planyourvisit/hours.htm"
+  },
+  {
+   "id": "97B706AB-3840-4109-9DBF-ED8C4A643F5D",
+   "name": "Historic Fort Gregg Barracks",
+   "parkCodes": [
+    "fost"
+   ],
+   "latitude": "43.2099609006",
+   "longitude": "-75.4553871002",
+   "url": "https://www.nps.gov/fost"
+  },
+  {
+   "id": "2359E155-36B9-407A-B1D3-DE0BF624486D",
+   "name": "Year-Round Operations",
+   "parkCodes": [
+    "gosp"
+   ],
+   "latitude": "41.617559855831615",
+   "longitude": "-112.54997491836548",
+   "url": ""
+  },
+  {
+   "id": "BF28C0CA-0D8A-4000-952B-DAD60226AE22",
+   "name": "Canyon Visitor Education Center",
+   "parkCodes": [
+    "yell"
+   ],
+   "latitude": "44.7347149995",
+   "longitude": "-110.491852",
+   "url": "https://www.nps.gov/yell/planyourvisit/canyonvc.htm"
+  },
+  {
+   "id": "B4B8EB6B-3853-4C86-ADA2-79EA75DF5B8B",
+   "name": "Los Alamos Visitor Center",
+   "parkCodes": [
+    "mapr"
+   ],
+   "latitude": "35.88084805977088",
+   "longitude": "-106.30214686319755",
+   "url": "https://www.nps.gov/mapr/planyourvisit/hours.htm#CP_JUMP_5178017"
+  },
+  {
+   "id": "155AD275-8BD5-42E5-87B1-79098B228B69",
+   "name": "Elk Creek Visitor Center",
+   "parkCodes": [
+    "cure"
+   ],
+   "latitude": "38.46700185248004",
+   "longitude": "-107.16580068067412",
+   "url": ""
+  },
+  {
+   "id": "AF24DAD9-0425-4259-A050-D3EACAD69EF1",
+   "name": "Paul H. Douglas Center for Environmental Education",
+   "parkCodes": [
+    "indu"
+   ],
+   "latitude": "41.60641012766287",
+   "longitude": "-87.26830441167454",
+   "url": "http://www.nps.gov/indu/planyourvisit/deec.htm"
+  },
+  {
+   "id": "FA0FFDF8-0046-4D4F-A880-CF2F1A5B4B85",
+   "name": "Carriage Barn Visitor Center",
+   "parkCodes": [
+    "mabi"
+   ],
+   "latitude": "43.631074377336894",
+   "longitude": "-72.51797318458557",
+   "url": "https://www.nps.gov/places/carriagebarnvisitorcenter.htm"
+  },
+  {
+   "id": "09830800-3E50-4775-B61E-209226F658F4",
+   "name": "Casemate Museum",
+   "parkCodes": [
+    "fomr"
+   ],
+   "latitude": "37.00216282070882",
+   "longitude": "-76.30935609340668",
+   "url": "https://fortmonroe.org/things-to-do/casemate-museum/"
+  },
+  {
+   "id": "521EA3DC-253B-41C3-9F18-ABC71D50096F",
+   "name": "Windigo Visitor Center",
+   "parkCodes": [
+    "isro"
+   ],
+   "latitude": "47.911804555916106",
+   "longitude": "-89.15714263916016",
+   "url": "https://www.nps.gov/isro/planyourvisit/windigo.htm"
+  },
+  {
+   "id": "E7F8EDF5-2D50-42CD-B177-B0B38302C6CF",
+   "name": "Walter Harper Talkeetna Ranger Station",
+   "parkCodes": [
+    "dena"
+   ],
+   "latitude": "62.32249371228558",
+   "longitude": "-150.11714372223622",
+   "url": "https://www.nps.gov/dena/planyourvisit/walter-haper-trs.htm"
+  },
+  {
+   "id": "13BBB3F1-FCA3-46F5-BEA9-CAEA294AF40D",
+   "name": "Lowell National Historical Park Visitor Center",
+   "parkCodes": [
+    "lowe"
+   ],
+   "latitude": "42.64454346502211",
+   "longitude": "-71.31315777203497",
+   "url": "https://www.nps.gov/lowe/planyourvisit/visitor-center.htm"
+  },
+  {
+   "id": "7780BFAB-A8A2-4256-B9B4-8D6681E9664E",
+   "name": "Tuskegee Institute National Historic Site Visitor Center",
+   "parkCodes": [
+    "tuin"
+   ],
+   "latitude": "32.429684",
+   "longitude": "-85.706687",
+   "url": "https://www.nps.gov/tuin/planyourvisit/directions.htm"
+  },
+  {
+   "id": "30A4C0E8-4979-43A1-92DC-0A93A44C39AB",
+   "name": "Temporary Building Closure",
+   "parkCodes": [
+    "nico"
+   ],
+   "latitude": "39.39337417748706",
+   "longitude": "-99.61465426975964",
+   "url": ""
+  },
+  {
+   "id": "28748FF4-7ACE-4A62-95D4-AF3070C87856",
+   "name": "The Chilkoot Trail Center",
+   "parkCodes": [
+    "klgo"
+   ],
+   "latitude": "59.455466748",
+   "longitude": "-135.314728076",
+   "url": "https://www.nps.gov//klgo/planyourvisit/the-trail-center.htm"
+  },
+  {
+   "id": "6DC6F87E-5D33-469F-8C9C-6D821186633A",
+   "name": "A.G. Gaston Motel (Temporarily Closed)",
+   "parkCodes": [
+    "bicr"
+   ],
+   "latitude": "33.51516726831536",
+   "longitude": "-86.81467831134796",
+   "url": ""
+  },
+  {
+   "id": "CFBC5D4E-1ADE-42DD-ACC1-D142BB2BD595",
+   "name": "Abó Visitor Center",
+   "parkCodes": [
+    "sapu"
+   ],
+   "latitude": "34.45014103950183",
+   "longitude": "-106.37448352194161",
+   "url": "http://www.nps.gov/sapu/planyourvisit/hours.htm"
+  },
+  {
+   "id": "99B33FA9-2579-415C-B2C7-2A29879744F8",
+   "name": "Acadia Gateway Center",
+   "parkCodes": [
+    "acad"
+   ],
+   "latitude": "44.47054889222931",
+   "longitude": "-68.36618185043335",
+   "url": "https://www.mainetourism.com/listing/maine-state-visitor-information-center-trenton/10336/"
+  },
+  {
+   "id": "9F981B0C-7425-414D-8233-61D0F99DD9B2",
+   "name": "Arctic Interagency Visitor Center",
+   "parkCodes": [
+    "gaar"
+   ],
+   "latitude": "67.252732",
+   "longitude": "-150.186946",
+   "url": "https://www.nps.gov/gaar/planyourvisit/coldfoot.htm"
+  },
+  {
+   "id": "88AB3CC6-6CC5-4C62-BAC7-452F632E9177",
+   "name": "Allagash Historical Society/Museum",
+   "parkCodes": [
+    "maac"
+   ],
+   "latitude": "47.112347933178576",
+   "longitude": "-69.09027549691154",
+   "url": ""
+  },
+  {
+   "id": "751E443D-83D7-43C9-A63A-540726AB1EF9",
+   "name": "Anza-Borrego Desert State Park Visitor Center",
+   "parkCodes": [
+    "juba"
+   ],
+   "latitude": "33.258480910196035",
+   "longitude": "-116.4038813564207",
+   "url": "http://parks.ca.gov/?page_id=638"
+  },
+  {
+   "id": "CA6A0890-70AA-4CD7-9BC3-F30CA0E1C0A0",
+   "name": "Alley Mill",
+   "parkCodes": [
+    "ozar"
+   ],
+   "latitude": "37.154181",
+   "longitude": "-91.44199300000002",
+   "url": "https://www.nps.gov/ozar/learn/historyculture/alley-mill.htm"
+  },
+  {
+   "id": "2452B779-7227-4FBE-A8CB-05DFFC235B3C",
+   "name": "Ash River Visitor Center",
+   "parkCodes": [
+    "voya"
+   ],
+   "latitude": "48.435601853333",
+   "longitude": "-92.85043063039052",
+   "url": "http://www.nps.gov/voya/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "D0B53518-9750-4722-9D6D-E5320C21CB5C",
+   "name": "Administration Clock Tower Building Visitor Center",
+   "parkCodes": [
+    "pull"
+   ],
+   "latitude": "41.69376838696189",
+   "longitude": "-87.6074468156807",
+   "url": ""
+  },
+  {
+   "id": "236ADE1F-3E3A-4A2D-8D6A-A298465A2378",
+   "name": "Robert F. Griggs Visitor Center",
+   "parkCodes": [
+    "katm"
+   ],
+   "latitude": "58.36864",
+   "longitude": "-155.382878",
+   "url": "https://www.nps.gov/katm/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "A0946B83-4FEF-4161-9C31-D712173A5B10",
+   "name": "Scorpion Ranch Visitor Center on Santa Cruz Island",
+   "parkCodes": [
+    "chis"
+   ],
+   "latitude": "34.04887527",
+   "longitude": "-119.558456498",
+   "url": ""
+  },
+  {
+   "id": "3E5D3C5D-E235-4A33-B9E3-5C88473A6824",
+   "name": "Steel Information Center",
+   "parkCodes": [
+    "crla"
+   ],
+   "latitude": "42.896876352803986",
+   "longitude": "-122.13431590204084",
+   "url": "http://www.nps.gov/crla/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "350FC558-6788-4DBB-B87C-BD2ADB34335F",
+   "name": "Ohanapecosh Visitor Center",
+   "parkCodes": [
+    "mora"
+   ],
+   "latitude": "46.73596097216929",
+   "longitude": "-121.56593008344686",
+   "url": "http://www.nps.gov/mora/planyourvisit/ohanapecosh.htm"
+  },
+  {
+   "id": "8D022424-58EE-4E8B-B851-47FF4D9FCFF1",
+   "name": "North Rim Ranger Station",
+   "parkCodes": [
+    "blca"
+   ],
+   "latitude": "38.5870302793",
+   "longitude": "-107.704837085",
+   "url": "https://www.nps.gov/blca/planyourvisit/northrim.htm"
+  },
+  {
+   "id": "E20C8EA4-A27E-41B9-9305-B776BF9B1FB0",
+   "name": "Outdoor Recreation Information Center (ranger station at REI)",
+   "parkCodes": [
+    "klse"
+   ],
+   "latitude": "47.62046396383848",
+   "longitude": "-122.32994063571618",
+   "url": "https://www.discovernw.org/ranger-station-rei-seattle.html"
+  },
+  {
+   "id": "137BA69D-22BA-47D9-B00D-CDE4584687B5",
+   "name": "Painted Canyon Visitor Center",
+   "parkCodes": [
+    "thro"
+   ],
+   "latitude": "46.8954875850001",
+   "longitude": "-103.381780253",
+   "url": "http://www.nps.gov/thro/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "E2834DE6-06D9-4D6E-B01D-6E3CDF519900",
+   "name": "Oak Ridge Visitor Center",
+   "parkCodes": [
+    "mapr"
+   ],
+   "latitude": "36.02300662077892",
+   "longitude": "-84.27178345265156",
+   "url": "https://www.nps.gov/mapr/planyourvisit/hours.htm#CP_JUMP_5178012"
+  },
+  {
+   "id": "B1320088-29EF-47BB-BA5A-315493A3B06E",
+   "name": "Hiouchi Visitor Center",
+   "parkCodes": [
+    "redw"
+   ],
+   "latitude": "41.79677235882634",
+   "longitude": "-124.08182360843739",
+   "url": "https://www.nps.gov/redw/planyourvisit/visitorcenters.htm#CP_JUMP_281916"
+  },
+  {
+   "id": "43162B80-C931-442E-8137-85F7B8D0FA05",
+   "name": "Hans Flat Ranger Station",
+   "parkCodes": [
+    "cany"
+   ],
+   "latitude": "38.2560062",
+   "longitude": "-110.1783739",
+   "url": ""
+  },
+  {
+   "id": "958897DA-8B5D-4087-B839-90A5EA085E68",
+   "name": "Grand Sable Visitor Center",
+   "parkCodes": [
+    "piro"
+   ],
+   "latitude": "46.6576520653773",
+   "longitude": "-86.02098768792871",
+   "url": "http://www.nps.gov/piro/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "1A9DF317-D981-4FA1-A009-3AF8F659497D",
+   "name": "Hartwell Tavern",
+   "parkCodes": [
+    "mima"
+   ],
+   "latitude": "42.451185",
+   "longitude": "-71.292224",
+   "url": "https://www.nps.gov/mima/hartwell-tavern.htm"
+  },
+  {
+   "id": "5D2CF2F0-0062-4B7B-868F-CA8A67C2A124",
+   "name": "Halls Crossing Contact Station",
+   "parkCodes": [
+    "glca"
+   ],
+   "latitude": "37.472968440698246",
+   "longitude": "-110.7206862988897",
+   "url": ""
+  },
+  {
+   "id": "0C66C1A2-D40A-4FDA-8C94-56CC673C4F7F",
+   "name": "Fort Pickens Visitor Center",
+   "parkCodes": [
+    "guis"
+   ],
+   "latitude": "30.329433",
+   "longitude": "-87.292428",
+   "url": ""
+  },
+  {
+   "id": "706AA9C8-2347-4A2A-A4BC-42677E1FBF4B",
+   "name": "Fredericksburg Battlefield Visitor Center",
+   "parkCodes": [
+    "frsp"
+   ],
+   "latitude": "38.2937841992",
+   "longitude": "-77.4673393001",
+   "url": "https://www.nps.gov/frsp/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "201A2435-1B9F-402F-8D1A-C42008427CC9",
+   "name": "Georges Island Visitor Center",
+   "parkCodes": [
+    "boha"
+   ],
+   "latitude": "42.319585",
+   "longitude": "-70.929863",
+   "url": ""
+  },
+  {
+   "id": "AD1B0C60-B013-4B56-8E31-8FD2B0E9AB02",
+   "name": "Georgetown Visitor Center",
+   "parkCodes": [
+    "choh"
+   ],
+   "latitude": "38.90433025056926",
+   "longitude": "-77.05998890448728",
+   "url": "https://www.nps.gov/choh/planyourvisit/georgetownvisitorcenter.htm"
+  },
+  {
+   "id": "DFCA52F9-1FE6-4CD3-BD7F-923C3F2BA092",
+   "name": "Fort Harrison Visitor Center",
+   "parkCodes": [
+    "rich"
+   ],
+   "latitude": "37.42812788300006",
+   "longitude": "-77.37228561699999",
+   "url": ""
+  },
+  {
+   "id": "2FC73AF9-095D-40DF-8D7C-2314C3866295",
+   "name": "Folk Art Center (Milepost 382)",
+   "parkCodes": [
+    "blri"
+   ],
+   "latitude": "35.59258704624832",
+   "longitude": "-82.48171397272336",
+   "url": "http://www.southernhighlandguild.org/folk-art-center/"
+  },
+  {
+   "id": "CDA20774-FCFD-4D22-8F9F-19710F6EFFF8",
+   "name": "Jenny Lake Visitor Center",
+   "parkCodes": [
+    "grte"
+   ],
+   "latitude": "43.75152336933463",
+   "longitude": "-110.72237044008159",
+   "url": "https://www.nps.gov/grte/planyourvisit/jlvc.htm"
+  },
+  {
+   "id": "835FC05C-8AC2-43AD-87C0-9704B9895144",
+   "name": "Human History Museum",
+   "parkCodes": [
+    "zion"
+   ],
+   "latitude": "37.209446",
+   "longitude": "-112.980442",
+   "url": "https://www.nps.gov/zion/learn/historyculture/zion-human-history-museum.htm"
+  },
+  {
+   "id": "05DDCF08-8BC7-4086-8FC9-CC2C5316CB82",
+   "name": "Ketchikan Alaska Public Lands Information Center",
+   "parkCodes": [
+    "anch"
+   ],
+   "latitude": "55.34051917606758",
+   "longitude": "-131.64429903030396",
+   "url": "https://www.fs.usda.gov/r10/tongass/offices/southeast-alaska-discovery-center-0"
+  },
+  {
+   "id": "F0004CB0-E9FF-48EF-BD42-41B181EE9CAC",
+   "name": "Knob Creek Tavern Visitor Center",
+   "parkCodes": [
+    "abli"
+   ],
+   "latitude": "37.61141828607207",
+   "longitude": "-85.63819614440564",
+   "url": "https://www.nps.gov/abli/planyourvisit/basicinfo.htm"
+  },
+  {
+   "id": "490EA5F8-83DA-4E68-804E-153D25625E30",
+   "name": "Lowndes Interpretive Center",
+   "parkCodes": [
+    "semo"
+   ],
+   "latitude": "32.2704327",
+   "longitude": "-86.7277294",
+   "url": "https://www.nps.gov/semo/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "6381513E-B3A4-481B-B15F-B9930D10045E",
+   "name": "Kings Canyon Visitor Center",
+   "parkCodes": [
+    "seki"
+   ],
+   "latitude": "36.7400152932",
+   "longitude": "-118.963419956",
+   "url": "http://www.nps.gov/seki/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "1FBA44B1-AD80-485D-81B9-940FC3C64E0B",
+   "name": "Beaver Meadows Visitor Center",
+   "parkCodes": [
+    "romo"
+   ],
+   "latitude": "40.36623073698713",
+   "longitude": "-105.56096926388426",
+   "url": ""
+  },
+  {
+   "id": "888BB5B2-6EA6-473C-A803-ECA45A02AF57",
+   "name": "Big Oak Flat Information Station",
+   "parkCodes": [
+    "yose"
+   ],
+   "latitude": "37.8003401521",
+   "longitude": "-119.875434182",
+   "url": ""
+  },
+  {
+   "id": "636FA909-70B8-464F-9A06-5E2E0B19B75B",
+   "name": "Paul Laurence Dunbar House Visitor Center",
+   "parkCodes": [
+    "daav"
+   ],
+   "latitude": "39.75778926578398",
+   "longitude": "-84.21911537647247",
+   "url": ""
+  },
+  {
+   "id": "05D310FB-0264-4AC7-A1D4-5B96270E088B",
+   "name": "Pinckney-Porter's Chapel Visitor Contact Station",
+   "parkCodes": [
+    "reer"
+   ],
+   "latitude": "32.3883014224",
+   "longitude": "-80.6854337454",
+   "url": "https://www.nps.gov/places/camp-saxton.htm"
+  },
+  {
+   "id": "5950682C-13AB-4812-B67F-EAC4B92C1D80",
+   "name": "Public Lands Center",
+   "parkCodes": [
+    "para"
+   ],
+   "latitude": "37.03092506115131",
+   "longitude": "-113.50038187283553",
+   "url": "https://www.nps.gov/para/planyourvisit/public-lands.htm"
+  },
+  {
+   "id": "B9A3D35E-1B1F-4638-BAE8-923D6468F64A",
+   "name": "Museum of North Carolina Minerals, Blue Ridge Parkway Visitor Center",
+   "parkCodes": [
+    "ovvi"
+   ],
+   "latitude": "35.8541319465",
+   "longitude": "-82.0514426738",
+   "url": ""
+  },
+  {
+   "id": "B6D37FDD-83AD-4690-8D3F-7F3CD54529FE",
+   "name": "Maryland District Ranger Contact Station & Campground Office",
+   "parkCodes": [
+    "asis"
+   ],
+   "latitude": "38.207669",
+   "longitude": "-75.1525",
+   "url": ""
+  },
+  {
+   "id": "2D3F04EC-45BD-47AA-8AA1-841DF7DFEB3A",
+   "name": "Meriwether Lewis Visitor Information Center Milepost 385.9",
+   "parkCodes": [
+    "natr"
+   ],
+   "latitude": "35.5092180477",
+   "longitude": "-87.4597089748",
+   "url": "http://www.nps.gov/natr/planyourvisit/hours.htm"
+  },
+  {
+   "id": "4BF90FD6-5986-4B44-A26C-ECF38F503989",
+   "name": "Sheriff's House Welcome Center",
+   "parkCodes": [
+    "frst"
+   ],
+   "latitude": "39.659875590149646",
+   "longitude": "-75.56338624092581",
+   "url": "https://www.nps.gov/places/sheriff-s-house.htm"
+  },
+  {
+   "id": "827C3A6C-EBA5-4517-9305-A8B5E4B66B2D",
+   "name": "Marinus Willett Visitor Center",
+   "parkCodes": [
+    "fost"
+   ],
+   "latitude": "43.2102805003",
+   "longitude": "-75.4572972005",
+   "url": ""
+  },
+  {
+   "id": "24014C78-9C04-4986-BDE7-D681EAFB76CC",
+   "name": "Fishing Bridge Visitor Center and Trailside Museum",
+   "parkCodes": [
+    "yell"
+   ],
+   "latitude": "44.5630151001843",
+   "longitude": "-110.37775490014269",
+   "url": "https://www.nps.gov/yell/planyourvisit/fishing-bridge-visitor-center.htm"
+  },
+  {
+   "id": "41C9E232-ABAA-44DA-8037-39FC0A729206",
+   "name": "CCBF Museum & Visitor Center",
+   "parkCodes": [
+    "cebe"
+   ],
+   "latitude": "39.0166497989",
+   "longitude": "-78.2971364016",
+   "url": "https://ccbf.us/"
+  },
+  {
+   "id": "52D781E2-1439-4202-B6CE-8D2D8F30757E",
+   "name": "Shark Valley Visitor Center",
+   "parkCodes": [
+    "ever"
+   ],
+   "latitude": "25.756961888848465",
+   "longitude": "-80.76535065271122",
+   "url": "http://www.nps.gov/ever/planyourvisit/svdirections.htm"
+  },
+  {
+   "id": "FB928789-B6F1-4BE8-BA1D-8B9A59BE4954",
+   "name": "Craggy Gardens Visitor Center (Milepost 364)",
+   "parkCodes": [
+    "blri"
+   ],
+   "latitude": "35.70029687546305",
+   "longitude": "-82.3796455317102",
+   "url": "http://www.nps.gov/blri/planyourvisit/craggy-gardens.htm"
+  },
+  {
+   "id": "A0B1D34A-CABD-4887-BF44-EE5266459BAC",
+   "name": "Crane Lake Visitor Center",
+   "parkCodes": [
+    "voya"
+   ],
+   "latitude": "48.26371414229683",
+   "longitude": "-92.48848915100098",
+   "url": "https://www.nps.gov/voya/getinvolved/crane-lake-visitor-center-project.htm"
+  },
+  {
+   "id": "2569DE45-719A-42AB-BAF0-479788E4B380",
+   "name": "Crescent City Information Center",
+   "parkCodes": [
+    "redw"
+   ],
+   "latitude": "41.75280961197582",
+   "longitude": "-124.19404169851987",
+   "url": "https://home.nps.gov/redw/planyourvisit/visitorcenters.htm#CP_JUMP_281933"
+  },
+  {
+   "id": "C56E77E9-FCE1-4089-89F0-0261C3761F77",
+   "name": "Chatham",
+   "parkCodes": [
+    "frsp"
+   ],
+   "latitude": "38.3087196004",
+   "longitude": "-77.4554716003",
+   "url": "https://www.nps.gov/frsp/learn/historyculture/chatham.htm"
+  },
+  {
+   "id": "E5726EAA-5809-4E7A-A709-25EDDA28701C",
+   "name": "Canyonlands Backcountry Office",
+   "parkCodes": [
+    "cany"
+   ],
+   "latitude": "38.539153",
+   "longitude": "-109.51026",
+   "url": "https://www.nps.gov/cany/planyourvisit/hours.htm"
+  },
+  {
+   "id": "440D04FC-8D06-4E97-9652-E5D9DF8B6198",
+   "name": "W. Kerr Scott Dam & Reservoir Visitor Center",
+   "parkCodes": [
+    "ovvi"
+   ],
+   "latitude": "36.1307694161825",
+   "longitude": "-81.2275779247284",
+   "url": ""
+  },
+  {
+   "id": "94489D7B-1AA5-4EC8-904B-3C31C55F18A4",
+   "name": "Boott Cotton Mills Museum",
+   "parkCodes": [
+    "lowe"
+   ],
+   "latitude": "42.64734786875267",
+   "longitude": "-71.30693875315666",
+   "url": "https://www.nps.gov/lowe/planyourvisit/boott-cotton-mills-museum.htm"
+  },
+  {
+   "id": "696CFE21-0F7A-4E40-B626-262CE783AF02",
+   "name": "Strasburg Visitor & Information Center",
+   "parkCodes": [
+    "cebe"
+   ],
+   "latitude": "39.000842969189705",
+   "longitude": "-78.34895610809326",
+   "url": "https://www.strasburgva.com/parksrec/page/strasburg-visitor-and-information-center"
+  },
+  {
+   "id": "059B3021-2172-4B63-BE23-C21A3DB32377",
+   "name": "Sunrise Visitor Center",
+   "parkCodes": [
+    "mora"
+   ],
+   "latitude": "46.9144583533",
+   "longitude": "-121.643407921",
+   "url": "http://www.nps.gov/mora/planyourvisit/sunrise.htm"
+  },
+  {
+   "id": "51D485CA-464A-4384-B23D-E2568E72A6B8",
+   "name": "Tri-Cities Visitor Center",
+   "parkCodes": [
+    "mapr"
+   ],
+   "latitude": "46.21755281948724",
+   "longitude": "-119.21796600016415",
+   "url": "http://www.visittri-cities.com/"
+  },
+  {
+   "id": "D8CDB0BF-565A-48F9-803D-9685447AFD30",
+   "name": "Tuolumne Meadows Visitor Center",
+   "parkCodes": [
+    "yose"
+   ],
+   "latitude": "37.87156735376081",
+   "longitude": "-119.3741779970751",
+   "url": ""
+  },
+  {
+   "id": "FD6CF753-2D2E-4216-B231-05C61A5AD230",
+   "name": "Tekakapimək Contact Station",
+   "parkCodes": [
+    "kaww"
+   ],
+   "latitude": "45.91681065210765",
+   "longitude": "-68.60140085220337",
+   "url": ""
+  },
+  {
+   "id": "5B7759E2-CE0D-4E46-BA70-2641EB74476B",
+   "name": "Temporary Visitor Center (Birmingham Civil Rights Institute)",
+   "parkCodes": [
+    "bicr"
+   ],
+   "latitude": "33.5159141773001",
+   "longitude": "-86.8143779039383",
+   "url": ""
+  },
+  {
+   "id": "61A03280-C655-46A9-9F0B-32D74E2192B0",
+   "name": "The Wayside: Home of Authors",
+   "parkCodes": [
+    "mima"
+   ],
+   "latitude": "42.4577945999",
+   "longitude": "-71.3335123006",
+   "url": "https://www.nps.gov/mima/learn/historyculture/thewayside.htm"
+  },
+  {
+   "id": "A2D3CB7C-6FDA-46A6-8A6C-C08F2BC0352E",
+   "name": "Tok Alaska Public Lands Information Center",
+   "parkCodes": [
+    "anch"
+   ],
+   "latitude": "63.3355714205122",
+   "longitude": "-142.9877471923828",
+   "url": ""
+  },
+  {
+   "id": "A997DF3B-6FD4-4757-BD16-E69446FB52E9",
+   "name": "Denali Bus Depot",
+   "parkCodes": [
+    "dena"
+   ],
+   "latitude": "63.736536",
+   "longitude": "-148.897484",
+   "url": "http://www.nps.gov/dena/planyourvisit/wildernessaccesscenter.htm"
+  },
+  {
+   "id": "B13EC2AF-3E68-430D-8846-293320E2D018",
+   "name": "Anaktuvuk Pass Ranger Station",
+   "parkCodes": [
+    "gaar"
+   ],
+   "latitude": "68.1422071157",
+   "longitude": "-151.737013451",
+   "url": "https://www.nps.gov/gaar/planyourvisit/anaktuvuk.htm"
+  },
+  {
+   "id": "984C08FB-AF5E-4BD3-BE9A-7F7A8DAF5C1E",
+   "name": "Association Culturelle et Historique du Mont-Carmel",
+   "parkCodes": [
+    "maac"
+   ],
+   "latitude": "47.27906595899459",
+   "longitude": "-68.10842529347514",
+   "url": ""
+  },
+  {
+   "id": "414BE1C9-06AC-421D-9F2F-40EB6DEC7630",
+   "name": "Saguaro National Park West - The Red Hills Visitor Center",
+   "parkCodes": [
+    "juba"
+   ],
+   "latitude": "32.254482",
+   "longitude": "-111.197318",
+   "url": "https://www.nps.gov/sagu/planyourvisit/directionsandtransportation.htm"
+  },
+  {
+   "id": "51F8489D-38FC-461C-AB4B-F0AC9AA05C48",
+   "name": "Round Spring Ranger Station",
+   "parkCodes": [
+    "ozar"
+   ],
+   "latitude": "37.280323",
+   "longitude": "-91.409753",
+   "url": ""
+  },
+  {
+   "id": "B601359B-C427-4144-B3EC-5BFAFA8D01F3",
+   "name": "Spectacle Island Visitor Center",
+   "parkCodes": [
+    "boha"
+   ],
+   "latitude": "42.32202",
+   "longitude": "-70.98732",
+   "url": ""
+  },
+  {
+   "id": "774554CC-857F-41E6-AA21-85FFECD432FA",
+   "name": "Parkway Information Cabin Milepost 102.4",
+   "parkCodes": [
+    "natr"
+   ],
+   "latitude": "32.4262160482",
+   "longitude": "-90.1259729766",
+   "url": "http://www.nps.gov/natr/planyourvisit/hours.htm"
+  },
+  {
+   "id": "7E9FF3BE-48F0-48C0-9042-EEF0DF11371C",
+   "name": "Grant Visitor Center",
+   "parkCodes": [
+    "yell"
+   ],
+   "latitude": "44.393592849",
+   "longitude": "-110.556348683",
+   "url": "https://www.nps.gov/yell/planyourvisit/grant-visitor-center.htm"
+  },
+  {
+   "id": "76EAA4BF-F6C1-4304-AA6E-BBBA63EB59B3",
+   "name": "Great Falls Tavern Visitor Center",
+   "parkCodes": [
+    "choh"
+   ],
+   "latitude": "39.000283692",
+   "longitude": "-77.2481399539",
+   "url": "http://www.nps.gov/choh/planyourvisit/greatfallstavernvisitorcenter.htm"
+  },
+  {
+   "id": "109BDB6B-C627-4C8D-87DA-A4F687E81BCE",
+   "name": "Islesford Historical Museum",
+   "parkCodes": [
+    "acad"
+   ],
+   "latitude": "44.26159227849917",
+   "longitude": "-68.23981761932373",
+   "url": "http://www.nps.gov/acad/planyourvisit/hours.htm"
+  },
+  {
+   "id": "11BC8B97-2C31-4339-8D51-CD382AD90572",
+   "name": "Jenny Lake Ranger Station",
+   "parkCodes": [
+    "grte"
+   ],
+   "latitude": "43.752224",
+   "longitude": "-110.722272",
+   "url": "https://www.nps.gov/grte/planyourvisit/jlrangerstation.htm"
+  },
+  {
+   "id": "5A161ABB-8443-4F3C-8F3C-773A10B4ED2C",
+   "name": "Kolob Canyons Visitor Center",
+   "parkCodes": [
+    "zion"
+   ],
+   "latitude": "37.45364228",
+   "longitude": "-113.225737792",
+   "url": "https://www.nps.gov/zion/planyourvisit/kolob-canyons.htm"
+  },
+  {
+   "id": "083B958F-780C-41C1-83B5-B06BC819D61F",
+   "name": "Lodgepole Visitor Center",
+   "parkCodes": [
+    "seki"
+   ],
+   "latitude": "36.604134478373304",
+   "longitude": "-118.7319448096024",
+   "url": "http://www.nps.gov/seki/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "456428A9-5BE6-4203-B6BA-EBB39E963D49",
+   "name": "Billings Farm & Museum Visitor Center (Partner Visitor Center in Shared Parking Area)",
+   "parkCodes": [
+    "mabi"
+   ],
+   "latitude": "43.631673100683514",
+   "longitude": "-72.51588539953843",
+   "url": "http://www.billingsfarm.org"
+  },
+  {
+   "id": "0FFA634B-A937-4FA6-97E5-8F9707FB8E97",
+   "name": "Marjory Stoneman Douglas Visitor Center (Gulf Coast)",
+   "parkCodes": [
+    "ever"
+   ],
+   "latitude": "25.84575705435475",
+   "longitude": "-81.38594065548347",
+   "url": "http://www.nps.gov/ever/planyourvisit/gcdirections.htm"
+  },
+  {
+   "id": "103871CB-574B-4BC4-8977-221501FD5780",
+   "name": "Mascot Saloon Museum",
+   "parkCodes": [
+    "klgo"
+   ],
+   "latitude": "59.45412505847439",
+   "longitude": "-135.31751275057104",
+   "url": "https://www.nps.gov/klgo/learn/historyculture/mascot.htm"
+  },
+  {
+   "id": "5D17B4BF-E01E-4A3F-8DD4-D0CE1EF45FE8",
+   "name": "Montgomery Interpretive Center",
+   "parkCodes": [
+    "semo"
+   ],
+   "latitude": "32.36520949626969",
+   "longitude": "-86.29125595092773",
+   "url": "https://www.nps.gov/semo/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "674B1262-7CAF-40BA-9CF8-608703A95A8A",
+   "name": "Kawuneeche Visitor Center",
+   "parkCodes": [
+    "romo"
+   ],
+   "latitude": "40.266824294806305",
+   "longitude": "-105.8327233653846",
+   "url": ""
+  },
+  {
+   "id": "7EE31993-D089-48C2-828F-61A0D48E9013",
+   "name": "Colter Bay Visitor Center",
+   "parkCodes": [
+    "grte"
+   ],
+   "latitude": "43.9031680996",
+   "longitude": "-110.643695699",
+   "url": "https://www.nps.gov/grte/planyourvisit/cbvc.htm"
+  },
+  {
+   "id": "68E1ECA3-23F4-4316-A7B8-5E9E900DAF4B",
+   "name": "Cowpens National Battlefield Visitor Center",
+   "parkCodes": [
+    "ovvi"
+   ],
+   "latitude": "35.1368171",
+   "longitude": "-81.8180957",
+   "url": ""
+  },
+  {
+   "id": "2278F6F6-AF5A-4F32-83A0-02912E1AACF9",
+   "name": "Carbon River Ranger Station",
+   "parkCodes": [
+    "mora"
+   ],
+   "latitude": "46.987119623",
+   "longitude": "-121.961437689",
+   "url": "https://www.nps.gov/mora/planyourvisit/carbon-river-and-mowich.htm"
+  },
+  {
+   "id": "72AA323F-7C0E-48D6-81BA-FA20345DB75D",
+   "name": "Cedar Grove Visitor Center",
+   "parkCodes": [
+    "seki"
+   ],
+   "latitude": "36.79096017608169",
+   "longitude": "-118.67113461228871",
+   "url": "http://www.nps.gov/seki/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "AD61C78C-62DA-4FAF-855B-5F96292B99F3",
+   "name": "West Pinnacles Visitor Contact Station",
+   "parkCodes": [
+    "pinn"
+   ],
+   "latitude": "36.47751258579901",
+   "longitude": "-121.22588243204052",
+   "url": ""
+  },
+  {
+   "id": "3C2A4ACE-B582-4AF7-A937-B61DA050C3B6",
+   "name": "Wilderness Office",
+   "parkCodes": [
+    "romo"
+   ],
+   "latitude": "40.36623073698713",
+   "longitude": "-105.56096926388426",
+   "url": "https://www.nps.gov/romo/planyourvisit/wilderness-overnight-backpacking.htm#11/40.3455/-105.6061"
+  },
+  {
+   "id": "F98604D0-499F-4A2E-9F3A-C5621A013052",
+   "name": "Ellwood",
+   "parkCodes": [
+    "frsp"
+   ],
+   "latitude": "38.3193873993",
+   "longitude": "-77.7323589008",
+   "url": ""
+  },
+  {
+   "id": "84FBB2D9-FA81-4537-AD40-DDB560F01861",
+   "name": "Administrative Office",
+   "parkCodes": [
+    "klgo"
+   ],
+   "latitude": "59.453527982997336",
+   "longitude": "-135.31840860846387",
+   "url": ""
+  },
+  {
+   "id": "27E57EAF-DCAF-466C-8C5A-976CAE17BAE7",
+   "name": "Santa Rosa Island Visitor Contact Station",
+   "parkCodes": [
+    "chis"
+   ],
+   "latitude": "34.007494",
+   "longitude": "-120.050574",
+   "url": "https://www.nps.gov/places/000/schoolhouse-1.htm"
+  },
+  {
+   "id": "46CA9FEA-036F-42CC-9B75-48F0BF531F7F",
+   "name": "Schoodic Institute Welcome Center at Rockefeller Hall",
+   "parkCodes": [
+    "acad"
+   ],
+   "latitude": "44.3360756984",
+   "longitude": "-68.0591393988",
+   "url": "http://www.nps.gov/acad/planyourvisit/hours.htm"
+  },
+  {
+   "id": "0ED36416-582D-4175-88BC-6E0EF391A9AA",
+   "name": "Saguaro National Park East - Rincon Mountain District Visitor Center",
+   "parkCodes": [
+    "juba"
+   ],
+   "latitude": "32.18012",
+   "longitude": "-110.736034",
+   "url": "https://www.nps.gov/sagu/planyourvisit/directionstothepark.htm"
+  },
+  {
+   "id": "05D66EBD-460D-4843-9C79-76067E3E5E88",
+   "name": "General Grant's Headquarters at City Point",
+   "parkCodes": [
+    "pete"
+   ],
+   "latitude": "37.3168047393",
+   "longitude": "-77.2775101662",
+   "url": ""
+  },
+  {
+   "id": "7E4798DD-B494-403E-99FF-F6F915CE06C0",
+   "name": "Jedediah Smith Visitor Center",
+   "parkCodes": [
+    "redw"
+   ],
+   "latitude": "41.795829507343655",
+   "longitude": "-124.08653845996474",
+   "url": "https://www.nps.gov/redw/planyourvisit/visitorcenters.htm#CP_JUMP_281916"
+  },
+  {
+   "id": "FE4B1EB9-014C-44F0-A164-E1E5A608DF7C",
+   "name": "Indoor Picnic Area",
+   "parkCodes": [
+    "dena"
+   ],
+   "latitude": "63.7335511",
+   "longitude": "-148.917693019",
+   "url": ""
+  },
+  {
+   "id": "A739C0F6-29B1-4BA9-84C7-C61866FF59A8",
+   "name": "Héritage Vivant/Acadian Village",
+   "parkCodes": [
+    "maac"
+   ],
+   "latitude": "47.20650833393468",
+   "longitude": "-67.99327811510449",
+   "url": ""
+  },
+  {
+   "id": "B737D37D-E754-410D-9936-BCFFEB45804F",
+   "name": "Madison Information Station and Trailside Museum",
+   "parkCodes": [
+    "yell"
+   ],
+   "latitude": "44.6422241998",
+   "longitude": "-110.8621147",
+   "url": "https://www.nps.gov/yell/planyourvisit/madison-information-station.htm"
+  },
+  {
+   "id": "DAB3C82D-83E4-464E-B0D7-89EDAF8542D9",
+   "name": "Pulltite Ranger Station",
+   "parkCodes": [
+    "ozar"
+   ],
+   "latitude": "37.333545",
+   "longitude": "-91.47743100000002",
+   "url": ""
+  },
+  {
+   "id": "3889B5C0-2AC9-4BBF-A2F0-F88622D51B64",
+   "name": "Peddocks Island Visitor Center",
+   "parkCodes": [
+    "boha"
+   ],
+   "latitude": "42.299765",
+   "longitude": "-70.927403",
+   "url": ""
+  },
+  {
+   "id": "1FF8ED1A-E4F2-4264-A406-A2DADC5E00F7",
+   "name": "Museum of North Carolina Minerals (Milepost 331)",
+   "parkCodes": [
+    "blri"
+   ],
+   "latitude": "35.854162282312046",
+   "longitude": "-82.05142190348434",
+   "url": "http://www.nps.gov/blri/planyourvisit/museum-of-north-carolina-minerals-mp-331.htm"
+  },
+  {
+   "id": "5DC61C6F-A05C-4C7F-A4FB-2C023FBB1435",
+   "name": "Williamsport Visitor Center",
+   "parkCodes": [
+    "choh"
+   ],
+   "latitude": "39.6005619025",
+   "longitude": "-77.8262628432",
+   "url": "http://www.nps.gov/choh/planyourvisit/williamsportvisitorcenter.htm"
+  },
+  {
+   "id": "373CC760-48E2-4CD7-884A-50262FC3B560",
+   "name": "Winter Information: Bar Harbor Chamber of Commerce",
+   "parkCodes": [
+    "acad"
+   ],
+   "latitude": "44.389749",
+   "longitude": "-68.204773",
+   "url": "https://www.nps.gov/acad/planyourvisit/winter.htm"
+  },
+  {
+   "id": "80E14397-4159-484C-B3E5-9168B649DFC4",
+   "name": "Eielson Visitor Center",
+   "parkCodes": [
+    "dena"
+   ],
+   "latitude": "63.43080122836224",
+   "longitude": "-150.31166799210854",
+   "url": "http://www.nps.gov/dena/planyourvisit/the-eielson-visitor-center.htm"
+  },
+  {
+   "id": "6024ADBB-9505-45FD-A9AE-FF50CDA658A0",
+   "name": "Alpine Visitor Center",
+   "parkCodes": [
+    "romo"
+   ],
+   "latitude": "40.44103093792535",
+   "longitude": "-105.7545202193051",
+   "url": ""
+  },
+  {
+   "id": "62290B0A-E799-447C-846C-F67EC84198B5",
+   "name": "Selma Interpretive Center",
+   "parkCodes": [
+    "semo"
+   ],
+   "latitude": "32.40671871843903",
+   "longitude": "-87.01916456222534",
+   "url": "https://www.nps.gov/semo/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "84CA2BC8-5C62-468B-A40E-8B4E9D728003",
+   "name": "San Miguel Island Ranger and Visitor Contact Station",
+   "parkCodes": [
+    "chis"
+   ],
+   "latitude": "34.0385019677",
+   "longitude": "-120.351545479",
+   "url": "https://www.nps.gov/places/000/ranger-station.htm"
+  },
+  {
+   "id": "328FADC4-B0EE-4E67-9746-E1684005E3B1",
+   "name": "National Elk Refuge & Greater Yellowstone Visitor Center",
+   "parkCodes": [
+    "grte"
+   ],
+   "latitude": "43.48629899972758",
+   "longitude": "-110.76173499979836",
+   "url": "https://www.fws.gov/refuge/national-elk"
+  },
+  {
+   "id": "233B60BD-C293-44AB-9C45-A9CFE8E542FF",
+   "name": "Gila Bend Visitor Center",
+   "parkCodes": [
+    "juba"
+   ],
+   "latitude": "32.94455255119356",
+   "longitude": "-112.72937409615912",
+   "url": "https://www.visitgilabend.org/museum-visitor-center"
+  },
+  {
+   "id": "7FB37395-4782-401E-997D-88B13870F7C9",
+   "name": "Kahuku Visitor Contact Station",
+   "parkCodes": [
+    "havo"
+   ],
+   "latitude": "19.064414790973146",
+   "longitude": "-155.67782199388546",
+   "url": ""
+  },
+  {
+   "id": "E0433081-A811-425A-898D-396ABC055B5E",
+   "name": "Jackson Death Site",
+   "parkCodes": [
+    "frsp"
+   ],
+   "latitude": "38.148044299",
+   "longitude": "-77.4402250007",
+   "url": ""
+  },
+  {
+   "id": "D27AEFB9-F69C-404A-9F7B-E424D8D8F584",
+   "name": "Longmire Wilderness Information Center",
+   "parkCodes": [
+    "mora"
+   ],
+   "latitude": "46.75013592564461",
+   "longitude": "-121.81167561090456",
+   "url": "https://www.nps.gov/mora/planyourvisit/longmire.htm"
+  },
+  {
+   "id": "1F3A3F9B-4E7F-4B86-B69A-E0F98A231CF6",
+   "name": "Linville Falls Visitor Center (Milepost 316)",
+   "parkCodes": [
+    "blri"
+   ],
+   "latitude": "35.95456944576354",
+   "longitude": "-81.92773877250863",
+   "url": "http://www.nps.gov/blri/planyourvisit/linville-falls-mp-316.htm"
+  },
+  {
+   "id": "5C3950F2-8A3B-4A21-897F-565FE9C5AE96",
+   "name": "Kings Mountain National Military Park Visitor Center",
+   "parkCodes": [
+    "ovvi"
+   ],
+   "latitude": "35.141202",
+   "longitude": "-81.376327",
+   "url": ""
+  },
+  {
+   "id": "5CF88A2F-F820-44EA-8E24-E1312942DA57",
+   "name": "Bear Gulch Nature Center",
+   "parkCodes": [
+    "pinn"
+   ],
+   "latitude": "36.48136264171376",
+   "longitude": "-121.18080523428978",
+   "url": ""
+  },
+  {
+   "id": "548286F9-4A1A-4BE7-A9C4-3B8F2F227A19",
+   "name": "Mineral King Ranger Station",
+   "parkCodes": [
+    "seki"
+   ],
+   "latitude": "36.4527426099",
+   "longitude": "-118.610793099",
+   "url": "http://www.nps.gov/seki/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "00A5E7A5-7C2A-409A-8826-3D13FA1F72C5",
+   "name": "Miners Castle Visitor Contact Station",
+   "parkCodes": [
+    "piro"
+   ],
+   "latitude": "46.49371336727713",
+   "longitude": "-86.55076503753662",
+   "url": ""
+  },
+  {
+   "id": "46950353-B28C-467C-A832-73143248EFB6",
+   "name": "Museum of the National Park Ranger",
+   "parkCodes": [
+    "yell"
+   ],
+   "latitude": "44.73782044935338",
+   "longitude": "-110.69695788299987",
+   "url": "https://www.nps.gov/yell/planyourvisit/museum-of-the-national-park-ranger.htm"
+  },
+  {
+   "id": "414366C0-6454-4E21-B2A7-B4B44912E6A0",
+   "name": "White River Wilderness Information Center",
+   "parkCodes": [
+    "mora"
+   ],
+   "latitude": "46.90199716217696",
+   "longitude": "-121.55465120325209",
+   "url": "https://www.nps.gov/mora/planyourvisit/sunrise.htm"
+  },
+  {
+   "id": "97408BA3-6FE7-4CF7-9B02-9817D22081AD",
+   "name": "Norris Geyser Basin Museum and Information Station",
+   "parkCodes": [
+    "yell"
+   ],
+   "latitude": "44.7264949996",
+   "longitude": "-110.7036294",
+   "url": "https://www.nps.gov/yell/planyourvisit/norris-geyser-basin-museum.htm"
+  },
+  {
+   "id": "11C0FC19-6A8E-49F5-A21D-69D2553C5A0C",
+   "name": "Griffith Park Visitor Center",
+   "parkCodes": [
+    "juba"
+   ],
+   "latitude": "34.13284549023415",
+   "longitude": "-118.28032237029947",
+   "url": "https://www.laparks.org/ranger"
+  },
+  {
+   "id": "1AAE8238-CF5A-4CAD-8139-D97F42557D86",
+   "name": "Linn Cove Viaduct Visitor Center (Milepost 304)",
+   "parkCodes": [
+    "blri"
+   ],
+   "latitude": "36.09018314574874",
+   "longitude": "-81.8150071734816",
+   "url": "http://www.nps.gov/blri/planyourvisit/linn-cove-viaduct.htm"
+  },
+  {
+   "id": "8E0D534D-3945-42D6-8143-4F00007638F5",
+   "name": "Holzwarth Historic Site",
+   "parkCodes": [
+    "romo"
+   ],
+   "latitude": "40.372504",
+   "longitude": "-105.861352",
+   "url": ""
+  },
+  {
+   "id": "14136CE5-8D02-42C2-B2BE-CEF4CD340953",
+   "name": "Visitor Center at Big Hole National Battlefield",
+   "parkCodes": [
+    "biho"
+   ],
+   "latitude": "45.64134722978942",
+   "longitude": "-113.64329017878964",
+   "url": "https://www.nps.gov/biho/planyourvisit/things2do.htm"
+  },
+  {
+   "id": "0C6E34F0-84E9-4495-A667-E4263FA89371",
+   "name": "Paradise Wilderness Information Center",
+   "parkCodes": [
+    "mora"
+   ],
+   "latitude": "46.7864972359",
+   "longitude": "-121.735433607",
+   "url": "https://www.nps.gov/mora/planyourvisit/paradise.htm"
+  },
+  {
+   "id": "93CDA3DA-9B90-40D2-98A8-F489B29CD5CC",
+   "name": "Gran Quivira Visitor Center",
+   "parkCodes": [
+    "sapu"
+   ],
+   "latitude": "34.25957214579897",
+   "longitude": "-106.09322612813844",
+   "url": ""
+  },
+  {
+   "id": "225A1EA2-3CBE-47B1-B593-12DEBE3D4B2C",
+   "name": "Kittatinny Point Visitor Center",
+   "parkCodes": [
+    "dewa"
+   ],
+   "latitude": "40.970195414158525",
+   "longitude": "-75.12823914844341",
+   "url": ""
+  },
+  {
+   "id": "30DD1B92-9DEC-4293-A8DE-E9E401D1CF65",
+   "name": "Big Break Visitor Center at the Delta",
+   "parkCodes": [
+    "juba"
+   ],
+   "latitude": "38.00984140065354",
+   "longitude": "-121.72915040630471",
+   "url": "https://www.ebparks.org/parks/visitor-centers/big-break"
+  },
+  {
+   "id": "3815A0FA-8EF3-4B88-A394-FA328929497A",
+   "name": "Moses Cone Manor House and Visitor Center (Milepost 294)",
+   "parkCodes": [
+    "blri"
+   ],
+   "latitude": "36.14920704552366",
+   "longitude": "-81.69296297346614",
+   "url": "http://www.nps.gov/blri/planyourvisit/moses-h-cone-memorial-park-mp-294.htm"
+  },
+  {
+   "id": "A4DCAB98-6937-466A-ADBD-E8D249721852",
+   "name": "Old Faithful Visitor Education Center",
+   "parkCodes": [
+    "yell"
+   ],
+   "latitude": "44.4586122483",
+   "longitude": "-110.829226883",
+   "url": "https://www.nps.gov/yell/planyourvisit/oldfaithfulvec.htm"
+  },
+  {
+   "id": "C8DCF727-A024-419F-96A7-B341A8FA6721",
+   "name": "Moraine Park Discovery Center",
+   "parkCodes": [
+    "romo"
+   ],
+   "latitude": "40.35833942087131",
+   "longitude": "-105.58363172741178",
+   "url": ""
+  },
+  {
+   "id": "25A690CE-C968-477A-844F-EF711168904A",
+   "name": "West Thumb Information Station",
+   "parkCodes": [
+    "yell"
+   ],
+   "latitude": "44.415789348696904",
+   "longitude": "-110.57328548293867",
+   "url": "https://www.nps.gov/yell/planyourvisit/west-thumb-information-station.htm"
+  },
+  {
+   "id": "19EC971E-B4D4-4F9E-98C1-6260744B79D6",
+   "name": "Headquarters Visitor Center",
+   "parkCodes": [
+    "sapu"
+   ],
+   "latitude": "34.519900273330855",
+   "longitude": "-106.24219786598803",
+   "url": ""
+  },
+  {
+   "id": "7B5D77B4-5858-4CD7-B179-D721BEC8ADFD",
+   "name": "Kīlauea Visitor Center",
+   "parkCodes": [
+    "havo"
+   ],
+   "latitude": "19.429665948114607",
+   "longitude": "-155.25717067962483",
+   "url": "https://www.nps.gov/havo/planyourvisit/kvc.htm"
+  },
+  {
+   "id": "D5A81D25-1F20-476D-AF29-60205A3F057F",
+   "name": "Blue Ridge Music Center (Milepost 213)",
+   "parkCodes": [
+    "blri"
+   ],
+   "latitude": "36.57319744648645",
+   "longitude": "-80.85000087193924",
+   "url": "https://www.nps.gov/blri/planyourvisit/blue-ridge-music-center-mp-213.htm"
+  },
+  {
+   "id": "302C18C5-B9DC-4157-A8F7-B11D28E3B2C2",
+   "name": "Bushkill Meeting Center",
+   "parkCodes": [
+    "dewa"
+   ],
+   "latitude": "41.08997718287659",
+   "longitude": "-75.00416007040927",
+   "url": ""
+  },
+  {
+   "id": "3C332C63-87D4-4E7D-A2F0-3C6E8DA48B23",
+   "name": "Sheep Lakes Information Station",
+   "parkCodes": [
+    "romo"
+   ],
+   "latitude": "40.404613",
+   "longitude": "-105.618915",
+   "url": "https://www.nps.gov/romo/planyourvisit/visitorcenters.htm"
+  },
+  {
+   "id": "E97699E2-26B0-4E77-A7FA-2CD307EC87F4",
+   "name": "Rocky Knob Visitor Center (Milepost 169)",
+   "parkCodes": [
+    "blri"
+   ],
+   "latitude": "36.81150144495113",
+   "longitude": "-80.34987657202316",
+   "url": "https://www.nps.gov/blri/planyourvisit/rocky-knob.htm"
+  },
+  {
+   "id": "6401A1B2-49D0-41D2-A37F-36ABD5267F9F",
+   "name": "Quarai Visitor Center",
+   "parkCodes": [
+    "sapu"
+   ],
+   "latitude": "34.5951096068",
+   "longitude": "-106.297442088",
+   "url": ""
+  },
+  {
+   "id": "B9076D87-29B0-4624-ADFE-EEFA5AC631EE",
+   "name": "Junior Ranger Headquarters at Hidden Valley",
+   "parkCodes": [
+    "romo"
+   ],
+   "latitude": "40.393950792604876",
+   "longitude": "-105.65466185020205",
+   "url": "https://www.nps.gov/romo/learn/kidsyouth/junior-ranger.htm"
+  },
+  {
+   "id": "C00FDDD1-6E2E-4B20-8CAD-F18A38C28E4D",
+   "name": "Doughton Park Visitor Center (Milepost 241)",
+   "parkCodes": [
+    "blri"
+   ],
+   "latitude": "36.433691039",
+   "longitude": "-81.1775776",
+   "url": "https://www.nps.gov/blri/planyourvisit/doughton-park.htm"
+  },
+  {
+   "id": "AF13DB25-242C-4DB9-A7BF-58D9B78B8B4B",
+   "name": "West Yellowstone Visitor Information Center (NPS Desk)",
+   "parkCodes": [
+    "yell"
+   ],
+   "latitude": "44.6583440491",
+   "longitude": "-111.099274982",
+   "url": "https://www.nps.gov/yell/planyourvisit/west-yellowstone-visitor-information-center.htm"
+  },
+  {
+   "id": "BC296A8B-2282-4753-95C5-2A2A32471784",
+   "name": "West Yellowstone Visitor Information Center (Chamber of Commerce Desk)",
+   "parkCodes": [
+    "yell"
+   ],
+   "latitude": "44.6583280491",
+   "longitude": "-111.099296983",
+   "url": "https://www.nps.gov/yell/planyourvisit/west-yellowstone-visitor-information-center.htm"
+  },
+  {
+   "id": "0831D9CA-E08E-41CE-B8D4-A7C951FD3033",
+   "name": "Peaks of Otter Visitor Center (Milepost 85.6)",
+   "parkCodes": [
+    "blri"
+   ],
+   "latitude": "37.445606544928985",
+   "longitude": "-79.60995817217201",
+   "url": "https://www.nps.gov/blri/planyourvisit/peaks-of-otter-mp-85-6.htm"
+  },
+  {
+   "id": "3800D3AA-5049-4FA0-9200-7B828A37009F",
+   "name": "James River Visitor Center (Milepost 63.6)",
+   "parkCodes": [
+    "blri"
+   ],
+   "latitude": "37.55516874534699",
+   "longitude": "-79.36589267109593",
+   "url": "https://www.nps.gov/blri/planyourvisit/james-river.htm"
+  },
+  {
+   "id": "0128B257-D489-4C15-807E-6C73A76CD8F9",
+   "name": "Humpback Rocks Visitor Center (milepost 5.8)",
+   "parkCodes": [
+    "blri"
+   ],
+   "latitude": "37.97272404524165",
+   "longitude": "-78.89946447123623",
+   "url": "https://www.nps.gov/blri/planyourvisit/humpback-rocks-mp-5-8.htm"
+  },
+  {
+   "id": "8F5A835F-6DDE-4ED0-AE79-73CE5391C932",
+   "name": "Williamsport Visitor Center - Chesapeake and Ohio Canal National Historical Park",
+   "parkCodes": [
+    "pohe"
+   ],
+   "latitude": "39.6005619025",
+   "longitude": "-77.8262628432",
+   "url": "https://www.nps.gov/choh/planyourvisit/williamsportvisitorcenter.htm"
+  },
+  {
+   "id": "A777A29C-EEAD-4E6A-A778-1656BF07CF3C",
+   "name": "Great Falls Tavern Visitor Center - Chesapeake and Ohio Canal National Historical Park",
+   "parkCodes": [
+    "pohe"
+   ],
+   "latitude": "39.000283691955325",
+   "longitude": "-77.24813995393879",
+   "url": "https://www.nps.gov/choh/planyourvisit/greatfallstavernvisitorcenter.htm"
+  }
+ ]
+}
