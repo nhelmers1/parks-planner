@@ -1,0 +1,94 @@
+:root {
+  --green: #2f5d3a;
+  --green-light: #e8f0ea;
+  --ink: #1d2420;
+  --muted: #5d6b62;
+  --line: #d7dfd9;
+  --bg: #f7f9f7;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.topbar {
+  flex: none;
+  z-index: 1000;
+  background: var(--green);
+  color: #fff;
+  padding: calc(env(safe-area-inset-top) + 10px) 16px 0;
+}
+
+.topbar h1 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 650;
+}
+
+.tabs { display: flex; gap: 4px; overflow-x: auto; }
+
+.tab {
+  border: 0;
+  background: transparent;
+  color: #d9e6dc;
+  font: inherit;
+  font-size: 15px;
+  padding: 10px 14px;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tab.active { background: var(--bg); color: var(--green); font-weight: 600; }
+
+main { flex: 1; min-height: 0; position: relative; }
+
+.view { display: none; height: 100%; overflow-y: auto; }
+.view.active { display: block; }
+
+#view-map.active { overflow: hidden; }
+#map { width: 100%; height: 100%; }
+
+.panel { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+.panel h2 { margin-top: 0; }
+
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+
+.park-list { list-style: none; padding: 0; margin: 0; }
+.park-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.park-name { font-weight: 600; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+
+button.primary, .button {
+  font: inherit;
+  font-size: 15px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-block;
+}
+button.primary { background: var(--green); color: #fff; border: 1px solid var(--green); }
+.button { background: #fff; color: var(--green); border: 1px solid var(--green); }
+
+.message { min-height: 1.4em; color: var(--green); font-weight: 600; }
+
+hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }

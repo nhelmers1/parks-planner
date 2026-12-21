@@ -1,0 +1,72 @@
+// Personal data (visited, want to visit, notes, preferences) lives in the
+// browser's localStorage, kept apart from the park data so a park data
+// refresh never touches it.
+(function () {
+  const KEY = 'parksPlanner.user.v1';
+  const FORMAT = 'parks-planner-backup';
+
+  function empty() {
+    return { version: 1, parks: {}, prefs: {}, updatedAt: null };
+  }
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return empty();
+      const data = JSON.parse(raw);
+      return { ...empty(), ...data, parks: data.parks || {}, prefs: data.prefs || {} };
+    } catch (err) {
+      console.error('Could not read saved data', err);
+      return empty();
+    }
+  }
+
+  function save(data) {
+    data.updatedAt = new Date().toISOString();
+    localStorage.setItem(KEY, JSON.stringify(data));
+  }
+
+  function getPark(id) {
+    return load().parks[id] || { visited: false, want: false, notes: '' };
+  }
+
+  function setPark(id, changes) {
+    const data = load();
+    data.parks[id] = { ...getPark(id), ...changes };
+    save(data);
+  }
+
+  function summary() {
+    const parks = Object.values(load().parks);
+    return {
+      visited: parks.filter(p => p.visited).length,
+      want: parks.filter(p => p.want).length,
+      notes: parks.filter(p => p.notes && p.notes.trim()).length,
+    };
+  }
+
+  function exportFile() {
+    const data = load();
+    const backup = { format: FORMAT, exportedAt: new Date().toISOString(), data };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `parks-planner-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  async function importFile(file) {
+    const text = await file.text();
+    const backup = JSON.parse(text);
+    if (!backup || backup.format !== FORMAT || !backup.data) {
+      throw new Error('This file is not a Parks Planner backup.');
+    }
+    save({ ...empty(), ...backup.data });
+  }
+
+  window.UserData = { load, save, getPark, setPark, summary, exportFile, importFile };
+})();

@@ -1,0 +1,35 @@
+name: Fetch NPS data
+
+# Downloads the latest park list from the NPS Data API using the
+# NPS_API_KEY repository secret, and saves it into data/raw/.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 9 1 * *" # monthly, 1st of the month
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download parks
+        env:
+          NPS_API_KEY: ${{ secrets.NPS_API_KEY }}
+        run: python scripts/fetch_nps.py
+      - name: Save changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update NPS park data"
+            git push
+          fi

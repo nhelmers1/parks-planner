@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Parks Planner</title>
+  <meta name="description" content="Personal park planner: find parks that match your interests along your drive.">
+  <meta name="theme-color" content="#2f5d3a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Parks Planner</h1>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-view="map" role="tab">Map</button>
+      <button class="tab" data-view="list" role="tab">List</button>
+      <button class="tab" data-view="prefs" role="tab">Preferences</button>
+      <button class="tab" data-view="settings" role="tab">Backup</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-map" class="view active">
+      <div id="map"></div>
+    </section>
+
+    <section id="view-list" class="view">
+      <div class="panel">
+        <h2>Parks</h2>
+        <p id="list-status" class="muted">Loading parks…</p>
+        <ul id="park-list" class="park-list"></ul>
+      </div>
+    </section>
+
+    <section id="view-prefs" class="view">
+      <div class="panel">
+        <h2>Preferences</h2>
+        <p class="muted">Coming in Phase 3: sliders for hiking, history, waterfalls and more, used to score every park.</p>
+      </div>
+    </section>
+
+    <section id="view-settings" class="view">
+      <div class="panel">
+        <h2>Back up your data</h2>
+        <p>Your visited list, notes and preferences are saved in this browser on this device.
+           Download a backup file now and then, especially after a trip, and keep it somewhere safe
+           like Google Drive or email.</p>
+        <p id="backup-summary" class="muted"></p>
+        <div class="buttons">
+          <button id="export-btn" class="primary">Download backup</button>
+          <label class="button">
+            Restore from backup
+            <input id="import-input" type="file" accept="application/json,.json" hidden>
+          </label>
+        </div>
+        <p id="backup-message" class="message" role="status"></p>
+        <hr>
+        <p class="muted small">App version <span id="app-version"></span></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
