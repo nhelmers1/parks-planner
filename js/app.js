@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.11.3';
+  const APP_VERSION = '0.11.4';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -355,34 +355,45 @@
     return { full: 0, peek: Math.max(0, h - window.innerHeight * 0.42), min: h - SHEET_MIN_PX };
   }
   (function dragSheet() {
-    const head = document.querySelector('.detail-head');
-    let startY = null, startOff = 0, lastY = 0, lastT = 0, speed = 0, moved = false;
-    head.addEventListener('touchstart', e => {
-      if (!isPhone() || !detail.classList.contains('open') || e.target.closest('button')) return;
-      const offs = sheetOffsets();
-      startOff = detail.classList.contains('min') ? offs.min : detail.classList.contains('peek') ? offs.peek : offs.full;
-      startY = lastY = e.touches[0].clientY; lastT = performance.now(); speed = 0; moved = false;
-      detail.style.transition = 'none';
+    // Drag from anywhere on the sheet. On the content, a drag moves the sheet unless the
+    // sheet is fully open and you're scrolling the content (then it scrolls as normal,
+    // and pulling down at the very top moves the sheet down).
+    let startY = null, originY = 0, startOff = 0, lastY = 0, lastT = 0, speed = 0, moved = false, mode = null, fromHead = false;
+    const sizeNow = () => detail.classList.contains('min') ? 'min' : detail.classList.contains('peek') ? 'peek' : 'full';
+    detail.addEventListener('touchstart', e => {
+      if (!isPhone() || !detail.classList.contains('open') || e.target.closest('button, a, input, textarea, select, label, .month-table')) return;
+      startOff = sheetOffsets()[sizeNow()];
+      startY = originY = lastY = e.touches[0].clientY; lastT = performance.now(); speed = 0; moved = false; mode = null;
+      fromHead = !!e.target.closest('.detail-head');
     }, { passive: true });
-    head.addEventListener('touchmove', e => {
+    detail.addEventListener('touchmove', e => {
       if (startY == null) return;
-      const y = e.touches[0].clientY, now = performance.now();
-      speed = (y - lastY) / Math.max(1, now - lastT); lastY = y; lastT = now;
-      if (Math.abs(y - startY) > 4) moved = true;
-      const offs = sheetOffsets();
-      const off = Math.min(offs.min, Math.max(0, startOff + (y - startY)));
+      const y = e.touches[0].clientY, dy = y - startY, now = performance.now();
+      if (mode === null) {
+        if (Math.abs(dy) < 6) return;
+        const atTop = detailBody.scrollTop <= 0;
+        mode = fromHead || sizeNow() !== 'full' || (dy > 0 && atTop) ? 'drag' : 'scroll';
+        if (mode === 'drag') detail.style.transition = 'none';
+      }
+      if (mode !== 'drag') return;
+      speed = (y - lastY) / Math.max(1, now - lastT); lastY = y; lastT = now; moved = true;
+      const off = Math.min(sheetOffsets().min, Math.max(0, startOff + dy));
       detail.style.transform = `translateY(${off}px)`;
       e.preventDefault();
     }, { passive: false });
-    head.addEventListener('touchend', () => {
+    detail.addEventListener('touchend', () => {
       if (startY == null) return;
+      const wasDrag = mode === 'drag';
+      startY = null;
+      if (!wasDrag) {
+        if (fromHead && mode === null) setSheet(sizeNow() === 'min' ? 'peek' : sizeNow() === 'peek' ? 'full' : 'peek');
+        return;
+      }
       const offs = sheetOffsets();
-      const now = startOff + (lastY - startY) + speed * 180; // a flick carries a bit further
+      const now = Math.min(offs.min, Math.max(0, startOff + (lastY - originY) + speed * 180)); // a flick carries further
       const pick = Object.entries(offs).sort((x, y) => Math.abs(x[1] - now) - Math.abs(y[1] - now))[0][0];
       detail.style.transition = ''; detail.style.transform = '';
-      if (!moved) setSheet(detail.classList.contains('min') ? 'peek' : detail.classList.contains('peek') ? 'full' : 'peek');
-      else setSheet(pick);
-      startY = null;
+      setSheet(pick);
     });
   })();
 
@@ -550,7 +561,7 @@
     }
     sheetTitle.textContent = p.name;
     setSelected(p.id);
-    setPanelOpen(true);
+    setPanelOpen(true, isPhone() && document.getElementById('view-map').classList.contains('active') && !routeResults ? 'peek' : 'full');
     detailBody.scrollTop = 0;
   }
 
