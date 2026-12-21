@@ -1,6 +1,6 @@
 // Keeps the app shell available offline. App files load network-first so
 // updates show up right away; when offline, the last saved copy is used.
-const CACHE = 'parks-planner-v62';
+const CACHE = 'parks-planner-v63';
 const SHELL = [
   './',
   'index.html',
@@ -41,16 +41,37 @@ self.addEventListener('activate', event => {
   self.clients.claim();
 });
 
+// Data files (parks, outlines, borders...) are big and change at most daily,
+// so a saved copy is used right away and refreshed quietly in the background.
+// That keeps the map fast and complete on slow or patchy wifi.
+function refresh(request) {
+  return fetch(request, { cache: 'no-cache' }).then(res => {
+    if (res.ok) {
+      const copy = res.clone();
+      caches.open(CACHE).then(cache => cache.put(request, copy));
+    }
+    return res;
+  });
+}
+
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
-  event.respondWith(
-    fetch(event.request, { cache: 'no-cache' })
-      .then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(cache => cache.put(event.request, copy));
-        return res;
+  if (url.pathname.includes('/data/')) {
+    event.respondWith(
+      caches.match(event.request, { ignoreSearch: true }).then(saved => {
+        const fresh = refresh(event.request);
+        if (saved) {
+          event.waitUntil(fresh.catch(() => {}));
+          return saved;
+        }
+        return fresh;
       })
+    );
+    return;
+  }
+  event.respondWith(
+    refresh(event.request)
       .catch(() => caches.match(event.request, { ignoreSearch: true }))
   );
 });
