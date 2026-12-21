@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.19.1';
+  const APP_VERSION = '0.19.2';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -1543,18 +1543,27 @@
     fillRouteForm(points);
     try {
       routeStatus.textContent = 'Getting the driving route…';
-      const r = await RouteSearch.route(points);
+      let r;
+      try {
+        r = await RouteSearch.route(points);
+      } catch (err) {
+        r = savedRouteFor(points); // offline: use the drive saved with the trip
+        if (!r) throw err;
+      }
       const maxMiles = Number(milesInput.value);
       const stopIds = new Set(points.map(pt => pt.parkId).filter(Boolean));
       const list = RouteSearch.parksNear(r.coords, parks.filter(p => isShown(p) && !isPlacePark(p, points)), shapes, maxMiles);
       localStorage.setItem(ROUTE_KEY, JSON.stringify({ mode: 'route', points, maxMiles, tripId: currentTrip }));
       drawRoute(r, points, list, stopIds);
-      routeResults = { list, miles: r.miles, hours: r.hours, maxMiles, points, legs: r.legs || [], coords: r.coords,
+      routeResults = { list, miles: r.miles, hours: r.hours, maxMiles, points, legs: r.legs || [], coords: r.coords, offline: !!r.saved,
         label: `${shortLabel(points[0])} to ${shortLabel(points[points.length - 1])}` };
       if (currentTrip) {
         const t = UserData.getTrips().find(x => x.id === currentTrip);
-        if (t) UserData.saveTrip(currentTrip, { name: t.name, points, maxMiles });
-        else currentTrip = null;
+        if (t) {
+          if (r.saved && samePoints(t.points, points) && t.maxMiles === maxMiles) { /* unchanged, offline copy */ }
+          else UserData.saveTrip(currentTrip, { name: t.name, points, maxMiles, route: packRoute(r) });
+          saveForOffline(list, points);
+        } else currentTrip = null;
       }
       collapseSearch(`${tripName() || routeResults.label} · ${maxMiles} mi`);
       routeStatus.textContent = `${Math.round(r.miles)} miles, about ${formatHours(r.hours)} of driving. `
@@ -1572,6 +1581,49 @@
   }
 
   const shortLabel = pt => (pt.label || '').split(',')[0];
+
+  // A saved trip keeps a light copy of its drive, so it still opens with no signal.
+  const samePoints = (a, b) => a && b && a.length === b.length
+    && a.every((p, i) => Math.abs(p.lat - b[i].lat) < 1e-4 && Math.abs(p.lon - b[i].lon) < 1e-4);
+  function packRoute(r) {
+    return { c: RouteSearch.thin(r.coords, 2).map(([a, b]) => [Math.round(a * 1e4) / 1e4, Math.round(b * 1e4) / 1e4]),
+      miles: r.miles, hours: r.hours, legs: r.legs };
+  }
+  function savedRouteFor(points) {
+    const t = UserData.getTrips().find(x => x.route && samePoints(x.points, points));
+    return t ? { coords: t.route.c, miles: t.route.miles, hours: t.route.hours, legs: t.route.legs || [], saved: true } : null;
+  }
+
+  // Save the photos of a trip's parks on the phone (the park info itself is already saved).
+  function saveForOffline(list, points) {
+    if (!navigator.onLine || !('caches' in window)) return;
+    photosReady.then(async () => {
+      const ids = [...points.map(p => p.parkId).filter(Boolean), ...list.map(x => x.park.id)];
+      const urls = ids.flatMap(id => ((photos && photos[id]) || []).slice(0, id === ids[0] || points.some(p => p.parkId === id) ? 5 : 1))
+        .map(ph => `${ph.u}?maxwidth=900&autorotate=false`);
+      const cache = await caches.open('parks-planner-photos');
+      for (const u of urls) {
+        if (await cache.match(u)) continue;
+        try { await cache.put(u, await fetch(u, { mode: 'no-cors' })); } catch (err) { /* skip */ }
+      }
+    });
+  }
+
+  // Send the whole trip, every stop in order, to a maps app for turn-by-turn directions.
+  function mapsLinks(points) {
+    const here = pt => pt.label === 'Your location';
+    const spot = pt => (pt.parkId || here(pt) ? `${pt.lat},${pt.lon}` : pt.label);
+    const first = points[0], last = points[points.length - 1], mid = points.slice(1, -1);
+    const a = new URLSearchParams();
+    if (!here(first)) a.append('source', spot(first));
+    mid.forEach(pt => a.append('waypoint', spot(pt)));
+    a.append('destination', spot(last));
+    a.append('mode', 'driving');
+    const g = new URLSearchParams({ api: '1', travelmode: 'driving', destination: spot(last) });
+    if (!here(first)) g.set('origin', spot(first));
+    if (mid.length) g.set('waypoints', mid.map(spot).join('|'));
+    return { apple: `https://maps.apple.com/directions?${a}`, google: `https://www.google.com/maps/dir/?${g}` };
+  }
 
   // Put these places back into the From / stops / To boxes.
   function fillRouteForm(points) {
@@ -1661,7 +1713,9 @@
       const input = el('input', { type: 'text', class: 'trip-name-input', placeholder: 'Trip name', 'aria-label': 'Trip name', value: value || routeResults.label });
       const save = () => {
         const name = input.value.trim() || routeResults.label;
-        currentTrip = UserData.saveTrip(currentTrip, { name, points: routeResults.points, maxMiles: routeResults.maxMiles });
+        currentTrip = UserData.saveTrip(currentTrip, { name, points: routeResults.points, maxMiles: routeResults.maxMiles,
+          route: packRoute(routeResults) });
+        saveForOffline(routeResults.list, routeResults.points);
         localStorage.setItem(ROUTE_KEY, JSON.stringify({ mode: 'route', points: routeResults.points, maxMiles: routeResults.maxMiles, tripId: currentTrip }));
         collapseSearch(`${name} · ${routeResults.maxMiles} mi`);
         renderTrips();
@@ -1679,7 +1733,12 @@
     return el('section', { class: 'trip-box' }, [
       el('h3', { text: tripName() || 'Your trip' }),
       el('ol', { class: 'trip-stops' }, rows),
-      el('p', { class: 'muted small', text: `Total: ${Math.round(routeResults.miles)} mi, about ${formatHours(routeResults.hours)} of driving.` }),
+      el('p', { class: 'muted small', text: `Total: ${Math.round(routeResults.miles)} mi, about ${formatHours(routeResults.hours)} of driving.`
+        + (routeResults.offline ? ' (Saved copy, you are offline.)' : '') }),
+      (() => { const l = mapsLinks(pts); return el('div', { class: 'trip-open' }, [
+        el('a', { class: 'button small', href: l.apple, target: '_blank', rel: 'noopener', text: 'Open in Apple Maps' }),
+        el('a', { class: 'link-button small', href: l.google, target: '_blank', rel: 'noopener', text: 'Google Maps' }),
+      ]); })(),
       saveRow,
     ]);
   }

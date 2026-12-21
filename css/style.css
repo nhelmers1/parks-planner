@@ -572,3 +572,5 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
   font: 700 13px/1 system-ui, sans-serif; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.35); box-sizing: border-box; }
 .leaflet-tooltip.stop-label { background: #5b3a8c; color: #fff; border: 0; font-weight: 600; font-size: 12px; padding: 2px 7px; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
 .leaflet-tooltip.stop-label::before { display: none; }
+.trip-open { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.trip-open .button.small { padding: 6px 12px; font-size: 14px; text-decoration: none; }

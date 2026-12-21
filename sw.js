@@ -1,6 +1,7 @@
 // Keeps the app shell available offline. App files load network-first so
 // updates show up right away; when offline, the last saved copy is used.
-const CACHE = 'parks-planner-v65';
+const CACHE = 'parks-planner-v66';
+const PHOTOS = 'parks-planner-photos'; // kept across versions
 const SHELL = [
   './',
   'index.html',
@@ -35,7 +36,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
+      Promise.all(keys.filter(k => k !== CACHE && k !== PHOTOS).map(k => caches.delete(k)))
     )
   );
   self.clients.claim();
@@ -56,6 +57,12 @@ function refresh(request) {
 
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
+  // Park photos saved for a trip: use the saved copy if there is one.
+  if (event.request.method === 'GET' && url.hostname.endsWith('nps.gov')) {
+    event.respondWith(caches.open(PHOTOS).then(c => c.match(event.request.url))
+      .then(saved => saved || fetch(event.request)));
+    return;
+  }
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
   if (url.pathname.includes('/data/')) {
     event.respondWith(

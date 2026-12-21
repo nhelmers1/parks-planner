@@ -203,5 +203,5 @@
     return results;
   }
 
-  window.RouteSearch = { geocode, route, parksNear, KM_PER_MILE };
+  window.RouteSearch = { geocode, route, parksNear, thin, KM_PER_MILE };
 })();
