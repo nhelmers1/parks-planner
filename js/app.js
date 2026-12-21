@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.14.3';
+  const APP_VERSION = '0.15.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -68,18 +68,32 @@
   // the detailed OpenStreetMap one (forests, land use) is a setting.
   const OSM_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   let baseLayer = null, baseKey = '';
-  // Country borders drawn by us when zoomed far out (the background map leaves them faint or out there).
-  let countryLines = null;
-  const countryStyle = () => ({ color: document.documentElement.dataset.theme === 'dark' ? '#8d9a93' : '#7d8a83', weight: 1, opacity: 0.8, interactive: false });
-  fetch('data/country_borders.geojson').then(r => r.ok ? r.json() : null).then(geo => {
-    if (!geo) return;
-    map.createPane('countries').style.zIndex = 250; // above the background, below parks
-    map.getPane('countries').style.pointerEvents = 'none';
-    countryLines = L.geoJSON(geo, { pane: 'countries', style: countryStyle });
-    const sync = () => { if (map.getZoom() <= 4) countryLines.addTo(map); else countryLines.remove(); };
-    map.on('zoomend', sync);
-    sync();
-  }).catch(() => {});
+  // Lines we draw over the background map: country borders when zoomed far out,
+  // state borders and major highways once zoomed in (the gray map keeps those very faint).
+  const lineSets = [];
+  map.createPane('lines').style.zIndex = 250; // above the background, below parks
+  map.getPane('lines').style.pointerEvents = 'none';
+  function addLines(url, style, showAt, filter) {
+    fetch(url).then(r => (r.ok ? r.json() : null)).then(geo => {
+      if (!geo) return;
+      const set = { layer: L.geoJSON(geo, { pane: 'lines', interactive: false, filter, style: () => style() }), style, showAt };
+      lineSets.push(set);
+      syncLines();
+    }).catch(() => {});
+  }
+  function syncLines() {
+    const z = map.getZoom();
+    lineSets.forEach(set => { if (set.showAt(z)) set.layer.addTo(map); else set.layer.remove(); });
+  }
+  function restyleLines() { lineSets.forEach(set => set.layer.setStyle(set.style())); }
+  const isDark = () => document.documentElement.dataset.theme === 'dark';
+  addLines('data/country_borders.geojson', () => ({ color: isDark() ? '#8d9a93' : '#7d8a83', weight: 1, opacity: 0.8 }), z => z <= 4);
+  addLines('data/state_borders.geojson', () => ({ color: isDark() ? '#a3aea8' : '#76817b', weight: 1.1, opacity: 0.75, dashArray: '5 4' }), z => z >= 5);
+  // Interstates first; smaller highways join two zoom steps later.
+  const roadStyle = () => ({ color: isDark() ? '#8a8172' : '#b39a6f', weight: 1.2, opacity: 0.6 });
+  addLines('data/roads.geojson', roadStyle, z => z >= 5 && z <= 11, f => f.properties.r <= 4);
+  addLines('data/roads.geojson', roadStyle, z => z >= 7 && z <= 11, f => f.properties.r > 4);
+  map.on('zoomend', syncLines);
   // Clean gray background: Esri's Light/Dark Gray Canvas (base + labels on top).
   // If those tiles fail to load, fall back to OpenStreetMap so the map is never blank.
   const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas';
@@ -108,7 +122,7 @@
     }
     baseLayer.addTo(map);
     if (baseLayer.bringToBack) baseLayer.bringToBack(); else baseLayer.eachLayer(l => l.bringToBack && l.bringToBack());
-    if (countryLines) countryLines.setStyle(countryStyle());
+    restyleLines();
     map.getContainer().classList.toggle('osm-tiles', key === 'osm');
     baseKey = key;
   }
@@ -212,19 +226,19 @@
   const markerById = new Map();
   const outlineLayers = new Map();
   const keyPointLayers = new Map(); // "parkId|index" -> layer
-  const SMALL_DOTS_FROM_ZOOM = 5; // other sites get their dots back from this zoom in
   const DOT_BELOW_PX = 14; // show a dot when the park outline is smaller than this on screen
 
   // App settings (saved on this device).
   const SETTINGS_KEY = 'parksPlanner.settings.v1';
-  const SETTING_DEFAULTS = { showTrails: false, showRivers: true, minMatch: 0, fadeBelow: 70, theme: 'auto', detailedMap: false };
+  const SETTING_DEFAULTS = { showTrails: false, showRivers: true, showParkways: true, minMatch: 0, fadeBelow: 70, theme: 'auto', detailedMap: false };
   const settings = (() => {
     try { return { ...SETTING_DEFAULTS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; }
     catch (err) { return { ...SETTING_DEFAULTS }; }
   })();
   const saveSettings = () => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
   // In the app at all (list, map, searches): long trails and rivers can be switched off.
-  const isListed = p => (settings.showTrails || p.type !== 'Trail') && (settings.showRivers || p.type !== 'River');
+  const isListed = p => (settings.showTrails || p.type !== 'Trail') && (settings.showRivers || p.type !== 'River')
+    && (settings.showParkways || p.type !== 'Parkway');
   // On the map and in searches: also hide weak matches when that setting is on.
   // Parks you marked (want to visit, visited) and the open park always show.
   let matchCache = null;
@@ -357,7 +371,7 @@
   function queueDots() {
     if (dotsQueued) return;
     dotsQueued = true;
-    requestAnimationFrame(() => { dotsQueued = false; updateDots(); });
+    requestAnimationFrame(() => { dotsQueued = false; updateDots(); applyTrailSetting(); });
   }
 
   // Blue dashes over the gold border of "visited, want to go back" parks.
@@ -377,6 +391,13 @@
     dashById.set(p.id, dash);
   }
 
+  // Zoomed out to the whole country: only national parks, parks you marked,
+  // the open park and search results show (dots and areas).
+  const FAR_ZOOM = 4;
+  const keepWhenFar = p => p.type === 'National Park' || p.id === selectedId || statusOf(p) !== 'none'
+    || !!(routeIds && routeIds.has(p.id));
+  const onMapNow = p => isShown(p) && (map.getZoom() > FAR_ZOOM || keepWhenFar(p));
+
   // A park gets a dot only when its outline is too small to see or click.
   function updateDots() {
     markerById.forEach((m, id) => {
@@ -390,12 +411,7 @@
         show = parkById.get(id).type === 'National Park'
           || Math.max(Math.abs(ne.x - sw.x), Math.abs(ne.y - sw.y)) < DOT_BELOW_PX;
       }
-      const p = parkById.get(id);
-      if (!isShown(p)) show = false;
-      // Zoomed out to the whole country: only national parks, parks you marked,
-      // the open park and search results keep their dots.
-      if (show && map.getZoom() <= SMALL_DOTS_FROM_ZOOM - 1 && p.type !== 'National Park' && p.id !== selectedId
-        && statusOf(p) === 'none' && !(routeIds && routeIds.has(p.id))) show = false;
+      if (!onMapNow(parkById.get(id))) show = false;
       if (show) markers.addLayer(m);
       else markers.removeLayer(m);
     });
@@ -408,7 +424,10 @@
   map.on('zoomend', () => {
     markerById.forEach((m, id) => m.setStyle(dotStyle(parkById.get(id))));
     updateDots(); updateKeyPoints();
+    const far = map.getZoom() <= FAR_ZOOM;
+    if (far !== wasFar) { wasFar = far; applyTrailSetting(); }
   });
+  let wasFar = true;
 
   async function loadOutlines() {
     try {
@@ -443,14 +462,14 @@
     if (outlineGroup) {
       outlineLayers.forEach((layer, id) => {
         const p = parkById.get(id);
-        if (isShown(p)) outlineGroup.addLayer(layer);
+        if (onMapNow(p)) outlineGroup.addLayer(layer);
         else {
           outlineGroup.removeLayer(layer);
           const dash = dashById.get(id);
           if (dash) { againDashes.removeLayer(dash); dashById.delete(id); }
         }
       });
-      parkById.forEach(p => { if (isShown(p)) updateAgainDash(p); });
+      parkById.forEach(p => { if (onMapNow(p)) updateAgainDash(p); });
     }
   }
 
@@ -1486,6 +1505,13 @@
   riversBox.checked = settings.showRivers;
   riversBox.addEventListener('change', () => {
     settings.showRivers = riversBox.checked;
+    saveSettings();
+    refreshShown();
+  });
+  const parkwaysBox = document.getElementById('set-parkways');
+  parkwaysBox.checked = settings.showParkways;
+  parkwaysBox.addEventListener('change', () => {
+    settings.showParkways = parkwaysBox.checked;
     saveSettings();
     refreshShown();
   });

@@ -10,7 +10,7 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=0.14.3">
+  <link rel="stylesheet" href="css/style.css?v=0.15.0">
 </head>
 <body>
   <header class="topbar">
@@ -123,6 +123,11 @@
             <span class="muted small">National rivers and scenic riverways draw long lines across the map. Turn this off to hide them from the map, list and searches.</span></span>
           <input id="set-rivers" type="checkbox" class="switch">
         </label>
+        <label class="setting-row">
+          <span><strong>Show parkways</strong>
+            <span class="muted small">Scenic roads like the Blue Ridge Parkway and Natchez Trace are long, thin parks. Turn this off to hide them from the map, list and searches.</span></span>
+          <input id="set-parkways" type="checkbox" class="switch">
+        </label>
         <div class="setting-block">
           <div class="setting-line"><strong>Fade parks below this match</strong> <strong id="set-fade-value"></strong></div>
           <input id="set-fade" type="range" min="0" max="90" step="5">
@@ -171,11 +176,11 @@
   </aside>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="js/storage.js?v=0.14.3"></script>
-  <script src="js/sync-config.js?v=0.14.3"></script>
-  <script src="js/sync.js?v=0.14.3"></script>
-  <script src="js/match.js?v=0.14.3"></script>
-  <script src="js/route.js?v=0.14.3"></script>
-  <script src="js/app.js?v=0.14.3"></script>
+  <script src="js/storage.js?v=0.15.0"></script>
+  <script src="js/sync-config.js?v=0.15.0"></script>
+  <script src="js/sync.js?v=0.15.0"></script>
+  <script src="js/match.js?v=0.15.0"></script>
+  <script src="js/route.js?v=0.15.0"></script>
+  <script src="js/app.js?v=0.15.0"></script>
 </body>
 </html>
