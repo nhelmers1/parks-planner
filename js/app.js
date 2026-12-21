@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.16.3';
+  const APP_VERSION = '0.17.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -234,7 +234,7 @@
 
   // App settings (saved on this device).
   const SETTINGS_KEY = 'parksPlanner.settings.v1';
-  const SETTING_DEFAULTS = { showTrails: false, showRivers: true, showParkways: true, minMatch: 0, fadeBelow: 70, theme: 'auto', detailedMap: false };
+  const SETTING_DEFAULTS = { showTrails: false, showRivers: true, showParkways: true, minMatch: 0, fadeBelow: 70, theme: 'auto', detailedMap: false, allAreas: false };
   const settings = (() => {
     try { return { ...SETTING_DEFAULTS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; }
     catch (err) { return { ...SETTING_DEFAULTS }; }
@@ -411,8 +411,12 @@
     const ne = map.latLngToLayerPoint(b.getNorthEast()), sw = map.latLngToLayerPoint(b.getSouthWest());
     return Math.max(Math.abs(ne.x - sw.x), Math.abs(ne.y - sw.y));
   }
+  // Areas: national parks once big enough on screen; other parks only when you tap one,
+  // once zoomed in close, or always with the "Show all park areas" setting.
+  const CLOSE_ZOOM = 9;
   const areaNow = p => onMapNow(p) && (p.id === selectedId
-    || (map.getZoom() > FAR_ZOOM && screenSize(p.id) >= AREA_FROM_PX));
+    || (map.getZoom() > FAR_ZOOM && screenSize(p.id) >= AREA_FROM_PX
+      && (p.type === 'National Park' || settings.allAreas || map.getZoom() >= CLOSE_ZOOM)));
 
   // A park gets a dot only when its outline is too small to see or click.
   function updateDots() {
@@ -1513,6 +1517,13 @@
     settings.showRivers = riversBox.checked;
     saveSettings();
     refreshShown();
+  });
+  const areasBox = document.getElementById('set-areas');
+  areasBox.checked = settings.allAreas;
+  areasBox.addEventListener('change', () => {
+    settings.allAreas = areasBox.checked;
+    saveSettings();
+    applyTrailSetting();
   });
   const parkwaysBox = document.getElementById('set-parkways');
   parkwaysBox.checked = settings.showParkways;

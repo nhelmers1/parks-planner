@@ -10,7 +10,7 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=0.16.3">
+  <link rel="stylesheet" href="css/style.css?v=0.17.0">
 </head>
 <body>
   <header class="topbar">
@@ -114,6 +114,11 @@
         <hr>
         <h3>Map and search</h3>
         <label class="setting-row">
+          <span><strong>Show all park areas</strong>
+            <span class="muted small">Off: national parks show their area, other parks just their marker until you tap one or zoom in close. On: every park's area is drawn.</span></span>
+          <input id="set-areas" type="checkbox" class="switch">
+        </label>
+        <label class="setting-row">
           <span><strong>Show long-distance trails</strong>
             <span class="muted small">Trails like the Appalachian and North Country cross many states, so they are hidden by default from the map, list and searches.</span></span>
           <input id="set-trails" type="checkbox" class="switch">
@@ -176,11 +181,11 @@
   </aside>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="js/storage.js?v=0.16.3"></script>
-  <script src="js/sync-config.js?v=0.16.3"></script>
-  <script src="js/sync.js?v=0.16.3"></script>
-  <script src="js/match.js?v=0.16.3"></script>
-  <script src="js/route.js?v=0.16.3"></script>
-  <script src="js/app.js?v=0.16.3"></script>
+  <script src="js/storage.js?v=0.17.0"></script>
+  <script src="js/sync-config.js?v=0.17.0"></script>
+  <script src="js/sync.js?v=0.17.0"></script>
+  <script src="js/match.js?v=0.17.0"></script>
+  <script src="js/route.js?v=0.17.0"></script>
+  <script src="js/app.js?v=0.17.0"></script>
 </body>
 </html>
