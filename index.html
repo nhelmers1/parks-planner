@@ -10,7 +10,7 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=0.7.2">
+  <link rel="stylesheet" href="css/style.css?v=0.8.0">
 </head>
 <body>
   <header class="topbar">
@@ -26,18 +26,22 @@
   <main>
     <section id="view-map" class="view active">
       <form id="route-form" class="route-bar" autocomplete="off">
+        <div class="mode-toggle" role="group" aria-label="Search type">
+          <button type="button" data-mode="route" class="on" aria-pressed="true">Route</button>
+          <button type="button" data-mode="near" aria-pressed="false">Near a place</button>
+        </div>
         <div class="route-fields">
-          <div class="place-field"><span class="place-tag">From</span>
+          <div class="place-field"><span id="route-from-tag" class="place-tag">From</span>
             <input id="route-from" class="place-input" type="text" placeholder="City or address" aria-label="From">
             <button class="clear-x" type="button" aria-label="Clear From" data-clear="route-from">✕</button></div>
           <div id="route-stops" class="route-stops"></div>
-          <div class="place-field"><span class="place-tag">To</span>
+          <div class="place-field to-field"><span class="place-tag">To</span>
             <input id="route-to" class="place-input" type="text" placeholder="City or address" aria-label="To">
             <button class="clear-x" type="button" aria-label="Clear To" data-clear="route-to">✕</button></div>
           <button id="route-add-stop" class="link-button small" type="button">+ Add a stop</button>
         </div>
         <div class="route-side">
-          <label class="route-miles">Distance from route
+          <label class="route-miles"><span id="route-miles-label">Distance from route</span>
             <span class="route-miles-row"><input id="route-miles" type="range" min="5" max="100" step="5" value="30">
             <strong id="route-miles-value">30 mi</strong></span>
           </label>
@@ -116,9 +120,9 @@
   </aside>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="js/storage.js?v=0.7.2"></script>
-  <script src="js/match.js?v=0.7.2"></script>
-  <script src="js/route.js?v=0.7.2"></script>
-  <script src="js/app.js?v=0.7.2"></script>
+  <script src="js/storage.js?v=0.8.0"></script>
+  <script src="js/match.js?v=0.8.0"></script>
+  <script src="js/route.js?v=0.8.0"></script>
+  <script src="js/app.js?v=0.8.0"></script>
 </body>
 </html>

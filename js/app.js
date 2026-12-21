@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.7.2';
+  const APP_VERSION = '0.8.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -450,7 +450,7 @@
       locationsSection(p),
     ].filter(Boolean));
     if (routeResults) {
-      detailBody.prepend(el('button', { type: 'button', class: 'link-button back-link', text: '← Back to parks along your route',
+      detailBody.prepend(el('button', { type: 'button', class: 'link-button back-link', text: routeResults.mode === 'near' ? `← Back to parks near ${routeResults.label}` : '← Back to parks along your route',
         onclick: () => showRouteResults() }));
     }
     setSelected(p.id);
@@ -721,7 +721,7 @@
         const mine = ++seq;
         try {
           const found = await RouteSearch.geocode(q, 5);
-          if (mine !== seq) return;
+          if (mine !== seq || document.activeElement !== input) return;
           box.replaceChildren(...found.map(f => {
             const item = el('li', { role: 'option', text: f.label });
             item.addEventListener('mousedown', e => {
@@ -762,6 +762,24 @@
   attachSuggest(document.getElementById('route-from'));
   attachSuggest(document.getElementById('route-to'));
 
+  // Route mode = From, To and stops. Near mode = one place and a circle around it.
+  let searchMode = 'route';
+  function setMode(mode) {
+    searchMode = mode;
+    routeForm.classList.toggle('near', mode === 'near');
+    document.querySelectorAll('.mode-toggle button').forEach(b => {
+      const on = b.dataset.mode === mode;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+    });
+    document.getElementById('route-from-tag').textContent = mode === 'near' ? 'Near' : 'From';
+    document.getElementById('route-from').setAttribute('aria-label', mode === 'near' ? 'Near' : 'From');
+    document.getElementById('route-miles-label').textContent = mode === 'near' ? 'Distance from place' : 'Distance from route';
+    milesInput.max = mode === 'near' ? '250' : '100';
+    milesValue.textContent = `${milesInput.value} mi`;
+    routeStatus.textContent = '';
+  }
+  document.querySelectorAll('.mode-toggle button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
   function placeInputs() {
     return [document.getElementById('route-from'), ...routeStops.querySelectorAll('input'), document.getElementById('route-to')];
   }
@@ -776,6 +794,8 @@
 
   routeForm.addEventListener('submit', async e => {
     e.preventDefault();
+    if (document.activeElement) document.activeElement.blur();
+    if (searchMode === 'near') return searchNear();
     const inputs = placeInputs().filter(i => i.value.trim());
     if (inputs.length < 2) { routeStatus.textContent = 'Enter where you are starting and where you are going.'; return; }
     const btn = document.getElementById('route-go');
@@ -789,7 +809,7 @@
       const r = await RouteSearch.route(points);
       const maxMiles = Number(milesInput.value);
       const list = RouteSearch.parksNear(r.coords, parks, shapes, maxMiles);
-      localStorage.setItem(ROUTE_KEY, JSON.stringify({ points, maxMiles }));
+      localStorage.setItem(ROUTE_KEY, JSON.stringify({ mode: 'route', points, maxMiles }));
       drawRoute(r, points, list);
       routeResults = { list, miles: r.miles, hours: r.hours, maxMiles,
         label: `${points[0].label.split(',')[0]} to ${points[points.length - 1].label.split(',')[0]}` };
@@ -803,6 +823,42 @@
       btn.disabled = false;
     }
   });
+
+  async function searchNear() {
+    const input = document.getElementById('route-from');
+    if (!input.value.trim()) { routeStatus.textContent = 'Enter a city or address.'; return; }
+    const btn = document.getElementById('route-go');
+    btn.disabled = true;
+    document.querySelectorAll('.suggest').forEach(x => { x.classList.remove('open'); x.replaceChildren(); });
+    try {
+      routeStatus.textContent = 'Finding the place…';
+      const pt = await resolvePlace(input);
+      const maxMiles = Number(milesInput.value);
+      const list = RouteSearch.parksNear([[pt.lat, pt.lon], [pt.lat, pt.lon]], parks, shapes, maxMiles);
+      localStorage.setItem(ROUTE_KEY, JSON.stringify({ mode: 'near', points: [pt], maxMiles }));
+      drawCircle(pt, maxMiles, list);
+      routeResults = { mode: 'near', list, maxMiles, label: pt.label.split(',')[0] };
+      routeStatus.textContent = `${list.length} parks within ${maxMiles} miles of ${routeResults.label}.`;
+      showRouteResults();
+    } catch (err) {
+      console.error(err);
+      routeStatus.textContent = err.message || 'Something went wrong. Try again.';
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function drawCircle(pt, maxMiles, list) {
+    routeLayer.clearLayers();
+    const circle = L.circle([pt.lat, pt.lon], { radius: maxMiles * 1609.34, color: '#5b3a8c', weight: 2.5,
+      fillColor: '#5b3a8c', fillOpacity: 0.06, interactive: false }).addTo(routeLayer);
+    L.circleMarker([pt.lat, pt.lon], { radius: 7, color: '#fff', weight: 2.5, fillColor: '#5b3a8c', fillOpacity: 1 })
+      .bindTooltip(pt.label).addTo(routeLayer);
+    routeIds = new Set(list.map(x => x.park.id));
+    parkById.forEach(p => refreshMarker(p.id));
+    showView('map');
+    setTimeout(() => map.fitBounds(circle.getBounds(), { padding: [20, 20] }), 260);
+  }
 
   document.getElementById('route-clear').addEventListener('click', () => {
     routeLayer.clearLayers();
@@ -840,34 +896,37 @@
     const prefs = UserData.getPrefs();
     const hasPrefs = Match.hasAny(prefs, groups);
     const rows = routeResults.list.map(x => ({ ...x, m: hasPrefs ? Match.score(x.park, prefs, groups) : null }));
+    const near = routeResults.mode === 'near';
     const sortBy = hasPrefs ? routeSort : 'along';
     rows.sort(sortBy === 'match'
       ? (a, b) => (b.m ? b.m.pct : 0) - (a.m ? a.m.pct : 0) || a.miles - b.miles
-      : (a, b) => a.alongMiles - b.alongMiles);
+      : near ? (a, b) => a.miles - b.miles : (a, b) => a.alongMiles - b.alongMiles);
     const sortSel = el('select', { 'aria-label': 'Sort route results' }, [
       el('option', { value: 'match', text: 'Best match first' }),
-      el('option', { value: 'along', text: 'In order along the route' }),
+      el('option', { value: 'along', text: near ? 'Closest first' : 'In order along the route' }),
     ]);
     sortSel.value = sortBy;
     sortSel.disabled = !hasPrefs;
     sortSel.addEventListener('change', () => { routeSort = sortSel.value; showRouteResults(); });
     detailBody.replaceChildren(
-      el('h2', { text: 'Parks along your route' }),
-      el('p', { class: 'muted small', text: `${routeResults.label} · ${Math.round(routeResults.miles)} mi · `
-        + `${rows.length} parks within ${routeResults.maxMiles} mi` }),
+      el('h2', { text: near ? `Parks near ${routeResults.label}` : 'Parks along your route' }),
+      el('p', { class: 'muted small', text: near ? `${rows.length} parks within ${routeResults.maxMiles} mi`
+        : `${routeResults.label} · ${Math.round(routeResults.miles)} mi · ${rows.length} parks within ${routeResults.maxMiles} mi` }),
       hasPrefs ? sortSel : el('p', { class: 'muted small', text: 'Set your Preferences to rank these by match.' }),
       el('ul', { class: 'route-list' }, rows.map(x => {
         const mine = UserData.getPark(x.park.id);
         return el('li', {}, el('button', { type: 'button', class: 'route-row', onclick: () => openDetail(x.park.id) }, [
           el('span', { class: 'route-row-main' }, [
             el('span', { class: 'park-name', text: x.park.name }),
-            el('span', { class: 'muted small', text: `${x.miles < 0.5 ? 'On the route' : `${Math.round(x.miles)} mi off route`}`
-              + ` · at mile ${Math.round(x.alongMiles)}${mine.visited ? ' · Visited' : ''}${mine.want ? ' · Want to visit' : ''}` }),
+            el('span', { class: 'muted small', text: (near
+              ? (x.miles < 0.5 ? 'Right here' : `${Math.round(x.miles)} mi away`)
+              : `${x.miles < 0.5 ? 'On the route' : `${Math.round(x.miles)} mi off route`} · at mile ${Math.round(x.alongMiles)}`)
+              + `${mine.visited ? ' · Visited' : ''}${mine.want ? ' · Want to visit' : ''}` }),
           ]),
           x.m ? el('span', { class: `badge match ${matchClass(x.m.pct)}`, text: `${x.m.pct}%` }) : null,
         ]));
       })),
-      ...(rows.length ? [] : [el('p', { text: 'No parks that close to this route. Try a bigger distance.' })]),
+      ...(rows.length ? [] : [el('p', { text: `No parks that close to this ${near ? 'place' : 'route'}. Try a bigger distance.` })]),
     );
     setSelected(null);
     setPanelOpen(true);
@@ -878,8 +937,16 @@
   (function restoreRoute() {
     try {
       const saved = JSON.parse(localStorage.getItem(ROUTE_KEY) || 'null');
-      if (!saved || !saved.points || saved.points.length < 2) return;
+      if (!saved || !saved.points || !saved.points.length) return;
       const set = (input, pt) => { input.value = pt.label; input.dataset.lat = pt.lat; input.dataset.lon = pt.lon; };
+      if (saved.mode === 'near') {
+        setMode('near');
+        set(document.getElementById('route-from'), saved.points[0]);
+        milesInput.value = saved.maxMiles || 30;
+        milesValue.textContent = `${milesInput.value} mi`;
+        return;
+      }
+      if (saved.points.length < 2) return;
       set(document.getElementById('route-from'), saved.points[0]);
       saved.points.slice(1, -1).forEach(pt => addStop(pt));
       set(document.getElementById('route-to'), saved.points[saved.points.length - 1]);
