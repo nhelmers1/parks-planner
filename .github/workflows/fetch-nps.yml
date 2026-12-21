@@ -26,6 +26,8 @@ jobs:
         run: python scripts/fetch_boundaries.py
       - name: Build app data
         run: python scripts/build_parks.py
+      - name: Airports, weather and crowds
+        run: python scripts/build_extras.py
       - name: Save changes
         run: |
           git config user.name "github-actions[bot]"
@@ -34,6 +36,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "Update NPS park data"
+            git commit -m "Update park data"
             git push
           fi
