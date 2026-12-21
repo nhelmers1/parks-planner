@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.18.0';
+  const APP_VERSION = '0.18.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -512,7 +512,8 @@
 
   async function loadOutlines() {
     try {
-      const res = await fetch('data/boundaries.geojson');
+      if (outlineGroup) return; // already loaded
+      const res = await fetch('data/boundaries.geojson', { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const geo = await res.json();
       outlineGroup = L.geoJSON(geo, {
@@ -535,8 +536,18 @@
       updateDots();
     } catch (err) {
       console.error('Could not load park outlines', err);
+      // Say so on the map (instead of failing quietly) and offer a retry.
+      outlineTries += 1;
+      if (outlineTries < 3) { setTimeout(loadOutlines, 3000); return; }
+      const note = el('div', { class: 'filter-note' }, [
+        el('span', { text: 'Park areas didn\'t load' }),
+        el('button', { type: 'button', class: 'link-button', text: 'Try again', onclick: () => { note.remove(); outlineTries = 0; loadOutlines(); } }),
+      ]);
+      note.style.bottom = '62px';
+      document.querySelector('.map-box').append(note);
     }
   }
+  let outlineTries = 0;
 
   // Hide or show long-distance trail outlines to match the setting.
   function applyTrailSetting() {
