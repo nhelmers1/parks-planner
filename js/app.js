@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.8.2';
+  const APP_VERSION = '0.9.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -1072,6 +1072,40 @@
     }
     e.target.value = '';
   });
+
+  // ----- Sync -----
+  const syncStatus = document.getElementById('sync-status');
+  const syncIn = document.getElementById('sync-signin');
+  const syncOut = document.getElementById('sync-signout');
+  const syncBtn = document.getElementById('sync-now');
+  syncIn.addEventListener('click', () => Sync.signIn());
+  syncOut.addEventListener('click', () => Sync.signOut());
+  syncBtn.addEventListener('click', () => Sync.syncNow());
+  Sync.onStatus(s => {
+    const signedIn = !!s.email;
+    syncIn.hidden = signedIn || s.state === 'off' || s.state === 'loading';
+    syncOut.hidden = !signedIn;
+    syncBtn.hidden = !signedIn;
+    const when = s.lastSynced ? s.lastSynced.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
+    const text = {
+      off: 'Sync is not set up yet.',
+      loading: 'Starting sync…',
+      'signed-out': 'Not signed in. Your data is only on this device.',
+      syncing: `Signed in as ${s.email}. Syncing…`,
+      synced: `Signed in as ${s.email}. Synced at ${when}.`,
+      offline: `Signed in as ${s.email}. Offline, will sync when you are back online.`,
+      error: `${s.email ? `Signed in as ${s.email}. ` : ''}Sync problem: ${s.error}`,
+    }[s.state] || '';
+    syncStatus.textContent = text;
+    syncStatus.dataset.state = s.state;
+  });
+  Sync.onApplied(() => {
+    renderBackupSummary();
+    renderMarkers();
+    renderList();
+    renderPrefs();
+  });
+  Sync.start();
 
   document.getElementById('app-version').textContent = APP_VERSION;
 

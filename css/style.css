@@ -319,3 +319,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 .locate-btn:hover { background: var(--green-light); }
 .locate-btn.busy { animation: locate-pulse 1s ease-in-out infinite; }
 @keyframes locate-pulse { 50% { opacity: .35; } }
+
+/* Sync */
+.sync-status { font-size: 14px; margin: 8px 0; }
+.sync-status[data-state=synced]::before { content: '● '; color: var(--green); }
+.sync-status[data-state=error]::before { content: '● '; color: #b3402a; }

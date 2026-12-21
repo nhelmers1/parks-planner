@@ -10,7 +10,7 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=0.8.2">
+  <link rel="stylesheet" href="css/style.css?v=0.9.0">
 </head>
 <body>
   <header class="topbar">
@@ -102,6 +102,15 @@
           <input id="set-trails" type="checkbox" class="switch">
         </label>
         <hr>
+        <h3>Sync between devices</h3>
+        <p class="muted small">Sign in with the same Google account on your phone and computer and your visited parks, notes and preferences stay the same on both.</p>
+        <p id="sync-status" class="sync-status" role="status"></p>
+        <div class="buttons">
+          <button id="sync-signin" class="primary" type="button" hidden>Sign in with Google</button>
+          <button id="sync-now" class="button" type="button" hidden>Sync now</button>
+          <button id="sync-signout" class="link-button" type="button" hidden>Sign out</button>
+        </div>
+        <hr>
         <h3>Back up your data</h3>
         <p>Your visited list, notes and preferences are saved in this browser on this device.
            Download a backup file now and then, especially after a trip, and keep it somewhere safe
@@ -129,9 +138,11 @@
   </aside>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="js/storage.js?v=0.8.2"></script>
-  <script src="js/match.js?v=0.8.2"></script>
-  <script src="js/route.js?v=0.8.2"></script>
-  <script src="js/app.js?v=0.8.2"></script>
+  <script src="js/storage.js?v=0.9.0"></script>
+  <script src="js/sync-config.js?v=0.9.0"></script>
+  <script src="js/sync.js?v=0.9.0"></script>
+  <script src="js/match.js?v=0.9.0"></script>
+  <script src="js/route.js?v=0.9.0"></script>
+  <script src="js/app.js?v=0.9.0"></script>
 </body>
 </html>

@@ -21,9 +21,34 @@
     }
   }
 
+  const listeners = [];
+  function onChange(fn) { listeners.push(fn); }
+
+  // A change made on this device: save it and tell sync.
   function save(data) {
     data.updatedAt = new Date().toISOString();
     localStorage.setItem(KEY, JSON.stringify(data));
+    listeners.forEach(fn => { try { fn(data); } catch (err) { console.error(err); } });
+  }
+
+  // Data that came from another device: save it without sending it back out.
+  function replace(data) {
+    localStorage.setItem(KEY, JSON.stringify({ ...empty(), ...data }));
+  }
+
+  // Combine two copies: each park keeps its most recently changed version,
+  // and preferences come from whichever copy changed them last.
+  function merge(a, b) {
+    a = { ...empty(), ...(a || {}) }; b = { ...empty(), ...(b || {}) };
+    const parks = { ...a.parks };
+    Object.entries(b.parks || {}).forEach(([id, entry]) => {
+      const mine = parks[id];
+      if (!mine || (entry.t || 0) > (mine.t || 0)) parks[id] = entry;
+    });
+    const aPrefs = a.prefs && Object.keys(a.prefs).length, bPrefs = b.prefs && Object.keys(b.prefs).length;
+    let prefs = a.prefs, prefsAt = a.prefsAt || 0;
+    if (bPrefs && (!aPrefs || (b.prefsAt || 0) > prefsAt)) { prefs = b.prefs; prefsAt = b.prefsAt || 0; }
+    return { version: 1, parks, prefs, prefsAt, updatedAt: [a.updatedAt, b.updatedAt].filter(Boolean).sort().pop() || null };
   }
 
   function getPark(id) {
@@ -32,7 +57,7 @@
 
   function setPark(id, changes) {
     const data = load();
-    data.parks[id] = { ...getPark(id), ...changes };
+    data.parks[id] = { ...getPark(id), ...changes, t: Date.now() };
     save(data);
   }
 
@@ -55,6 +80,7 @@
   function setPrefs(prefs) {
     const data = load();
     data.prefs = prefs;
+    data.prefsAt = Date.now();
     save(data);
   }
 
@@ -87,8 +113,13 @@
     if (!backup || backup.format !== FORMAT || !backup.data) {
       throw new Error('This file is not a Parks Planner backup.');
     }
-    save({ ...empty(), ...backup.data });
+    // Stamp restored entries as new so they win over older copies on other devices.
+    const now = Date.now();
+    const restored = { ...empty(), ...backup.data };
+    Object.values(restored.parks).forEach(p => { p.t = now; });
+    restored.prefsAt = now;
+    save(restored);
   }
 
-  window.UserData = { load, save, getPark, setPark, getPrefs, setPrefs, summary, exportFile, importFile };
+  window.UserData = { load, save, replace, merge, onChange, getPark, setPark, getPrefs, setPrefs, summary, exportFile, importFile };
 })();
