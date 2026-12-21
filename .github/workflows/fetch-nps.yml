@@ -22,6 +22,8 @@ jobs:
         env:
           NPS_API_KEY: ${{ secrets.NPS_API_KEY }}
         run: python scripts/fetch_nps.py
+      - name: Download boundaries
+        run: python scripts/fetch_boundaries.py
       - name: Build app data
         run: python scripts/build_parks.py
       - name: Save changes
