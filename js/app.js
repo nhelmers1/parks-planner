@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.7.1';
+  const APP_VERSION = '0.7.2';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {

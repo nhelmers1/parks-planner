@@ -289,4 +289,5 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 @media (max-width: 640px) {
   .list-controls .multi { flex: 1 1 45%; min-width: 0; }
   .multi-pop { min-width: 100%; }
+  .list-controls .multi:nth-child(odd) .multi-pop { left: auto; right: 0; }
 }
