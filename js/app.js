@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.13.2';
+  const APP_VERSION = '0.13.3';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -173,7 +173,7 @@
 
   // App settings (saved on this device).
   const SETTINGS_KEY = 'parksPlanner.settings.v1';
-  const SETTING_DEFAULTS = { showTrails: false, showRivers: true, minMatch: 0, theme: 'auto' };
+  const SETTING_DEFAULTS = { showTrails: false, showRivers: true, minMatch: 0, fadeBelow: 70, theme: 'auto' };
   const settings = (() => {
     try { return { ...SETTING_DEFAULTS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; }
     catch (err) { return { ...SETTING_DEFAULTS }; }
@@ -242,8 +242,8 @@
   function matchFade(p) {
     if (statusOf(p) !== 'none') return 1;
     const pct = matchPct(p);
-    if (pct == null) return 1;
-    return pct >= 70 ? 1 : pct >= 45 ? 0.6 : 0.3;
+    if (pct == null || !settings.fadeBelow || pct >= settings.fadeBelow) return 1;
+    return pct >= settings.fadeBelow - 25 ? 0.6 : 0.3; // a little short: half faded; far short: mostly faded
   }
 
   function dotStyle(p) {
@@ -1467,6 +1467,24 @@
     clearTimeout(minTimer);
     minTimer = setTimeout(refreshShown, 150);
   });
+  // Fade weaker matches on the map
+  const fadeBox = document.getElementById('set-fade');
+  const fadeValue = document.getElementById('set-fade-value');
+  const showFade = () => { fadeValue.textContent = settings.fadeBelow ? `${settings.fadeBelow}%` : 'Off'; };
+  fadeBox.value = settings.fadeBelow;
+  showFade();
+  let fadeTimer = null;
+  fadeBox.addEventListener('input', () => {
+    settings.fadeBelow = Number(fadeBox.value);
+    saveSettings();
+    showFade();
+    clearTimeout(fadeTimer);
+    fadeTimer = setTimeout(() => {
+      markerById.forEach((m, id) => m.setStyle(dotStyle(parkById.get(id))));
+      outlineLayers.forEach((layer, id) => layer.setStyle(outlineStyle(parkById.get(id))));
+    }, 100);
+  });
+
   // Preferences or marks changed: weak-match hiding needs a fresh look.
   let prefTimer = null;
   UserData.onChange(() => {

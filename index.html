@@ -10,7 +10,7 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=0.13.2">
+  <link rel="stylesheet" href="css/style.css?v=0.13.3">
 </head>
 <body>
   <header class="topbar">
@@ -119,6 +119,11 @@
           <input id="set-rivers" type="checkbox" class="switch">
         </label>
         <div class="setting-block">
+          <div class="setting-line"><strong>Fade parks below this match</strong> <strong id="set-fade-value"></strong></div>
+          <input id="set-fade" type="range" min="0" max="90" step="5">
+          <span class="muted small">Weaker matches show faded on the map so the good fits stand out. Parks a little under fade halfway; parks well under fade more. Slide to the far left to turn fading off.</span>
+        </div>
+        <div class="setting-block">
           <div class="setting-line"><strong>Hide parks below this match</strong> <strong id="set-minmatch-value"></strong></div>
           <input id="set-minmatch" type="range" min="0" max="90" step="5">
           <span class="muted small">Clears the map and searches of parks that don't fit your preferences. Parks you marked as want to visit or visited always show. The List tab still shows everything.</span>
@@ -161,11 +166,11 @@
   </aside>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="js/storage.js?v=0.13.2"></script>
-  <script src="js/sync-config.js?v=0.13.2"></script>
-  <script src="js/sync.js?v=0.13.2"></script>
-  <script src="js/match.js?v=0.13.2"></script>
-  <script src="js/route.js?v=0.13.2"></script>
-  <script src="js/app.js?v=0.13.2"></script>
+  <script src="js/storage.js?v=0.13.3"></script>
+  <script src="js/sync-config.js?v=0.13.3"></script>
+  <script src="js/sync.js?v=0.13.3"></script>
+  <script src="js/match.js?v=0.13.3"></script>
+  <script src="js/route.js?v=0.13.3"></script>
+  <script src="js/app.js?v=0.13.3"></script>
 </body>
 </html>
