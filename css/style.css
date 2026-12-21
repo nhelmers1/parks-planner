@@ -160,3 +160,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 .lg-box { display: inline-block; width: 14px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; opacity: .8; }
 .lg-note { color: #666; font-size: 11px; line-height: 1.3; margin-top: 2px; max-width: 150px; }
 .tag-group > .bar-row.main .bar-label::before { content: "▸ "; visibility: hidden; }
+
+.lg-stripes { background: repeating-linear-gradient(45deg, #2b6cb0 0 4px, #d99a00 4px 8px); }
+.loc-head { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 15px; }
+.loc-head-name { font-weight: 650; }
+.loc-head .muted { margin-left: 2px; }

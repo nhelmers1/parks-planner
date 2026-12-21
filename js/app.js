@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.3.1';
+  const APP_VERSION = '0.3.2';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -68,12 +68,34 @@
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map);
   // Park colors by my status
-  const STATUS_COLORS = { none: '#2f7a42', want: '#d99a00', visited: '#2b6cb0' };
+  const STATUS_COLORS = { none: '#2f7a42', want: '#d99a00', visited: '#2b6cb0', again: '#2b6cb0' };
   function statusOf(p) {
     const mine = UserData.getPark(p.id);
+    if (mine.visited && mine.want) return 'again';
     if (mine.visited) return 'visited';
     if (mine.want) return 'want';
     return 'none';
+  }
+
+  // Blue and gold diagonal stripes for "visited, want to go back".
+  function addStripePattern() {
+    const svg = map.getPanes().overlayPane.querySelector('svg');
+    if (!svg || svg.querySelector('#again-stripes')) return;
+    const ns = 'http://www.w3.org/2000/svg';
+    const defs = svg.querySelector('defs') || svg.insertBefore(document.createElementNS(ns, 'defs'), svg.firstChild);
+    const pat = document.createElementNS(ns, 'pattern');
+    pat.setAttribute('id', 'again-stripes');
+    pat.setAttribute('patternUnits', 'userSpaceOnUse');
+    pat.setAttribute('width', '10');
+    pat.setAttribute('height', '10');
+    pat.setAttribute('patternTransform', 'rotate(45)');
+    const r1 = document.createElementNS(ns, 'rect');
+    r1.setAttribute('width', '5'); r1.setAttribute('height', '10'); r1.setAttribute('fill', STATUS_COLORS.visited);
+    const r2 = document.createElementNS(ns, 'rect');
+    r2.setAttribute('x', '5'); r2.setAttribute('width', '5'); r2.setAttribute('height', '10');
+    r2.setAttribute('fill', STATUS_COLORS.want);
+    pat.append(r1, r2);
+    defs.appendChild(pat);
   }
 
   const legend = L.control({ position: 'bottomleft' });
@@ -81,6 +103,7 @@
     el('div', {}, [el('span', { class: 'lg-box', style: `background:${STATUS_COLORS.none}` }), 'Not visited']),
     el('div', {}, [el('span', { class: 'lg-box', style: `background:${STATUS_COLORS.want}` }), 'Want to visit']),
     el('div', {}, [el('span', { class: 'lg-box', style: `background:${STATUS_COLORS.visited}` }), 'Visited']),
+    el('div', {}, [el('span', { class: 'lg-box lg-stripes' }), 'Visited, want to go back']),
     el('div', { class: 'lg-note', text: 'Small sites show as dots until you zoom in' }),
   ]);
   legend.addTo(map);
@@ -95,13 +118,20 @@
 
   function outlineStyle(p) {
     const st = statusOf(p);
+    if (st === 'again') {
+      return { color: STATUS_COLORS.want, weight: 2.5, fillColor: 'url(#again-stripes)', fillOpacity: 0.45 };
+    }
     const c = STATUS_COLORS[st];
     return { color: c, weight: st === 'none' ? 1.2 : 2, fillColor: c, fillOpacity: st === 'none' ? 0.18 : 0.3 };
   }
 
   function dotStyle(p) {
     const big = p.type === 'National Park';
-    return { radius: big ? 6 : 4.5, color: '#fff', weight: 1.5, fillColor: STATUS_COLORS[statusOf(p)], fillOpacity: 0.95 };
+    const st = statusOf(p);
+    if (st === 'again') {
+      return { radius: big ? 6 : 4.5, color: STATUS_COLORS.want, weight: 3, fillColor: STATUS_COLORS.visited, fillOpacity: 0.95 };
+    }
+    return { radius: big ? 6 : 4.5, color: '#fff', weight: 1.5, fillColor: STATUS_COLORS[st], fillOpacity: 0.95 };
   }
 
   function renderMarkers() {
@@ -120,7 +150,7 @@
           radius: 6, color: '#fff', weight: 1.5, fillColor: KIND_COLORS[loc.kind] || '#555', fillOpacity: 0.95,
         })
           .bindTooltip(`${loc.name} (${loc.kind}) · ${p.name}`)
-          .on('click', () => openDetail(p.id))
+          .on('click', () => openDetail(p.id, loc))
           .addTo(keyPoints);
         keyPointLayers.set(`${p.id}|${i}`, layer);
       });
@@ -179,6 +209,7 @@
           layer.on('click', () => openDetail(p.id));
         },
       }).addTo(outlines);
+      addStripePattern();
       updateDots();
     } catch (err) {
       console.error('Could not load park outlines', err);
@@ -300,10 +331,15 @@
     return el('section', {}, [el('h3', { text: 'Key locations' }), list]);
   }
 
-  function openDetail(id) {
+  function openDetail(id, loc) {
     const p = parkById.get(id);
     if (!p) return;
     detailBody.replaceChildren(...[
+      loc ? el('div', { class: 'loc-head' }, [
+        el('span', { class: 'loc-dot', style: `background:${KIND_COLORS[loc.kind] || '#555'}` }),
+        el('span', { class: 'loc-head-name', text: loc.name }),
+        el('span', { class: 'muted small', text: loc.kind }),
+      ]) : null,
       el('h2', { text: p.name }),
       el('p', { class: 'muted small', text: metaLine(p) }),
       trackingSection(p),
