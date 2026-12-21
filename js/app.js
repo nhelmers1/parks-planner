@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.16.0';
+  const APP_VERSION = '0.16.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -228,12 +228,9 @@
   const markerById = new Map();
   const outlineLayers = new Map();
   const keyPointLayers = new Map(); // "parkId|index" -> layer
-  // One rule for marker vs. area, by how big the park is on screen right now:
-  //  - smaller than AREA_FROM_PX across: marker only (a tiny area just looks like a smudge)
-  //  - from AREA_FROM_PX: the area shows, and the area itself is the marker for small sites
-  //  - national parks keep their star until the area is STAR_UNTIL_PX across, then just the area
+  // Every park always has its marker. Its area is drawn too once it is at least
+  // AREA_FROM_PX across on screen (smaller than that it just looks like a smudge).
   const AREA_FROM_PX = 36;
-  const STAR_UNTIL_PX = 140;
 
   // App settings (saved on this device).
   const SETTINGS_KEY = 'parksPlanner.settings.v1';
@@ -421,11 +418,7 @@
   function updateDots() {
     markerById.forEach((m, id) => {
       const p = parkById.get(id);
-      let show = onMapNow(p);
-      if (show && outlineLayers.has(id) && map.getZoom() > FAR_ZOOM) {
-        const px = screenSize(id);
-        show = px < (p.type === 'National Park' ? STAR_UNTIL_PX : AREA_FROM_PX);
-      }
+      const show = onMapNow(p); // every park keeps its marker so you can tell its kind at a glance
       if (show) markers.addLayer(m);
       else markers.removeLayer(m);
     });
