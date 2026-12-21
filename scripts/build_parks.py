@@ -20,7 +20,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from regions import regions_for  # noqa: E402
-from tags import TAGS, score_park  # noqa: E402
+from categories import as_json as categories_json, slug, sub_id  # noqa: E402
+from tags import TAGS, score_park, score_subs  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
@@ -28,6 +29,7 @@ OUT_PARKS = ROOT / "data" / "parks.json"
 OUT_BOUNDS = ROOT / "data" / "boundaries.geojson"
 OUT_REVIEW = ROOT / "data" / "review" / "tags_review.csv"
 OVERRIDES = ROOT / "data" / "tag_overrides.json"
+SUB_OVERRIDES = ROOT / "data" / "sub_overrides.json"
 
 # API park code -> boundary unit codes, where the two sources disagree.
 BOUNDARY_ALIASES = {
@@ -201,6 +203,7 @@ def main() -> int:
     places = load("nps_places.json")["data"]
     bounds = load("nps_boundaries.geojson")["features"]
     overrides = json.loads(OVERRIDES.read_text()) if OVERRIDES.exists() else {}
+    sub_overrides = json.loads(SUB_OVERRIDES.read_text()) if SUB_OVERRIDES.exists() else {}
 
     by_unit = {}
     for f in bounds:
@@ -237,6 +240,11 @@ def main() -> int:
         park_places = places_by_park.get(code, [])
         tags = score_park(p, park_places)
         tags.update(overrides.get(code, {}))
+        subs, tags = score_subs(p, park_places, tags, main_is_fixed=code in overrides)
+        for key, value in sub_overrides.get(code, {}).items():
+            subs[key] = value
+            cat = key.split("/", 1)[0]
+            tags[cat] = max(tags[cat], value)
         parks.append({
             "id": code,
             "name": clean_text(p["fullName"]),
@@ -251,7 +259,8 @@ def main() -> int:
             "hasBoundary": geom is not None,
             "url": p.get("url"),
             "summary": short_summary(p.get("description")),
-            "tags": tags,
+            "tags": {slug(t): v for t, v in tags.items() if v},
+            "subs": {sub_id(*k.split("/", 1)): v for k, v in subs.items() if v},
             "trailheads": sum(1 for x in park_places if re.search(r"trailhead", x.get("title") or "", re.I)),
             "locations": key_locations(code, vcs_by_park.get(code, []), park_places),
         })
@@ -273,7 +282,9 @@ def main() -> int:
             "agency": "NPS", "states": states, "regions": regions_for(states),
             "lat": round((box[1] + box[3]) / 2, 5), "lon": round((box[0] + box[2]) / 2, 5), "bbox": box,
             "hasBoundary": True, "url": f"https://www.nps.gov/{code}/index.htm", "summary": "",
-            "tags": {t: 0 for t in TAGS} | overrides.get(code, {}), "trailheads": 0, "locations": [],
+            "tags": {slug(t): v for t, v in overrides.get(code, {}).items() if v},
+            "subs": {},
+            "trailheads": 0, "locations": [],
         })
         features.append({"type": "Feature", "properties": {"id": code}, "geometry": geom})
 
@@ -281,8 +292,8 @@ def main() -> int:
     fetched = load("nps_parks.json")["fetchedAt"]
     OUT_PARKS.write_text(json.dumps({
         "generatedAt": fetched, "source": "NPS Data API and NPS Land Resources Division boundaries",
-        "tags": TAGS, "parks": parks,
-    }, indent=1, ensure_ascii=False))
+        "categories": categories_json(), "parks": parks,
+    }, separators=(",", ":"), ensure_ascii=False))
     OUT_BOUNDS.write_text(json.dumps({"type": "FeatureCollection", "features": features}, separators=(",", ":")))
 
     OUT_REVIEW.parent.mkdir(parents=True, exist_ok=True)
@@ -290,7 +301,7 @@ def main() -> int:
         w = csv.writer(fh)
         w.writerow(["id", "name", "type", "states"] + TAGS)
         for x in parks:
-            w.writerow([x["id"], x["name"], x["type"], " ".join(x["states"])] + [x["tags"][t] for t in TAGS])
+            w.writerow([x["id"], x["name"], x["type"], " ".join(x["states"])] + [x["tags"].get(slug(t), 0) for t in TAGS])
 
     print(f"Wrote {len(parks)} parks, {len(features)} boundaries "
           f"({OUT_BOUNDS.stat().st_size // 1024} KB), unused boundary units: "

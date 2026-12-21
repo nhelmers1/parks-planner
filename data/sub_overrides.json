@@ -1,0 +1,375 @@
+{
+ "acad": {
+  "Coast and beaches/Rocky coast and tide pools": 10,
+  "Coast and beaches/Sea cliffs": 8,
+  "Coast and beaches/Islands": 8,
+  "Coast and beaches/Sandy beaches": 4,
+  "Forests/Fall colors": 9,
+  "Mountains/Mountain overlooks": 8,
+  "Scenic drive/Famous scenic roads": 9
+ },
+ "arch": {
+  "Geology/Natural arches and windows": 10,
+  "Geology/Hoodoos and spires": 8,
+  "Desert/Red rock country": 10,
+  "Hiking/Day hikes": 8,
+  "Hiking/Easy walks": 8
+ },
+ "badl": {
+  "Desert/Badlands": 10,
+  "Geology/Fossils": 10,
+  "Wildlife/Large mammals": 8,
+  "Scenic drive/Famous scenic roads": 8
+ },
+ "bibe": {
+  "Canyons/River gorges": 10,
+  "Desert/Desert plants": 9,
+  "Rivers/Calm rivers": 8,
+  "Stargazing/Dark sky parks": 10,
+  "Mountains/Rugged mountains": 8
+ },
+ "blca": {
+  "Canyons/River gorges": 10,
+  "Canyons/Big canyon views": 10,
+  "Rivers/Whitewater": 7,
+  "Scenic drive/Overlooks and pullouts": 9
+ },
+ "brca": {
+  "Geology/Hoodoos and spires": 10,
+  "Canyons/Big canyon views": 8,
+  "Stargazing/Dark sky parks": 10,
+  "Scenic drive/Overlooks and pullouts": 10,
+  "Snow and winter/Winter scenery": 8
+ },
+ "cany": {
+  "Canyons/Big canyon views": 10,
+  "Desert/Red rock country": 10,
+  "Geology/Natural arches and windows": 8,
+  "Scenic drive/Backroads and 4x4": 10,
+  "Indigenous history and culture/Rock art": 8,
+  "Rivers/Whitewater": 8
+ },
+ "care": {
+  "Desert/Red rock country": 10,
+  "Geology/Natural arches and windows": 7,
+  "Indigenous history and culture/Rock art": 9,
+  "History/Pioneer and Western history": 7,
+  "Scenic drive/Backroads and 4x4": 8,
+  "Canyons/Slot canyons": 7
+ },
+ "cave": {
+  "Caves/Guided cave tours": 10,
+  "Caves/Wild caving": 8,
+  "Desert/Desert plants": 7
+ },
+ "chis": {
+  "Coast and beaches/Islands": 10,
+  "Coast and beaches/Sea cliffs": 9,
+  "Caves/Wild caving": 4,
+  "Water sports/Kayaking and canoeing": 9,
+  "Water sports/Snorkeling and diving": 9,
+  "Wildlife/Marine life": 10
+ },
+ "crla": {
+  "Lakes/Scenic lakes": 10,
+  "Lakes/Alpine lakes": 10,
+  "Geology/Volcanic and geothermal features": 10,
+  "Scenic drive/Famous scenic roads": 9,
+  "Snow and winter/Winter scenery": 10
+ },
+ "cuva": {
+  "Waterfalls/Roadside and easy-access waterfalls": 8,
+  "History/Industry and engineering": 8,
+  "Forests/Fall colors": 9,
+  "Hiking/Easy walks": 9
+ },
+ "deva": {
+  "Desert/Sand dunes": 9,
+  "Desert/Badlands": 9,
+  "Canyons/Slot canyons": 7,
+  "Scenic drive/Famous scenic roads": 9,
+  "Scenic drive/Backroads and 4x4": 10,
+  "Stargazing/Dark sky parks": 10
+ },
+ "dena": {
+  "Wildlife/Large mammals": 10,
+  "Mountains/High peaks": 10,
+  "Mountains/Glaciers": 8,
+  "Hiking/Remote hiking": 10,
+  "Stargazing/Northern lights": 9
+ },
+ "drto": {
+  "Military history/Forts": 10,
+  "Water sports/Snorkeling and diving": 10,
+  "Coast and beaches/Islands": 10,
+  "Coast and beaches/Sandy beaches": 9,
+  "Wildlife/Birds": 9
+ },
+ "ever": {
+  "Wildlife/Birds": 10,
+  "Wildlife/Rare or unusual species": 10,
+  "Water sports/Kayaking and canoeing": 10,
+  "Forests/Rainforest": 3
+ },
+ "gaar": {
+  "Hiking/Remote hiking": 10,
+  "Hiking/Backpacking": 10,
+  "Stargazing/Northern lights": 10,
+  "Mountains/Rugged mountains": 10
+ },
+ "glba": {
+  "Mountains/Glaciers": 10,
+  "Wildlife/Marine life": 10,
+  "Water sports/Kayaking and canoeing": 10
+ },
+ "glac": {
+  "Mountains/Glaciers": 8,
+  "Mountains/Rugged mountains": 10,
+  "Mountains/Alpine meadows and basins": 10,
+  "Lakes/Alpine lakes": 10,
+  "Scenic drive/Famous scenic roads": 10,
+  "Scenic drive/Mountain passes": 10,
+  "Waterfalls/Roadside and easy-access waterfalls": 9,
+  "Hiking/Day hikes": 10
+ },
+ "grca": {
+  "Canyons/Big canyon views": 10,
+  "Canyons/River gorges": 10,
+  "Rivers/Whitewater": 10,
+  "Hiking/Strenuous hikes": 10,
+  "Hiking/Backpacking": 9,
+  "Scenic drive/Overlooks and pullouts": 10,
+  "Waterfalls/Waterfall hikes": 4
+ },
+ "grte": {
+  "Mountains/High peaks": 10,
+  "Mountains/Rugged mountains": 10,
+  "Lakes/Alpine lakes": 10,
+  "Lakes/Scenic lakes": 10,
+  "Wildlife/Large mammals": 10,
+  "Lakes/Paddling lakes": 9
+ },
+ "grba": {
+  "Caves/Guided cave tours": 10,
+  "Mountains/High peaks": 9,
+  "Stargazing/Dark sky parks": 10,
+  "Stargazing/Milky Way viewing": 10,
+  "Forests/Giant and old-growth trees": 8
+ },
+ "grsa": {
+  "Desert/Sand dunes": 10,
+  "Mountains/High peaks": 8,
+  "Stargazing/Dark sky parks": 10,
+  "Rivers/River recreation": 5
+ },
+ "grsm": {
+  "Forests/Fall colors": 10,
+  "Forests/Giant and old-growth trees": 8,
+  "Waterfalls/Waterfall hikes": 10,
+  "Mountains/Mountain overlooks": 10,
+  "Scenic drive/Famous scenic roads": 10,
+  "Wildlife/Large mammals": 9,
+  "History/Pioneer and Western history": 7
+ },
+ "gumo": {
+  "Mountains/High peaks": 9,
+  "Desert/Desert plants": 8,
+  "Forests/Fall colors": 8,
+  "Hiking/Strenuous hikes": 10
+ },
+ "hale": {
+  "Geology/Volcanic and geothermal features": 10,
+  "Mountains/High peaks": 10,
+  "Stargazing/Dark sky parks": 10,
+  "Waterfalls/Waterfall hikes": 8,
+  "Forests/Rainforest": 7
+ },
+ "havo": {
+  "Geology/Volcanic and geothermal features": 10,
+  "Caves/Lava tubes": 10,
+  "Indigenous history and culture/Living cultures today": 9,
+  "Indigenous history and culture/Rock art": 8,
+  "Forests/Rainforest": 7
+ },
+ "hosp": {
+  "Geology/Volcanic and geothermal features": 6,
+  "History/Industry and engineering": 7
+ },
+ "indu": {
+  "Lakes/Scenic lakes": 10,
+  "Desert/Sand dunes": 9,
+  "Coast and beaches/Sandy beaches": 9
+ },
+ "isro": {
+  "Hiking/Backpacking": 10,
+  "Hiking/Remote hiking": 10,
+  "Wildlife/Large mammals": 9,
+  "Lakes/Paddling lakes": 10,
+  "Coast and beaches/Islands": 10
+ },
+ "jotr": {
+  "Desert/Desert plants": 10,
+  "Geology/Hoodoos and spires": 6,
+  "Stargazing/Dark sky parks": 10
+ },
+ "katm": {
+  "Wildlife/Large mammals": 10,
+  "Geology/Volcanic and geothermal features": 10,
+  "Waterfalls/Roadside and easy-access waterfalls": 6
+ },
+ "kefj": {
+  "Mountains/Glaciers": 10,
+  "Wildlife/Marine life": 10,
+  "Water sports/Kayaking and canoeing": 10
+ },
+ "lavo": {
+  "Geology/Volcanic and geothermal features": 10,
+  "Lakes/Alpine lakes": 10,
+  "Mountains/High peaks": 9
+ },
+ "maca": {
+  "Caves/Guided cave tours": 10,
+  "Caves/Wild caving": 9,
+  "Rivers/Calm rivers": 8
+ },
+ "meve": {
+  "Indigenous history and culture/Cliff dwellings and pueblos": 10,
+  "Indigenous history and culture/Rock art": 6,
+  "Scenic drive/Overlooks and pullouts": 8
+ },
+ "mora": {
+  "Mountains/Glaciers": 10,
+  "Mountains/High peaks": 10,
+  "Mountains/Alpine meadows and basins": 10,
+  "Waterfalls/Roadside and easy-access waterfalls": 9,
+  "Forests/Giant and old-growth trees": 9,
+  "Snow and winter/Snowshoeing": 10
+ },
+ "neri": {
+  "Rivers/Whitewater": 10,
+  "Canyons/River gorges": 10,
+  "History/Industry and engineering": 8,
+  "Forests/Fall colors": 9
+ },
+ "noca": {
+  "Mountains/Glaciers": 10,
+  "Mountains/Rugged mountains": 10,
+  "Lakes/Alpine lakes": 10,
+  "Hiking/Remote hiking": 9,
+  "Waterfalls/Cascades and multi-tiered falls": 9
+ },
+ "olym": {
+  "Forests/Rainforest": 10,
+  "Forests/Giant and old-growth trees": 10,
+  "Coast and beaches/Rocky coast and tide pools": 10,
+  "Mountains/Glaciers": 8,
+  "Waterfalls/Waterfall hikes": 9,
+  "Lakes/Scenic lakes": 9
+ },
+ "pefo": {
+  "Geology/Fossils": 10,
+  "Desert/Badlands": 10,
+  "Indigenous history and culture/Rock art": 10,
+  "History/Pioneer and Western history": 6
+ },
+ "pinn": {
+  "Caves/Wild caving": 9,
+  "Geology/Hoodoos and spires": 9,
+  "Wildlife/Rare or unusual species": 9,
+  "Wildlife/Birds": 9
+ },
+ "redw": {
+  "Forests/Giant and old-growth trees": 10,
+  "Coast and beaches/Rocky coast and tide pools": 8,
+  "Wildlife/Large mammals": 8
+ },
+ "romo": {
+  "Mountains/High peaks": 10,
+  "Mountains/Alpine meadows and basins": 10,
+  "Scenic drive/Mountain passes": 10,
+  "Scenic drive/Famous scenic roads": 10,
+  "Wildlife/Large mammals": 10,
+  "Lakes/Alpine lakes": 10
+ },
+ "sagu": {
+  "Desert/Desert plants": 10,
+  "Indigenous history and culture/Rock art": 7
+ },
+ "seki": {
+  "Forests/Giant and old-growth trees": 10,
+  "Mountains/High peaks": 10,
+  "Caves/Guided cave tours": 9,
+  "Canyons/River gorges": 9,
+  "Hiking/Backpacking": 10
+ },
+ "shen": {
+  "Scenic drive/Famous scenic roads": 10,
+  "Scenic drive/Overlooks and pullouts": 10,
+  "Forests/Fall colors": 10,
+  "Waterfalls/Waterfall hikes": 9
+ },
+ "thro": {
+  "Wildlife/Large mammals": 10,
+  "Desert/Badlands": 10,
+  "History/Presidents and famous people": 10,
+  "Scenic drive/Famous scenic roads": 8
+ },
+ "viis": {
+  "Water sports/Snorkeling and diving": 10,
+  "Coast and beaches/Sandy beaches": 10,
+  "History/Colonial and Revolutionary era": 7
+ },
+ "voya": {
+  "Lakes/Paddling lakes": 10,
+  "Stargazing/Northern lights": 8,
+  "Water sports/Boating and fishing": 10
+ },
+ "whsa": {
+  "Desert/Sand dunes": 10,
+  "Military history/World wars and later": 7
+ },
+ "wica": {
+  "Caves/Guided cave tours": 10,
+  "Wildlife/Large mammals": 10
+ },
+ "wrst": {
+  "Mountains/Glaciers": 10,
+  "Mountains/High peaks": 10,
+  "Hiking/Remote hiking": 10,
+  "History/Industry and engineering": 8,
+  "Scenic drive/Backroads and 4x4": 9
+ },
+ "yell": {
+  "Geology/Volcanic and geothermal features": 10,
+  "Wildlife/Large mammals": 10,
+  "Canyons/Big canyon views": 8,
+  "Waterfalls/Tall waterfalls": 9,
+  "Waterfalls/Roadside and easy-access waterfalls": 9,
+  "Lakes/Scenic lakes": 9,
+  "Scenic drive/Famous scenic roads": 10
+ },
+ "yose": {
+  "Waterfalls/Tall waterfalls": 10,
+  "Waterfalls/Waterfall hikes": 10,
+  "Waterfalls/Roadside and easy-access waterfalls": 9,
+  "Mountains/Rugged mountains": 10,
+  "Mountains/Alpine meadows and basins": 9,
+  "Forests/Giant and old-growth trees": 9,
+  "Scenic drive/Mountain passes": 9,
+  "Lakes/Alpine lakes": 9,
+  "Hiking/Strenuous hikes": 10,
+  "Mountains/Glaciers": 4,
+  "Mountains/High peaks": 8,
+  "Wildlife/Large mammals": 7,
+  "Mountains/Mountain overlooks": 10,
+  "Scenic drive/Famous scenic roads": 8
+ },
+ "zion": {
+  "Canyons/Slot canyons": 10,
+  "Canyons/Big canyon views": 9,
+  "Hiking/Strenuous hikes": 10,
+  "Desert/Red rock country": 10,
+  "Scenic drive/Famous scenic roads": 9,
+  "Waterfalls/Waterfall hikes": 6
+ }
+}
