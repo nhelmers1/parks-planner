@@ -35,6 +35,13 @@ jobs:
             echo "No changes"
           else
             git commit -m "Update trail data"
-            git pull --rebase
-            git push
+            for i in 1 2 3; do
+              # extras.json is rebuilt from the data, so on a clash take theirs and rebuild it.
+              if ! git pull --rebase -X theirs; then git rebase --abort; git pull --no-rebase -X ours --no-edit; fi
+              python scripts/build_extras.py
+              git add data
+              git diff --cached --quiet || git commit -m "Rebuild park extras"
+              git push && break
+              sleep 5
+            done
           fi
