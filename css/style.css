@@ -299,3 +299,14 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
   padding: 6px 14px; border-radius: 999px; cursor: pointer; }
 .mode-toggle button.on { background: var(--green); color: #fff; }
 .route-bar.near .to-field, .route-bar.near #route-stops, .route-bar.near #route-add-stop { display: none; }
+
+/* Settings */
+#view-settings h3 { font-size: 16px; margin: 18px 0 8px; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; cursor: pointer; }
+.setting-row > span { display: flex; flex-direction: column; gap: 3px; }
+.switch { appearance: none; -webkit-appearance: none; flex: none; width: 46px; height: 28px; border-radius: 999px;
+  background: #c9cfca; position: relative; cursor: pointer; transition: background .15s; margin: 0; }
+.switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .15s; }
+.switch:checked { background: var(--green); }
+.switch:checked::after { left: 21px; }

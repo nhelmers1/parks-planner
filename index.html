@@ -10,7 +10,7 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=0.8.0">
+  <link rel="stylesheet" href="css/style.css?v=0.8.1">
 </head>
 <body>
   <header class="topbar">
@@ -19,7 +19,7 @@
       <button class="tab active" data-view="map" role="tab">Map</button>
       <button class="tab" data-view="list" role="tab">List</button>
       <button class="tab" data-view="prefs" role="tab">Preferences</button>
-      <button class="tab" data-view="settings" role="tab">Backup</button>
+      <button class="tab" data-view="settings" role="tab">Settings</button>
     </nav>
   </header>
 
@@ -93,7 +93,15 @@
 
     <section id="view-settings" class="view">
       <div class="panel">
-        <h2>Back up your data</h2>
+        <h2>Settings</h2>
+        <h3>Map and search</h3>
+        <label class="setting-row">
+          <span><strong>Show long-distance trails</strong>
+            <span class="muted small">Trails like the Appalachian and North Country cross many states, so they are hidden by default from the map, list and searches.</span></span>
+          <input id="set-trails" type="checkbox" class="switch">
+        </label>
+        <hr>
+        <h3>Back up your data</h3>
         <p>Your visited list, notes and preferences are saved in this browser on this device.
            Download a backup file now and then, especially after a trip, and keep it somewhere safe
            like Google Drive or email.</p>
@@ -120,9 +128,9 @@
   </aside>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="js/storage.js?v=0.8.0"></script>
-  <script src="js/match.js?v=0.8.0"></script>
-  <script src="js/route.js?v=0.8.0"></script>
-  <script src="js/app.js?v=0.8.0"></script>
+  <script src="js/storage.js?v=0.8.1"></script>
+  <script src="js/match.js?v=0.8.1"></script>
+  <script src="js/route.js?v=0.8.1"></script>
+  <script src="js/app.js?v=0.8.1"></script>
 </body>
 </html>

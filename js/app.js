@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.8.0';
+  const APP_VERSION = '0.8.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -117,6 +117,16 @@
   const keyPointLayers = new Map(); // "parkId|index" -> layer
   const DOT_BELOW_PX = 14; // show a dot when the park outline is smaller than this on screen
 
+  // App settings (saved on this device).
+  const SETTINGS_KEY = 'parksPlanner.settings.v1';
+  const settings = (() => {
+    try { return { showTrails: false, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; }
+    catch (err) { return { showTrails: false }; }
+  })();
+  const saveSettings = () => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  const isShown = p => settings.showTrails || p.type !== 'Trail';
+  let outlineGroup = null;
+
   let selectedId = null;
   let routeIds = null; // when a route search is showing, parks not near it are dimmed
   const shapes = new Map(); // parkId -> boundary geometry, for route distances
@@ -171,6 +181,7 @@
         .bindTooltip(p.name)
         .on('click', () => openDetail(p.id));
       markerById.set(p.id, m);
+      if (!isShown(p)) return;
       (p.locations || []).forEach((loc, i) => {
         const layer = L.circleMarker([loc.lat, loc.lon], {
           radius: 6, color: '#fff', weight: 1.5, fillColor: KIND_COLORS[loc.kind] || '#555', fillOpacity: 0.95,
@@ -224,6 +235,7 @@
         const sw = map.latLngToLayerPoint(b.getSouthWest());
         show = Math.max(Math.abs(ne.x - sw.x), Math.abs(ne.y - sw.y)) < DOT_BELOW_PX;
       }
+      if (!isShown(parkById.get(id))) show = false;
       if (show) markers.addLayer(m);
       else markers.removeLayer(m);
     });
@@ -240,7 +252,7 @@
       const res = await fetch('data/boundaries.geojson');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const geo = await res.json();
-      L.geoJSON(geo, {
+      outlineGroup = L.geoJSON(geo, {
         style: feature => {
           const p = parkById.get(feature.properties.id);
           return p ? outlineStyle(p) : {};
@@ -255,10 +267,27 @@
         },
       }).addTo(outlines);
       parkById.forEach(p => updateAgainDash(p));
+      applyTrailSetting();
       addStripePattern();
       updateDots();
     } catch (err) {
       console.error('Could not load park outlines', err);
+    }
+  }
+
+  // Hide or show long-distance trail outlines to match the setting.
+  function applyTrailSetting() {
+    if (outlineGroup) {
+      outlineLayers.forEach((layer, id) => {
+        const p = parkById.get(id);
+        if (isShown(p)) outlineGroup.addLayer(layer);
+        else {
+          outlineGroup.removeLayer(layer);
+          const dash = dashById.get(id);
+          if (dash) { againDashes.removeLayer(dash); dashById.delete(id); }
+        }
+      });
+      parkById.forEach(p => { if (isShown(p)) updateAgainDash(p); });
     }
   }
 
@@ -541,6 +570,7 @@
   }
 
   function matches(p) {
+    if (!isShown(p)) return false;
     const q = f.search.value.trim().toLowerCase();
     if (q && !(`${p.name} ${p.designation} ${(p.states || []).map(s => STATE_NAMES[s] || s).join(' ')}`
       .toLowerCase().includes(q))) return false;
@@ -580,7 +610,8 @@
     } else {
       shown.sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
     }
-    let status = `Showing ${shown.length} of ${parks.length} parks`;
+    const total = parks.filter(isShown).length;
+    let status = `Showing ${shown.length} of ${total} parks`;
     if (f.sort.value === 'match' && !scores.size) status += '. Set your Preferences to sort by best match.';
     document.getElementById('list-status').textContent = status;
     list.replaceChildren(...shown.map(p => {
@@ -808,7 +839,7 @@
       routeStatus.textContent = 'Getting the driving route…';
       const r = await RouteSearch.route(points);
       const maxMiles = Number(milesInput.value);
-      const list = RouteSearch.parksNear(r.coords, parks, shapes, maxMiles);
+      const list = RouteSearch.parksNear(r.coords, parks.filter(isShown), shapes, maxMiles);
       localStorage.setItem(ROUTE_KEY, JSON.stringify({ mode: 'route', points, maxMiles }));
       drawRoute(r, points, list);
       routeResults = { list, miles: r.miles, hours: r.hours, maxMiles,
@@ -834,7 +865,7 @@
       routeStatus.textContent = 'Finding the place…';
       const pt = await resolvePlace(input);
       const maxMiles = Number(milesInput.value);
-      const list = RouteSearch.parksNear([[pt.lat, pt.lon], [pt.lat, pt.lon]], parks, shapes, maxMiles);
+      const list = RouteSearch.parksNear([[pt.lat, pt.lon], [pt.lat, pt.lon]], parks.filter(isShown), shapes, maxMiles);
       localStorage.setItem(ROUTE_KEY, JSON.stringify({ mode: 'near', points: [pt], maxMiles }));
       drawCircle(pt, maxMiles, list);
       routeResults = { mode: 'near', list, maxMiles, label: pt.label.split(',')[0] };
@@ -961,6 +992,17 @@
   }
   window.addEventListener('resize', syncTopbar);
   syncTopbar();
+
+  // ----- Settings -----
+  const trailsBox = document.getElementById('set-trails');
+  trailsBox.checked = settings.showTrails;
+  trailsBox.addEventListener('change', () => {
+    settings.showTrails = trailsBox.checked;
+    saveSettings();
+    renderMarkers();
+    applyTrailSetting();
+    renderList();
+  });
 
   // ----- Data -----
   async function loadParks() {
