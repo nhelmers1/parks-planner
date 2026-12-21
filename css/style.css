@@ -574,3 +574,4 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 .leaflet-tooltip.stop-label::before { display: none; }
 .trip-open { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
 .trip-open .button.small { padding: 6px 12px; font-size: 14px; text-decoration: none; }
+.pref-custom { white-space: nowrap; display: inline-block; }
