@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.13.3';
+  const APP_VERSION = '0.13.4';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -341,7 +341,9 @@
         const b = outline.getBounds();
         const ne = map.latLngToLayerPoint(b.getNorthEast());
         const sw = map.latLngToLayerPoint(b.getSouthWest());
-        show = Math.max(Math.abs(ne.x - sw.x), Math.abs(ne.y - sw.y)) < DOT_BELOW_PX;
+        // National parks always keep their star, even when their area is big on screen.
+        show = parkById.get(id).type === 'National Park'
+          || Math.max(Math.abs(ne.x - sw.x), Math.abs(ne.y - sw.y)) < DOT_BELOW_PX;
       }
       const p = parkById.get(id);
       if (!isShown(p)) show = false;
