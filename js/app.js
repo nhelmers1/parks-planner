@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.11.4';
+  const APP_VERSION = '0.12.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -100,13 +100,20 @@
   }
 
   const legend = L.control({ position: 'bottomleft' });
-  legend.onAdd = () => el('div', { class: 'legend' }, [
+  legend.onAdd = () => {
+    const box = el('div', { class: `legend${window.matchMedia('(max-width: 640px)').matches ? ' folded' : ''}` });
+    const toggle = el('button', { type: 'button', class: 'lg-toggle', text: 'Map key',
+      onclick: () => box.classList.toggle('folded') });
+    box.append(toggle, el('div', { class: 'lg-items' }, [
     el('div', {}, [el('span', { class: 'lg-box', style: `background:${STATUS_COLORS.none}` }), 'Not visited']),
     el('div', {}, [el('span', { class: 'lg-box', style: `background:${STATUS_COLORS.want}` }), 'Want to visit']),
     el('div', {}, [el('span', { class: 'lg-box', style: `background:${STATUS_COLORS.visited}` }), 'Visited']),
     el('div', {}, [el('span', { class: 'lg-box lg-stripes' }), 'Visited, want to go back']),
     el('div', { class: 'lg-note', text: 'Small sites show as dots until you zoom in' }),
-  ]);
+    ]));
+    L.DomEvent.disableClickPropagation(box);
+    return box;
+  };
   legend.addTo(map);
 
   const outlines = L.layerGroup().addTo(map);
@@ -119,12 +126,28 @@
 
   // App settings (saved on this device).
   const SETTINGS_KEY = 'parksPlanner.settings.v1';
+  const SETTING_DEFAULTS = { showTrails: false, showRivers: true, minMatch: 0, theme: 'auto' };
   const settings = (() => {
-    try { return { showTrails: false, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; }
-    catch (err) { return { showTrails: false }; }
+    try { return { ...SETTING_DEFAULTS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; }
+    catch (err) { return { ...SETTING_DEFAULTS }; }
   })();
   const saveSettings = () => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-  const isShown = p => settings.showTrails || p.type !== 'Trail';
+  // In the app at all (list, map, searches): long trails and rivers can be switched off.
+  const isListed = p => (settings.showTrails || p.type !== 'Trail') && (settings.showRivers || p.type !== 'River');
+  // On the map and in searches: also hide weak matches when that setting is on.
+  // Parks you marked (want to visit, visited) and the open park always show.
+  let matchCache = null;
+  function passesMatch(p) {
+    if (!settings.minMatch || p.id === selectedId) return true;
+    const mine = UserData.getPark(p.id);
+    if (mine.visited || mine.want) return true;
+    const prefs = UserData.getPrefs();
+    if (!Match.hasAny(prefs, groups)) return true;
+    if (!matchCache) matchCache = new Map();
+    if (!matchCache.has(p.id)) matchCache.set(p.id, Match.score(p, prefs, groups).pct);
+    return matchCache.get(p.id) >= settings.minMatch;
+  }
+  const isShown = p => isListed(p) && passesMatch(p);
   let outlineGroup = null;
 
   let selectedId = null;
@@ -143,6 +166,7 @@
     const prev = selectedId;
     selectedId = id;
     [prev, id].forEach(x => { if (x) refreshMarker(x); });
+    if (settings.minMatch) { updateDots(); applyTrailSetting(); }
   }
 
   function baseOutlineStyle(p) {
@@ -162,13 +186,18 @@
     return { ...style, radius: style.radius + 3, color: '#1d2420', weight: 2.5 };
   }
 
+  // Dots shrink when zoomed out so the whole-country view isn't a wall of dots.
+  // National parks stay a bit bigger so they stand out.
   function baseDotStyle(p) {
     const big = p.type === 'National Park';
+    const z = map.getZoom();
+    const radius = z <= 4 ? (big ? 4.5 : 2.6) : z === 5 ? (big ? 5 : 3.4) : (big ? 6 : 4.5);
+    const thin = z <= 5;
     const st = statusOf(p);
     if (st === 'again') {
-      return { radius: big ? 6 : 4.5, color: STATUS_COLORS.visited, weight: 3, fillColor: STATUS_COLORS.want, fillOpacity: 0.95 };
+      return { radius, color: STATUS_COLORS.visited, weight: thin ? 2 : 3, fillColor: STATUS_COLORS.want, fillOpacity: 0.95 };
     }
-    return { radius: big ? 6 : 4.5, color: '#fff', weight: 1.5, fillColor: STATUS_COLORS[st], fillOpacity: 0.95 };
+    return { radius, color: '#fff', weight: thin ? 1 : 1.5, fillColor: STATUS_COLORS[st], fillOpacity: big || !thin ? 0.95 : 0.85 };
   }
 
   function renderMarkers() {
@@ -246,7 +275,10 @@
     if (map.getZoom() >= KEY_POINT_ZOOM) keyPoints.addTo(map);
     else keyPoints.remove();
   }
-  map.on('zoomend', () => { updateDots(); updateKeyPoints(); });
+  map.on('zoomend', () => {
+    markerById.forEach((m, id) => m.setStyle(dotStyle(parkById.get(id))));
+    updateDots(); updateKeyPoints();
+  });
 
   async function loadOutlines() {
     try {
@@ -538,6 +570,7 @@
         el('span', { class: 'loc-head-name', text: loc.name }),
         el('span', { class: 'muted small', text: loc.kind }),
       ]) : null,
+      photoBlock(p),
       el('div', { class: 'park-head' }, [
         el('div', {}, [el('h2', { text: p.name }), el('p', { class: 'muted small', text: metaLine(p) })]),
         matchBadge(p),
@@ -563,6 +596,40 @@
     setSelected(p.id);
     setPanelOpen(true, isPhone() && document.getElementById('view-map').classList.contains('active') && !routeResults ? 'peek' : 'full');
     detailBody.scrollTop = 0;
+  }
+
+  // ----- Park photos (from the park service) -----
+  let photos = null;
+  const photosReady = fetch('data/photos.json')
+    .then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(d => { photos = d; });
+
+  function photoBlock(p) {
+    const fig = el('figure', { class: 'park-photo' });
+    const fill = () => {
+      const list = (photos && photos[p.id]) || [];
+      if (!list.length) { fig.remove(); return; }
+      let i = 0;
+      const img = el('img', { alt: '', decoding: 'async' });
+      const count = el('span', { class: 'photo-count' });
+      const cap = el('figcaption', { class: 'muted small' });
+      const show = () => {
+        const ph = list[i];
+        img.onerror = () => { img.onerror = null; img.src = ph.u; }; // fall back to the full-size file
+        img.src = `${ph.u}?maxwidth=900&autorotate=false`;
+        img.alt = ph.t || p.name;
+        count.textContent = list.length > 1 ? `${i + 1} / ${list.length}` : '';
+        cap.textContent = [ph.t, ph.c ? `Photo: ${ph.c}` : ''].filter(Boolean).join(' · ');
+      };
+      const frame = el('div', { class: 'photo-frame' }, [img, count]);
+      if (list.length > 1) {
+        frame.classList.add('many');
+        frame.addEventListener('click', () => { i = (i + 1) % list.length; show(); });
+      }
+      show();
+      fig.replaceChildren(frame, cap);
+    };
+    if (photos) fill(); else photosReady.then(fill);
+    return fig;
   }
 
   // ----- When to go and getting there -----
@@ -793,7 +860,7 @@
   }
 
   function matches(p) {
-    if (!isShown(p)) return false;
+    if (!isListed(p)) return false;
     const q = f.search.value.trim().toLowerCase();
     if (q && !(`${p.name} ${p.designation} ${(p.states || []).map(s => STATE_NAMES[s] || s).join(' ')}`
       .toLowerCase().includes(q))) return false;
@@ -833,7 +900,7 @@
     } else {
       shown.sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
     }
-    const total = parks.filter(isShown).length;
+    const total = parks.filter(isListed).length;
     let status = `Showing ${shown.length} of ${total} parks`;
     if (f.sort.value === 'match' && !scores.size) status += '. Set your Preferences to sort by best match.';
     document.getElementById('list-status').textContent = status;
@@ -1269,10 +1336,65 @@
   trailsBox.addEventListener('change', () => {
     settings.showTrails = trailsBox.checked;
     saveSettings();
+    refreshShown();
+  });
+  const riversBox = document.getElementById('set-rivers');
+  riversBox.checked = settings.showRivers;
+  riversBox.addEventListener('change', () => {
+    settings.showRivers = riversBox.checked;
+    saveSettings();
+    refreshShown();
+  });
+  function refreshShown() {
+    matchCache = null;
     renderMarkers();
     applyTrailSetting();
     renderList();
+  }
+
+  // Hide weak matches on the map
+  const minBox = document.getElementById('set-minmatch');
+  const minValue = document.getElementById('set-minmatch-value');
+  const minNote = document.getElementById('set-minmatch-note');
+  function showMinMatch() {
+    minValue.textContent = settings.minMatch ? `${settings.minMatch}%` : 'Off';
+    minNote.hidden = !settings.minMatch || Match.hasAny(UserData.getPrefs(), groups);
+  }
+  minBox.value = settings.minMatch;
+  showMinMatch();
+  let minTimer = null;
+  minBox.addEventListener('input', () => {
+    settings.minMatch = Number(minBox.value);
+    saveSettings();
+    showMinMatch();
+    clearTimeout(minTimer);
+    minTimer = setTimeout(refreshShown, 150);
   });
+  // Preferences or marks changed: weak-match hiding needs a fresh look.
+  let prefTimer = null;
+  UserData.onChange(() => {
+    matchCache = null;
+    if (!settings.minMatch) return;
+    clearTimeout(prefTimer);
+    prefTimer = setTimeout(() => { renderMarkers(); applyTrailSetting(); showMinMatch(); }, 300);
+  });
+
+  // Light / dark look
+  const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  const themeMeta = document.querySelector('meta[name=theme-color]');
+  function applyTheme() {
+    const dark = settings.theme === 'dark' || (settings.theme === 'auto' && darkQuery.matches);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    if (themeMeta) themeMeta.content = dark ? '#16241b' : '#2f5d3a';
+    document.querySelectorAll('#set-theme button').forEach(b => b.classList.toggle('on', b.dataset.theme === settings.theme));
+  }
+  document.querySelectorAll('#set-theme button').forEach(b => b.addEventListener('click', () => {
+    settings.theme = b.dataset.theme;
+    saveSettings();
+    applyTheme();
+  }));
+  darkQuery.addEventListener('change', applyTheme);
+  applyTheme();
 
   // ----- Data -----
   async function loadParks() {

@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 OUT_PARKS = ROOT / "data" / "parks.json"
 OUT_BOUNDS = ROOT / "data" / "boundaries.geojson"
+OUT_PHOTOS = ROOT / "data" / "photos.json"
 OUT_REVIEW = ROOT / "data" / "review" / "tags_review.csv"
 OVERRIDES = ROOT / "data" / "tag_overrides.json"
 SUB_OVERRIDES = ROOT / "data" / "sub_overrides.json"
@@ -225,6 +226,7 @@ def main() -> int:
                                 key=len, reverse=True)
 
     parks, features, used_units = [], [], set()
+    photos = {}
     for p in api_parks:
         code = p["parkCode"]
         units = BOUNDARY_ALIASES.get(code, []) + ([code.upper()] if code.upper() in by_unit else [])
@@ -272,6 +274,11 @@ def main() -> int:
         })
         if geom:
             features.append({"type": "Feature", "properties": {"id": code}, "geometry": geom})
+        pics = [{"u": i["url"], "t": clean_text(i.get("title") or i.get("altText") or ""),
+                 "c": clean_text(i.get("credit") or "")}
+                for i in (p.get("images") or []) if (i.get("url") or "").startswith("https://")][:5]
+        if pics:
+            photos[code] = pics
 
     for unit in sorted(BOUNDARY_ONLY_UNITS - used_units):
         feats = by_unit.get(unit)
@@ -301,6 +308,7 @@ def main() -> int:
         "categories": categories_json(), "parks": parks,
     }, separators=(",", ":"), ensure_ascii=False))
     OUT_BOUNDS.write_text(json.dumps({"type": "FeatureCollection", "features": features}, separators=(",", ":")))
+    OUT_PHOTOS.write_text(json.dumps(photos, separators=(",", ":"), ensure_ascii=False))
 
     OUT_REVIEW.parent.mkdir(parents=True, exist_ok=True)
     with OUT_REVIEW.open("w", newline="", encoding="utf-8") as fh:

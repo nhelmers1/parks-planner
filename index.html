@@ -10,7 +10,7 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=0.11.4">
+  <link rel="stylesheet" href="css/style.css?v=0.12.0">
 </head>
 <body>
   <header class="topbar">
@@ -29,7 +29,7 @@
         <button id="route-summary" class="route-summary" type="button" aria-label="Edit search"><span></span><b>✎ Edit</b></button>
         <div class="mode-toggle" role="group" aria-label="Search type">
           <button type="button" data-mode="route" class="on" aria-pressed="true">Route</button>
-          <button type="button" data-mode="near" aria-pressed="false">Near a place</button>
+          <button type="button" data-mode="near" aria-pressed="false">Location</button>
         </div>
         <div class="route-fields">
           <div class="place-field"><span id="route-from-tag" class="place-tag">From</span>
@@ -96,12 +96,34 @@
     <section id="view-settings" class="view">
       <div class="panel">
         <h2>Settings</h2>
+        <h3>Appearance</h3>
+        <div class="setting-row no-click">
+          <span><strong>Light or dark</strong>
+            <span class="muted small">Auto follows your phone or computer.</span></span>
+          <div id="set-theme" class="seg" role="group" aria-label="Light or dark">
+            <button type="button" data-theme="auto">Auto</button>
+            <button type="button" data-theme="light">Light</button>
+            <button type="button" data-theme="dark">Dark</button>
+          </div>
+        </div>
+        <hr>
         <h3>Map and search</h3>
         <label class="setting-row">
           <span><strong>Show long-distance trails</strong>
             <span class="muted small">Trails like the Appalachian and North Country cross many states, so they are hidden by default from the map, list and searches.</span></span>
           <input id="set-trails" type="checkbox" class="switch">
         </label>
+        <label class="setting-row">
+          <span><strong>Show rivers</strong>
+            <span class="muted small">National rivers and scenic riverways draw long lines across the map. Turn this off to hide them from the map, list and searches.</span></span>
+          <input id="set-rivers" type="checkbox" class="switch">
+        </label>
+        <div class="setting-block">
+          <div class="setting-line"><strong>Hide parks below this match</strong> <strong id="set-minmatch-value"></strong></div>
+          <input id="set-minmatch" type="range" min="0" max="90" step="5">
+          <span class="muted small">Clears the map and searches of parks that don't fit your preferences. Parks you marked as want to visit or visited always show. The List tab still shows everything.</span>
+          <span id="set-minmatch-note" class="muted small warn" hidden>Set your preferences first. Until then nothing is hidden.</span>
+        </div>
         <hr>
         <h3>Sync between devices</h3>
         <p class="muted small">Sign in with the same Google account on your phone and computer and your visited parks, notes and preferences stay the same on both.</p>
@@ -139,11 +161,11 @@
   </aside>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="js/storage.js?v=0.11.4"></script>
-  <script src="js/sync-config.js?v=0.11.4"></script>
-  <script src="js/sync.js?v=0.11.4"></script>
-  <script src="js/match.js?v=0.11.4"></script>
-  <script src="js/route.js?v=0.11.4"></script>
-  <script src="js/app.js?v=0.11.4"></script>
+  <script src="js/storage.js?v=0.12.0"></script>
+  <script src="js/sync-config.js?v=0.12.0"></script>
+  <script src="js/sync.js?v=0.12.0"></script>
+  <script src="js/match.js?v=0.12.0"></script>
+  <script src="js/route.js?v=0.12.0"></script>
+  <script src="js/app.js?v=0.12.0"></script>
 </body>
 </html>
