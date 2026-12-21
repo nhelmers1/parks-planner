@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.13.4';
+  const APP_VERSION = '0.14.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -64,10 +64,26 @@
 
   // ----- Map -----
   const map = L.map('map', { zoomControl: true }).setView(US_CENTER, 4);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 18,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-  }).addTo(map);
+  // Background map: a clean gray one (CARTO) by default, so our green park areas stand out;
+  // the detailed OpenStreetMap one (forests, land use) is a setting.
+  const OSM_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+  let baseLayer = null, baseKey = '';
+  function setBasemap() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const key = settings.detailedMap ? 'osm' : dark ? 'dark_all' : 'light_all';
+    if (key === baseKey) return;
+    if (baseLayer) baseLayer.remove();
+    baseLayer = key === 'osm'
+      ? L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: OSM_CREDIT })
+      : L.tileLayer(`https://{s}.basemaps.cartocdn.com/${key}/{z}/{x}/{y}{r}.png`, {
+        maxZoom: 19, subdomains: 'abcd',
+        attribution: `${OSM_CREDIT} &copy; <a href="https://carto.com/attributions">CARTO</a>`,
+      });
+    baseLayer.addTo(map);
+    baseLayer.bringToBack();
+    map.getContainer().classList.toggle('osm-tiles', key === 'osm');
+    baseKey = key;
+  }
   // Park colors by my status
   const STATUS_COLORS = { none: '#2f7a42', want: '#d99a00', visited: '#2b6cb0', again: '#2b6cb0' };
   function statusOf(p) {
@@ -173,7 +189,7 @@
 
   // App settings (saved on this device).
   const SETTINGS_KEY = 'parksPlanner.settings.v1';
-  const SETTING_DEFAULTS = { showTrails: false, showRivers: true, minMatch: 0, fadeBelow: 70, theme: 'auto' };
+  const SETTING_DEFAULTS = { showTrails: false, showRivers: true, minMatch: 0, fadeBelow: 70, theme: 'auto', detailedMap: false };
   const settings = (() => {
     try { return { ...SETTING_DEFAULTS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; }
     catch (err) { return { ...SETTING_DEFAULTS }; }
@@ -1509,7 +1525,15 @@
     if (themeMeta) themeMeta.content = dark ? '#16241b' : '#2f5d3a';
     document.querySelectorAll('#set-theme button').forEach(b => b.classList.toggle('on', b.dataset.theme === settings.theme));
     outlineLayers.forEach((layer, id) => layer.setStyle(outlineStyle(parkById.get(id))));
+    setBasemap();
   }
+  const detailBox = document.getElementById('set-detailed');
+  detailBox.checked = settings.detailedMap;
+  detailBox.addEventListener('change', () => {
+    settings.detailedMap = detailBox.checked;
+    saveSettings();
+    setBasemap();
+  });
   document.querySelectorAll('#set-theme button').forEach(b => b.addEventListener('click', () => {
     settings.theme = b.dataset.theme;
     saveSettings();

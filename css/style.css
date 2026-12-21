@@ -433,7 +433,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 :root[data-theme=dark] .month-table thead th.best { color: #7cc28e; }
 :root[data-theme=dark] .tab.active { color: #7cc28e; }
 :root[data-theme=dark] .leaflet-container { background: #1d2420; }
-:root[data-theme=dark] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.7); }
+:root[data-theme=dark] .osm-tiles .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.7); }
 :root[data-theme=dark] .leaflet-bar a { background: var(--card); color: var(--ink); border-bottom-color: var(--line); }
 :root[data-theme=dark] .leaflet-control-attribution { background: rgba(27,34,30,.8); color: var(--muted); }
 :root[data-theme=dark] .leaflet-control-attribution a { color: #9cc5a6; }
