@@ -9,18 +9,18 @@
 // there. Bryce Geology: park 10, made of hoodoos 10 and arches 7; you set
 // hoodoos 8 and arches 8, so you care 8.
 //
-// The match is judged on what the park has. Each category you rated counts in
-// proportion to how big it is at the park (its score) and how much you care.
-// So a park's main features drive the match, and a small feature (say
-// Mountains 3) only nudges it. Things the park doesn't have (below HAS_MIN)
-// count only a little (MISSING_SHARE), so missing things barely lower the
-// match, but a site with just one thing you like can't score 100%.
+// The match asks: of everything this park has, how much do you love it?
+// Each thing the park has gets a share of the park based on how big it is
+// there (its score out of the total of all its scores). The match is those
+// shares times how much you care (out of 10). Things the park doesn't have
+// don't count at all, so any park, big or small, can reach 100% if you love
+// everything it offers.
 //
-// For things it has:  weight = you x park,  value = park
-// Match = sum(weight x value) / (sum(weight x 10) + MISSING_SHARE x sum(you x 10 x 10, for things it lacks))
+// Match = sum(park x you) / sum(park x 10), over everything the park has.
+//
+// Example: a park with Geology 9 and Hiking 6 (total 15). You: Geology 8,
+// Hiking 10. Match = (9x8 + 6x10) / (15x10) = 132 / 150 = 88%.
 (function () {
-  const HAS_MIN = 3;
-  const MISSING_SHARE = 0.15;
 
   function isCustomized(cat, prefs) {
     return cat.subs.some(s => prefs.subs && prefs.subs[s.id] != null);
@@ -71,25 +71,22 @@
   // parts: [{ name, weight, fit, custom, value, points, counted }], best first.
   // value = fit x weight / your top weight (0-10); points = what it adds to the match.
   function score(p, prefs, groups) {
+    if (!hasAny(prefs, groups)) return null;
     const parts = [];
     groups.forEach(g => g.categories.forEach(c => {
       const { weight, fit, custom } = categoryFit(p, c, prefs);
-      if (weight) parts.push({ name: c.name, weight, fit, custom, has: fit >= HAS_MIN });
+      if (fit > 0) parts.push({ name: c.name, weight, fit, custom });
     }));
-    if (!parts.length) return null;
-    let num = 0, den = 0;
-    parts.forEach(x => {
-      if (x.has) { num += x.weight * x.fit * x.fit; den += x.weight * x.fit * 10; }
-      else den += MISSING_SHARE * x.weight * 100;
-    });
-    const pct = (num / den) * 100;
-    // points: how much each category adds to the match (they add up to it).
-    parts.forEach(x => { x.points = x.has ? (x.weight * x.fit * x.fit / den) * 100 : 0; });
+    const den = parts.reduce((t, x) => t + x.fit * 10, 0);
+    if (!den) return { pct: 0, size: 0, strong: [], weak: [], parts };
+    parts.forEach(x => { x.points = (x.fit * x.weight / den) * 100; });
+    const pct = parts.reduce((t, x) => t + x.points, 0);
     parts.sort((a, b) => b.fit - a.fit || b.weight - a.weight);
     return {
       pct: Math.round(pct),
+      size: den, // how much the park has overall; used to break ties
       strong: parts.filter(x => x.weight >= 5 && x.fit >= 7).map(x => x.name),
-      weak: parts.filter(x => !x.has && x.weight >= 5).sort((a, b) => b.weight - a.weight).map(x => x.name),
+      weak: parts.filter(x => x.fit >= 5 && x.weight <= 2).map(x => x.name),
       parts,
     };
   }

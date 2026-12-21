@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.5.6';
+  const APP_VERSION = '0.6.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -331,19 +331,17 @@
       el('span', { text: 'Category' }), el('span', { text: 'Park' }), el('span', { text: 'You' }), el('span', { text: 'Points' }),
     ]));
     m.parts.forEach(x => {
-      if (!x.has) return; // things the park doesn't have aren't listed
       const pts = Math.round(x.points);
-      why.appendChild(el('div', { class: `why-row${x.has ? '' : ' not-counted'}` }, [
+      why.appendChild(el('div', { class: "why-row" }, [
         el('span', { text: x.name }),
         el('span', { text: String(x.fit) }),
         el('span', { text: String(Math.round(x.weight)) }),
-        el('span', { class: x.has ? 'up' : '', text: x.has ? `+${pts}` : '–' }),
+        el('span', { class: pts > 0 ? 'up' : '', text: `+${pts}` }),
       ]));
     });
     why.appendChild(el('p', { class: 'muted small', text:
-      "Each category counts by how big it is at this park times how much you care, so the park's main "
-      + "features drive the match and small ones only nudge it. Things it doesn't have aren't listed; they lower the match only a little. "
-      + 'The points add up to the match.' }));
+      'Each thing the park has gets a share based on how big it is there (its score out of the total of all its scores). '
+      + "Points are that share times how much you care. Things the park doesn't have don't count, so any park can reach 100%." }));
     lines.push(why);
     return el('div', { class: 'match-box' }, lines);
   }
@@ -509,7 +507,7 @@
     if (Match.hasAny(prefs, groups)) parks.forEach(p => scores.set(p.id, Match.score(p, prefs, groups)));
     const shown = parks.filter(matches);
     if (f.sort.value === 'match' && scores.size) {
-      shown.sort((a, b) => scores.get(b.id).pct - scores.get(a.id).pct || a.name.localeCompare(b.name));
+      shown.sort((a, b) => scores.get(b.id).pct - scores.get(a.id).pct || scores.get(b.id).size - scores.get(a.id).size || a.name.localeCompare(b.name));
     } else {
       shown.sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
     }
