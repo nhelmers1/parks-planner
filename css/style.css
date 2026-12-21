@@ -223,7 +223,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
   box-shadow: 0 1px 4px rgba(0,0,0,.06); }
 .route-fields { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
 .route-stops { display: contents; }
-.place-field { position: relative; display: flex; align-items: center; gap: 6px; flex: 1 1 220px;
+.place-field { position: relative; display: flex; align-items: center; gap: 6px; flex: 1 1 220px; min-width: 0; max-width: 100%; box-sizing: border-box;
   border: 1px solid var(--line); border-radius: 999px; padding: 2px 6px 2px 12px; background: var(--bg); }
 .place-tag { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
 .place-input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 15px; padding: 7px 4px; outline: none; }
@@ -260,8 +260,10 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 .detail-body select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); }
 
 @media (max-width: 640px) {
-  .route-bar { grid-template-columns: 1fr; margin: 8px; }
-  .route-side { justify-content: space-between; flex-wrap: wrap; }
+  .route-bar { grid-template-columns: minmax(0, 1fr); margin: 8px; }
+  .route-side { justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .route-miles-row input { width: 100px; }
+  .route-buttons { gap: 8px; }
   .map-box { margin: 0 8px 8px; }
   .detail { top: auto; }
 }
@@ -310,3 +312,10 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
   background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .15s; }
 .switch:checked { background: var(--green); }
 .switch:checked::after { left: 21px; }
+
+/* Use my location */
+.locate-btn { flex: none; border: 0; background: none; color: var(--green); width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer; padding: 0; }
+.locate-btn:hover { background: var(--green-light); }
+.locate-btn.busy { animation: locate-pulse 1s ease-in-out infinite; }
+@keyframes locate-pulse { 50% { opacity: .35; } }

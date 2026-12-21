@@ -10,7 +10,7 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=0.8.1">
+  <link rel="stylesheet" href="css/style.css?v=0.8.2">
 </head>
 <body>
   <header class="topbar">
@@ -33,7 +33,8 @@
         <div class="route-fields">
           <div class="place-field"><span id="route-from-tag" class="place-tag">From</span>
             <input id="route-from" class="place-input" type="text" placeholder="City or address" aria-label="From">
-            <button class="clear-x" type="button" aria-label="Clear From" data-clear="route-from">✕</button></div>
+            <button class="clear-x" type="button" aria-label="Clear From" data-clear="route-from">✕</button>
+            <button id="route-locate" class="locate-btn" type="button" aria-label="Use my location" title="Use my location"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3" stroke="currentColor" stroke-width="2"/></svg></button></div>
           <div id="route-stops" class="route-stops"></div>
           <div class="place-field to-field"><span class="place-tag">To</span>
             <input id="route-to" class="place-input" type="text" placeholder="City or address" aria-label="To">
@@ -128,9 +129,9 @@
   </aside>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="js/storage.js?v=0.8.1"></script>
-  <script src="js/match.js?v=0.8.1"></script>
-  <script src="js/route.js?v=0.8.1"></script>
-  <script src="js/app.js?v=0.8.1"></script>
+  <script src="js/storage.js?v=0.8.2"></script>
+  <script src="js/match.js?v=0.8.2"></script>
+  <script src="js/route.js?v=0.8.2"></script>
+  <script src="js/app.js?v=0.8.2"></script>
 </body>
 </html>

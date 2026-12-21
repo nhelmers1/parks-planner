@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.8.1';
+  const APP_VERSION = '0.8.2';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -790,6 +790,26 @@
     input.dispatchEvent(new Event('input'));
     input.focus();
   }));
+  // Fill From / Near with where you are right now.
+  const locateBtn = document.getElementById('route-locate');
+  if (!navigator.geolocation) locateBtn.hidden = true;
+  locateBtn.addEventListener('click', () => {
+    const input = document.getElementById('route-from');
+    locateBtn.classList.add('busy');
+    routeStatus.textContent = 'Finding your location…';
+    navigator.geolocation.getCurrentPosition(pos => {
+      locateBtn.classList.remove('busy');
+      input.value = 'Your location';
+      input.dataset.lat = pos.coords.latitude; input.dataset.lon = pos.coords.longitude;
+      routeStatus.textContent = '';
+      if (searchMode === 'near') routeForm.requestSubmit();
+    }, err => {
+      locateBtn.classList.remove('busy');
+      routeStatus.textContent = err.code === 1
+        ? 'Location is turned off for this site. Allow it in your browser settings, or type a city instead.'
+        : 'Could not get your location. Try again, or type a city instead.';
+    }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+  });
   attachSuggest(document.getElementById('route-from'));
   attachSuggest(document.getElementById('route-to'));
 
@@ -868,7 +888,7 @@
       const list = RouteSearch.parksNear([[pt.lat, pt.lon], [pt.lat, pt.lon]], parks.filter(isShown), shapes, maxMiles);
       localStorage.setItem(ROUTE_KEY, JSON.stringify({ mode: 'near', points: [pt], maxMiles }));
       drawCircle(pt, maxMiles, list);
-      routeResults = { mode: 'near', list, maxMiles, label: pt.label.split(',')[0] };
+      routeResults = { mode: 'near', list, maxMiles, label: pt.label === 'Your location' ? 'you' : pt.label.split(',')[0] };
       routeStatus.textContent = `${list.length} parks within ${maxMiles} miles of ${routeResults.label}.`;
       showRouteResults();
     } catch (err) {
