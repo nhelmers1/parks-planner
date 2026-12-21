@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.4.1';
+  const APP_VERSION = '0.4.2';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -508,11 +508,11 @@
   const prefsBody = document.getElementById('prefs-body');
 
   function prefSlider(label, value, onChange, cls) {
-    const out = el('span', { class: 'pref-value', text: value ? String(value) : '–' });
+    const out = el('span', { class: 'pref-value', text: String(value) });
     const input = el('input', { type: 'range', min: '0', max: '10', step: '1', value: String(value), 'aria-label': label });
     input.addEventListener('input', () => {
       const v = Number(input.value);
-      out.textContent = v ? String(v) : '–';
+      out.textContent = String(v);
       onChange(v);
     });
     return el('div', { class: `pref-row ${cls || ''}` }, [el('span', { class: 'pref-label', text: label }), input, out]);
