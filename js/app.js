@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.14.2';
+  const APP_VERSION = '0.14.3';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -80,19 +80,34 @@
     map.on('zoomend', sync);
     sync();
   }).catch(() => {});
+  // Clean gray background: Esri's Light/Dark Gray Canvas (base + labels on top).
+  // If those tiles fail to load, fall back to OpenStreetMap so the map is never blank.
+  const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas';
+  const ESRI_CREDIT = 'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors';
+  let grayFailed = false, grayErrors = 0;
   function setBasemap() {
     const dark = document.documentElement.dataset.theme === 'dark';
-    const key = settings.detailedMap ? 'osm' : dark ? 'dark_all' : 'light_all';
+    const key = settings.detailedMap || grayFailed ? 'osm' : dark ? 'Dark' : 'Light';
     if (key === baseKey) return;
     if (baseLayer) baseLayer.remove();
-    baseLayer = key === 'osm'
-      ? L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: OSM_CREDIT })
-      : L.tileLayer(`https://{s}.basemaps.cartocdn.com/${key}/{z}/{x}/{y}{r}.png`, {
-        maxZoom: 19, subdomains: 'abcd',
-        attribution: `${OSM_CREDIT} &copy; <a href="https://carto.com/attributions">CARTO</a>`,
+    if (key === 'osm') {
+      baseLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: OSM_CREDIT });
+    } else {
+      const base = L.tileLayer(`${ESRI}/World_${key}_Gray_Base/MapServer/tile/{z}/{y}/{x}`,
+        { maxZoom: 18, maxNativeZoom: 16, attribution: ESRI_CREDIT });
+      const labels = L.tileLayer(`${ESRI}/World_${key}_Gray_Reference/MapServer/tile/{z}/{y}/{x}`,
+        { maxZoom: 18, maxNativeZoom: 16 });
+      base.on('tileerror', () => {
+        if (++grayErrors < 4 || grayFailed) return;
+        grayFailed = true;
+        console.warn('Gray map tiles failed; using OpenStreetMap');
+        setBasemap();
       });
+      base.on('tileload', () => { grayErrors = 0; });
+      baseLayer = L.layerGroup([base, labels]);
+    }
     baseLayer.addTo(map);
-    baseLayer.bringToBack();
+    if (baseLayer.bringToBack) baseLayer.bringToBack(); else baseLayer.eachLayer(l => l.bringToBack && l.bringToBack());
     if (countryLines) countryLines.setStyle(countryStyle());
     map.getContainer().classList.toggle('osm-tiles', key === 'osm');
     baseKey = key;
