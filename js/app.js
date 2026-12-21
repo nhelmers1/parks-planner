@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.20.0';
+  const APP_VERSION = '0.20.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 6; // ...or just the open park's, from further out
@@ -1968,8 +1968,8 @@
           el('span', { class: 'route-row-main' }, [
             el('span', { class: 'park-name', text: x.park.name }),
             el('span', { class: 'muted small', text: (near
-              ? (x.miles < 0.5 ? 'Right here' : `${Math.round(x.miles)} mi away`)
-              : `${x.miles < 0.5 ? 'On the route' : `${Math.round(x.miles)} mi off route`} · at mile ${Math.round(x.alongMiles)}`)
+              ? (x.miles < 0.5 ? 'Right here' : `${Math.round(x.miles)} mi away${x.access ? ' (nearest way in)' : ''}`)
+              : `${x.miles < 0.5 ? (x.access ? 'Way in on the route' : 'On the route') : `${Math.round(x.miles)} mi off route${x.access ? ' to nearest way in' : ''}`} · at mile ${Math.round(x.alongMiles)}`)
               + `${mine.visited ? ' · Visited' : ''}${mine.want ? ' · Want to visit' : ''}` }),
           ]),
           x.m ? el('span', { class: `badge match ${matchClass(x.m.pct)}`, text: `${x.m.pct}%` }) : null,

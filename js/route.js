@@ -181,7 +181,10 @@
         if (n && (!best || n.km < best.km)) best = n;
       };
       (p.locations || []).forEach(l => consider(l.lat, l.lon));
-      const polys = polygonsOf(shapes.get(p.id));
+      // Forests, BLM land and wilderness are huge: their nearest edge can be a roadless corner,
+      // so measure to the nearest way in (trailhead, campground, visitor center) when we know one.
+      const accessOnly = p.agency && p.agency !== 'NPS' && (p.locations || []).length > 0;
+      const polys = accessOnly ? [] : polygonsOf(shapes.get(p.id));
       polys.forEach(poly => poly[0].forEach(([lon, lat]) => consider(lat, lon)));
       if (!polys.length && !(p.locations || []).length && p.lat != null) consider(p.lat, p.lon);
 
@@ -197,7 +200,7 @@
         }
       }
       if (best && best.km <= reachKm) {
-        results.push({ park: p, miles: best.km / KM_PER_MILE, alongMiles: best.alongKm / KM_PER_MILE, lat: best.lat, lon: best.lon });
+        results.push({ park: p, access: accessOnly, miles: best.km / KM_PER_MILE, alongMiles: best.alongKm / KM_PER_MILE, lat: best.lat, lon: best.lon });
       }
     });
     return results;

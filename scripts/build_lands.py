@@ -175,6 +175,12 @@ def collect_units():
     print("Forest Service designated area types:", dict(sorted(types.items(), key=lambda x: -x[1])))
     for name, (t, feats) in by_name.items():
         desig = re.sub(r"\s*\(.*\)", "", t).strip()
+        name = re.sub(r"\s*\(National\)", "", name).strip()
+        # "Ashley Karst National Recreation and Geologic Area National Recreation Area" -> drop the repeat
+        if name.endswith(" " + desig) and re.search(r"\bNational\b", name[: -len(desig)]):
+            name = name[: -len(desig)].strip()
+        if not re.search(r"National|Area|Monument", name):
+            name = f"{name} {desig}"
         add(f"fs-{slug(core(name) or name)}", name, desig, "USFS", feats)
 
     by_name = {}
@@ -215,6 +221,7 @@ def collect_units():
             "wildUrl": p.get("URL"), "wildDesc": p.get("Descriptio"), "wildImg": p.get("ImagePath"),
             "wildState": p.get("STATE"), "year": p.get("YearDesign")})
 
+    units = [u for u in units if core(u["name"])]  # nameless records ("National Monument")
     for u in units:
         d = u["designation"]
         u["type"] = TYPE_FOR.get(d) or ("National Forest or Grassland" if "Forest" in d or "Grassland" in d
@@ -238,8 +245,8 @@ def drop_duplicates(units, nps_parks, nps_shapes):
         reason = None
         for pid in nps_core.get(core(u["name"]), []):
             # Same name AND largely the same land (Olympic National Forest is not Olympic National Park).
-            if pid in nps_shapes and nps_shapes[pid].intersects(g) \
-                    and nps_shapes[pid].intersection(g).area >= 0.3 * min(g.area, nps_shapes[pid].area):
+            if pid in nps_shapes and (nps_shapes[pid].intersection(g).area >= 0.3 * min(g.area, nps_shapes[pid].area)
+                                      or (u["designation"] == "National Monument" and nps_shapes[pid].distance(g) < 0.05)):
                 reason = f"same as NPS {pid}"
         if not reason:
             for i in tree.query(g):
