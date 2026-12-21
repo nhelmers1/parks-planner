@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.19.4';
+  const APP_VERSION = '0.19.5';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 6; // ...or just the open park's, from further out
@@ -231,7 +231,8 @@
   const keyPointLayers = new Map(); // "parkId|index" -> layer
   // Every park always has its marker. Its area is drawn too once it is at least
   // AREA_FROM_PX across on screen (smaller than that it just looks like a smudge).
-  const AREA_FROM_PX = 36;
+  const AREA_FROM_PX = 14;
+  const AREA_ZOOM = 6; // whole-country view shows markers only, so a few big parks don't stand out oddly
 
   // App settings (saved on this device).
   const SETTINGS_KEY = 'parksPlanner.settings.v1';
@@ -418,7 +419,7 @@
   // once zoomed in close, or always with the "Show all park areas" setting.
   const CLOSE_ZOOM = 9;
   const areaNow = p => onMapNow(p) && (p.id === selectedId
-    || (map.getZoom() > FAR_ZOOM && screenSize(p.id) >= AREA_FROM_PX
+    || (map.getZoom() >= AREA_ZOOM && screenSize(p.id) >= AREA_FROM_PX
       && (p.type === 'National Park' || settings.allAreas || map.getZoom() >= CLOSE_ZOOM)));
 
   // A park gets a dot only when its outline is too small to see or click.
