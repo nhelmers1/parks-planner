@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.13.1';
+  const APP_VERSION = '0.13.2';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -214,7 +214,8 @@
     if (routeIds && !routeIds.has(p.id)) return { ...base, opacity: 0.25, fillOpacity: 0.04 };
     if (p.id !== selectedId) {
       const k = matchFade(p);
-      return k === 1 ? base : { ...base, opacity: Math.max(0.35, k), fillOpacity: base.fillOpacity * k };
+      // Areas fade only a little, so every park's shape stays visible.
+      return k === 1 ? base : { ...base, opacity: k < 0.5 ? 0.6 : 0.8, fillOpacity: base.fillOpacity * (k < 0.5 ? 0.55 : 0.8) };
     }
     return { ...base, weight: 4, fillOpacity: Math.min(0.6, base.fillOpacity + 0.2), dashArray: null };
   }
@@ -232,8 +233,9 @@
       // Gold line here; a dashed blue line on top (againDashes) makes it alternate.
       return { color: STATUS_COLORS.want, weight: 2.5, fillColor: 'url(#again-stripes)', fillOpacity: 0.45 };
     }
-    const c = STATUS_COLORS[st];
-    return { color: c, weight: st === 'none' ? 1.2 : 2, fillColor: c, fillOpacity: st === 'none' ? 0.18 : 0.3 };
+    const dark = document.documentElement.dataset.theme === 'dark';
+    const c = st === 'none' && dark ? '#5fbf78' : STATUS_COLORS[st]; // brighter green on the dark map
+    return { color: c, weight: st === 'none' ? 1.2 : 2, fillColor: c, fillOpacity: st === 'none' ? (dark ? 0.22 : 0.18) : 0.3 };
   }
 
   // Weaker matches fade so the good fits stand out. Marked parks never fade.
@@ -1486,6 +1488,7 @@
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     if (themeMeta) themeMeta.content = dark ? '#16241b' : '#2f5d3a';
     document.querySelectorAll('#set-theme button').forEach(b => b.classList.toggle('on', b.dataset.theme === settings.theme));
+    outlineLayers.forEach((layer, id) => layer.setStyle(outlineStyle(parkById.get(id))));
   }
   document.querySelectorAll('#set-theme button').forEach(b => b.addEventListener('click', () => {
     settings.theme = b.dataset.theme;
