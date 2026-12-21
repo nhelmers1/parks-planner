@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.5.4';
+  const APP_VERSION = '0.5.5';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -337,7 +337,7 @@
       }
       const pts = Math.round(x.points);
       why.appendChild(el('div', { class: `why-row${x.has ? '' : ' not-counted'}` }, [
-        el('span', { text: x.custom ? `${x.name} (your parts)` : x.name }),
+        el('span', { text: x.name }),
         el('span', { text: String(x.fit) }),
         el('span', { text: String(Math.round(x.weight)) }),
         el('span', { class: x.has ? 'up' : '', text: x.has ? `+${pts}` : '–' }),
