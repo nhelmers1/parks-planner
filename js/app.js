@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.20.1';
+  const APP_VERSION = '0.20.2';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 6; // ...or just the open park's, from further out
@@ -223,7 +223,7 @@
     el('div', {}, [el('span', { class: 'lg-shape', text: '●' }), 'Nature site']),
     el('div', {}, [el('span', { class: 'lg-shape', text: '◆' }), 'History site']),
     el('div', {}, [el('span', { class: 'lg-shape', text: '▲' }), 'Forest, BLM or wilderness']),
-    el('div', { class: 'lg-note', text: 'Faded = weaker match for you. Zoom in to see the smaller sites, and visitor centers and campgrounds.' }),
+    el('div', { class: 'lg-note', text: 'Faded = weaker match for you. Zoom in to see forests, wilderness and smaller sites, then visitor centers and campgrounds.' }),
     ]));
     L.DomEvent.disableClickPropagation(box);
     return box;
@@ -418,7 +418,12 @@
   const FAR_ZOOM = 4;
   const keepWhenFar = p => p.type === 'National Park' || p.id === selectedId || statusOf(p) !== 'none'
     || !!(routeIds && routeIds.has(p.id));
-  const onMapNow = p => isShown(p) && (map.getZoom() > FAR_ZOOM || keepWhenFar(p));
+  // Forests, BLM land and wilderness are many: their markers wait until zoom 7, unless
+  // they're open, marked or in your route results.
+  const LAND_ZOOM = 7;
+  const keepLand = p => p.id === selectedId || statusOf(p) !== 'none' || !!(routeIds && routeIds.has(p.id));
+  const onMapNow = p => isShown(p) && (map.getZoom() > FAR_ZOOM || keepWhenFar(p))
+    && (!isLand(p) || map.getZoom() >= LAND_ZOOM || keepLand(p));
   // Areas (outlines) wait until you zoom in; far out, parks are just their markers.
   const boundsCache = new Map();
   function screenSize(id) {
@@ -1768,6 +1773,8 @@
       el('p', { class: 'muted small', text: `Total: ${Math.round(routeResults.miles)} mi, about ${formatHours(routeResults.hours)} of driving.`
         + (routeResults.offline ? ' (Saved copy, you are offline.)' : '') }),
       (() => { const l = mapsLinks(pts); return el('div', { class: 'trip-open' }, [
+        el('button', { type: 'button', class: 'link-button small trip-clear', text: 'Clear route',
+          onclick: () => document.getElementById('route-clear').click() }),
         el('a', { class: 'button small', href: l.apple, target: '_blank', rel: 'noopener', text: 'Open in Apple Maps' }),
         el('a', { class: 'link-button small', href: l.google, target: '_blank', rel: 'noopener', text: 'Google Maps' }),
       ]); })(),

@@ -400,7 +400,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
   .route-bar.collapsed > :not(.route-summary):not(.route-side) { display: none; }
   .route-bar.collapsed { display: flex; align-items: center; gap: 8px; }
   .route-bar.collapsed .route-side { display: contents; }
-  .route-bar.collapsed .route-side > :not(.route-buttons), .route-bar.collapsed .route-buttons > :not(.route-save) { display: none; }
+  .route-bar.collapsed .route-side > :not(.route-buttons), .route-bar.collapsed .route-buttons > :not(.route-save):not(#route-clear) { display: none; }
+  .route-bar.collapsed #route-clear { order: 2; white-space: nowrap; }
   .route-bar.collapsed .route-summary { flex: 1; min-width: 0; }
   .route-bar.collapsed .route-summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
     border: 0; background: none; font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); padding: 4px 2px; cursor: pointer; text-align: left; }
@@ -575,3 +576,4 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 .trip-open { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
 .trip-open .button.small { padding: 6px 12px; font-size: 14px; text-decoration: none; }
 .pref-custom { white-space: nowrap; display: inline-block; }
+.trip-open .trip-clear { order: 3; margin-left: auto; }
