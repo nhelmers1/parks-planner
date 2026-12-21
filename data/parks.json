@@ -1,5 +1,5876 @@
 {
-  "generatedAt": null,
-  "source": "Park data arrives in Phase 1.",
-  "parks": []
+ "generatedAt": "2026-12-21T01:16:58+00:00",
+ "source": "NPS Data API",
+ "parks": [
+  {
+   "id": "abli",
+   "name": "Abraham Lincoln Birthplace National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "KY"
+   ],
+   "lat": 37.58587,
+   "lon": -85.67331,
+   "url": "https://www.nps.gov/abli/index.htm"
+  },
+  {
+   "id": "acad",
+   "name": "Acadia National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "ME"
+   ],
+   "lat": 44.40929,
+   "lon": -68.2475,
+   "url": "https://www.nps.gov/acad/index.htm"
+  },
+  {
+   "id": "adam",
+   "name": "Adams National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "MA"
+   ],
+   "lat": 42.2554,
+   "lon": -71.0116,
+   "url": "https://www.nps.gov/adam/index.htm"
+  },
+  {
+   "id": "afam",
+   "name": "African American Civil War Memorial",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.9166,
+   "lon": -77.026,
+   "url": "https://www.nps.gov/afam/index.htm"
+  },
+  {
+   "id": "afbg",
+   "name": "African Burial Ground National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 40.71453,
+   "lon": -74.00447,
+   "url": "https://www.nps.gov/afbg/index.htm"
+  },
+  {
+   "id": "agfo",
+   "name": "Agate Fossil Beds National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "NE"
+   ],
+   "lat": 42.4217,
+   "lon": -103.75389,
+   "url": "https://www.nps.gov/agfo/index.htm"
+  },
+  {
+   "id": "alka",
+   "name": "Ala Kahakai National Historic Trail",
+   "designation": "National Historic Trail",
+   "agency": "NPS",
+   "states": [
+    "HI"
+   ],
+   "lat": 19.14467,
+   "lon": -155.89073,
+   "url": "https://www.nps.gov/alka/index.htm"
+  },
+  {
+   "id": "alag",
+   "name": "Alagnak Wild River",
+   "designation": "Wild River",
+   "agency": "NPS",
+   "states": [
+    "AK"
+   ],
+   "lat": 59.0518,
+   "lon": -156.112,
+   "url": "https://www.nps.gov/alag/index.htm"
+  },
+  {
+   "id": "anch",
+   "name": "Alaska Public Lands",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "AK"
+   ],
+   "lat": 61.2188,
+   "lon": -149.89454,
+   "url": "https://www.nps.gov/anch/index.htm"
+  },
+  {
+   "id": "alca",
+   "name": "Alcatraz Island",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 37.82676,
+   "lon": -122.42302,
+   "url": "https://www.nps.gov/alca/index.htm"
+  },
+  {
+   "id": "aleu",
+   "name": "Aleutian Islands World War II National Historic Area",
+   "designation": "National Historic Area",
+   "agency": "NPS",
+   "states": [
+    "AK"
+   ],
+   "lat": 53.9143,
+   "lon": -166.5197,
+   "url": "https://www.nps.gov/aleu/index.htm"
+  },
+  {
+   "id": "alfl",
+   "name": "Alibates Flint Quarries National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "TX"
+   ],
+   "lat": 35.58197,
+   "lon": -101.6717,
+   "url": "https://www.nps.gov/alfl/index.htm"
+  },
+  {
+   "id": "alpo",
+   "name": "Allegheny Portage Railroad National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "PA"
+   ],
+   "lat": 40.42977,
+   "lon": -78.57432,
+   "url": "https://www.nps.gov/alpo/index.htm"
+  },
+  {
+   "id": "amch",
+   "name": "Amache National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "CO"
+   ],
+   "lat": 38.04962,
+   "lon": -102.32903,
+   "url": "https://www.nps.gov/amch/index.htm"
+  },
+  {
+   "id": "amme",
+   "name": "American Memorial Park",
+   "designation": "Park",
+   "agency": "NPS",
+   "states": [
+    "MP"
+   ],
+   "lat": 15.2168,
+   "lon": 145.72311,
+   "url": "https://www.nps.gov/amme/index.htm"
+  },
+  {
+   "id": "amis",
+   "name": "Amistad National Recreation Area",
+   "designation": "National Recreation Area",
+   "agency": "NPS",
+   "states": [
+    "TX"
+   ],
+   "lat": 29.5354,
+   "lon": -101.07582,
+   "url": "https://www.nps.gov/amis/index.htm"
+  },
+  {
+   "id": "anac",
+   "name": "Anacostia Park",
+   "designation": "Park",
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.8782,
+   "lon": -76.9703,
+   "url": "https://www.nps.gov/anac/index.htm"
+  },
+  {
+   "id": "ande",
+   "name": "Andersonville National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "GA"
+   ],
+   "lat": 32.19832,
+   "lon": -84.12989,
+   "url": "https://www.nps.gov/ande/index.htm"
+  },
+  {
+   "id": "anjo",
+   "name": "Andrew Johnson National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "TN"
+   ],
+   "lat": 36.15625,
+   "lon": -82.83709,
+   "url": "https://www.nps.gov/anjo/index.htm"
+  },
+  {
+   "id": "ania",
+   "name": "Aniakchak National Monument & Preserve",
+   "designation": "National Monument & Preserve",
+   "agency": "NPS",
+   "states": [
+    "AK"
+   ],
+   "lat": 56.85318,
+   "lon": -157.55444,
+   "url": "https://www.nps.gov/ania/index.htm"
+  },
+  {
+   "id": "anti",
+   "name": "Antietam National Battlefield",
+   "designation": "National Battlefield",
+   "agency": "NPS",
+   "states": [
+    "MD"
+   ],
+   "lat": 39.46763,
+   "lon": -77.73828,
+   "url": "https://www.nps.gov/anti/index.htm"
+  },
+  {
+   "id": "apis",
+   "name": "Apostle Islands National Lakeshore",
+   "designation": "National Lakeshore",
+   "agency": "NPS",
+   "states": [
+    "WI"
+   ],
+   "lat": 46.9624,
+   "lon": -90.66046,
+   "url": "https://www.nps.gov/apis/index.htm"
+  },
+  {
+   "id": "appa",
+   "name": "Appalachian National Scenic Trail",
+   "designation": "National Scenic Trail",
+   "agency": "NPS",
+   "states": [
+    "CT",
+    "GA",
+    "MA",
+    "MD",
+    "ME",
+    "NC",
+    "NH",
+    "NJ",
+    "NY",
+    "PA",
+    "TN",
+    "VA",
+    "VT",
+    "WV"
+   ],
+   "lat": 40.4103,
+   "lon": -76.43375,
+   "url": "https://www.nps.gov/appa/index.htm"
+  },
+  {
+   "id": "apco",
+   "name": "Appomattox Court House National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 37.38022,
+   "lon": -78.79857,
+   "url": "https://www.nps.gov/apco/index.htm"
+  },
+  {
+   "id": "arch",
+   "name": "Arches National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "UT"
+   ],
+   "lat": 38.72262,
+   "lon": -109.58637,
+   "url": "https://www.nps.gov/arch/index.htm"
+  },
+  {
+   "id": "arpo",
+   "name": "Arkansas Post National Memorial",
+   "designation": "National Memorial",
+   "agency": "NPS",
+   "states": [
+    "AR"
+   ],
+   "lat": 34.0039,
+   "lon": -91.30837,
+   "url": "https://www.nps.gov/arpo/index.htm"
+  },
+  {
+   "id": "arho",
+   "name": "Arlington House, The Robert E. Lee Memorial",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 38.8822,
+   "lon": -77.07348,
+   "url": "https://www.nps.gov/arho/index.htm"
+  },
+  {
+   "id": "asis",
+   "name": "Assateague Island National Seashore",
+   "designation": "National Seashore",
+   "agency": "NPS",
+   "states": [
+    "MD",
+    "VA"
+   ],
+   "lat": 38.05593,
+   "lon": -75.24525,
+   "url": "https://www.nps.gov/asis/index.htm"
+  },
+  {
+   "id": "azru",
+   "name": "Aztec Ruins National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "NM"
+   ],
+   "lat": 36.83682,
+   "lon": -107.99992,
+   "url": "https://www.nps.gov/azru/index.htm"
+  },
+  {
+   "id": "badl",
+   "name": "Badlands National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "SD"
+   ],
+   "lat": 43.68585,
+   "lon": -102.48294,
+   "url": "https://www.nps.gov/badl/index.htm"
+  },
+  {
+   "id": "bawa",
+   "name": "Baltimore-Washington Parkway",
+   "designation": "Parkway",
+   "agency": "NPS",
+   "states": [
+    "MD"
+   ],
+   "lat": 39.02604,
+   "lon": -76.85411,
+   "url": "https://www.nps.gov/bawa/index.htm"
+  },
+  {
+   "id": "band",
+   "name": "Bandelier National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "NM"
+   ],
+   "lat": 35.77899,
+   "lon": -106.33171,
+   "url": "https://www.nps.gov/band/index.htm"
+  },
+  {
+   "id": "bepa",
+   "name": "Belmont-Paul Women's Equality National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.89232,
+   "lon": -77.00382,
+   "url": "https://www.nps.gov/bepa/index.htm"
+  },
+  {
+   "id": "beol",
+   "name": "Bent's Old Fort National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "CO"
+   ],
+   "lat": 38.03978,
+   "lon": -103.42665,
+   "url": "https://www.nps.gov/beol/index.htm"
+  },
+  {
+   "id": "bela",
+   "name": "Bering Land Bridge National Preserve",
+   "designation": "National Preserve",
+   "agency": "NPS",
+   "states": [
+    "AK"
+   ],
+   "lat": 65.96088,
+   "lon": -164.40864,
+   "url": "https://www.nps.gov/bela/index.htm"
+  },
+  {
+   "id": "bibe",
+   "name": "Big Bend National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "TX"
+   ],
+   "lat": 29.29818,
+   "lon": -103.22979,
+   "url": "https://www.nps.gov/bibe/index.htm"
+  },
+  {
+   "id": "bicy",
+   "name": "Big Cypress National Preserve",
+   "designation": "National Preserve",
+   "agency": "NPS",
+   "states": [
+    "FL"
+   ],
+   "lat": 25.9708,
+   "lon": -81.08121,
+   "url": "https://www.nps.gov/bicy/index.htm"
+  },
+  {
+   "id": "biho",
+   "name": "Big Hole National Battlefield",
+   "designation": "National Battlefield",
+   "agency": "NPS",
+   "states": [
+    "MT"
+   ],
+   "lat": 45.64647,
+   "lon": -113.64584,
+   "url": "https://www.nps.gov/biho/index.htm"
+  },
+  {
+   "id": "biso",
+   "name": "Big South Fork National River & Recreation Area",
+   "designation": "National River & Recreation Area",
+   "agency": "NPS",
+   "states": [
+    "KY",
+    "TN"
+   ],
+   "lat": 36.53484,
+   "lon": -84.66507,
+   "url": "https://www.nps.gov/biso/index.htm"
+  },
+  {
+   "id": "bith",
+   "name": "Big Thicket National Preserve",
+   "designation": "National Preserve",
+   "agency": "NPS",
+   "states": [
+    "TX"
+   ],
+   "lat": 30.45798,
+   "lon": -94.38674,
+   "url": "https://www.nps.gov/bith/index.htm"
+  },
+  {
+   "id": "bica",
+   "name": "Bighorn Canyon National Recreation Area",
+   "designation": "National Recreation Area",
+   "agency": "NPS",
+   "states": [
+    "MT",
+    "WY"
+   ],
+   "lat": 45.13154,
+   "lon": -108.14439,
+   "url": "https://www.nps.gov/bica/index.htm"
+  },
+  {
+   "id": "bicr",
+   "name": "Birmingham Civil Rights National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "AL"
+   ],
+   "lat": 33.51543,
+   "lon": -86.81467,
+   "url": "https://www.nps.gov/bicr/index.htm"
+  },
+  {
+   "id": "bisc",
+   "name": "Biscayne National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "FL"
+   ],
+   "lat": 25.49059,
+   "lon": -80.21024,
+   "url": "https://www.nps.gov/bisc/index.htm"
+  },
+  {
+   "id": "blca",
+   "name": "Black Canyon Of The Gunnison National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "CO"
+   ],
+   "lat": 38.5778,
+   "lon": -107.72428,
+   "url": "https://www.nps.gov/blca/index.htm"
+  },
+  {
+   "id": "blrv",
+   "name": "Blackstone River Valley National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "RI",
+    "MA"
+   ],
+   "lat": 41.87758,
+   "lon": -71.38243,
+   "url": "https://www.nps.gov/blrv/index.htm"
+  },
+  {
+   "id": "blsc",
+   "name": "Blackwell School National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "TX"
+   ],
+   "lat": 30.3058,
+   "lon": -104.02255,
+   "url": "https://www.nps.gov/blsc/index.htm"
+  },
+  {
+   "id": "blri",
+   "name": "Blue Ridge Parkway",
+   "designation": "Parkway",
+   "agency": "NPS",
+   "states": [
+    "NC",
+    "VA"
+   ],
+   "lat": 35.56572,
+   "lon": -82.48648,
+   "url": "https://www.nps.gov/blri/index.htm"
+  },
+  {
+   "id": "blue",
+   "name": "Bluestone National Scenic River",
+   "designation": "National Scenic River",
+   "agency": "NPS",
+   "states": [
+    "WV"
+   ],
+   "lat": 37.56577,
+   "lon": -80.98367,
+   "url": "https://www.nps.gov/blue/index.htm"
+  },
+  {
+   "id": "bowa",
+   "name": "Booker T. Washington National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 37.11521,
+   "lon": -79.73186,
+   "url": "https://www.nps.gov/bowa/index.htm"
+  },
+  {
+   "id": "boaf",
+   "name": "Boston African American National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "MA"
+   ],
+   "lat": 42.35908,
+   "lon": -71.06764,
+   "url": "https://www.nps.gov/boaf/index.htm"
+  },
+  {
+   "id": "boha",
+   "name": "Boston Harbor Islands National Recreation Area",
+   "designation": "National Recreation Area",
+   "agency": "NPS",
+   "states": [
+    "MA"
+   ],
+   "lat": 42.30906,
+   "lon": -70.93941,
+   "url": "https://www.nps.gov/boha/index.htm"
+  },
+  {
+   "id": "bost",
+   "name": "Boston National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "MA"
+   ],
+   "lat": 42.36957,
+   "lon": -71.05537,
+   "url": "https://www.nps.gov/bost/index.htm"
+  },
+  {
+   "id": "brcr",
+   "name": "Brices Cross Roads National Battlefield Site",
+   "designation": "National Battlefield Site",
+   "agency": "NPS",
+   "states": [
+    "MS"
+   ],
+   "lat": 34.50612,
+   "lon": -88.72889,
+   "url": "https://www.nps.gov/brcr/index.htm"
+  },
+  {
+   "id": "brvb",
+   "name": "Brown v. Board of Education National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "KS"
+   ],
+   "lat": 39.03788,
+   "lon": -95.67614,
+   "url": "https://www.nps.gov/brvb/index.htm"
+  },
+  {
+   "id": "brca",
+   "name": "Bryce Canyon National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "UT"
+   ],
+   "lat": 37.58399,
+   "lon": -112.18267,
+   "url": "https://www.nps.gov/brca/index.htm"
+  },
+  {
+   "id": "buis",
+   "name": "Buck Island Reef National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "VI"
+   ],
+   "lat": 17.81027,
+   "lon": -64.62222,
+   "url": "https://www.nps.gov/buis/index.htm"
+  },
+  {
+   "id": "buff",
+   "name": "Buffalo National River",
+   "designation": "National River",
+   "agency": "NPS",
+   "states": [
+    "AR"
+   ],
+   "lat": 36.04116,
+   "lon": -92.90762,
+   "url": "https://www.nps.gov/buff/index.htm"
+  },
+  {
+   "id": "buov",
+   "name": "Butterfield Overland National Historic Trail",
+   "designation": "National Historic Trail",
+   "agency": "NPS",
+   "states": [
+    "MO",
+    "AR",
+    "OK",
+    "TX",
+    "NM",
+    "AZ",
+    "CA"
+   ],
+   "lat": 32.27682,
+   "lon": -106.79658,
+   "url": "https://www.nps.gov/buov/index.htm"
+  },
+  {
+   "id": "cabr",
+   "name": "Cabrillo National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 32.67225,
+   "lon": -117.2416,
+   "url": "https://www.nps.gov/cabr/index.htm"
+  },
+  {
+   "id": "cali",
+   "name": "California National Historic Trail",
+   "designation": "National Historic Trail",
+   "agency": "NPS",
+   "states": [
+    "CA",
+    "CO",
+    "ID",
+    "KS",
+    "MO",
+    "NE",
+    "NV",
+    "OR",
+    "UT",
+    "WY"
+   ],
+   "lat": 42.39996,
+   "lon": -108.70242,
+   "url": "https://www.nps.gov/cali/index.htm"
+  },
+  {
+   "id": "cane",
+   "name": "Camp Nelson National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "KY"
+   ],
+   "lat": 37.79702,
+   "lon": -84.59817,
+   "url": "https://www.nps.gov/cane/index.htm"
+  },
+  {
+   "id": "cana",
+   "name": "Canaveral National Seashore",
+   "designation": "National Seashore",
+   "agency": "NPS",
+   "states": [
+    "FL"
+   ],
+   "lat": 28.78638,
+   "lon": -80.7542,
+   "url": "https://www.nps.gov/cana/index.htm"
+  },
+  {
+   "id": "cari",
+   "name": "Cane River Creole National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "LA"
+   ],
+   "lat": 31.65408,
+   "lon": -93.00132,
+   "url": "https://www.nps.gov/cari/index.htm"
+  },
+  {
+   "id": "cach",
+   "name": "Canyon de Chelly National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 36.1432,
+   "lon": -109.33883,
+   "url": "https://www.nps.gov/cach/index.htm"
+  },
+  {
+   "id": "cany",
+   "name": "Canyonlands National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "UT"
+   ],
+   "lat": 38.24556,
+   "lon": -109.88016,
+   "url": "https://www.nps.gov/cany/index.htm"
+  },
+  {
+   "id": "caco",
+   "name": "Cape Cod National Seashore",
+   "designation": "National Seashore",
+   "agency": "NPS",
+   "states": [
+    "MA"
+   ],
+   "lat": 41.92381,
+   "lon": -70.0432,
+   "url": "https://www.nps.gov/caco/index.htm"
+  },
+  {
+   "id": "caha",
+   "name": "Cape Hatteras National Seashore",
+   "designation": "National Seashore",
+   "agency": "NPS",
+   "states": [
+    "NC"
+   ],
+   "lat": 35.41371,
+   "lon": -75.65061,
+   "url": "https://www.nps.gov/caha/index.htm"
+  },
+  {
+   "id": "came",
+   "name": "Cape Henry Memorial Part of Colonial National Historical Park",
+   "designation": "Part of Colonial National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 36.92781,
+   "lon": -76.00882,
+   "url": "https://www.nps.gov/came/index.htm"
+  },
+  {
+   "id": "cakr",
+   "name": "Cape Krusenstern National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "AK"
+   ],
+   "lat": 67.415,
+   "lon": -163.50378,
+   "url": "https://www.nps.gov/cakr/index.htm"
+  },
+  {
+   "id": "calo",
+   "name": "Cape Lookout National Seashore",
+   "designation": "National Seashore",
+   "agency": "NPS",
+   "states": [
+    "NC"
+   ],
+   "lat": 34.8268,
+   "lon": -76.34319,
+   "url": "https://www.nps.gov/calo/index.htm"
+  },
+  {
+   "id": "cahi",
+   "name": "Capitol Hill Parks",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.88999,
+   "lon": -76.99033,
+   "url": "https://www.nps.gov/cahi/index.htm"
+  },
+  {
+   "id": "care",
+   "name": "Capitol Reef National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "UT"
+   ],
+   "lat": 38.28217,
+   "lon": -111.24705,
+   "url": "https://www.nps.gov/care/index.htm"
+  },
+  {
+   "id": "cajo",
+   "name": "Captain John Smith Chesapeake National Historic Trail",
+   "designation": "National Historic Trail",
+   "agency": "NPS",
+   "states": [
+    "VA",
+    "MD",
+    "DE",
+    "DC",
+    "PA",
+    "NY"
+   ],
+   "lat": 38.9716,
+   "lon": -76.48336,
+   "url": "https://www.nps.gov/cajo/index.htm"
+  },
+  {
+   "id": "cavo",
+   "name": "Capulin Volcano National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "NM"
+   ],
+   "lat": 36.78171,
+   "lon": -103.97104,
+   "url": "https://www.nps.gov/cavo/index.htm"
+  },
+  {
+   "id": "carl",
+   "name": "Carl Sandburg Home National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "NC"
+   ],
+   "lat": 35.26816,
+   "lon": -82.45106,
+   "url": "https://www.nps.gov/carl/index.htm"
+  },
+  {
+   "id": "cibs",
+   "name": "Carlisle Federal Indian Boarding School National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "PA"
+   ],
+   "lat": 40.2094,
+   "lon": -77.17971,
+   "url": "https://www.nps.gov/cibs/index.htm"
+  },
+  {
+   "id": "cave",
+   "name": "Carlsbad Caverns National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "NM"
+   ],
+   "lat": 32.14089,
+   "lon": -104.55297,
+   "url": "https://www.nps.gov/cave/index.htm"
+  },
+  {
+   "id": "cawo",
+   "name": "Carter G. Woodson Home National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.91089,
+   "lon": -77.02431,
+   "url": "https://www.nps.gov/cawo/index.htm"
+  },
+  {
+   "id": "cagr",
+   "name": "Casa Grande Ruins National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 32.99703,
+   "lon": -111.53254,
+   "url": "https://www.nps.gov/cagr/index.htm"
+  },
+  {
+   "id": "casa",
+   "name": "Castillo de San Marcos National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "FL"
+   ],
+   "lat": 29.89786,
+   "lon": -81.31217,
+   "url": "https://www.nps.gov/casa/index.htm"
+  },
+  {
+   "id": "cacl",
+   "name": "Castle Clinton National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 40.70348,
+   "lon": -74.01681,
+   "url": "https://www.nps.gov/cacl/index.htm"
+  },
+  {
+   "id": "camo",
+   "name": "Castle Mountains National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 35.29156,
+   "lon": -115.09356,
+   "url": "https://www.nps.gov/camo/index.htm"
+  },
+  {
+   "id": "cato",
+   "name": "Catoctin Mountain Park",
+   "designation": "Park",
+   "agency": "NPS",
+   "states": [
+    "MD"
+   ],
+   "lat": 39.65068,
+   "lon": -77.46418,
+   "url": "https://www.nps.gov/cato/index.htm"
+  },
+  {
+   "id": "cebr",
+   "name": "Cedar Breaks National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "UT"
+   ],
+   "lat": 37.63546,
+   "lon": -112.84527,
+   "url": "https://www.nps.gov/cebr/index.htm"
+  },
+  {
+   "id": "cebe",
+   "name": "Cedar Creek & Belle Grove National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 39.00936,
+   "lon": -78.30619,
+   "url": "https://www.nps.gov/cebe/index.htm"
+  },
+  {
+   "id": "chcu",
+   "name": "Chaco Culture National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "NM"
+   ],
+   "lat": 36.03963,
+   "lon": -107.95601,
+   "url": "https://www.nps.gov/chcu/index.htm"
+  },
+  {
+   "id": "cham",
+   "name": "Chamizal National Memorial",
+   "designation": "National Memorial",
+   "agency": "NPS",
+   "states": [
+    "TX"
+   ],
+   "lat": 31.7673,
+   "lon": -106.4544,
+   "url": "https://www.nps.gov/cham/index.htm"
+  },
+  {
+   "id": "chis",
+   "name": "Channel Islands National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 33.9868,
+   "lon": -119.91127,
+   "url": "https://www.nps.gov/chis/index.htm"
+  },
+  {
+   "id": "chpi",
+   "name": "Charles Pinckney National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "SC"
+   ],
+   "lat": 32.84577,
+   "lon": -79.82488,
+   "url": "https://www.nps.gov/chpi/index.htm"
+  },
+  {
+   "id": "chyo",
+   "name": "Charles Young Buffalo Soldiers National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "OH"
+   ],
+   "lat": 39.70818,
+   "lon": -83.89329,
+   "url": "https://www.nps.gov/chyo/index.htm"
+  },
+  {
+   "id": "chat",
+   "name": "Chattahoochee River National Recreation Area",
+   "designation": "National Recreation Area",
+   "agency": "NPS",
+   "states": [
+    "GA"
+   ],
+   "lat": 33.99698,
+   "lon": -84.28953,
+   "url": "https://www.nps.gov/chat/index.htm"
+  },
+  {
+   "id": "choh",
+   "name": "Chesapeake & Ohio Canal National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "DC",
+    "MD",
+    "WV"
+   ],
+   "lat": 39.00028,
+   "lon": -77.24814,
+   "url": "https://www.nps.gov/choh/index.htm"
+  },
+  {
+   "id": "cbpo",
+   "name": "Chesapeake Bay",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC",
+    "DE",
+    "MD",
+    "NY",
+    "PA",
+    "VA",
+    "WV"
+   ],
+   "lat": 38.9716,
+   "lon": -76.48336,
+   "url": "https://www.nps.gov/cbpo/index.htm"
+  },
+  {
+   "id": "chch",
+   "name": "Chickamauga & Chattanooga National Military Park",
+   "designation": "National Military Park",
+   "agency": "NPS",
+   "states": [
+    "GA",
+    "TN"
+   ],
+   "lat": 34.94318,
+   "lon": -85.2875,
+   "url": "https://www.nps.gov/chch/index.htm"
+  },
+  {
+   "id": "chic",
+   "name": "Chickasaw National Recreation Area",
+   "designation": "National Recreation Area",
+   "agency": "NPS",
+   "states": [
+    "OK"
+   ],
+   "lat": 34.46051,
+   "lon": -97.00716,
+   "url": "https://www.nps.gov/chic/index.htm"
+  },
+  {
+   "id": "chir",
+   "name": "Chiricahua National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 32.01215,
+   "lon": -109.34161,
+   "url": "https://www.nps.gov/chir/index.htm"
+  },
+  {
+   "id": "chri",
+   "name": "Christiansted National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "VI"
+   ],
+   "lat": 17.7468,
+   "lon": -64.7022,
+   "url": "https://www.nps.gov/chri/index.htm"
+  },
+  {
+   "id": "ciro",
+   "name": "City Of Rocks National Reserve",
+   "designation": "National Reserve",
+   "agency": "NPS",
+   "states": [
+    "ID"
+   ],
+   "lat": 42.0699,
+   "lon": -113.71241,
+   "url": "https://www.nps.gov/ciro/index.htm"
+  },
+  {
+   "id": "cwdw",
+   "name": "Civil War Defenses of Washington",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC",
+    "MD",
+    "VA"
+   ],
+   "lat": 38.9644,
+   "lon": -77.0292,
+   "url": "https://www.nps.gov/cwdw/index.htm"
+  },
+  {
+   "id": "clba",
+   "name": "Clara Barton National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "MD"
+   ],
+   "lat": 38.96763,
+   "lon": -77.1401,
+   "url": "https://www.nps.gov/clba/index.htm"
+  },
+  {
+   "id": "colo",
+   "name": "Colonial National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 37.22824,
+   "lon": -76.61998,
+   "url": "https://www.nps.gov/colo/index.htm"
+  },
+  {
+   "id": "colm",
+   "name": "Colorado National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "CO"
+   ],
+   "lat": 39.05045,
+   "lon": -108.69207,
+   "url": "https://www.nps.gov/colm/index.htm"
+  },
+  {
+   "id": "colt",
+   "name": "Coltsville National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "CT"
+   ],
+   "lat": 41.75617,
+   "lon": -72.66334,
+   "url": "https://www.nps.gov/colt/index.htm"
+  },
+  {
+   "id": "cong",
+   "name": "Congaree National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "SC"
+   ],
+   "lat": 33.79188,
+   "lon": -80.74868,
+   "url": "https://www.nps.gov/cong/index.htm"
+  },
+  {
+   "id": "coga",
+   "name": "Constitution Gardens",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.89094,
+   "lon": -77.04409,
+   "url": "https://www.nps.gov/coga/index.htm"
+  },
+  {
+   "id": "coro",
+   "name": "Coronado National Memorial",
+   "designation": "National Memorial",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 31.349,
+   "lon": -110.25616,
+   "url": "https://www.nps.gov/coro/index.htm"
+  },
+  {
+   "id": "cowp",
+   "name": "Cowpens National Battlefield",
+   "designation": "National Battlefield",
+   "agency": "NPS",
+   "states": [
+    "SC"
+   ],
+   "lat": 35.13161,
+   "lon": -81.80935,
+   "url": "https://www.nps.gov/cowp/index.htm"
+  },
+  {
+   "id": "crla",
+   "name": "Crater Lake National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "OR"
+   ],
+   "lat": 42.94066,
+   "lon": -122.13384,
+   "url": "https://www.nps.gov/crla/index.htm"
+  },
+  {
+   "id": "crmo",
+   "name": "Craters Of The Moon National Monument & Preserve",
+   "designation": "National Monument & Preserve",
+   "agency": "NPS",
+   "states": [
+    "ID"
+   ],
+   "lat": 43.20346,
+   "lon": -113.47916,
+   "url": "https://www.nps.gov/crmo/index.htm"
+  },
+  {
+   "id": "cuga",
+   "name": "Cumberland Gap National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "KY",
+    "TN",
+    "VA"
+   ],
+   "lat": 36.62503,
+   "lon": -83.61141,
+   "url": "https://www.nps.gov/cuga/index.htm"
+  },
+  {
+   "id": "cuis",
+   "name": "Cumberland Island National Seashore",
+   "designation": "National Seashore",
+   "agency": "NPS",
+   "states": [
+    "GA"
+   ],
+   "lat": 30.85857,
+   "lon": -81.45254,
+   "url": "https://www.nps.gov/cuis/index.htm"
+  },
+  {
+   "id": "cure",
+   "name": "Curecanti National Recreation Area",
+   "designation": "National Recreation Area",
+   "agency": "NPS",
+   "states": [
+    "CO"
+   ],
+   "lat": 38.46585,
+   "lon": -107.33034,
+   "url": "https://www.nps.gov/cure/index.htm"
+  },
+  {
+   "id": "cuva",
+   "name": "Cuyahoga Valley National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "OH"
+   ],
+   "lat": 41.26094,
+   "lon": -81.57117,
+   "url": "https://www.nps.gov/cuva/index.htm"
+  },
+  {
+   "id": "cech",
+   "name": "César E. Chávez National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 35.22729,
+   "lon": -118.56158,
+   "url": "https://www.nps.gov/cech/index.htm"
+  },
+  {
+   "id": "daav",
+   "name": "Dayton Aviation Heritage National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "OH"
+   ],
+   "lat": 39.78944,
+   "lon": -84.10442,
+   "url": "https://www.nps.gov/daav/index.htm"
+  },
+  {
+   "id": "deso",
+   "name": "De Soto National Memorial",
+   "designation": "National Memorial",
+   "agency": "NPS",
+   "states": [
+    "FL"
+   ],
+   "lat": 27.52273,
+   "lon": -82.64335,
+   "url": "https://www.nps.gov/deso/index.htm"
+  },
+  {
+   "id": "deva",
+   "name": "Death Valley National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "CA",
+    "NV"
+   ],
+   "lat": 36.48754,
+   "lon": -117.13439,
+   "url": "https://www.nps.gov/deva/index.htm"
+  },
+  {
+   "id": "dewa",
+   "name": "Delaware Water Gap National Recreation Area",
+   "designation": "National Recreation Area",
+   "agency": "NPS",
+   "states": [
+    "NJ",
+    "PA"
+   ],
+   "lat": 41.12793,
+   "lon": -74.94751,
+   "url": "https://www.nps.gov/dewa/index.htm"
+  },
+  {
+   "id": "dena",
+   "name": "Denali National Park & Preserve",
+   "designation": "National Park & Preserve",
+   "agency": "NPS",
+   "states": [
+    "AK"
+   ],
+   "lat": 63.29777,
+   "lon": -151.05266,
+   "url": "https://www.nps.gov/dena/index.htm"
+  },
+  {
+   "id": "dsds",
+   "name": "Desert Shield and Desert Storm Memorial",
+   "designation": "Memorial",
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.89171,
+   "lon": -77.05069,
+   "url": "https://www.nps.gov/dsds/index.htm"
+  },
+  {
+   "id": "depo",
+   "name": "Devils Postpile National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 37.61526,
+   "lon": -119.08739,
+   "url": "https://www.nps.gov/depo/index.htm"
+  },
+  {
+   "id": "deto",
+   "name": "Devils Tower National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "WY"
+   ],
+   "lat": 44.59065,
+   "lon": -104.71563,
+   "url": "https://www.nps.gov/deto/index.htm"
+  },
+  {
+   "id": "dino",
+   "name": "Dinosaur National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "CO",
+    "UT"
+   ],
+   "lat": 40.5074,
+   "lon": -108.93337,
+   "url": "https://www.nps.gov/dino/index.htm"
+  },
+  {
+   "id": "drto",
+   "name": "Dry Tortugas National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "FL"
+   ],
+   "lat": 24.62874,
+   "lon": -82.87319,
+   "url": "https://www.nps.gov/drto/index.htm"
+  },
+  {
+   "id": "ddem",
+   "name": "Dwight D. Eisenhower Memorial",
+   "designation": "Memorial",
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.88695,
+   "lon": -77.01874,
+   "url": "https://www.nps.gov/ddem/index.htm"
+  },
+  {
+   "id": "ebla",
+   "name": "Ebey's Landing National Historical Reserve",
+   "designation": "National Historical Reserve",
+   "agency": "NPS",
+   "states": [
+    "WA"
+   ],
+   "lat": 48.21403,
+   "lon": -122.68772,
+   "url": "https://www.nps.gov/ebla/index.htm"
+  },
+  {
+   "id": "edal",
+   "name": "Edgar Allan Poe National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "PA"
+   ],
+   "lat": 39.96195,
+   "lon": -75.15001,
+   "url": "https://www.nps.gov/edal/index.htm"
+  },
+  {
+   "id": "efmo",
+   "name": "Effigy Mounds National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "IA"
+   ],
+   "lat": 43.08095,
+   "lon": -91.19688,
+   "url": "https://www.nps.gov/efmo/index.htm"
+  },
+  {
+   "id": "eise",
+   "name": "Eisenhower National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "PA"
+   ],
+   "lat": 39.79578,
+   "lon": -77.26508,
+   "url": "https://www.nps.gov/eise/index.htm"
+  },
+  {
+   "id": "elca",
+   "name": "El Camino Real de Tierra Adentro National Historic Trail",
+   "designation": "National Historic Trail",
+   "agency": "NPS",
+   "states": [
+    "NM",
+    "TX"
+   ],
+   "lat": 33.79907,
+   "lon": -106.86639,
+   "url": "https://www.nps.gov/elca/index.htm"
+  },
+  {
+   "id": "elte",
+   "name": "El Camino Real de los Tejas National Historic Trail",
+   "designation": "National Historic Trail",
+   "agency": "NPS",
+   "states": [
+    "TX",
+    "LA"
+   ],
+   "lat": 30.0923,
+   "lon": -97.33977,
+   "url": "https://www.nps.gov/elte/index.htm"
+  },
+  {
+   "id": "elma",
+   "name": "El Malpais National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "NM"
+   ],
+   "lat": 34.88423,
+   "lon": -107.99509,
+   "url": "https://www.nps.gov/elma/index.htm"
+  },
+  {
+   "id": "elmo",
+   "name": "El Morro National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "NM"
+   ],
+   "lat": 35.03896,
+   "lon": -108.3464,
+   "url": "https://www.nps.gov/elmo/index.htm"
+  },
+  {
+   "id": "elro",
+   "name": "Eleanor Roosevelt National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 41.76208,
+   "lon": -73.89894,
+   "url": "https://www.nps.gov/elro/index.htm"
+  },
+  {
+   "id": "elis",
+   "name": "Ellis Island Part of Statue of Liberty National Monument",
+   "designation": "Part of Statue of Liberty National Monument",
+   "agency": "NPS",
+   "states": [
+    "NJ",
+    "NY"
+   ],
+   "lat": 40.69946,
+   "lon": -74.0401,
+   "url": "https://www.nps.gov/elis/index.htm"
+  },
+  {
+   "id": "till",
+   "name": "Emmett Till and Mamie Till-Mobley National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "IL",
+    "MS"
+   ],
+   "lat": 33.9711,
+   "lon": -90.3698,
+   "url": "https://www.nps.gov/till/index.htm"
+  },
+  {
+   "id": "euon",
+   "name": "Eugene O'Neill National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 37.82604,
+   "lon": -122.02716,
+   "url": "https://www.nps.gov/euon/index.htm"
+  },
+  {
+   "id": "ever",
+   "name": "Everglades National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "FL"
+   ],
+   "lat": 25.37294,
+   "lon": -80.882,
+   "url": "https://www.nps.gov/ever/index.htm"
+  },
+  {
+   "id": "feha",
+   "name": "Federal Hall National Memorial",
+   "designation": "National Memorial",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 40.70731,
+   "lon": -74.01026,
+   "url": "https://www.nps.gov/feha/index.htm"
+  },
+  {
+   "id": "fiis",
+   "name": "Fire Island National Seashore",
+   "designation": "National Seashore",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 40.69669,
+   "lon": -73.00013,
+   "url": "https://www.nps.gov/fiis/index.htm"
+  },
+  {
+   "id": "fila",
+   "name": "First Ladies National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "OH"
+   ],
+   "lat": 40.7969,
+   "lon": -81.3758,
+   "url": "https://www.nps.gov/fila/index.htm"
+  },
+  {
+   "id": "frst",
+   "name": "First State National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "DE",
+    "PA"
+   ],
+   "lat": 39.83077,
+   "lon": -75.56354,
+   "url": "https://www.nps.gov/frst/index.htm"
+  },
+  {
+   "id": "flni",
+   "name": "Flight 93 National Memorial",
+   "designation": "National Memorial",
+   "agency": "NPS",
+   "states": [
+    "PA"
+   ],
+   "lat": 40.06061,
+   "lon": -78.89457,
+   "url": "https://www.nps.gov/flni/index.htm"
+  },
+  {
+   "id": "flfo",
+   "name": "Florissant Fossil Beds National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "CO"
+   ],
+   "lat": 38.91261,
+   "lon": -105.28034,
+   "url": "https://www.nps.gov/flfo/index.htm"
+  },
+  {
+   "id": "foth",
+   "name": "Ford's Theatre National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.89669,
+   "lon": -77.02578,
+   "url": "https://www.nps.gov/foth/index.htm"
+  },
+  {
+   "id": "fobo",
+   "name": "Fort Bowie National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 32.14926,
+   "lon": -109.45113,
+   "url": "https://www.nps.gov/fobo/index.htm"
+  },
+  {
+   "id": "foda",
+   "name": "Fort Davis National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "TX"
+   ],
+   "lat": 30.5993,
+   "lon": -103.89619,
+   "url": "https://www.nps.gov/foda/index.htm"
+  },
+  {
+   "id": "fodo",
+   "name": "Fort Donelson National Battlefield",
+   "designation": "National Battlefield",
+   "agency": "NPS",
+   "states": [
+    "KY",
+    "TN"
+   ],
+   "lat": 36.49019,
+   "lon": -87.92446,
+   "url": "https://www.nps.gov/fodo/index.htm"
+  },
+  {
+   "id": "fodu",
+   "name": "Fort Dupont Park",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.87731,
+   "lon": -76.94956,
+   "url": "https://www.nps.gov/fodu/index.htm"
+  },
+  {
+   "id": "fofo",
+   "name": "Fort Foote Park",
+   "designation": "Park",
+   "agency": "NPS",
+   "states": [
+    "MD"
+   ],
+   "lat": 38.76902,
+   "lon": -77.02812,
+   "url": "https://www.nps.gov/fofo/index.htm"
+  },
+  {
+   "id": "fofr",
+   "name": "Fort Frederica National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "GA"
+   ],
+   "lat": 31.22147,
+   "lon": -81.39452,
+   "url": "https://www.nps.gov/fofr/index.htm"
+  },
+  {
+   "id": "fola",
+   "name": "Fort Laramie National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "WY"
+   ],
+   "lat": 42.20302,
+   "lon": -104.54591,
+   "url": "https://www.nps.gov/fola/index.htm"
+  },
+  {
+   "id": "fols",
+   "name": "Fort Larned National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "KS"
+   ],
+   "lat": 38.18047,
+   "lon": -99.21837,
+   "url": "https://www.nps.gov/fols/index.htm"
+  },
+  {
+   "id": "foma",
+   "name": "Fort Matanzas National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "FL"
+   ],
+   "lat": 29.71215,
+   "lon": -81.23568,
+   "url": "https://www.nps.gov/foma/index.htm"
+  },
+  {
+   "id": "fomc",
+   "name": "Fort McHenry National Monument and Historic Shrine",
+   "designation": "National Monument and Historic Shrine",
+   "agency": "NPS",
+   "states": [
+    "MD"
+   ],
+   "lat": 39.26395,
+   "lon": -76.58044,
+   "url": "https://www.nps.gov/fomc/index.htm"
+  },
+  {
+   "id": "fomr",
+   "name": "Fort Monroe National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 37.01733,
+   "lon": -76.30103,
+   "url": "https://www.nps.gov/fomr/index.htm"
+  },
+  {
+   "id": "fone",
+   "name": "Fort Necessity National Battlefield",
+   "designation": "National Battlefield",
+   "agency": "NPS",
+   "states": [
+    "PA"
+   ],
+   "lat": 39.81306,
+   "lon": -79.59033,
+   "url": "https://www.nps.gov/fone/index.htm"
+  },
+  {
+   "id": "fopo",
+   "name": "Fort Point National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 37.80837,
+   "lon": -122.47375,
+   "url": "https://www.nps.gov/fopo/index.htm"
+  },
+  {
+   "id": "fopu",
+   "name": "Fort Pulaski National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "GA"
+   ],
+   "lat": 32.03083,
+   "lon": -80.93362,
+   "url": "https://www.nps.gov/fopu/index.htm"
+  },
+  {
+   "id": "fora",
+   "name": "Fort Raleigh National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "NC"
+   ],
+   "lat": 35.93279,
+   "lon": -75.71497,
+   "url": "https://www.nps.gov/fora/index.htm"
+  },
+  {
+   "id": "fosc",
+   "name": "Fort Scott National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "KS"
+   ],
+   "lat": 37.84359,
+   "lon": -94.70429,
+   "url": "https://www.nps.gov/fosc/index.htm"
+  },
+  {
+   "id": "fosm",
+   "name": "Fort Smith National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "AR",
+    "OK"
+   ],
+   "lat": 35.38835,
+   "lon": -94.43129,
+   "url": "https://www.nps.gov/fosm/index.htm"
+  },
+  {
+   "id": "fost",
+   "name": "Fort Stanwix National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 43.21053,
+   "lon": -75.45558,
+   "url": "https://www.nps.gov/fost/index.htm"
+  },
+  {
+   "id": "fosu",
+   "name": "Fort Sumter and Fort Moultrie National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "SC"
+   ],
+   "lat": 32.75654,
+   "lon": -79.87069,
+   "url": "https://www.nps.gov/fosu/index.htm"
+  },
+  {
+   "id": "foun",
+   "name": "Fort Union National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "NM"
+   ],
+   "lat": 35.90701,
+   "lon": -105.01452,
+   "url": "https://www.nps.gov/foun/index.htm"
+  },
+  {
+   "id": "fous",
+   "name": "Fort Union Trading Post National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "MT",
+    "ND"
+   ],
+   "lat": 48.00076,
+   "lon": -104.03752,
+   "url": "https://www.nps.gov/fous/index.htm"
+  },
+  {
+   "id": "fova",
+   "name": "Fort Vancouver National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "OR",
+    "WA"
+   ],
+   "lat": 45.62235,
+   "lon": -122.6617,
+   "url": "https://www.nps.gov/fova/index.htm"
+  },
+  {
+   "id": "fowa",
+   "name": "Fort Washington Park",
+   "designation": "Park",
+   "agency": "NPS",
+   "states": [
+    "MD"
+   ],
+   "lat": 38.7117,
+   "lon": -77.0302,
+   "url": "https://www.nps.gov/fowa/index.htm"
+  },
+  {
+   "id": "fobu",
+   "name": "Fossil Butte National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "WY"
+   ],
+   "lat": 41.85635,
+   "lon": -110.76248,
+   "url": "https://www.nps.gov/fobu/index.htm"
+  },
+  {
+   "id": "frpe",
+   "name": "Frances Perkins National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "ME"
+   ],
+   "lat": 44.0052,
+   "lon": -69.5568,
+   "url": "https://www.nps.gov/frpe/index.htm"
+  },
+  {
+   "id": "frde",
+   "name": "Franklin Delano Roosevelt Memorial",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.88341,
+   "lon": -77.04312,
+   "url": "https://www.nps.gov/frde/index.htm"
+  },
+  {
+   "id": "frdo",
+   "name": "Frederick Douglass National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.86298,
+   "lon": -76.98508,
+   "url": "https://www.nps.gov/frdo/index.htm"
+  },
+  {
+   "id": "frla",
+   "name": "Frederick Law Olmsted National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "MA"
+   ],
+   "lat": 42.32424,
+   "lon": -71.13203,
+   "url": "https://www.nps.gov/frla/index.htm"
+  },
+  {
+   "id": "frsp",
+   "name": "Fredericksburg & Spotsylvania National Military Park",
+   "designation": "National Military Park",
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 38.29378,
+   "lon": -77.46734,
+   "url": "https://www.nps.gov/frsp/index.htm"
+  },
+  {
+   "id": "frri",
+   "name": "Freedom Riders National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "AL"
+   ],
+   "lat": 33.63527,
+   "lon": -85.90643,
+   "url": "https://www.nps.gov/frri/index.htm"
+  },
+  {
+   "id": "frhi",
+   "name": "Friendship Hill National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "PA"
+   ],
+   "lat": 39.77543,
+   "lon": -79.92504,
+   "url": "https://www.nps.gov/frhi/index.htm"
+  },
+  {
+   "id": "gaar",
+   "name": "Gates Of The Arctic National Park & Preserve",
+   "designation": "National Park & Preserve",
+   "agency": "NPS",
+   "states": [
+    "AK"
+   ],
+   "lat": 67.75962,
+   "lon": -153.29178,
+   "url": "https://www.nps.gov/gaar/index.htm"
+  },
+  {
+   "id": "jeff",
+   "name": "Gateway Arch National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "MO"
+   ],
+   "lat": 38.62581,
+   "lon": -90.18925,
+   "url": "https://www.nps.gov/jeff/index.htm"
+  },
+  {
+   "id": "gate",
+   "name": "Gateway National Recreation Area",
+   "designation": "National Recreation Area",
+   "agency": "NPS",
+   "states": [
+    "NY",
+    "NJ"
+   ],
+   "lat": 40.56536,
+   "lon": -73.91711,
+   "url": "https://www.nps.gov/gate/index.htm"
+  },
+  {
+   "id": "gari",
+   "name": "Gauley River National Recreation Area",
+   "designation": "National Recreation Area",
+   "agency": "NPS",
+   "states": [
+    "WV"
+   ],
+   "lat": 38.20615,
+   "lon": -81.00421,
+   "url": "https://www.nps.gov/gari/index.htm"
+  },
+  {
+   "id": "gegr",
+   "name": "General Grant National Memorial",
+   "designation": "National Memorial",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 40.81333,
+   "lon": -73.96332,
+   "url": "https://www.nps.gov/gegr/index.htm"
+  },
+  {
+   "id": "gero",
+   "name": "George Rogers Clark National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "IN"
+   ],
+   "lat": 38.67913,
+   "lon": -87.53545,
+   "url": "https://www.nps.gov/gero/index.htm"
+  },
+  {
+   "id": "gewa",
+   "name": "George Washington Birthplace National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 38.19363,
+   "lon": -76.92079,
+   "url": "https://www.nps.gov/gewa/index.htm"
+  },
+  {
+   "id": "gwca",
+   "name": "George Washington Carver National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "MO"
+   ],
+   "lat": 36.98713,
+   "lon": -94.35523,
+   "url": "https://www.nps.gov/gwca/index.htm"
+  },
+  {
+   "id": "gwmp",
+   "name": "George Washington Memorial Parkway",
+   "designation": "Memorial Parkway",
+   "agency": "NPS",
+   "states": [
+    "DC",
+    "MD",
+    "VA"
+   ],
+   "lat": 38.9628,
+   "lon": -77.1495,
+   "url": "https://www.nps.gov/gwmp/index.htm"
+  },
+  {
+   "id": "gett",
+   "name": "Gettysburg National Military Park",
+   "designation": "National Military Park",
+   "agency": "NPS",
+   "states": [
+    "PA"
+   ],
+   "lat": 39.81557,
+   "lon": -77.23247,
+   "url": "https://www.nps.gov/gett/index.htm"
+  },
+  {
+   "id": "gicl",
+   "name": "Gila Cliff Dwellings National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "NM"
+   ],
+   "lat": 33.22715,
+   "lon": -108.27067,
+   "url": "https://www.nps.gov/gicl/index.htm"
+  },
+  {
+   "id": "glba",
+   "name": "Glacier Bay National Park & Preserve",
+   "designation": "National Park & Preserve",
+   "agency": "NPS",
+   "states": [
+    "AK"
+   ],
+   "lat": 58.80087,
+   "lon": -136.84076,
+   "url": "https://www.nps.gov/glba/index.htm"
+  },
+  {
+   "id": "glac",
+   "name": "Glacier National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "MT"
+   ],
+   "lat": 48.68415,
+   "lon": -113.80093,
+   "url": "https://www.nps.gov/glac/index.htm"
+  },
+  {
+   "id": "glca",
+   "name": "Glen Canyon National Recreation Area",
+   "designation": "National Recreation Area",
+   "agency": "NPS",
+   "states": [
+    "AZ",
+    "UT"
+   ],
+   "lat": 36.93575,
+   "lon": -111.48559,
+   "url": "https://www.nps.gov/glca/index.htm"
+  },
+  {
+   "id": "glec",
+   "name": "Glen Echo Park",
+   "designation": "Park",
+   "agency": "NPS",
+   "states": [
+    "MD"
+   ],
+   "lat": 38.96912,
+   "lon": -77.14012,
+   "url": "https://www.nps.gov/glec/index.htm"
+  },
+  {
+   "id": "glde",
+   "name": "Gloria Dei Church National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "PA"
+   ],
+   "lat": 39.93435,
+   "lon": -75.14399,
+   "url": "https://www.nps.gov/glde/index.htm"
+  },
+  {
+   "id": "goga",
+   "name": "Golden Gate National Recreation Area",
+   "designation": "National Recreation Area",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 37.85983,
+   "lon": -122.60074,
+   "url": "https://www.nps.gov/goga/index.htm"
+  },
+  {
+   "id": "gosp",
+   "name": "Golden Spike National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "UT"
+   ],
+   "lat": 41.61948,
+   "lon": -112.52427,
+   "url": "https://www.nps.gov/gosp/index.htm"
+  },
+  {
+   "id": "gois",
+   "name": "Governors Island National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 40.69164,
+   "lon": -74.01671,
+   "url": "https://www.nps.gov/gois/index.htm"
+  },
+  {
+   "id": "grca",
+   "name": "Grand Canyon National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 36.00012,
+   "lon": -112.12152,
+   "url": "https://www.nps.gov/grca/index.htm"
+  },
+  {
+   "id": "para",
+   "name": "Grand Canyon-Parashant National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 36.41535,
+   "lon": -113.66828,
+   "url": "https://www.nps.gov/para/index.htm"
+  },
+  {
+   "id": "grpo",
+   "name": "Grand Portage National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "MN"
+   ],
+   "lat": 47.99294,
+   "lon": -89.75573,
+   "url": "https://www.nps.gov/grpo/index.htm"
+  },
+  {
+   "id": "grte",
+   "name": "Grand Teton National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "WY"
+   ],
+   "lat": 43.81854,
+   "lon": -110.70547,
+   "url": "https://www.nps.gov/grte/index.htm"
+  },
+  {
+   "id": "grko",
+   "name": "Grant-Kohrs Ranch National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "MT"
+   ],
+   "lat": 46.41359,
+   "lon": -112.7467,
+   "url": "https://www.nps.gov/grko/index.htm"
+  },
+  {
+   "id": "grba",
+   "name": "Great Basin National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "NV"
+   ],
+   "lat": 38.94617,
+   "lon": -114.25798,
+   "url": "https://www.nps.gov/grba/index.htm"
+  },
+  {
+   "id": "greg",
+   "name": "Great Egg Harbor River",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "NJ"
+   ],
+   "lat": 39.3042,
+   "lon": -74.6497,
+   "url": "https://www.nps.gov/greg/index.htm"
+  },
+  {
+   "id": "grfa",
+   "name": "Great Falls Park",
+   "designation": "Park",
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 38.98776,
+   "lon": -77.25128,
+   "url": "https://www.nps.gov/grfa/index.htm"
+  },
+  {
+   "id": "grsa",
+   "name": "Great Sand Dunes National Park & Preserve",
+   "designation": "National Park & Preserve",
+   "agency": "NPS",
+   "states": [
+    "CO"
+   ],
+   "lat": 37.79257,
+   "lon": -105.59196,
+   "url": "https://www.nps.gov/grsa/index.htm"
+  },
+  {
+   "id": "grsm",
+   "name": "Great Smoky Mountains National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "NC",
+    "TN"
+   ],
+   "lat": 35.60116,
+   "lon": -83.50818,
+   "url": "https://www.nps.gov/grsm/index.htm"
+  },
+  {
+   "id": "grsp",
+   "name": "Green Springs",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 38.0371,
+   "lon": -78.18982,
+   "url": "https://www.nps.gov/grsp/index.htm"
+  },
+  {
+   "id": "gree",
+   "name": "Greenbelt Park",
+   "designation": "Park",
+   "agency": "NPS",
+   "states": [
+    "MD"
+   ],
+   "lat": 38.98328,
+   "lon": -76.89722,
+   "url": "https://www.nps.gov/gree/index.htm"
+  },
+  {
+   "id": "gumo",
+   "name": "Guadalupe Mountains National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "TX"
+   ],
+   "lat": 31.92304,
+   "lon": -104.88553,
+   "url": "https://www.nps.gov/gumo/index.htm"
+  },
+  {
+   "id": "guco",
+   "name": "Guilford Courthouse National Military Park",
+   "designation": "National Military Park",
+   "agency": "NPS",
+   "states": [
+    "NC"
+   ],
+   "lat": 36.13225,
+   "lon": -79.84246,
+   "url": "https://www.nps.gov/guco/index.htm"
+  },
+  {
+   "id": "guis",
+   "name": "Gulf Islands National Seashore",
+   "designation": "National Seashore",
+   "agency": "NPS",
+   "states": [
+    "FL",
+    "MS"
+   ],
+   "lat": 30.3211,
+   "lon": -87.2304,
+   "url": "https://www.nps.gov/guis/index.htm"
+  },
+  {
+   "id": "hafo",
+   "name": "Hagerman Fossil Beds National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "ID"
+   ],
+   "lat": 42.79074,
+   "lon": -114.94431,
+   "url": "https://www.nps.gov/hafo/index.htm"
+  },
+  {
+   "id": "hale",
+   "name": "Haleakalā National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "HI"
+   ],
+   "lat": 20.70693,
+   "lon": -156.15918,
+   "url": "https://www.nps.gov/hale/index.htm"
+  },
+  {
+   "id": "hagr",
+   "name": "Hamilton Grange National Memorial",
+   "designation": "National Memorial",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 40.81872,
+   "lon": -73.94878,
+   "url": "https://www.nps.gov/hagr/index.htm"
+  },
+  {
+   "id": "hamp",
+   "name": "Hampton National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "MD"
+   ],
+   "lat": 39.41753,
+   "lon": -76.58781,
+   "url": "https://www.nps.gov/hamp/index.htm"
+  },
+  {
+   "id": "haha",
+   "name": "Harmony Hall",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "MD"
+   ],
+   "lat": 38.74646,
+   "lon": -77.00377,
+   "url": "https://www.nps.gov/haha/index.htm"
+  },
+  {
+   "id": "hafe",
+   "name": "Harpers Ferry National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "WV",
+    "VA",
+    "MD"
+   ],
+   "lat": 39.31866,
+   "lon": -77.74089,
+   "url": "https://www.nps.gov/hafe/index.htm"
+  },
+  {
+   "id": "hart",
+   "name": "Harriet Tubman National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 42.91289,
+   "lon": -76.56467,
+   "url": "https://www.nps.gov/hart/index.htm"
+  },
+  {
+   "id": "hatu",
+   "name": "Harriet Tubman Underground Railroad National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "MD"
+   ],
+   "lat": 38.45486,
+   "lon": -76.13735,
+   "url": "https://www.nps.gov/hatu/index.htm"
+  },
+  {
+   "id": "hstr",
+   "name": "Harry S Truman National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "MO"
+   ],
+   "lat": 38.92712,
+   "lon": -94.51625,
+   "url": "https://www.nps.gov/hstr/index.htm"
+  },
+  {
+   "id": "havo",
+   "name": "Hawaiʻi Volcanoes National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "HI"
+   ],
+   "lat": 19.3355,
+   "lon": -155.47003,
+   "url": "https://www.nps.gov/havo/index.htm"
+  },
+  {
+   "id": "heho",
+   "name": "Herbert Hoover National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "IA"
+   ],
+   "lat": 41.66794,
+   "lon": -91.35232,
+   "url": "https://www.nps.gov/heho/index.htm"
+  },
+  {
+   "id": "jame",
+   "name": "Historic Jamestowne Part of Colonial National Historical Park",
+   "designation": "Part of Colonial National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 37.2065,
+   "lon": -76.7538,
+   "url": "https://www.nps.gov/jame/index.htm"
+  },
+  {
+   "id": "hofr",
+   "name": "Home Of Franklin D Roosevelt National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 41.7664,
+   "lon": -73.92517,
+   "url": "https://www.nps.gov/hofr/index.htm"
+  },
+  {
+   "id": "home",
+   "name": "Homestead National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "NE"
+   ],
+   "lat": 40.28802,
+   "lon": -96.83388,
+   "url": "https://www.nps.gov/home/index.htm"
+  },
+  {
+   "id": "hono",
+   "name": "Honouliuli National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "HI"
+   ],
+   "lat": 21.38818,
+   "lon": -158.0575,
+   "url": "https://www.nps.gov/hono/index.htm"
+  },
+  {
+   "id": "hocu",
+   "name": "Hopewell Culture National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "OH"
+   ],
+   "lat": 39.31594,
+   "lon": -83.08049,
+   "url": "https://www.nps.gov/hocu/index.htm"
+  },
+  {
+   "id": "hofu",
+   "name": "Hopewell Furnace National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "PA"
+   ],
+   "lat": 40.20611,
+   "lon": -75.76766,
+   "url": "https://www.nps.gov/hofu/index.htm"
+  },
+  {
+   "id": "hobe",
+   "name": "Horseshoe Bend National Military Park",
+   "designation": "National Military Park",
+   "agency": "NPS",
+   "states": [
+    "AL"
+   ],
+   "lat": 32.97669,
+   "lon": -85.73414,
+   "url": "https://www.nps.gov/hobe/index.htm"
+  },
+  {
+   "id": "hosp",
+   "name": "Hot Springs National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "AR"
+   ],
+   "lat": 34.52414,
+   "lon": -93.06333,
+   "url": "https://www.nps.gov/hosp/index.htm"
+  },
+  {
+   "id": "hove",
+   "name": "Hovenweep National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "CO",
+    "UT"
+   ],
+   "lat": 37.39134,
+   "lon": -109.0048,
+   "url": "https://www.nps.gov/hove/index.htm"
+  },
+  {
+   "id": "hutr",
+   "name": "Hubbell Trading Post National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 35.70727,
+   "lon": -109.55995,
+   "url": "https://www.nps.gov/hutr/index.htm"
+  },
+  {
+   "id": "iafl",
+   "name": "Ice Age Floods National Geologic Trail",
+   "designation": "National Geologic Trail",
+   "agency": "NPS",
+   "states": [
+    "WA",
+    "OR",
+    "ID",
+    "MT"
+   ],
+   "lat": 46.56693,
+   "lon": -118.99256,
+   "url": "https://www.nps.gov/iafl/index.htm"
+  },
+  {
+   "id": "iatr",
+   "name": "Ice Age National Scenic Trail",
+   "designation": "National Scenic Trail",
+   "agency": "NPS",
+   "states": [
+    "WI"
+   ],
+   "lat": 43.98957,
+   "lon": -89.5612,
+   "url": "https://www.nps.gov/iatr/index.htm"
+  },
+  {
+   "id": "inde",
+   "name": "Independence National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "PA"
+   ],
+   "lat": 39.94746,
+   "lon": -75.14794,
+   "url": "https://www.nps.gov/inde/index.htm"
+  },
+  {
+   "id": "indu",
+   "name": "Indiana Dunes National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "IN"
+   ],
+   "lat": 41.63766,
+   "lon": -87.09647,
+   "url": "https://www.nps.gov/indu/index.htm"
+  },
+  {
+   "id": "isro",
+   "name": "Isle Royale National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "MI"
+   ],
+   "lat": 48.01146,
+   "lon": -88.82781,
+   "url": "https://www.nps.gov/isro/index.htm"
+  },
+  {
+   "id": "inup",
+   "name": "Iñupiat Heritage Center",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "AK"
+   ],
+   "lat": 71.29832,
+   "lon": -156.75359,
+   "url": "https://www.nps.gov/inup/index.htm"
+  },
+  {
+   "id": "jaga",
+   "name": "James A Garfield National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "OH"
+   ],
+   "lat": 41.66487,
+   "lon": -81.35087,
+   "url": "https://www.nps.gov/jaga/index.htm"
+  },
+  {
+   "id": "jela",
+   "name": "Jean Lafitte National Historical Park and Preserve",
+   "designation": "National Historical Park and Preserve",
+   "agency": "NPS",
+   "states": [
+    "LA"
+   ],
+   "lat": 29.8174,
+   "lon": -90.14022,
+   "url": "https://www.nps.gov/jela/index.htm"
+  },
+  {
+   "id": "jeca",
+   "name": "Jewel Cave National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "SD"
+   ],
+   "lat": 43.73103,
+   "lon": -103.82999,
+   "url": "https://www.nps.gov/jeca/index.htm"
+  },
+  {
+   "id": "jica",
+   "name": "Jimmy Carter National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "GA"
+   ],
+   "lat": 32.03611,
+   "lon": -84.3924,
+   "url": "https://www.nps.gov/jica/index.htm"
+  },
+  {
+   "id": "joda",
+   "name": "John Day Fossil Beds National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "OR"
+   ],
+   "lat": 44.62567,
+   "lon": -119.88115,
+   "url": "https://www.nps.gov/joda/index.htm"
+  },
+  {
+   "id": "jofi",
+   "name": "John Fitzgerald Kennedy National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "MA"
+   ],
+   "lat": 42.34694,
+   "lon": -71.12324,
+   "url": "https://www.nps.gov/jofi/index.htm"
+  },
+  {
+   "id": "jomu",
+   "name": "John Muir National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 37.98284,
+   "lon": -122.13261,
+   "url": "https://www.nps.gov/jomu/index.htm"
+  },
+  {
+   "id": "jofl",
+   "name": "Johnstown Flood National Memorial",
+   "designation": "National Memorial",
+   "agency": "NPS",
+   "states": [
+    "PA"
+   ],
+   "lat": 40.34585,
+   "lon": -78.77449,
+   "url": "https://www.nps.gov/jofl/index.htm"
+  },
+  {
+   "id": "jotr",
+   "name": "Joshua Tree National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 33.91419,
+   "lon": -115.83981,
+   "url": "https://www.nps.gov/jotr/index.htm"
+  },
+  {
+   "id": "juba",
+   "name": "Juan Bautista de Anza National Historic Trail",
+   "designation": "National Historic Trail",
+   "agency": "NPS",
+   "states": [
+    "AZ",
+    "CA"
+   ],
+   "lat": 33.87434,
+   "lon": -117.22418,
+   "url": "https://www.nps.gov/juba/index.htm"
+  },
+  {
+   "id": "kala",
+   "name": "Kalaupapa National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "HI"
+   ],
+   "lat": 21.17311,
+   "lon": -156.95116,
+   "url": "https://www.nps.gov/kala/index.htm"
+  },
+  {
+   "id": "kaho",
+   "name": "Kaloko-Honokōhau National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "HI"
+   ],
+   "lat": 19.68083,
+   "lon": -156.03069,
+   "url": "https://www.nps.gov/kaho/index.htm"
+  },
+  {
+   "id": "kaww",
+   "name": "Katahdin Woods and Waters National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "ME"
+   ],
+   "lat": 45.95676,
+   "lon": -68.71229,
+   "url": "https://www.nps.gov/kaww/index.htm"
+  },
+  {
+   "id": "katm",
+   "name": "Katmai National Park & Preserve",
+   "designation": "National Park & Preserve",
+   "agency": "NPS",
+   "states": [
+    "AK"
+   ],
+   "lat": 58.62236,
+   "lon": -155.01266,
+   "url": "https://www.nps.gov/katm/index.htm"
+  },
+  {
+   "id": "kefj",
+   "name": "Kenai Fjords National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "AK"
+   ],
+   "lat": 59.81804,
+   "lon": -150.1065,
+   "url": "https://www.nps.gov/kefj/index.htm"
+  },
+  {
+   "id": "keaq",
+   "name": "Kenilworth Park & Aquatic Gardens",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.9128,
+   "lon": -76.9434,
+   "url": "https://www.nps.gov/keaq/index.htm"
+  },
+  {
+   "id": "kemo",
+   "name": "Kennesaw Mountain National Battlefield Park",
+   "designation": "National Battlefield Park",
+   "agency": "NPS",
+   "states": [
+    "GA"
+   ],
+   "lat": 33.95371,
+   "lon": -84.59214,
+   "url": "https://www.nps.gov/kemo/index.htm"
+  },
+  {
+   "id": "kewe",
+   "name": "Keweenaw National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "MI"
+   ],
+   "lat": 47.17923,
+   "lon": -88.52275,
+   "url": "https://www.nps.gov/kewe/index.htm"
+  },
+  {
+   "id": "kimo",
+   "name": "Kings Mountain National Military Park",
+   "designation": "National Military Park",
+   "agency": "NPS",
+   "states": [
+    "SC"
+   ],
+   "lat": 35.13901,
+   "lon": -81.38979,
+   "url": "https://www.nps.gov/kimo/index.htm"
+  },
+  {
+   "id": "klse",
+   "name": "Klondike Gold Rush - Seattle Unit National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "WA"
+   ],
+   "lat": 47.59937,
+   "lon": -122.33197,
+   "url": "https://www.nps.gov/klse/index.htm"
+  },
+  {
+   "id": "klgo",
+   "name": "Klondike Gold Rush National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "AK"
+   ],
+   "lat": 59.61042,
+   "lon": -135.26185,
+   "url": "https://www.nps.gov/klgo/index.htm"
+  },
+  {
+   "id": "knri",
+   "name": "Knife River Indian Villages National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "ND"
+   ],
+   "lat": 47.35402,
+   "lon": -101.38605,
+   "url": "https://www.nps.gov/knri/index.htm"
+  },
+  {
+   "id": "kova",
+   "name": "Kobuk Valley National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "AK"
+   ],
+   "lat": 67.35631,
+   "lon": -159.20023,
+   "url": "https://www.nps.gov/kova/index.htm"
+  },
+  {
+   "id": "kowa",
+   "name": "Korean War Veterans Memorial",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.88784,
+   "lon": -77.04774,
+   "url": "https://www.nps.gov/kowa/index.htm"
+  },
+  {
+   "id": "lyba",
+   "name": "LBJ Memorial Grove on the Potomac",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.87858,
+   "lon": -77.05146,
+   "url": "https://www.nps.gov/lyba/index.htm"
+  },
+  {
+   "id": "lacl",
+   "name": "Lake Clark National Park & Preserve",
+   "designation": "National Park & Preserve",
+   "agency": "NPS",
+   "states": [
+    "AK"
+   ],
+   "lat": 60.57406,
+   "lon": -153.55535,
+   "url": "https://www.nps.gov/lacl/index.htm"
+  },
+  {
+   "id": "lake",
+   "name": "Lake Mead National Recreation Area",
+   "designation": "National Recreation Area",
+   "agency": "NPS",
+   "states": [
+    "AZ",
+    "NV"
+   ],
+   "lat": 35.96623,
+   "lon": -114.34691,
+   "url": "https://www.nps.gov/lake/index.htm"
+  },
+  {
+   "id": "lamr",
+   "name": "Lake Meredith National Recreation Area",
+   "designation": "National Recreation Area",
+   "agency": "NPS",
+   "states": [
+    "TX"
+   ],
+   "lat": 35.61926,
+   "lon": -101.68201,
+   "url": "https://www.nps.gov/lamr/index.htm"
+  },
+  {
+   "id": "laro",
+   "name": "Lake Roosevelt National Recreation Area",
+   "designation": "National Recreation Area",
+   "agency": "NPS",
+   "states": [
+    "WA"
+   ],
+   "lat": 48.17149,
+   "lon": -118.35137,
+   "url": "https://www.nps.gov/laro/index.htm"
+  },
+  {
+   "id": "lavo",
+   "name": "Lassen Volcanic National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 40.49355,
+   "lon": -121.4076,
+   "url": "https://www.nps.gov/lavo/index.htm"
+  },
+  {
+   "id": "labe",
+   "name": "Lava Beds National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 41.75916,
+   "lon": -121.51722,
+   "url": "https://www.nps.gov/labe/index.htm"
+  },
+  {
+   "id": "lecl",
+   "name": "Lewis & Clark National Historic Trail",
+   "designation": "National Historic Trail",
+   "agency": "NPS",
+   "states": [
+    "IA",
+    "ID",
+    "IL",
+    "IN",
+    "KS",
+    "KY",
+    "MO",
+    "MT",
+    "NE",
+    "ND",
+    "OH",
+    "OR",
+    "PA",
+    "SD",
+    "WA",
+    "WV"
+   ],
+   "lat": 41.26461,
+   "lon": -95.92451,
+   "url": "https://www.nps.gov/lecl/index.htm"
+  },
+  {
+   "id": "lewi",
+   "name": "Lewis and Clark National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "OR",
+    "WA"
+   ],
+   "lat": 46.21179,
+   "lon": -123.96386,
+   "url": "https://www.nps.gov/lewi/index.htm"
+  },
+  {
+   "id": "libo",
+   "name": "Lincoln Boyhood National Memorial",
+   "designation": "National Memorial",
+   "agency": "NPS",
+   "states": [
+    "IN"
+   ],
+   "lat": 38.11817,
+   "lon": -86.99657,
+   "url": "https://www.nps.gov/libo/index.htm"
+  },
+  {
+   "id": "liho",
+   "name": "Lincoln Home National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "IL"
+   ],
+   "lat": 39.79716,
+   "lon": -89.64513,
+   "url": "https://www.nps.gov/liho/index.htm"
+  },
+  {
+   "id": "linc",
+   "name": "Lincoln Memorial",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.88927,
+   "lon": -77.05018,
+   "url": "https://www.nps.gov/linc/index.htm"
+  },
+  {
+   "id": "libi",
+   "name": "Little Bighorn Battlefield National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "MT"
+   ],
+   "lat": 45.55633,
+   "lon": -107.41836,
+   "url": "https://www.nps.gov/libi/index.htm"
+  },
+  {
+   "id": "liri",
+   "name": "Little River Canyon National Preserve",
+   "designation": "National Preserve",
+   "agency": "NPS",
+   "states": [
+    "AL"
+   ],
+   "lat": 34.41462,
+   "lon": -85.61734,
+   "url": "https://www.nps.gov/liri/index.htm"
+  },
+  {
+   "id": "chsc",
+   "name": "Little Rock Central High School National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "AR"
+   ],
+   "lat": 34.73695,
+   "lon": -92.29988,
+   "url": "https://www.nps.gov/chsc/index.htm"
+  },
+  {
+   "id": "long",
+   "name": "Longfellow House Washington's Headquarters National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "MA"
+   ],
+   "lat": 42.37699,
+   "lon": -71.12637,
+   "url": "https://www.nps.gov/long/index.htm"
+  },
+  {
+   "id": "lowe",
+   "name": "Lowell National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "MA"
+   ],
+   "lat": 42.64554,
+   "lon": -71.31589,
+   "url": "https://www.nps.gov/lowe/index.htm"
+  },
+  {
+   "id": "lode",
+   "name": "Lower Delaware National Wild and Scenic River",
+   "designation": "National Wild and Scenic River",
+   "agency": "NPS",
+   "states": [
+    "PA",
+    "NJ"
+   ],
+   "lat": 40.40004,
+   "lon": -74.98374,
+   "url": "https://www.nps.gov/lode/index.htm"
+  },
+  {
+   "id": "loea",
+   "name": "Lower East Side Tenement Museum National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 40.71877,
+   "lon": -73.99001,
+   "url": "https://www.nps.gov/loea/index.htm"
+  },
+  {
+   "id": "lyjo",
+   "name": "Lyndon B Johnson National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "TX"
+   ],
+   "lat": 30.25197,
+   "lon": -98.60692,
+   "url": "https://www.nps.gov/lyjo/index.htm"
+  },
+  {
+   "id": "mawa",
+   "name": "Maggie L Walker National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 37.54781,
+   "lon": -77.43747,
+   "url": "https://www.nps.gov/mawa/index.htm"
+  },
+  {
+   "id": "maac",
+   "name": "Maine Acadian Culture",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "ME"
+   ],
+   "lat": 47.25102,
+   "lon": -68.59448,
+   "url": "https://www.nps.gov/maac/index.htm"
+  },
+  {
+   "id": "maca",
+   "name": "Mammoth Cave National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "KY"
+   ],
+   "lat": 37.1976,
+   "lon": -86.1309,
+   "url": "https://www.nps.gov/maca/index.htm"
+  },
+  {
+   "id": "mana",
+   "name": "Manassas National Battlefield Park",
+   "designation": "National Battlefield Park",
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 38.8171,
+   "lon": -77.53535,
+   "url": "https://www.nps.gov/mana/index.htm"
+  },
+  {
+   "id": "mapr",
+   "name": "Manhattan Project National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "NM",
+    "WA",
+    "TN"
+   ],
+   "lat": 35.88096,
+   "lon": -106.30214,
+   "url": "https://www.nps.gov/mapr/index.htm"
+  },
+  {
+   "id": "manz",
+   "name": "Manzanar National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 36.72559,
+   "lon": -118.15472,
+   "url": "https://www.nps.gov/manz/index.htm"
+  },
+  {
+   "id": "mabi",
+   "name": "Marsh - Billings - Rockefeller National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "VT"
+   ],
+   "lat": 43.63349,
+   "lon": -72.53425,
+   "url": "https://www.nps.gov/mabi/index.htm"
+  },
+  {
+   "id": "mlkm",
+   "name": "Martin Luther King, Jr. Memorial",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.88623,
+   "lon": -77.04422,
+   "url": "https://www.nps.gov/mlkm/index.htm"
+  },
+  {
+   "id": "malu",
+   "name": "Martin Luther King, Jr. National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "GA"
+   ],
+   "lat": 33.75618,
+   "lon": -84.37257,
+   "url": "https://www.nps.gov/malu/index.htm"
+  },
+  {
+   "id": "mava",
+   "name": "Martin Van Buren National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 42.3682,
+   "lon": -73.70834,
+   "url": "https://www.nps.gov/mava/index.htm"
+  },
+  {
+   "id": "mamc",
+   "name": "Mary McLeod Bethune Council House National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.90819,
+   "lon": -77.03097,
+   "url": "https://www.nps.gov/mamc/index.htm"
+  },
+  {
+   "id": "memy",
+   "name": "Medgar and Myrlie Evers Home National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "MS"
+   ],
+   "lat": 32.34096,
+   "lon": -90.21265,
+   "url": "https://www.nps.gov/memy/index.htm"
+  },
+  {
+   "id": "meve",
+   "name": "Mesa Verde National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "CO"
+   ],
+   "lat": 37.23908,
+   "lon": -108.4624,
+   "url": "https://www.nps.gov/meve/index.htm"
+  },
+  {
+   "id": "misp",
+   "name": "Mill Springs Battlefield National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "KY"
+   ],
+   "lat": 37.06882,
+   "lon": -84.73754,
+   "url": "https://www.nps.gov/misp/index.htm"
+  },
+  {
+   "id": "miin",
+   "name": "Minidoka National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "ID",
+    "WA"
+   ],
+   "lat": 42.678,
+   "lon": -114.2465,
+   "url": "https://www.nps.gov/miin/index.htm"
+  },
+  {
+   "id": "mima",
+   "name": "Minute Man National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "MA"
+   ],
+   "lat": 42.45628,
+   "lon": -71.30739,
+   "url": "https://www.nps.gov/mima/index.htm"
+  },
+  {
+   "id": "mimi",
+   "name": "Minuteman Missile National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "SD"
+   ],
+   "lat": 43.89558,
+   "lon": -102.02721,
+   "url": "https://www.nps.gov/mimi/index.htm"
+  },
+  {
+   "id": "miss",
+   "name": "Mississippi National River & Recreation Area",
+   "designation": "National River & Recreation Area",
+   "agency": "NPS",
+   "states": [
+    "MN"
+   ],
+   "lat": 44.94249,
+   "lon": -93.09871,
+   "url": "https://www.nps.gov/miss/index.htm"
+  },
+  {
+   "id": "mnrr",
+   "name": "Missouri National Recreational River",
+   "designation": "National Recreational River",
+   "agency": "NPS",
+   "states": [
+    "SD",
+    "NE"
+   ],
+   "lat": 42.78822,
+   "lon": -97.59078,
+   "url": "https://www.nps.gov/mnrr/index.htm"
+  },
+  {
+   "id": "moja",
+   "name": "Mojave National Preserve",
+   "designation": "National Preserve",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 35.12486,
+   "lon": -115.51683,
+   "url": "https://www.nps.gov/moja/index.htm"
+  },
+  {
+   "id": "mono",
+   "name": "Monocacy National Battlefield",
+   "designation": "National Battlefield",
+   "agency": "NPS",
+   "states": [
+    "MD"
+   ],
+   "lat": 39.36084,
+   "lon": -77.39638,
+   "url": "https://www.nps.gov/mono/index.htm"
+  },
+  {
+   "id": "moca",
+   "name": "Montezuma Castle National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 34.62238,
+   "lon": -111.81479,
+   "url": "https://www.nps.gov/moca/index.htm"
+  },
+  {
+   "id": "mocr",
+   "name": "Moores Creek National Battlefield",
+   "designation": "National Battlefield",
+   "agency": "NPS",
+   "states": [
+    "NC"
+   ],
+   "lat": 34.45821,
+   "lon": -78.11031,
+   "url": "https://www.nps.gov/mocr/index.htm"
+  },
+  {
+   "id": "mopi",
+   "name": "Mormon Pioneer National Historic Trail",
+   "designation": "National Historic Trail",
+   "agency": "NPS",
+   "states": [
+    "IL",
+    "IA",
+    "NE",
+    "UT",
+    "WY"
+   ],
+   "lat": 41.26503,
+   "lon": -101.84084,
+   "url": "https://www.nps.gov/mopi/index.htm"
+  },
+  {
+   "id": "morr",
+   "name": "Morristown National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "NJ"
+   ],
+   "lat": 40.76508,
+   "lon": -74.53455,
+   "url": "https://www.nps.gov/morr/index.htm"
+  },
+  {
+   "id": "mora",
+   "name": "Mount Rainier National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "WA"
+   ],
+   "lat": 46.86075,
+   "lon": -121.70439,
+   "url": "https://www.nps.gov/mora/index.htm"
+  },
+  {
+   "id": "moru",
+   "name": "Mount Rushmore National Memorial",
+   "designation": "National Memorial",
+   "agency": "NPS",
+   "states": [
+    "SD"
+   ],
+   "lat": 43.88037,
+   "lon": -103.45252,
+   "url": "https://www.nps.gov/moru/index.htm"
+  },
+  {
+   "id": "muwo",
+   "name": "Muir Woods National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 37.89658,
+   "lon": -122.5808,
+   "url": "https://www.nps.gov/muwo/index.htm"
+  },
+  {
+   "id": "natc",
+   "name": "Natchez National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "MS"
+   ],
+   "lat": 31.54698,
+   "lon": -91.39041,
+   "url": "https://www.nps.gov/natc/index.htm"
+  },
+  {
+   "id": "natt",
+   "name": "Natchez Trace National Scenic Trail",
+   "designation": "National Scenic Trail",
+   "agency": "NPS",
+   "states": [
+    "AL",
+    "MS",
+    "TN"
+   ],
+   "lat": 34.33029,
+   "lon": -88.71001,
+   "url": "https://www.nps.gov/natt/index.htm"
+  },
+  {
+   "id": "natr",
+   "name": "Natchez Trace Parkway",
+   "designation": "Parkway",
+   "agency": "NPS",
+   "states": [
+    "AL",
+    "MS",
+    "TN"
+   ],
+   "lat": 33.78002,
+   "lon": -89.03092,
+   "url": "https://www.nps.gov/natr/index.htm"
+  },
+  {
+   "id": "nace",
+   "name": "National Capital Parks-East",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.8659,
+   "lon": -76.994,
+   "url": "https://www.nps.gov/nace/index.htm"
+  },
+  {
+   "id": "nama",
+   "name": "National Mall and Memorial Parks",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.8899,
+   "lon": -77.026,
+   "url": "https://www.nps.gov/nama/index.htm"
+  },
+  {
+   "id": "npsa",
+   "name": "National Park of American Samoa",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "AS"
+   ],
+   "lat": -14.22866,
+   "lon": -169.85038,
+   "url": "https://www.nps.gov/npsa/index.htm"
+  },
+  {
+   "id": "npnh",
+   "name": "National Parks of New York Harbor",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 40.6632,
+   "lon": -74.0451,
+   "url": "https://www.nps.gov/npnh/index.htm"
+  },
+  {
+   "id": "nabr",
+   "name": "Natural Bridges National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "UT"
+   ],
+   "lat": 37.60453,
+   "lon": -110.00224,
+   "url": "https://www.nps.gov/nabr/index.htm"
+  },
+  {
+   "id": "nava",
+   "name": "Navajo National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 36.71756,
+   "lon": -110.5504,
+   "url": "https://www.nps.gov/nava/index.htm"
+  },
+  {
+   "id": "nebe",
+   "name": "New Bedford Whaling National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "MA"
+   ],
+   "lat": 41.63541,
+   "lon": -70.92322,
+   "url": "https://www.nps.gov/nebe/index.htm"
+  },
+  {
+   "id": "neen",
+   "name": "New England National Scenic Trail",
+   "designation": "National Scenic Trail",
+   "agency": "NPS",
+   "states": [
+    "MA",
+    "CT"
+   ],
+   "lat": 42.29158,
+   "lon": -72.52428,
+   "url": "https://www.nps.gov/neen/index.htm"
+  },
+  {
+   "id": "pine",
+   "name": "New Jersey Pinelands National Reserve",
+   "designation": "National Reserve",
+   "agency": "NPS",
+   "states": [
+    "NJ"
+   ],
+   "lat": 39.9384,
+   "lon": -74.625,
+   "url": "https://www.nps.gov/pine/index.htm"
+  },
+  {
+   "id": "jazz",
+   "name": "New Orleans Jazz National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "LA"
+   ],
+   "lat": 29.96303,
+   "lon": -90.0675,
+   "url": "https://www.nps.gov/jazz/index.htm"
+  },
+  {
+   "id": "neph",
+   "name": "New Philadelphia National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "IL"
+   ],
+   "lat": 39.69803,
+   "lon": -90.96131,
+   "url": "https://www.nps.gov/neph/index.htm"
+  },
+  {
+   "id": "neri",
+   "name": "New River Gorge National Park & Preserve",
+   "designation": "National Park & Preserve",
+   "agency": "NPS",
+   "states": [
+    "WV"
+   ],
+   "lat": 37.86879,
+   "lon": -80.99956,
+   "url": "https://www.nps.gov/neri/index.htm"
+  },
+  {
+   "id": "nepe",
+   "name": "Nez Perce National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "ID",
+    "MT",
+    "OR",
+    "WA"
+   ],
+   "lat": 46.07019,
+   "lon": -115.87613,
+   "url": "https://www.nps.gov/nepe/index.htm"
+  },
+  {
+   "id": "nico",
+   "name": "Nicodemus National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "KS"
+   ],
+   "lat": 39.39168,
+   "lon": -99.6168,
+   "url": "https://www.nps.gov/nico/index.htm"
+  },
+  {
+   "id": "nisi",
+   "name": "Ninety Six National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "SC"
+   ],
+   "lat": 34.14274,
+   "lon": -82.01636,
+   "url": "https://www.nps.gov/nisi/index.htm"
+  },
+  {
+   "id": "niob",
+   "name": "Niobrara National Scenic River",
+   "designation": "National Scenic River",
+   "agency": "NPS",
+   "states": [
+    "NE"
+   ],
+   "lat": 42.79413,
+   "lon": -99.91871,
+   "url": "https://www.nps.gov/niob/index.htm"
+  },
+  {
+   "id": "noat",
+   "name": "Noatak National Preserve",
+   "designation": "National Preserve",
+   "agency": "NPS",
+   "states": [
+    "AK"
+   ],
+   "lat": 68.01027,
+   "lon": -159.83169,
+   "url": "https://www.nps.gov/noat/index.htm"
+  },
+  {
+   "id": "noca",
+   "name": "North Cascades National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "WA"
+   ],
+   "lat": 48.71172,
+   "lon": -121.20694,
+   "url": "https://www.nps.gov/noca/index.htm"
+  },
+  {
+   "id": "noco",
+   "name": "North Country National Scenic Trail",
+   "designation": "National Scenic Trail",
+   "agency": "NPS",
+   "states": [
+    "MI",
+    "MN",
+    "ND",
+    "NY",
+    "OH",
+    "PA",
+    "VT",
+    "WI"
+   ],
+   "lat": 46.3344,
+   "lon": -90.81656,
+   "url": "https://www.nps.gov/noco/index.htm"
+  },
+  {
+   "id": "obed",
+   "name": "Obed Wild & Scenic River",
+   "designation": "Wild & Scenic River",
+   "agency": "NPS",
+   "states": [
+    "TN"
+   ],
+   "lat": 36.1056,
+   "lon": -84.59792,
+   "url": "https://www.nps.gov/obed/index.htm"
+  },
+  {
+   "id": "ocmu",
+   "name": "Ocmulgee Mounds National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "GA"
+   ],
+   "lat": 32.83817,
+   "lon": -83.60225,
+   "url": "https://www.nps.gov/ocmu/index.htm"
+  },
+  {
+   "id": "okci",
+   "name": "Oklahoma City National Memorial",
+   "designation": "National Memorial",
+   "agency": "NPS",
+   "states": [
+    "OK"
+   ],
+   "lat": 35.473,
+   "lon": -97.5171,
+   "url": "https://www.nps.gov/okci/index.htm"
+  },
+  {
+   "id": "olsp",
+   "name": "Old Spanish National Historic Trail",
+   "designation": "National Historic Trail",
+   "agency": "NPS",
+   "states": [
+    "AZ",
+    "CA",
+    "CO",
+    "NV",
+    "NM",
+    "UT"
+   ],
+   "lat": 37.07918,
+   "lon": -112.11469,
+   "url": "https://www.nps.gov/olsp/index.htm"
+  },
+  {
+   "id": "olym",
+   "name": "Olympic National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "WA"
+   ],
+   "lat": 47.80393,
+   "lon": -123.66638,
+   "url": "https://www.nps.gov/olym/index.htm"
+  },
+  {
+   "id": "orca",
+   "name": "Oregon Caves National Monument & Preserve",
+   "designation": "National Monument & Preserve",
+   "agency": "NPS",
+   "states": [
+    "OR"
+   ],
+   "lat": 42.10319,
+   "lon": -123.40186,
+   "url": "https://www.nps.gov/orca/index.htm"
+  },
+  {
+   "id": "oreg",
+   "name": "Oregon National Historic Trail",
+   "designation": "National Historic Trail",
+   "agency": "NPS",
+   "states": [
+    "ID",
+    "KS",
+    "MO",
+    "NE",
+    "OR",
+    "WA",
+    "WY"
+   ],
+   "lat": 41.9877,
+   "lon": -109.6342,
+   "url": "https://www.nps.gov/oreg/index.htm"
+  },
+  {
+   "id": "orpi",
+   "name": "Organ Pipe Cactus National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 32.03586,
+   "lon": -112.85733,
+   "url": "https://www.nps.gov/orpi/index.htm"
+  },
+  {
+   "id": "ovvi",
+   "name": "Overmountain Victory National Historic Trail",
+   "designation": "National Historic Trail",
+   "agency": "NPS",
+   "states": [
+    "NC",
+    "SC",
+    "TN",
+    "VA"
+   ],
+   "lat": 35.14044,
+   "lon": -81.377,
+   "url": "https://www.nps.gov/ovvi/index.htm"
+  },
+  {
+   "id": "oxhi",
+   "name": "Oxon Cove Park & Oxon Hill Farm",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "MD"
+   ],
+   "lat": 38.80578,
+   "lon": -77.01131,
+   "url": "https://www.nps.gov/oxhi/index.htm"
+  },
+  {
+   "id": "ozar",
+   "name": "Ozark National Scenic Riverways",
+   "designation": "National Scenic Riverways",
+   "agency": "NPS",
+   "states": [
+    "MO"
+   ],
+   "lat": 37.13969,
+   "lon": -91.2571,
+   "url": "https://www.nps.gov/ozar/index.htm"
+  },
+  {
+   "id": "pais",
+   "name": "Padre Island National Seashore",
+   "designation": "National Seashore",
+   "agency": "NPS",
+   "states": [
+    "TX"
+   ],
+   "lat": 27.05381,
+   "lon": -97.35901,
+   "url": "https://www.nps.gov/pais/index.htm"
+  },
+  {
+   "id": "paal",
+   "name": "Palo Alto Battlefield National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "TX"
+   ],
+   "lat": 26.02387,
+   "lon": -97.46296,
+   "url": "https://www.nps.gov/paal/index.htm"
+  },
+  {
+   "id": "pagr",
+   "name": "Paterson Great Falls National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "NJ"
+   ],
+   "lat": 40.91585,
+   "lon": -74.18021,
+   "url": "https://www.nps.gov/pagr/index.htm"
+  },
+  {
+   "id": "peri",
+   "name": "Pea Ridge National Military Park",
+   "designation": "National Military Park",
+   "agency": "NPS",
+   "states": [
+    "AR"
+   ],
+   "lat": 36.45438,
+   "lon": -94.03468,
+   "url": "https://www.nps.gov/peri/index.htm"
+  },
+  {
+   "id": "valr",
+   "name": "Pearl Harbor National Memorial",
+   "designation": "National Memorial",
+   "agency": "NPS",
+   "states": [
+    "HI"
+   ],
+   "lat": 21.36707,
+   "lon": -157.93858,
+   "url": "https://www.nps.gov/valr/index.htm"
+  },
+  {
+   "id": "peco",
+   "name": "Pecos National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "NM"
+   ],
+   "lat": 35.54192,
+   "lon": -105.68147,
+   "url": "https://www.nps.gov/peco/index.htm"
+  },
+  {
+   "id": "paav",
+   "name": "Pennsylvania Avenue",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.89427,
+   "lon": -77.02507,
+   "url": "https://www.nps.gov/paav/index.htm"
+  },
+  {
+   "id": "pevi",
+   "name": "Perry's Victory & International Peace Memorial",
+   "designation": "Memorial",
+   "agency": "NPS",
+   "states": [
+    "OH"
+   ],
+   "lat": 41.6545,
+   "lon": -82.81158,
+   "url": "https://www.nps.gov/pevi/index.htm"
+  },
+  {
+   "id": "pete",
+   "name": "Petersburg National Battlefield",
+   "designation": "National Battlefield",
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 37.1911,
+   "lon": -77.47595,
+   "url": "https://www.nps.gov/pete/index.htm"
+  },
+  {
+   "id": "pefo",
+   "name": "Petrified Forest National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 34.98388,
+   "lon": -109.78777,
+   "url": "https://www.nps.gov/pefo/index.htm"
+  },
+  {
+   "id": "petr",
+   "name": "Petroglyph National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "NM"
+   ],
+   "lat": 35.13916,
+   "lon": -106.74915,
+   "url": "https://www.nps.gov/petr/index.htm"
+  },
+  {
+   "id": "piro",
+   "name": "Pictured Rocks National Lakeshore",
+   "designation": "National Lakeshore",
+   "agency": "NPS",
+   "states": [
+    "MI"
+   ],
+   "lat": 46.56436,
+   "lon": -86.31629,
+   "url": "https://www.nps.gov/piro/index.htm"
+  },
+  {
+   "id": "pinn",
+   "name": "Pinnacles National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 36.49029,
+   "lon": -121.18136,
+   "url": "https://www.nps.gov/pinn/index.htm"
+  },
+  {
+   "id": "pisp",
+   "name": "Pipe Spring National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 36.86283,
+   "lon": -112.73986,
+   "url": "https://www.nps.gov/pisp/index.htm"
+  },
+  {
+   "id": "pipe",
+   "name": "Pipestone National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "MN"
+   ],
+   "lat": 44.01352,
+   "lon": -96.32476,
+   "url": "https://www.nps.gov/pipe/index.htm"
+  },
+  {
+   "id": "pisc",
+   "name": "Piscataway Park",
+   "designation": "Park",
+   "agency": "NPS",
+   "states": [
+    "MD"
+   ],
+   "lat": 38.6929,
+   "lon": -77.067,
+   "url": "https://www.nps.gov/pisc/index.htm"
+  },
+  {
+   "id": "pore",
+   "name": "Point Reyes National Seashore",
+   "designation": "National Seashore",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 38.05511,
+   "lon": -122.87978,
+   "url": "https://www.nps.gov/pore/index.htm"
+  },
+  {
+   "id": "poex",
+   "name": "Pony Express National Historic Trail",
+   "designation": "National Historic Trail",
+   "agency": "NPS",
+   "states": [
+    "CA",
+    "CO",
+    "KS",
+    "MO",
+    "NE",
+    "NV",
+    "UT",
+    "WY"
+   ],
+   "lat": 42.23658,
+   "lon": -109.26615,
+   "url": "https://www.nps.gov/poex/index.htm"
+  },
+  {
+   "id": "poch",
+   "name": "Port Chicago Naval Magazine National Memorial",
+   "designation": "National Memorial",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 38.05685,
+   "lon": -122.03016,
+   "url": "https://www.nps.gov/poch/index.htm"
+  },
+  {
+   "id": "pohe",
+   "name": "Potomac Heritage National Scenic Trail",
+   "designation": "National Scenic Trail",
+   "agency": "NPS",
+   "states": [
+    "DC",
+    "MD",
+    "PA",
+    "VA"
+   ],
+   "lat": 39.1506,
+   "lon": -77.52301,
+   "url": "https://www.nps.gov/pohe/index.htm"
+  },
+  {
+   "id": "popo",
+   "name": "Poverty Point National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "LA"
+   ],
+   "lat": 32.64244,
+   "lon": -91.4083,
+   "url": "https://www.nps.gov/popo/index.htm"
+  },
+  {
+   "id": "wicl",
+   "name": "President William Jefferson Clinton Birthplace Home National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "AR"
+   ],
+   "lat": 33.66758,
+   "lon": -93.59642,
+   "url": "https://www.nps.gov/wicl/index.htm"
+  },
+  {
+   "id": "prsf",
+   "name": "Presidio of San Francisco",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 37.797,
+   "lon": -122.4671,
+   "url": "https://www.nps.gov/prsf/index.htm"
+  },
+  {
+   "id": "prwi",
+   "name": "Prince William Forest Park",
+   "designation": "Park",
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 38.58589,
+   "lon": -77.38911,
+   "url": "https://www.nps.gov/prwi/index.htm"
+  },
+  {
+   "id": "pull",
+   "name": "Pullman National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "IL"
+   ],
+   "lat": 41.69429,
+   "lon": -87.60874,
+   "url": "https://www.nps.gov/pull/index.htm"
+  },
+  {
+   "id": "puho",
+   "name": "Puʻuhonua o Hōnaunau National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "HI"
+   ],
+   "lat": 19.41269,
+   "lon": -155.90088,
+   "url": "https://www.nps.gov/puho/index.htm"
+  },
+  {
+   "id": "puhe",
+   "name": "Puʻukoholā Heiau National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "HI"
+   ],
+   "lat": 20.02772,
+   "lon": -155.82116,
+   "url": "https://www.nps.gov/puhe/index.htm"
+  },
+  {
+   "id": "rabr",
+   "name": "Rainbow Bridge National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "UT"
+   ],
+   "lat": 37.0779,
+   "lon": -110.9655,
+   "url": "https://www.nps.gov/rabr/index.htm"
+  },
+  {
+   "id": "reer",
+   "name": "Reconstruction Era National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "SC"
+   ],
+   "lat": 32.38686,
+   "lon": -80.65111,
+   "url": "https://www.nps.gov/reer/index.htm"
+  },
+  {
+   "id": "redw",
+   "name": "Redwood National and State Parks",
+   "designation": "National and State Parks",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 41.37237,
+   "lon": -124.03181,
+   "url": "https://www.nps.gov/redw/index.htm"
+  },
+  {
+   "id": "rich",
+   "name": "Richmond National Battlefield Park",
+   "designation": "National Battlefield Park",
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 37.48774,
+   "lon": -77.29108,
+   "url": "https://www.nps.gov/rich/index.htm"
+  },
+  {
+   "id": "rigr",
+   "name": "Rio Grande Wild & Scenic River",
+   "designation": "Wild & Scenic River",
+   "agency": "NPS",
+   "states": [
+    "TX"
+   ],
+   "lat": 29.881,
+   "lon": -102.3188,
+   "url": "https://www.nps.gov/rigr/index.htm"
+  },
+  {
+   "id": "rira",
+   "name": "River Raisin National Battlefield Park",
+   "designation": "National Battlefield Park",
+   "agency": "NPS",
+   "states": [
+    "MI"
+   ],
+   "lat": 41.91291,
+   "lon": -83.3762,
+   "url": "https://www.nps.gov/rira/index.htm"
+  },
+  {
+   "id": "rocr",
+   "name": "Rock Creek Park",
+   "designation": "Park",
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.95125,
+   "lon": -77.05003,
+   "url": "https://www.nps.gov/rocr/index.htm"
+  },
+  {
+   "id": "romo",
+   "name": "Rocky Mountain National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "CO"
+   ],
+   "lat": 40.35569,
+   "lon": -105.69729,
+   "url": "https://www.nps.gov/romo/index.htm"
+  },
+  {
+   "id": "rowi",
+   "name": "Roger Williams National Memorial",
+   "designation": "National Memorial",
+   "agency": "NPS",
+   "states": [
+    "RI"
+   ],
+   "lat": 41.8299,
+   "lon": -71.41057,
+   "url": "https://www.nps.gov/rowi/index.htm"
+  },
+  {
+   "id": "roca",
+   "name": "Roosevelt Campobello International Park",
+   "designation": "International Park",
+   "agency": "NPS",
+   "states": [
+    "ME"
+   ],
+   "lat": 44.8736,
+   "lon": -66.9621,
+   "url": "https://www.nps.gov/roca/index.htm"
+  },
+  {
+   "id": "rori",
+   "name": "Rosie the Riveter WWII Home Front National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 37.90999,
+   "lon": -122.36016,
+   "url": "https://www.nps.gov/rori/index.htm"
+  },
+  {
+   "id": "ruca",
+   "name": "Russell Cave National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "AL"
+   ],
+   "lat": 34.97402,
+   "lon": -85.8156,
+   "url": "https://www.nps.gov/ruca/index.htm"
+  },
+  {
+   "id": "sahi",
+   "name": "Sagamore Hill National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 40.88579,
+   "lon": -73.49686,
+   "url": "https://www.nps.gov/sahi/index.htm"
+  },
+  {
+   "id": "sagu",
+   "name": "Saguaro National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 32.2091,
+   "lon": -110.7575,
+   "url": "https://www.nps.gov/sagu/index.htm"
+  },
+  {
+   "id": "sacr",
+   "name": "Saint Croix Island International Historic Site",
+   "designation": "International Historic Site",
+   "agency": "NPS",
+   "states": [
+    "ME"
+   ],
+   "lat": 45.12859,
+   "lon": -67.13364,
+   "url": "https://www.nps.gov/sacr/index.htm"
+  },
+  {
+   "id": "sacn",
+   "name": "Saint Croix National Scenic Riverway",
+   "designation": "National Scenic Riverway",
+   "agency": "NPS",
+   "states": [
+    "WI",
+    "MN"
+   ],
+   "lat": 45.70019,
+   "lon": -92.36127,
+   "url": "https://www.nps.gov/sacn/index.htm"
+  },
+  {
+   "id": "sapa",
+   "name": "Saint Paul's Church National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 40.89284,
+   "lon": -73.82577,
+   "url": "https://www.nps.gov/sapa/index.htm"
+  },
+  {
+   "id": "saga",
+   "name": "Saint-Gaudens National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "NH"
+   ],
+   "lat": 43.49972,
+   "lon": -72.37334,
+   "url": "https://www.nps.gov/saga/index.htm"
+  },
+  {
+   "id": "sama",
+   "name": "Salem Maritime National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "MA"
+   ],
+   "lat": 42.52025,
+   "lon": -70.88641,
+   "url": "https://www.nps.gov/sama/index.htm"
+  },
+  {
+   "id": "sapu",
+   "name": "Salinas Pueblo Missions National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "NM"
+   ],
+   "lat": 34.35423,
+   "lon": -106.20503,
+   "url": "https://www.nps.gov/sapu/index.htm"
+  },
+  {
+   "id": "sari",
+   "name": "Salt River Bay National Historical Park and Ecological Preserve",
+   "designation": "National Historical Park and Ecological Preserve",
+   "agency": "NPS",
+   "states": [
+    "VI"
+   ],
+   "lat": 17.77909,
+   "lon": -64.75519,
+   "url": "https://www.nps.gov/sari/index.htm"
+  },
+  {
+   "id": "saan",
+   "name": "San Antonio Missions National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "TX"
+   ],
+   "lat": 29.31262,
+   "lon": -98.42895,
+   "url": "https://www.nps.gov/saan/index.htm"
+  },
+  {
+   "id": "safr",
+   "name": "San Francisco Maritime National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 37.81006,
+   "lon": -122.42444,
+   "url": "https://www.nps.gov/safr/index.htm"
+  },
+  {
+   "id": "sajh",
+   "name": "San Juan Island National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "WA"
+   ],
+   "lat": 48.51242,
+   "lon": -123.06103,
+   "url": "https://www.nps.gov/sajh/index.htm"
+  },
+  {
+   "id": "saju",
+   "name": "San Juan National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "PR"
+   ],
+   "lat": 18.46874,
+   "lon": -66.11849,
+   "url": "https://www.nps.gov/saju/index.htm"
+  },
+  {
+   "id": "sand",
+   "name": "Sand Creek Massacre National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "CO"
+   ],
+   "lat": 38.56414,
+   "lon": -102.51695,
+   "url": "https://www.nps.gov/sand/index.htm"
+  },
+  {
+   "id": "safe",
+   "name": "Santa Fe National Historic Trail",
+   "designation": "National Historic Trail",
+   "agency": "NPS",
+   "states": [
+    "CO",
+    "KS",
+    "MO",
+    "NM",
+    "OK"
+   ],
+   "lat": 37.72765,
+   "lon": -99.92197,
+   "url": "https://www.nps.gov/safe/index.htm"
+  },
+  {
+   "id": "samo",
+   "name": "Santa Monica Mountains National Recreation Area",
+   "designation": "National Recreation Area",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 34.09778,
+   "lon": -118.77086,
+   "url": "https://www.nps.gov/samo/index.htm"
+  },
+  {
+   "id": "sara",
+   "name": "Saratoga National Battlefield Park",
+   "designation": "National Battlefield Park",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 42.99523,
+   "lon": -73.63386,
+   "url": "https://www.nps.gov/sara/index.htm"
+  },
+  {
+   "id": "sair",
+   "name": "Saugus Iron Works National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "MA"
+   ],
+   "lat": 42.46831,
+   "lon": -71.0077,
+   "url": "https://www.nps.gov/sair/index.htm"
+  },
+  {
+   "id": "scbl",
+   "name": "Scotts Bluff National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "NE"
+   ],
+   "lat": 41.83464,
+   "lon": -103.70714,
+   "url": "https://www.nps.gov/scbl/index.htm"
+  },
+  {
+   "id": "semo",
+   "name": "Selma To Montgomery National Historic Trail",
+   "designation": "National Historic Trail",
+   "agency": "NPS",
+   "states": [
+    "AL"
+   ],
+   "lat": 32.27082,
+   "lon": -86.72824,
+   "url": "https://www.nps.gov/semo/index.htm"
+  },
+  {
+   "id": "seki",
+   "name": "Sequoia & Kings Canyon National Parks",
+   "designation": "National Parks",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 36.71277,
+   "lon": -118.58743,
+   "url": "https://www.nps.gov/seki/index.htm"
+  },
+  {
+   "id": "shen",
+   "name": "Shenandoah National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 38.49237,
+   "lon": -78.46908,
+   "url": "https://www.nps.gov/shen/index.htm"
+  },
+  {
+   "id": "shil",
+   "name": "Shiloh National Military Park",
+   "designation": "National Military Park",
+   "agency": "NPS",
+   "states": [
+    "TN",
+    "MS"
+   ],
+   "lat": 35.13851,
+   "lon": -88.34211,
+   "url": "https://www.nps.gov/shil/index.htm"
+  },
+  {
+   "id": "sitk",
+   "name": "Sitka National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "AK"
+   ],
+   "lat": 57.04718,
+   "lon": -135.31569,
+   "url": "https://www.nps.gov/sitk/index.htm"
+  },
+  {
+   "id": "slbe",
+   "name": "Sleeping Bear Dunes National Lakeshore",
+   "designation": "National Lakeshore",
+   "agency": "NPS",
+   "states": [
+    "MI"
+   ],
+   "lat": 44.92845,
+   "lon": -86.02707,
+   "url": "https://www.nps.gov/slbe/index.htm"
+  },
+  {
+   "id": "spra",
+   "name": "Springfield 1908 Race Riot National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "IL"
+   ],
+   "lat": 39.8027,
+   "lon": -89.6422,
+   "url": "https://www.nps.gov/spra/index.htm"
+  },
+  {
+   "id": "spar",
+   "name": "Springfield Armory National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "MA"
+   ],
+   "lat": 42.10864,
+   "lon": -72.57967,
+   "url": "https://www.nps.gov/spar/index.htm"
+  },
+  {
+   "id": "stsp",
+   "name": "Star-Spangled Banner National Historic Trail",
+   "designation": "National Historic Trail",
+   "agency": "NPS",
+   "states": [
+    "MD",
+    "VA",
+    "DC"
+   ],
+   "lat": 39.28725,
+   "lon": -76.60343,
+   "url": "https://www.nps.gov/stsp/index.htm"
+  },
+  {
+   "id": "stli",
+   "name": "Statue Of Liberty National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 40.6898,
+   "lon": -74.0451,
+   "url": "https://www.nps.gov/stli/index.htm"
+  },
+  {
+   "id": "stge",
+   "name": "Ste. Geneviève National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "MO"
+   ],
+   "lat": 37.97922,
+   "lon": -90.04322,
+   "url": "https://www.nps.gov/stge/index.htm"
+  },
+  {
+   "id": "stea",
+   "name": "Steamtown National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "PA"
+   ],
+   "lat": 41.40758,
+   "lon": -75.67037,
+   "url": "https://www.nps.gov/stea/index.htm"
+  },
+  {
+   "id": "stri",
+   "name": "Stones River National Battlefield",
+   "designation": "National Battlefield",
+   "agency": "NPS",
+   "states": [
+    "TN"
+   ],
+   "lat": 35.87609,
+   "lon": -86.43078,
+   "url": "https://www.nps.gov/stri/index.htm"
+  },
+  {
+   "id": "ston",
+   "name": "Stonewall National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 40.73378,
+   "lon": -74.00069,
+   "url": "https://www.nps.gov/ston/index.htm"
+  },
+  {
+   "id": "sucr",
+   "name": "Sunset Crater Volcano National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 35.37114,
+   "lon": -111.51038,
+   "url": "https://www.nps.gov/sucr/index.htm"
+  },
+  {
+   "id": "tapr",
+   "name": "Tallgrass Prairie National Preserve",
+   "designation": "National Preserve",
+   "agency": "NPS",
+   "states": [
+    "KS"
+   ],
+   "lat": 38.44024,
+   "lon": -96.56708,
+   "url": "https://www.nps.gov/tapr/index.htm"
+  },
+  {
+   "id": "thko",
+   "name": "Thaddeus Kosciuszko National Memorial",
+   "designation": "National Memorial",
+   "agency": "NPS",
+   "states": [
+    "PA"
+   ],
+   "lat": 39.94345,
+   "lon": -75.14732,
+   "url": "https://www.nps.gov/thko/index.htm"
+  },
+  {
+   "id": "whho",
+   "name": "The White House and President's Park",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.89542,
+   "lon": -77.03654,
+   "url": "https://www.nps.gov/whho/index.htm"
+  },
+  {
+   "id": "thrb",
+   "name": "Theodore Roosevelt Birthplace National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 40.73865,
+   "lon": -73.98904,
+   "url": "https://www.nps.gov/thrb/index.htm"
+  },
+  {
+   "id": "thri",
+   "name": "Theodore Roosevelt Inaugural National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 42.90147,
+   "lon": -78.87248,
+   "url": "https://www.nps.gov/thri/index.htm"
+  },
+  {
+   "id": "this",
+   "name": "Theodore Roosevelt Island",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.89584,
+   "lon": -77.06242,
+   "url": "https://www.nps.gov/this/index.htm"
+  },
+  {
+   "id": "thro",
+   "name": "Theodore Roosevelt National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "ND"
+   ],
+   "lat": 47.17777,
+   "lon": -103.43001,
+   "url": "https://www.nps.gov/thro/index.htm"
+  },
+  {
+   "id": "thco",
+   "name": "Thomas Cole National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 42.22571,
+   "lon": -73.86155,
+   "url": "https://www.nps.gov/thco/index.htm"
+  },
+  {
+   "id": "edis",
+   "name": "Thomas Edison National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "NJ"
+   ],
+   "lat": 40.7855,
+   "lon": -74.23821,
+   "url": "https://www.nps.gov/edis/index.htm"
+  },
+  {
+   "id": "thje",
+   "name": "Thomas Jefferson Memorial",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.88101,
+   "lon": -77.03633,
+   "url": "https://www.nps.gov/thje/index.htm"
+  },
+  {
+   "id": "thst",
+   "name": "Thomas Stone National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "MD"
+   ],
+   "lat": 38.52934,
+   "lon": -77.03781,
+   "url": "https://www.nps.gov/thst/index.htm"
+  },
+  {
+   "id": "tica",
+   "name": "Timpanogos Cave National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "UT"
+   ],
+   "lat": 40.4404,
+   "lon": -111.70939,
+   "url": "https://www.nps.gov/tica/index.htm"
+  },
+  {
+   "id": "timu",
+   "name": "Timucuan Ecological & Historic Preserve",
+   "designation": "Ecological & Historic Preserve",
+   "agency": "NPS",
+   "states": [
+    "FL"
+   ],
+   "lat": 30.47252,
+   "lon": -81.4995,
+   "url": "https://www.nps.gov/timu/index.htm"
+  },
+  {
+   "id": "tont",
+   "name": "Tonto National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 33.64843,
+   "lon": -111.11356,
+   "url": "https://www.nps.gov/tont/index.htm"
+  },
+  {
+   "id": "tosy",
+   "name": "Touro Synagogue National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "RI"
+   ],
+   "lat": 41.4893,
+   "lon": -71.3121,
+   "url": "https://www.nps.gov/tosy/index.htm"
+  },
+  {
+   "id": "trte",
+   "name": "Trail Of Tears National Historic Trail",
+   "designation": "National Historic Trail",
+   "agency": "NPS",
+   "states": [
+    "AL",
+    "AR",
+    "GA",
+    "IL",
+    "KY",
+    "MO",
+    "NC",
+    "OK",
+    "TN"
+   ],
+   "lat": 36.053,
+   "lon": -89.6761,
+   "url": "https://www.nps.gov/trte/index.htm"
+  },
+  {
+   "id": "tule",
+   "name": "Tule Lake National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 41.88728,
+   "lon": -121.37448,
+   "url": "https://www.nps.gov/tule/index.htm"
+  },
+  {
+   "id": "tusk",
+   "name": "Tule Springs Fossil Beds National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "NV"
+   ],
+   "lat": 36.38932,
+   "lon": -115.32022,
+   "url": "https://www.nps.gov/tusk/index.htm"
+  },
+  {
+   "id": "tuma",
+   "name": "Tumacácori National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 31.56782,
+   "lon": -111.05122,
+   "url": "https://www.nps.gov/tuma/index.htm"
+  },
+  {
+   "id": "tupe",
+   "name": "Tupelo National Battlefield",
+   "designation": "National Battlefield",
+   "agency": "NPS",
+   "states": [
+    "MS"
+   ],
+   "lat": 34.25558,
+   "lon": -88.73709,
+   "url": "https://www.nps.gov/tupe/index.htm"
+  },
+  {
+   "id": "tuai",
+   "name": "Tuskegee Airmen National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "AL"
+   ],
+   "lat": 32.45539,
+   "lon": -85.67983,
+   "url": "https://www.nps.gov/tuai/index.htm"
+  },
+  {
+   "id": "tuin",
+   "name": "Tuskegee Institute National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "AL"
+   ],
+   "lat": 32.42962,
+   "lon": -85.70488,
+   "url": "https://www.nps.gov/tuin/index.htm"
+  },
+  {
+   "id": "tuzi",
+   "name": "Tuzigoot National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 34.77296,
+   "lon": -112.02791,
+   "url": "https://www.nps.gov/tuzi/index.htm"
+  },
+  {
+   "id": "ulsg",
+   "name": "Ulysses S Grant National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "MO"
+   ],
+   "lat": 38.55182,
+   "lon": -90.35169,
+   "url": "https://www.nps.gov/ulsg/index.htm"
+  },
+  {
+   "id": "upde",
+   "name": "Upper Delaware Scenic & Recreational River",
+   "designation": "Scenic & Recreational River",
+   "agency": "NPS",
+   "states": [
+    "NY",
+    "PA"
+   ],
+   "lat": 41.66173,
+   "lon": -75.03862,
+   "url": "https://www.nps.gov/upde/index.htm"
+  },
+  {
+   "id": "vall",
+   "name": "Valles Caldera National Preserve",
+   "designation": "National Preserve",
+   "agency": "NPS",
+   "states": [
+    "NM"
+   ],
+   "lat": 35.91683,
+   "lon": -106.51957,
+   "url": "https://www.nps.gov/vall/index.htm"
+  },
+  {
+   "id": "vafo",
+   "name": "Valley Forge National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "PA"
+   ],
+   "lat": 40.10055,
+   "lon": -75.44582,
+   "url": "https://www.nps.gov/vafo/index.htm"
+  },
+  {
+   "id": "vama",
+   "name": "Vanderbilt Mansion National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 41.79698,
+   "lon": -73.94206,
+   "url": "https://www.nps.gov/vama/index.htm"
+  },
+  {
+   "id": "vick",
+   "name": "Vicksburg National Military Park",
+   "designation": "National Military Park",
+   "agency": "NPS",
+   "states": [
+    "MS",
+    "LA"
+   ],
+   "lat": 32.36213,
+   "lon": -90.8503,
+   "url": "https://www.nps.gov/vick/index.htm"
+  },
+  {
+   "id": "vive",
+   "name": "Vietnam Veterans Memorial",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.89096,
+   "lon": -77.04766,
+   "url": "https://www.nps.gov/vive/index.htm"
+  },
+  {
+   "id": "vicr",
+   "name": "Virgin Islands Coral Reef National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "VI"
+   ],
+   "lat": 18.28997,
+   "lon": -64.70683,
+   "url": "https://www.nps.gov/vicr/index.htm"
+  },
+  {
+   "id": "viis",
+   "name": "Virgin Islands National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "VI"
+   ],
+   "lat": 18.3428,
+   "lon": -64.74194,
+   "url": "https://www.nps.gov/viis/index.htm"
+  },
+  {
+   "id": "voya",
+   "name": "Voyageurs National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "MN"
+   ],
+   "lat": 48.48371,
+   "lon": -92.83829,
+   "url": "https://www.nps.gov/voya/index.htm"
+  },
+  {
+   "id": "waco",
+   "name": "Waco Mammoth National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "TX"
+   ],
+   "lat": 31.60466,
+   "lon": -97.17606,
+   "url": "https://www.nps.gov/waco/index.htm"
+  },
+  {
+   "id": "waca",
+   "name": "Walnut Canyon National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 35.16823,
+   "lon": -111.50242,
+   "url": "https://www.nps.gov/waca/index.htm"
+  },
+  {
+   "id": "wapa",
+   "name": "War In The Pacific National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "GU"
+   ],
+   "lat": 13.43796,
+   "lon": 144.69225,
+   "url": "https://www.nps.gov/wapa/index.htm"
+  },
+  {
+   "id": "wamo",
+   "name": "Washington Monument",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.88948,
+   "lon": -77.03521,
+   "url": "https://www.nps.gov/wamo/index.htm"
+  },
+  {
+   "id": "waro",
+   "name": "Washington-Rochambeau Revolutionary Route National Historic Trail",
+   "designation": "National Historic Trail",
+   "agency": "NPS",
+   "states": [
+    "MA",
+    "RI",
+    "CT",
+    "NY",
+    "NJ",
+    "PA",
+    "DE",
+    "MD",
+    "VA",
+    "DC"
+   ],
+   "lat": 40.09582,
+   "lon": -74.85635,
+   "url": "https://www.nps.gov/waro/index.htm"
+  },
+  {
+   "id": "waba",
+   "name": "Washita Battlefield National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "OK"
+   ],
+   "lat": 35.62084,
+   "lon": -99.70445,
+   "url": "https://www.nps.gov/waba/index.htm"
+  },
+  {
+   "id": "wefa",
+   "name": "Weir Farm National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "CT"
+   ],
+   "lat": 41.25886,
+   "lon": -73.45453,
+   "url": "https://www.nps.gov/wefa/index.htm"
+  },
+  {
+   "id": "whis",
+   "name": "Whiskeytown National Recreation Area",
+   "designation": "National Recreation Area",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 40.6136,
+   "lon": -122.60227,
+   "url": "https://www.nps.gov/whis/index.htm"
+  },
+  {
+   "id": "whsa",
+   "name": "White Sands National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "NM"
+   ],
+   "lat": 32.77908,
+   "lon": -106.33335,
+   "url": "https://www.nps.gov/whsa/index.htm"
+  },
+  {
+   "id": "whmi",
+   "name": "Whitman Mission National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "WA"
+   ],
+   "lat": 46.04119,
+   "lon": -118.46294,
+   "url": "https://www.nps.gov/whmi/index.htm"
+  },
+  {
+   "id": "wiho",
+   "name": "William Howard Taft National Historic Site",
+   "designation": "National Historic Site",
+   "agency": "NPS",
+   "states": [
+    "OH"
+   ],
+   "lat": 39.1197,
+   "lon": -84.50759,
+   "url": "https://www.nps.gov/wiho/index.htm"
+  },
+  {
+   "id": "wicr",
+   "name": "Wilson's Creek National Battlefield",
+   "designation": "National Battlefield",
+   "agency": "NPS",
+   "states": [
+    "MO"
+   ],
+   "lat": 37.10001,
+   "lon": -93.40987,
+   "url": "https://www.nps.gov/wicr/index.htm"
+  },
+  {
+   "id": "wica",
+   "name": "Wind Cave National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "SD"
+   ],
+   "lat": 43.58012,
+   "lon": -103.43947,
+   "url": "https://www.nps.gov/wica/index.htm"
+  },
+  {
+   "id": "wing",
+   "name": "Wing Luke Museum Affiliated Area",
+   "designation": "Affiliated Area",
+   "agency": "NPS",
+   "states": [
+    "WA"
+   ],
+   "lat": 47.59821,
+   "lon": -122.32289,
+   "url": "https://www.nps.gov/wing/index.htm"
+  },
+  {
+   "id": "wotr",
+   "name": "Wolf Trap National Park for the Performing Arts",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 38.93855,
+   "lon": -77.26509,
+   "url": "https://www.nps.gov/wotr/index.htm"
+  },
+  {
+   "id": "wori",
+   "name": "Women's Rights National Historical Park",
+   "designation": "National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "NY"
+   ],
+   "lat": 42.90817,
+   "lon": -76.81656,
+   "url": "https://www.nps.gov/wori/index.htm"
+  },
+  {
+   "id": "wwim",
+   "name": "World War I Memorial",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.8959,
+   "lon": -77.0329,
+   "url": "https://www.nps.gov/wwim/index.htm"
+  },
+  {
+   "id": "wwii",
+   "name": "World War II Memorial",
+   "designation": null,
+   "agency": "NPS",
+   "states": [
+    "DC"
+   ],
+   "lat": 38.88924,
+   "lon": -77.04038,
+   "url": "https://www.nps.gov/wwii/index.htm"
+  },
+  {
+   "id": "wrst",
+   "name": "Wrangell - St Elias National Park & Preserve",
+   "designation": "National Park & Preserve",
+   "agency": "NPS",
+   "states": [
+    "AK"
+   ],
+   "lat": 61.41821,
+   "lon": -142.60284,
+   "url": "https://www.nps.gov/wrst/index.htm"
+  },
+  {
+   "id": "wrbr",
+   "name": "Wright Brothers National Memorial",
+   "designation": "National Memorial",
+   "agency": "NPS",
+   "states": [
+    "NC"
+   ],
+   "lat": 36.01638,
+   "lon": -75.66997,
+   "url": "https://www.nps.gov/wrbr/index.htm"
+  },
+  {
+   "id": "wupa",
+   "name": "Wupatki National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "AZ"
+   ],
+   "lat": 35.55741,
+   "lon": -111.39572,
+   "url": "https://www.nps.gov/wupa/index.htm"
+  },
+  {
+   "id": "yell",
+   "name": "Yellowstone National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "ID",
+    "MT",
+    "WY"
+   ],
+   "lat": 44.59824,
+   "lon": -110.54717,
+   "url": "https://www.nps.gov/yell/index.htm"
+  },
+  {
+   "id": "york",
+   "name": "Yorktown Battlefield Part of Colonial National Historical Park",
+   "designation": "Part of Colonial National Historical Park",
+   "agency": "NPS",
+   "states": [
+    "VA"
+   ],
+   "lat": 37.2195,
+   "lon": -76.4983,
+   "url": "https://www.nps.gov/york/index.htm"
+  },
+  {
+   "id": "yose",
+   "name": "Yosemite National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "CA"
+   ],
+   "lat": 37.84883,
+   "lon": -119.55719,
+   "url": "https://www.nps.gov/yose/index.htm"
+  },
+  {
+   "id": "yuho",
+   "name": "Yucca House National Monument",
+   "designation": "National Monument",
+   "agency": "NPS",
+   "states": [
+    "CO"
+   ],
+   "lat": 37.24779,
+   "lon": -108.68613,
+   "url": "https://www.nps.gov/yuho/index.htm"
+  },
+  {
+   "id": "yuch",
+   "name": "Yukon - Charley Rivers National Preserve",
+   "designation": "National Preserve",
+   "agency": "NPS",
+   "states": [
+    "AK"
+   ],
+   "lat": 65.09356,
+   "lon": -142.796,
+   "url": "https://www.nps.gov/yuch/index.htm"
+  },
+  {
+   "id": "zion",
+   "name": "Zion National Park",
+   "designation": "National Park",
+   "agency": "NPS",
+   "states": [
+    "UT"
+   ],
+   "lat": 37.29839,
+   "lon": -113.02651,
+   "url": "https://www.nps.gov/zion/index.htm"
+  }
+ ]
 }

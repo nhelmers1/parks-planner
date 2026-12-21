@@ -58,6 +58,15 @@
         popup.appendChild(document.createElement('br'));
         popup.appendChild(document.createTextNode(`${p.designation} · ${(p.states || []).join(', ')}`));
       }
+      if (p.url && p.url.startsWith('https://')) {
+        popup.appendChild(document.createElement('br'));
+        const link = document.createElement('a');
+        link.href = p.url;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = 'Official website';
+        popup.appendChild(link);
+      }
       L.marker([p.lat, p.lon]).bindPopup(popup).addTo(markers);
     });
   }
