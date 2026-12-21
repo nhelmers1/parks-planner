@@ -391,8 +391,13 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 /* Park photo at the top of the park panel */
 .park-photo { margin: 0 0 12px; }
 .photo-frame { position: relative; border-radius: 12px; overflow: hidden; background: var(--soft); aspect-ratio: 16 / 9; max-height: 230px; width: 100%; }
-.photo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.photo-frame.many { cursor: pointer; }
+.photo-strip { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.photo-strip::-webkit-scrollbar { display: none; }
+.photo-strip img { flex: 0 0 100%; display: block; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+.photo-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%;
+  border: 0; background: rgba(0,0,0,.45); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; padding: 0 0 3px; display: block; }
+.photo-arrow.prev { left: 8px; } .photo-arrow.next { right: 8px; }
+@media (hover: none) { .photo-arrow { display: none; } }
 .photo-count { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,.55); color: #fff; font-size: 12px; font-weight: 600;
   border-radius: 999px; padding: 2px 8px; }
 .photo-count:empty { display: none; }

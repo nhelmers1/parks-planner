@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.13.0';
+  const APP_VERSION = '0.13.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -471,18 +471,21 @@
     // Drag from anywhere on the sheet. On the content, a drag moves the sheet unless the
     // sheet is fully open and you're scrolling the content (then it scrolls as normal,
     // and pulling down at the very top moves the sheet down).
-    let startY = null, originY = 0, startOff = 0, lastY = 0, lastT = 0, speed = 0, moved = false, mode = null, fromHead = false;
+    let startX = 0, startY = null, originY = 0, startOff = 0, lastY = 0, lastT = 0, speed = 0, moved = false, mode = null, fromHead = false;
     const sizeNow = () => detail.classList.contains('min') ? 'min' : detail.classList.contains('peek') ? 'peek' : 'full';
     detail.addEventListener('touchstart', e => {
       if (!isPhone() || !detail.classList.contains('open') || e.target.closest('button, a, input, textarea, select, label, .month-table')) return;
       startOff = sheetOffsets()[sizeNow()];
-      startY = originY = lastY = e.touches[0].clientY; lastT = performance.now(); speed = 0; moved = false; mode = null;
+      startY = originY = lastY = e.touches[0].clientY; startX = e.touches[0].clientX; lastT = performance.now(); speed = 0; moved = false; mode = null;
       fromHead = !!e.target.closest('.detail-head');
     }, { passive: true });
     detail.addEventListener('touchmove', e => {
       if (startY == null) return;
       const y = e.touches[0].clientY, dy = y - startY, now = performance.now();
       if (mode === null) {
+        const dx = e.touches[0].clientX - startX;
+        if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return;
+        if (Math.abs(dx) > Math.abs(dy) && e.target.closest('.photo-strip')) { mode = 'side'; return; }
         if (Math.abs(dy) < 6) return;
         const atTop = detailBody.scrollTop <= 0;
         mode = fromHead || sizeNow() !== 'full' || (dy > 0 && atTop) ? 'drag' : 'scroll';
@@ -684,30 +687,41 @@
   const photosReady = fetch('data/photos.json')
     .then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(d => { photos = d; });
 
+  // Photos sit in a strip you swipe through (phone) or step with arrows (computer).
   function photoBlock(p) {
     const fig = el('figure', { class: 'park-photo' });
     const fill = () => {
       const list = (photos && photos[p.id]) || [];
       if (!list.length) { fig.remove(); return; }
-      let i = 0;
-      const img = el('img', { alt: '', decoding: 'async' });
+      const strip = el('div', { class: 'photo-strip' }, list.map((ph, i) => {
+        const img = el('img', { alt: ph.t || p.name, decoding: 'async', loading: i ? 'lazy' : 'eager',
+          src: `${ph.u}?maxwidth=900&autorotate=false` });
+        img.addEventListener('error', () => { if (img.src !== ph.u) img.src = ph.u; }, { once: true }); // fall back to the full-size file
+        return img;
+      }));
       const count = el('span', { class: 'photo-count' });
       const cap = el('figcaption', { class: 'muted small' });
-      const show = () => {
+      let cur = -1;
+      const showInfo = i => {
+        if (i === cur) return;
+        cur = i;
         const ph = list[i];
-        img.onerror = () => { img.onerror = null; img.src = ph.u; }; // fall back to the full-size file
-        img.src = `${ph.u}?maxwidth=900&autorotate=false`;
-        img.alt = ph.t || p.name;
         count.textContent = list.length > 1 ? `${i + 1} / ${list.length}` : '';
         cap.textContent = [ph.t, ph.c ? `Photo: ${ph.c}` : ''].filter(Boolean).join(' · ');
       };
-      const frame = el('div', { class: 'photo-frame' }, [img, count]);
+      strip.addEventListener('scroll', () => {
+        showInfo(Math.max(0, Math.min(list.length - 1, Math.round(strip.scrollLeft / Math.max(1, strip.clientWidth)))));
+      }, { passive: true });
+      const go = step => strip.scrollTo({ left: (cur + step) * strip.clientWidth, behavior: 'smooth' });
+      const kids = [strip, count];
       if (list.length > 1) {
-        frame.classList.add('many');
-        frame.addEventListener('click', () => { i = (i + 1) % list.length; show(); });
+        kids.push(el('button', { type: 'button', class: 'photo-arrow prev', 'aria-label': 'Previous photo', text: '‹',
+          onclick: () => go(cur === 0 ? list.length - 1 : -1) }));
+        kids.push(el('button', { type: 'button', class: 'photo-arrow next', 'aria-label': 'Next photo', text: '›',
+          onclick: () => go(cur === list.length - 1 ? -(list.length - 1) : 1) }));
       }
-      show();
-      fig.replaceChildren(frame, cap);
+      showInfo(0);
+      fig.replaceChildren(el('div', { class: 'photo-frame' }, kids), cap);
     };
     if (photos) fill(); else photosReady.then(fill);
     return fig;
