@@ -1,0 +1,16 @@
+name: Check Recreation.gov key
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Test the key (prints only the result, never the key)
+        env:
+          RIDB_API_KEY: ${{ secrets.RIDB_API_KEY }}
+        run: |
+          if [ -z "$RIDB_API_KEY" ]; then echo "CHECK: secret RIDB_API_KEY is missing"; exit 1; fi
+          code=$(curl -s -o out.json -w "%{http_code}" -H "apikey: $RIDB_API_KEY" "https://ridb.recreation.gov/api/v1/recareas?limit=3&query=Sawtooth")
+          echo "CHECK: HTTP $code"
+          python3 -c "import json;d=json.load(open('out.json'));print('CHECK: total', d.get('METADATA',{}).get('RESULTS',{}).get('TOTAL_COUNT'));[print('CHECK:', r.get('RecAreaName')) for r in d.get('RECDATA',[])]"
+          [ "$code" = "200" ]
