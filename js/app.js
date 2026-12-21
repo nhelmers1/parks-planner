@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.17.0';
+  const APP_VERSION = '0.17.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -1377,10 +1377,24 @@
   }
 
   // Tapping inside the search circle (not on a park) brings the results back.
+  // Tapping the map itself (not a park or the route):
+  //  inside a Location circle -> back to its results; anywhere else -> let go of the open park.
   map.on('click', e => {
-    if (!routeResults || routeResults.mode !== 'near' || Date.now() - lastParkTap < 400) return;
-    const c = routeResults.center;
-    if (c && map.distance(e.latlng, [c.lat, c.lon]) <= routeResults.maxMiles * 1609.34) showRouteResults();
+    if (Date.now() - lastParkTap < 400) return;
+    const c = routeResults && routeResults.mode === 'near' && routeResults.center;
+    if (c && map.distance(e.latlng, [c.lat, c.lon]) <= routeResults.maxMiles * 1609.34) {
+      setSelected(null);
+      showRouteResults();
+      return;
+    }
+    if (!selectedId) return;
+    if (routeResults) {
+      setSelected(null);
+      showRouteResults();
+      if (isPhone()) setSheet('min');
+    } else {
+      closeDetail();
+    }
   });
 
   function drawCircle(pt, maxMiles, list) {
@@ -1388,7 +1402,7 @@
     const circle = L.circle([pt.lat, pt.lon], { radius: maxMiles * 1609.34, color: '#5b3a8c', weight: 2.5,
       fillColor: '#5b3a8c', fillOpacity: 0.06, interactive: false }).addTo(routeLayer);
     L.circleMarker([pt.lat, pt.lon], { radius: 7, color: '#fff', weight: 2.5, fillColor: '#5b3a8c', fillOpacity: 1 })
-      .bindTooltip(pt.label).on('click', () => showRouteResults()).addTo(routeLayer);
+      .bindTooltip(pt.label).on('click', () => { lastParkTap = Date.now(); showRouteResults(); }).addTo(routeLayer);
     routeIds = new Set(list.map(x => x.park.id));
     parkById.forEach(p => refreshMarker(p.id));
     showView('map');
@@ -1419,11 +1433,11 @@
     // A wide invisible line on top, so the route is easy to tap: it brings the results back.
     if (!map.getPane('routeHit')) map.createPane('routeHit').style.zIndex = 350; // below parks, so parks win taps
     L.polyline(r.coords, { color: '#000', weight: 22, opacity: 0, pane: 'routeHit' })
-      .on('click', () => showRouteResults()).addTo(routeLayer);
+      .on('click', () => { lastParkTap = Date.now(); showRouteResults(); }).addTo(routeLayer);
     points.forEach((pt, i) => {
       const last = i === points.length - 1;
       L.circleMarker([pt.lat, pt.lon], { radius: 7, color: '#fff', weight: 2.5, fillColor: i === 0 ? '#2f7a42' : last ? '#a33a2a' : '#5b3a8c', fillOpacity: 1 })
-        .bindTooltip(`${i === 0 ? 'From' : last ? 'To' : 'Stop'}: ${pt.label}`).on('click', () => showRouteResults()).addTo(routeLayer);
+        .bindTooltip(`${i === 0 ? 'From' : last ? 'To' : 'Stop'}: ${pt.label}`).on('click', () => { lastParkTap = Date.now(); showRouteResults(); }).addTo(routeLayer);
     });
     routeIds = new Set(list.map(x => x.park.id));
     parkById.forEach(p => refreshMarker(p.id));
