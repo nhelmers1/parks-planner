@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.20.2';
+  const APP_VERSION = '0.20.3';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 6; // ...or just the open park's, from further out
@@ -304,18 +304,18 @@
     const st = statusOf(p);
     if (st === 'again') {
       // Gold line here; a dashed blue line on top (againDashes) makes it alternate.
-      return { color: STATUS_COLORS.want, weight: 2.5, fillColor: 'url(#again-stripes)', fillOpacity: 0.45 };
+      return { opacity: 1, color: STATUS_COLORS.want, weight: 2.5, fillColor: 'url(#again-stripes)', fillOpacity: 0.45 };
     }
     const dark = document.documentElement.dataset.theme === 'dark';
     if (st === 'none' && isLand(p)) {
       // Forests, BLM land and wilderness: lighter, so they don't swamp the parks. Wilderness is dashed.
       const lc = dark ? '#8fb37a' : '#5e7f4c';
       const wild = p.type === 'Wilderness', forest = p.type === 'National Forest or Grassland';
-      return { color: lc, weight: forest ? 0.9 : 1.1, dashArray: wild ? '5 4' : null, fillColor: lc,
+      return { opacity: 1, color: lc, weight: forest ? 0.9 : 1.1, dashArray: wild ? '5 4' : null, fillColor: lc,
         fillOpacity: forest ? 0.05 : (dark ? 0.12 : 0.1) };
     }
     const c = st === 'none' && dark ? '#5fbf78' : STATUS_COLORS[st]; // brighter green on the dark map
-    return { color: c, weight: st === 'none' ? 1.2 : 2, fillColor: c, fillOpacity: st === 'none' ? (dark ? 0.22 : 0.18) : 0.3 };
+    return { opacity: 1, color: c, weight: st === 'none' ? 1.2 : 2, fillColor: c, fillOpacity: st === 'none' ? (dark ? 0.22 : 0.18) : 0.3 };
   }
 
   // Weaker matches fade so the good fits stand out. Marked parks never fade.
@@ -346,9 +346,9 @@
     const thin = z <= 5;
     const st = statusOf(p);
     if (st === 'again') {
-      return { radius, color: STATUS_COLORS.visited, weight: thin ? 2 : 3, fillColor: STATUS_COLORS.want, fillOpacity: 0.95 };
+      return { radius, opacity: 1, color: STATUS_COLORS.visited, weight: thin ? 2 : 3, fillColor: STATUS_COLORS.want, fillOpacity: 0.95 };
     }
-    return { radius, color: '#fff', weight: thin ? 1 : 1.5, fillColor: STATUS_COLORS[st], fillOpacity: big || !thin ? 0.95 : 0.85 };
+    return { radius, opacity: 1, color: '#fff', weight: thin ? 1 : 1.5, fillColor: STATUS_COLORS[st], fillOpacity: big || !thin ? 0.95 : 0.85 };
   }
 
   function renderMarkers() {
