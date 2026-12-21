@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.5.1';
+  const APP_VERSION = '0.5.2';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -332,21 +332,20 @@
       el('span', { text: 'Category' }), el('span', { text: 'You' }), el('span', { text: 'Park' }), el('span', { text: 'Points' }),
     ]));
     m.parts.forEach((x, i) => {
-      if (i === 0 && x.counted) why.appendChild(el('div', { class: 'why-sep muted small', text: "The park's highlights:" }));
-      if (!x.counted && (i === 0 || m.parts[i - 1].counted)) {
-        why.appendChild(el('div', { class: 'why-sep muted small', text: 'Other things you rated (no points taken off):' }));
+      if (!x.has && (i === 0 || m.parts[i - 1].has)) {
+        why.appendChild(el('div', { class: 'why-sep muted small', text: "Things it doesn't really have (count only a little):" }));
       }
       const pts = Math.round(x.points);
-      why.appendChild(el('div', { class: `why-row${x.counted ? '' : ' not-counted'}` }, [
+      why.appendChild(el('div', { class: `why-row${x.has ? '' : ' not-counted'}` }, [
         el('span', { text: x.custom ? `${x.name} (your parts)` : x.name }),
         el('span', { text: String(x.weight) }),
-        el('span', { text: String(Math.round(x.fit * 10) / 10) }),
-        el('span', { class: x.counted ? 'up' : '', text: x.counted ? `+${pts}` : '–' }),
+        el('span', { text: String(Math.round(x.fit)) }),
+        el('span', { class: x.has ? 'up' : '', text: x.has ? `+${pts}` : '–' }),
       ]));
     });
     why.appendChild(el('p', { class: 'muted small', text:
-      `The match looks at the park's ${m.topN} highest-scoring categories and how much you like each one `
-      + '(its score times how much you care, compared with your favorite). Things the park lacks don\'t take points off.' }));
+      'Every category you rated counts. If the park has it, its score counts fully, weighted by how much you care, '
+      + "and the points add up to the match. Things it doesn't have count only a little, so they barely lower the match." }));
     lines.push(why);
     return el('div', { class: 'match-box' }, lines);
   }
