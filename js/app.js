@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.11.1';
+  const APP_VERSION = '0.11.2';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -293,7 +293,7 @@
 
   function showParkOnMap(p) {
     showView('map');
-    if (isPhone() && detail.classList.contains('open')) detail.classList.add('peek');
+    if (isPhone() && detail.classList.contains('open')) setSheet('peek');
     const outline = outlineLayers.get(p.id);
     setTimeout(() => {
       if (outline) map.fitBounds(outline.getBounds(), { ...fitPad(30), maxZoom: 11 });
@@ -322,32 +322,66 @@
   const isPhone = () => window.matchMedia('(max-width: 640px)').matches;
   function setPanelOpen(open, size) {
     detail.classList.toggle('open', open);
-    detail.classList.toggle('peek', !!open && size === 'peek');
+    detail.classList.remove('peek', 'min');
+    if (open && (size === 'peek' || size === 'min')) detail.classList.add(size);
     detail.setAttribute('aria-hidden', open ? 'false' : 'true');
     document.body.classList.toggle('panel-open', open);
     setTimeout(() => map.invalidateSize(), 220);
   }
 
   function closeDetail() {
+    // On a phone with search results, shrink to the title bar instead of hiding them.
+    if (isPhone() && routeResults && detail.classList.contains('open')) {
+      if (!detail.classList.contains('min')) { showRouteResults(); setSheet('min'); }
+      return;
+    }
     setSelected(null);
     setPanelOpen(false);
   }
 
-  const sheetHandle = el('button', { type: 'button', class: 'sheet-handle', 'aria-label': 'Expand or shrink the panel',
-    onclick: () => detail.classList.toggle('peek') });
-  document.querySelector('.detail-head').prepend(sheetHandle);
+  // Bottom sheet on phones: follows your finger and settles at the closest of three
+  // heights (just the title bar, about half, or nearly full screen).
+  const sheetTitle = el('span', { class: 'sheet-title' });
+  const sheetHandle = el('div', { class: 'sheet-handle', 'aria-hidden': 'true' });
+  document.querySelector('.detail-head').prepend(sheetHandle, sheetTitle);
+  const SHEET_MIN_PX = 64;
+  function setSheet(size) {
+    detail.classList.remove('peek', 'min');
+    if (size === 'peek' || size === 'min') detail.classList.add(size);
+  }
+  function sheetOffsets() {
+    const h = detail.offsetHeight;
+    return { full: 0, peek: Math.max(0, h - window.innerHeight * 0.42), min: h - SHEET_MIN_PX };
+  }
   (function dragSheet() {
     const head = document.querySelector('.detail-head');
-    let y0 = null;
-    head.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
-    head.addEventListener('touchend', e => {
-      if (y0 == null) return;
-      const dy = e.changedTouches[0].clientY - y0;
-      y0 = null;
-      if (dy < -30) detail.classList.remove('peek');
-      else if (dy > 30) {
-        if (detail.classList.contains('peek')) closeDetail(); else detail.classList.add('peek');
-      }
+    let startY = null, startOff = 0, lastY = 0, lastT = 0, speed = 0, moved = false;
+    head.addEventListener('touchstart', e => {
+      if (!isPhone() || !detail.classList.contains('open') || e.target.closest('button')) return;
+      const offs = sheetOffsets();
+      startOff = detail.classList.contains('min') ? offs.min : detail.classList.contains('peek') ? offs.peek : offs.full;
+      startY = lastY = e.touches[0].clientY; lastT = performance.now(); speed = 0; moved = false;
+      detail.style.transition = 'none';
+    }, { passive: true });
+    head.addEventListener('touchmove', e => {
+      if (startY == null) return;
+      const y = e.touches[0].clientY, now = performance.now();
+      speed = (y - lastY) / Math.max(1, now - lastT); lastY = y; lastT = now;
+      if (Math.abs(y - startY) > 4) moved = true;
+      const offs = sheetOffsets();
+      const off = Math.min(offs.min, Math.max(0, startOff + (y - startY)));
+      detail.style.transform = `translateY(${off}px)`;
+      e.preventDefault();
+    }, { passive: false });
+    head.addEventListener('touchend', () => {
+      if (startY == null) return;
+      const offs = sheetOffsets();
+      const now = startOff + (lastY - startY) + speed * 180; // a flick carries a bit further
+      const pick = Object.entries(offs).sort((x, y) => Math.abs(x[1] - now) - Math.abs(y[1] - now))[0][0];
+      detail.style.transition = ''; detail.style.transform = '';
+      if (!moved) setSheet(detail.classList.contains('min') ? 'peek' : detail.classList.contains('peek') ? 'full' : 'peek');
+      else setSheet(pick);
+      startY = null;
     });
   })();
 
@@ -513,6 +547,7 @@
       detailBody.prepend(el('button', { type: 'button', class: 'link-button back-link', text: routeResults.mode === 'near' ? `← Back to parks near ${routeResults.label}` : '← Back to parks along your route',
         onclick: () => showRouteResults() }));
     }
+    sheetTitle.textContent = p.name;
     setSelected(p.id);
     setPanelOpen(true);
     detailBody.scrollTop = 0;
@@ -1171,6 +1206,7 @@
       ...(rows.length ? [] : [el('p', { text: `No parks that close to this ${near ? 'place' : 'route'}. Try a bigger distance.` })]),
     );
     setSelected(null);
+    sheetTitle.textContent = near ? `${rows.length} parks near ${routeResults.label}` : `${rows.length} parks along your route`;
     setPanelOpen(true, 'peek');
     detailBody.scrollTop = 0;
   }
