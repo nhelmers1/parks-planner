@@ -10,7 +10,7 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=0.11.0">
+  <link rel="stylesheet" href="css/style.css?v=0.11.1">
 </head>
 <body>
   <header class="topbar">
@@ -26,6 +26,7 @@
   <main>
     <section id="view-map" class="view active">
       <form id="route-form" class="route-bar" autocomplete="off">
+        <button id="route-summary" class="route-summary" type="button" aria-label="Edit search"><span></span><b>✎ Edit</b></button>
         <div class="mode-toggle" role="group" aria-label="Search type">
           <button type="button" data-mode="route" class="on" aria-pressed="true">Route</button>
           <button type="button" data-mode="near" aria-pressed="false">Near a place</button>
@@ -138,11 +139,11 @@
   </aside>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="js/storage.js?v=0.11.0"></script>
-  <script src="js/sync-config.js?v=0.11.0"></script>
-  <script src="js/sync.js?v=0.11.0"></script>
-  <script src="js/match.js?v=0.11.0"></script>
-  <script src="js/route.js?v=0.11.0"></script>
-  <script src="js/app.js?v=0.11.0"></script>
+  <script src="js/storage.js?v=0.11.1"></script>
+  <script src="js/sync-config.js?v=0.11.1"></script>
+  <script src="js/sync.js?v=0.11.1"></script>
+  <script src="js/match.js?v=0.11.1"></script>
+  <script src="js/route.js?v=0.11.1"></script>
+  <script src="js/app.js?v=0.11.1"></script>
 </body>
 </html>

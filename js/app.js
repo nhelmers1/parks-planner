@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.11.0';
+  const APP_VERSION = '0.11.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -293,9 +293,10 @@
 
   function showParkOnMap(p) {
     showView('map');
+    if (isPhone() && detail.classList.contains('open')) detail.classList.add('peek');
     const outline = outlineLayers.get(p.id);
     setTimeout(() => {
-      if (outline) map.fitBounds(outline.getBounds(), { padding: [30, 30], maxZoom: 11 });
+      if (outline) map.fitBounds(outline.getBounds(), { ...fitPad(30), maxZoom: 11 });
       else if (p.lat != null) map.setView([p.lat, p.lon], 10);
     }, 50);
   }
@@ -316,8 +317,12 @@
   document.getElementById('detail-close').addEventListener('click', closeDetail);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
 
-  function setPanelOpen(open) {
+  // On phones the panel is a bottom sheet: "peek" shows the top part with the map above,
+  // "full" covers most of the screen. Drag or tap the handle to switch.
+  const isPhone = () => window.matchMedia('(max-width: 640px)').matches;
+  function setPanelOpen(open, size) {
     detail.classList.toggle('open', open);
+    detail.classList.toggle('peek', !!open && size === 'peek');
     detail.setAttribute('aria-hidden', open ? 'false' : 'true');
     document.body.classList.toggle('panel-open', open);
     setTimeout(() => map.invalidateSize(), 220);
@@ -326,6 +331,31 @@
   function closeDetail() {
     setSelected(null);
     setPanelOpen(false);
+  }
+
+  const sheetHandle = el('button', { type: 'button', class: 'sheet-handle', 'aria-label': 'Expand or shrink the panel',
+    onclick: () => detail.classList.toggle('peek') });
+  document.querySelector('.detail-head').prepend(sheetHandle);
+  (function dragSheet() {
+    const head = document.querySelector('.detail-head');
+    let y0 = null;
+    head.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
+    head.addEventListener('touchend', e => {
+      if (y0 == null) return;
+      const dy = e.changedTouches[0].clientY - y0;
+      y0 = null;
+      if (dy < -30) detail.classList.remove('peek');
+      else if (dy > 30) {
+        if (detail.classList.contains('peek')) closeDetail(); else detail.classList.add('peek');
+      }
+    });
+  })();
+
+  // Leave room for the bottom sheet when zooming the map on a phone.
+  function fitPad(base) {
+    return isPhone()
+      ? { paddingTopLeft: [base, base], paddingBottomRight: [base, Math.round(window.innerHeight * 0.42) + base] }
+      : { padding: [base, base] };
   }
 
   function scoreBar(label, value, cls) {
@@ -1010,6 +1040,7 @@
       drawRoute(r, points, list);
       routeResults = { list, miles: r.miles, hours: r.hours, maxMiles,
         label: `${points[0].label.split(',')[0]} to ${points[points.length - 1].label.split(',')[0]}` };
+      collapseSearch(`${routeResults.label} · ${maxMiles} mi`);
       routeStatus.textContent = `${Math.round(r.miles)} miles, about ${formatHours(r.hours)} of driving. `
         + `${list.length} parks within ${maxMiles} miles.`;
       showRouteResults();
@@ -1019,6 +1050,18 @@
     } finally {
       btn.disabled = false;
     }
+  });
+
+  // After a search on a phone, fold the search box into one line; tap it to edit.
+  const routeSummary = document.getElementById('route-summary');
+  function collapseSearch(text) {
+    routeSummary.querySelector('span').textContent = text;
+    routeForm.classList.add('collapsed');
+    setTimeout(() => map.invalidateSize(), 50);
+  }
+  routeSummary.addEventListener('click', () => {
+    routeForm.classList.remove('collapsed');
+    setTimeout(() => map.invalidateSize(), 50);
   });
 
   async function searchNear() {
@@ -1035,6 +1078,7 @@
       localStorage.setItem(ROUTE_KEY, JSON.stringify({ mode: 'near', points: [pt], maxMiles }));
       drawCircle(pt, maxMiles, list);
       routeResults = { mode: 'near', list, maxMiles, label: pt.label === 'Your location' ? 'you' : pt.label.split(',')[0] };
+      collapseSearch(`Near ${routeResults.label} · ${maxMiles} mi`);
       routeStatus.textContent = `${list.length} parks within ${maxMiles} miles of ${routeResults.label}.`;
       showRouteResults();
     } catch (err) {
@@ -1054,12 +1098,13 @@
     routeIds = new Set(list.map(x => x.park.id));
     parkById.forEach(p => refreshMarker(p.id));
     showView('map');
-    setTimeout(() => map.fitBounds(circle.getBounds(), { padding: [20, 20] }), 260);
+    setTimeout(() => map.fitBounds(circle.getBounds(), fitPad(20)), 260);
   }
 
   document.getElementById('route-clear').addEventListener('click', () => {
     routeLayer.clearLayers();
     routeResults = null; routeIds = null;
+    routeForm.classList.remove('collapsed');
     parkById.forEach(p => refreshMarker(p.id));
     routeStatus.textContent = '';
     routeStops.replaceChildren();
@@ -1085,7 +1130,7 @@
     routeIds = new Set(list.map(x => x.park.id));
     parkById.forEach(p => refreshMarker(p.id));
     showView('map');
-    setTimeout(() => map.fitBounds(line.getBounds(), { padding: [30, 30] }), 260);
+    setTimeout(() => map.fitBounds(line.getBounds(), fitPad(30)), 260);
   }
 
   function showRouteResults() {
@@ -1126,7 +1171,7 @@
       ...(rows.length ? [] : [el('p', { text: `No parks that close to this ${near ? 'place' : 'route'}. Try a bigger distance.` })]),
     );
     setSelected(null);
-    setPanelOpen(true);
+    setPanelOpen(true, 'peek');
     detailBody.scrollTop = 0;
   }
 
