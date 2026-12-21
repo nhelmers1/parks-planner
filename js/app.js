@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.14.1';
+  const APP_VERSION = '0.14.2';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -68,6 +68,18 @@
   // the detailed OpenStreetMap one (forests, land use) is a setting.
   const OSM_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   let baseLayer = null, baseKey = '';
+  // Country borders drawn by us when zoomed far out (the background map leaves them faint or out there).
+  let countryLines = null;
+  const countryStyle = () => ({ color: document.documentElement.dataset.theme === 'dark' ? '#8d9a93' : '#7d8a83', weight: 1, opacity: 0.8, interactive: false });
+  fetch('data/country_borders.geojson').then(r => r.ok ? r.json() : null).then(geo => {
+    if (!geo) return;
+    map.createPane('countries').style.zIndex = 250; // above the background, below parks
+    map.getPane('countries').style.pointerEvents = 'none';
+    countryLines = L.geoJSON(geo, { pane: 'countries', style: countryStyle });
+    const sync = () => { if (map.getZoom() <= 4) countryLines.addTo(map); else countryLines.remove(); };
+    map.on('zoomend', sync);
+    sync();
+  }).catch(() => {});
   function setBasemap() {
     const dark = document.documentElement.dataset.theme === 'dark';
     const key = settings.detailedMap ? 'osm' : dark ? 'dark_all' : 'light_all';
@@ -81,6 +93,7 @@
       });
     baseLayer.addTo(map);
     baseLayer.bringToBack();
+    if (countryLines) countryLines.setStyle(countryStyle());
     map.getContainer().classList.toggle('osm-tiles', key === 'osm');
     baseKey = key;
   }
