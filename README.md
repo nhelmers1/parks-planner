@@ -29,3 +29,15 @@ backup file now and then, especially after a trip.
 The key is stored as a GitHub repository secret named `NPS_API_KEY`
 (Settings, then Secrets and variables, then Actions). It is never written in
 the code.
+
+## How park data is built
+
+1. `scripts/fetch_nps.py` downloads parks, visitor centers and places from the NPS Data API.
+2. `scripts/fetch_boundaries.py` downloads park outlines from the NPS Land Resources Division.
+3. `scripts/build_parks.py` keeps the official units, adds travel regions (`scripts/regions.py`),
+   key locations, short summaries and tag scores (`scripts/tags.py`), and writes `data/parks.json`,
+   `data/boundaries.geojson` and `data/review/tags_review.csv`.
+
+The "Fetch NPS data" job runs all three on the 1st of each month, or on demand from the Actions tab.
+
+Tag scores in `data/tag_overrides.json` are set by hand and always win over the automatic scores.
