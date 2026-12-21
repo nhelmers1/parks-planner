@@ -10,7 +10,7 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=0.19.7">
+  <link rel="stylesheet" href="css/style.css?v=0.20.0">
 </head>
 <body>
   <header class="topbar">
@@ -135,6 +135,11 @@
           <input id="set-rivers" type="checkbox" class="switch">
         </label>
         <label class="setting-row">
+          <span><strong>Show forests, BLM land and wilderness</strong>
+            <span class="muted small">National forests and grasslands, BLM monuments and conservation areas, and wilderness areas, shown with a ▲. Turn this off to see only National Park Service sites.</span></span>
+          <input id="set-lands" type="checkbox" class="switch">
+        </label>
+        <label class="setting-row">
           <span><strong>Show parkways</strong>
             <span class="muted small">Scenic roads like the Blue Ridge Parkway and Natchez Trace are long, thin parks. Turn this off to hide them from the map, list and searches.</span></span>
           <input id="set-parkways" type="checkbox" class="switch">
@@ -187,11 +192,11 @@
   </aside>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="js/storage.js?v=0.19.7"></script>
-  <script src="js/sync-config.js?v=0.19.7"></script>
-  <script src="js/sync.js?v=0.19.7"></script>
-  <script src="js/match.js?v=0.19.7"></script>
-  <script src="js/route.js?v=0.19.7"></script>
-  <script src="js/app.js?v=0.19.7"></script>
+  <script src="js/storage.js?v=0.20.0"></script>
+  <script src="js/sync-config.js?v=0.20.0"></script>
+  <script src="js/sync.js?v=0.20.0"></script>
+  <script src="js/match.js?v=0.20.0"></script>
+  <script src="js/route.js?v=0.20.0"></script>
+  <script src="js/app.js?v=0.20.0"></script>
 </body>
 </html>

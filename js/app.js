@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.19.7';
+  const APP_VERSION = '0.20.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 6; // ...or just the open park's, from further out
@@ -47,7 +47,8 @@
   }
 
   function metaLine(p) {
-    return [p.designation, (p.states || []).join(', '), (p.regions || []).join(', ')].filter(Boolean).join(' · ');
+    const agency = p.agency && p.agency !== 'NPS' ? { USFS: 'Forest Service', BLM: 'BLM', FWS: 'Fish & Wildlife Service' }[p.agency] || p.agency : null;
+    return [p.designation, agency, (p.states || []).join(', '), (p.regions || []).join(', ')].filter(Boolean).join(' · ');
   }
 
   // ----- Tabs -----
@@ -170,6 +171,7 @@
     if (shapeCache.has(p.id)) return shapeCache.get(p.id);
     let shape = 'circle';
     if (p.type === 'National Park') shape = 'star';
+    else if (isLand(p)) shape = 'triangle';
     else if (HISTORY_TYPES.has(p.type)) shape = 'diamond';
     else if (p.type === 'National Monument' || p.type === 'Other') {
       // Monuments can be either (Devils Tower vs. Statue of Liberty): go by their scores.
@@ -191,6 +193,9 @@
       if (shape === 'diamond') {
         const a = r * 1.3;
         d = `M${x},${y - a}L${x + a},${y}L${x},${y + a}L${x - a},${y}Z`;
+      } else if (shape === 'triangle') {
+        const a = r * 1.45;
+        d = `M${x},${y - a}L${x + a * 0.95},${y + a * 0.7}L${x - a * 0.95},${y + a * 0.7}Z`;
       } else {
         const outer = r * 1.7, inner = outer * 0.48;
         d = '';
@@ -217,6 +222,7 @@
     el('div', { class: 'lg-sep' }, [el('span', { class: 'lg-shape', text: '★' }), 'National park']),
     el('div', {}, [el('span', { class: 'lg-shape', text: '●' }), 'Nature site']),
     el('div', {}, [el('span', { class: 'lg-shape', text: '◆' }), 'History site']),
+    el('div', {}, [el('span', { class: 'lg-shape', text: '▲' }), 'Forest, BLM or wilderness']),
     el('div', { class: 'lg-note', text: 'Faded = weaker match for you. Zoom in to see the smaller sites, and visitor centers and campgrounds.' }),
     ]));
     L.DomEvent.disableClickPropagation(box);
@@ -236,15 +242,16 @@
 
   // App settings (saved on this device).
   const SETTINGS_KEY = 'parksPlanner.settings.v1';
-  const SETTING_DEFAULTS = { showTrails: false, showRivers: true, showParkways: true, minMatch: 0, fadeBelow: 70, theme: 'auto', detailedMap: false, allAreas: false };
+  const SETTING_DEFAULTS = { showTrails: false, showRivers: true, showParkways: true, minMatch: 0, fadeBelow: 70, theme: 'auto', detailedMap: false, allAreas: false, showLands: true };
   const settings = (() => {
     try { return { ...SETTING_DEFAULTS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; }
     catch (err) { return { ...SETTING_DEFAULTS }; }
   })();
   const saveSettings = () => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
   // In the app at all (list, map, searches): long trails and rivers can be switched off.
+  const isLand = p => p.agency && p.agency !== 'NPS'; // forests, BLM, wilderness
   const isListed = p => (settings.showTrails || p.type !== 'Trail') && (settings.showRivers || p.type !== 'River')
-    && (settings.showParkways || p.type !== 'Parkway');
+    && (settings.showParkways || p.type !== 'Parkway') && (settings.showLands || !isLand(p));
   // On the map and in searches: also hide weak matches when that setting is on.
   // Parks you marked (want to visit, visited) and the open park always show.
   let matchCache = null;
@@ -300,6 +307,13 @@
       return { color: STATUS_COLORS.want, weight: 2.5, fillColor: 'url(#again-stripes)', fillOpacity: 0.45 };
     }
     const dark = document.documentElement.dataset.theme === 'dark';
+    if (st === 'none' && isLand(p)) {
+      // Forests, BLM land and wilderness: lighter, so they don't swamp the parks. Wilderness is dashed.
+      const lc = dark ? '#8fb37a' : '#5e7f4c';
+      const wild = p.type === 'Wilderness', forest = p.type === 'National Forest or Grassland';
+      return { color: lc, weight: forest ? 0.9 : 1.1, dashArray: wild ? '5 4' : null, fillColor: lc,
+        fillOpacity: forest ? 0.05 : (dark ? 0.12 : 0.1) };
+    }
     const c = st === 'none' && dark ? '#5fbf78' : STATUS_COLORS[st]; // brighter green on the dark map
     return { color: c, weight: st === 'none' ? 1.2 : 2, fillColor: c, fillOpacity: st === 'none' ? (dark ? 0.22 : 0.18) : 0.3 };
   }
@@ -518,9 +532,14 @@
   async function loadOutlines() {
     try {
       if (outlineGroup) return; // already loaded
+      const landsP = fetch('data/lands_boundaries.geojson', { cache: 'no-cache' })
+        .then(r => (r.ok ? r.json() : null)).catch(() => null);
       const res = await fetch('data/boundaries.geojson', { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const geo = await res.json();
+      const lands = await landsP;
+      // Forests and other lands first, so park areas sit on top of them.
+      if (lands && lands.features) geo.features = [...lands.features, ...geo.features];
       outlineGroup = L.geoJSON(geo, {
         style: feature => {
           const p = parkById.get(feature.properties.id);
@@ -834,6 +853,7 @@
             onclick: () => removeStop(routeResults.points.findIndex(pt => pt.parkId === p.id)) })
           : el('button', { type: 'button', class: 'button', text: '+ Add to trip', onclick: () => addParkToTrip(p.id) })) : null,
         safeLink(p.url, 'Official website'),
+        safeLink(p.recUrl, 'Recreation.gov'),
       ].filter(Boolean)),
       visitSection(p),
       el('section', {}, [el('h3', { text: 'What it offers' }),
@@ -853,8 +873,9 @@
 
   // ----- Park photos (from the park service) -----
   let photos = null;
-  const photosReady = fetch('data/photos.json')
-    .then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(d => { photos = d; });
+  const getJson = url => fetch(url).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+  const photosReady = Promise.all([getJson('data/photos.json'), getJson('data/lands_photos.json')])
+    .then(([a, b]) => { photos = { ...b, ...a }; });
 
   // Photos sit in a strip you swipe through (phone) or step with arrows (computer).
   function photoBlock(p) {
@@ -1001,7 +1022,7 @@
           el('span', { class: 'crowd-bar', style: `height:${Math.max(2, Math.round(22 * v[i] / (maxV || 1)))}px` })))) : null,
       ].filter(Boolean)),
     ]);
-    const detail = el('p', { class: 'month-detail', text: 'Tap a month to see its numbers.' });
+    const detail = el('p', { class: 'month-detail', text: window.matchMedia('(hover: hover)').matches ? 'Point at a month to see its numbers.' : 'Tap a month to see its numbers.' });
     const showMonth = i => {
       table.querySelectorAll('.picked').forEach(n => n.classList.remove('picked'));
       table.querySelectorAll('tr').forEach(tr => { const cell = tr.children[i + 1]; if (cell) cell.classList.add('picked'); });
@@ -1012,11 +1033,14 @@
       if (v) bits.push(`about ${v[i].toLocaleString()} visitors`);
       detail.replaceChildren(el('strong', { text: `${MONTHS[i]}${best.has(i + 1) ? ' (a best month)' : ''}: ` }), bits.join(' · '));
     };
-    table.addEventListener('click', e => {
+    const pick = e => {
       const cell = e.target.closest('td, th');
       if (!cell || cell.cellIndex < 1) return;
       showMonth(cell.cellIndex - 1);
-    });
+    };
+    table.addEventListener('click', pick);
+    // On a computer, just pointing at a month shows its numbers.
+    if (window.matchMedia('(hover: hover)').matches) table.addEventListener('mouseover', pick);
     const notes = [];
     if (c) notes.push(`Weather: 30-year averages from the ${c.station} station (${c.elevFt.toLocaleString()} ft)${c.miles ? `, ${c.miles} mi from the park` : ''}. Higher parts of the park can be much colder. Precip is rain plus melted snow.`);
     if (v) notes.push('Crowds: average visitors per month over the last 3 years.');
@@ -2014,6 +2038,13 @@
     saveSettings();
     applyTrailSetting();
   });
+  const landsBox = document.getElementById('set-lands');
+  landsBox.checked = settings.showLands;
+  landsBox.addEventListener('change', () => {
+    settings.showLands = landsBox.checked;
+    saveSettings();
+    refreshShown();
+  });
   const parkwaysBox = document.getElementById('set-parkways');
   parkwaysBox.checked = settings.showParkways;
   parkwaysBox.addEventListener('change', () => {
@@ -2107,10 +2138,11 @@
   async function loadParks() {
     const status = document.getElementById('list-status');
     try {
+      const landsP = fetch('data/lands.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : { parks: [] })).catch(() => ({ parks: [] }));
       const res = await fetch('data/parks.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const payload = await res.json();
-      parks = payload.parks || [];
+      parks = [...(payload.parks || []), ...((await landsP).parks || [])];
       groups = payload.categories || [];
       parkById = new Map(parks.map(p => [p.id, p]));
     } catch (err) {
