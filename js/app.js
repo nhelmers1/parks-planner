@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.5.5';
+  const APP_VERSION = '0.5.6';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -324,17 +324,14 @@
   function matchSection(p) {
     const m = Match.score(p, UserData.getPrefs(), groups);
     if (!m) return null;
-    const lines = [el('span', { class: `match-pill ${matchClass(m.pct)}`, text: `${m.pct}% match` })];
+    const lines = [];
     if (m.strong.length) lines.push(el('span', { class: 'small', text: `Great for: ${m.strong.slice(0, 4).join(', ')}` }));
-    if (m.weak.length) lines.push(el('span', { class: 'small muted', text: `Not much: ${m.weak.slice(0, 3).join(', ')}` }));
     const why = el('details', { class: 'match-why' }, el('summary', { text: 'How this score works' }));
     why.appendChild(el('div', { class: 'why-row why-head' }, [
       el('span', { text: 'Category' }), el('span', { text: 'Park' }), el('span', { text: 'You' }), el('span', { text: 'Points' }),
     ]));
-    m.parts.forEach((x, i) => {
-      if (!x.has && (i === 0 || m.parts[i - 1].has)) {
-        why.appendChild(el('div', { class: 'why-sep muted small', text: "Things it doesn't really have (count only a little):" }));
-      }
+    m.parts.forEach(x => {
+      if (!x.has) return; // things the park doesn't have aren't listed
       const pts = Math.round(x.points);
       why.appendChild(el('div', { class: `why-row${x.has ? '' : ' not-counted'}` }, [
         el('span', { text: x.name }),
@@ -345,10 +342,19 @@
     });
     why.appendChild(el('p', { class: 'muted small', text:
       "Each category counts by how big it is at this park times how much you care, so the park's main "
-      + "features drive the match and small ones only nudge it. Things it doesn't have count only a little. "
+      + "features drive the match and small ones only nudge it. Things it doesn't have aren't listed; they lower the match only a little. "
       + 'The points add up to the match.' }));
     lines.push(why);
     return el('div', { class: 'match-box' }, lines);
+  }
+
+  function matchBadge(p) {
+    const m = Match.score(p, UserData.getPrefs(), groups);
+    if (!m) return null;
+    return el('div', { class: `match-big ${matchClass(m.pct)}` }, [
+      el('span', { class: 'match-big-num', text: `${m.pct}%` }),
+      el('span', { class: 'match-big-label', text: 'match' }),
+    ]);
   }
 
   function matchClass(pct) {
@@ -416,8 +422,10 @@
         el('span', { class: 'loc-head-name', text: loc.name }),
         el('span', { class: 'muted small', text: loc.kind }),
       ]) : null,
-      el('h2', { text: p.name }),
-      el('p', { class: 'muted small', text: metaLine(p) }),
+      el('div', { class: 'detail-head' }, [
+        el('div', {}, [el('h2', { text: p.name }), el('p', { class: 'muted small', text: metaLine(p) })]),
+        matchBadge(p),
+      ]),
       matchSection(p),
       trackingSection(p),
       p.summary ? el('p', { class: 'summary', text: p.summary }) : null,
