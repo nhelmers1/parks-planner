@@ -518,17 +518,18 @@
   }
 
   function hikesBlock(p, x) {
-    const hikes = x.hikes || [];
-    if (!hikes.length) {
-      return (p.tags || {}).hiking >= 3
-        ? [el('h3', { text: 'Hikes' }), el('p', { class: 'muted small', text: 'Limited trail info: the park service doesn\'t list hikes for this park yet. Check the official website.' })]
+    // Only show hikes when the park service gives distances for at least two of them.
+    const hikes = (x.hikes || []).filter(h => h.miles);
+    if (hikes.length < 2) {
+      return (p.tags || {}).hiking >= 3 || (x.hikes || []).length
+        ? [el('h3', { text: 'Hikes' }), el('p', { class: 'muted small', text: 'Limited trail info: the park service doesn\'t list hike distances for this park. Check the official website for trails.' })]
         : [];
     }
     const kindWord = k => ({ 'round-trip': 'round trip', roundtrip: 'round trip', loop: 'loop', 'one-way': 'one way', 'out-and-back': 'out and back' }[k] || '');
     return [
       el('h3', { text: 'Hikes' }),
       el('p', { class: 'muted small', text: x.hikeCount > hikes.length
-        ? `The park service lists ${x.hikeCount} hikes here. The ${hikes.length} longest:` : `Hikes the park service lists here, longest first:` }),
+        ? `The park service lists ${x.hikeCount} hikes here. The longest ones with a stated distance:` : 'Hikes the park service lists here, longest first:' }),
       el('ul', { class: 'hike-list' }, hikes.map(h => el('li', {}, [
         h.url && /^https:\/\//.test(h.url) ? el('a', { href: h.url, target: '_blank', rel: 'noopener', text: h.name }) : el('span', { text: h.name }),
         el('span', { class: 'muted small', text: [h.miles ? `${h.miles} mi${kindWord(h.kind) ? ` ${kindWord(h.kind)}` : ''}` : null, h.time].filter(Boolean).join(' · ') || 'Distance not listed' }),
