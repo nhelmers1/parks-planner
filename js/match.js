@@ -10,7 +10,8 @@
 // the park's score times how much the person likes it compared with their
 // favorite part. A park with no part-by-part detail uses its overall category
 // score for every part. The category counts as much as the person's favorite
-// part.
+// part, or, once every part is set, as much as the simple average of the parts
+// (which is also what the category slider then shows).
 //
 // Strengths count more than weaknesses: when averaging, each item is weighted
 // by (how much you care) x (STRENGTH_BOOST + the park's score). A park great
@@ -28,7 +29,7 @@
 
   function subWeight(cat, sub, prefs) {
     const v = prefs.subs && prefs.subs[sub.id];
-    return v != null ? v : ((prefs.cats || {})[cat.id] || 0);
+    return v != null ? v : categoryValue(cat, prefs);
   }
 
   // Average of values (0-10) with importance weights, leaning toward the high values.
@@ -39,6 +40,19 @@
       num += w * value; den += w;
     });
     return den ? num / den : 0;
+  }
+
+  function allPartsSet(cat, prefs) {
+    return cat.subs.length > 0 && cat.subs.every(s => prefs.subs && prefs.subs[s.id] != null);
+  }
+
+  // The category's own value: the slider, or the simple average of its parts
+  // once every part has been set.
+  function categoryValue(cat, prefs) {
+    if (allPartsSet(cat, prefs)) {
+      return Math.round(cat.subs.reduce((t, s) => t + prefs.subs[s.id], 0) / cat.subs.length);
+    }
+    return (prefs.cats || {})[cat.id] || 0;
   }
 
   function categoryFit(p, cat, prefs) {
@@ -55,7 +69,10 @@
       if (!v || !weights[i]) return; // the park doesn't have this part, or it doesn't matter to you
       items.push({ value: v * weights[i] / wmax, weight: 1 });
     });
-    return { weight: wmax, fit: leaningAverage(items), custom: true };
+    // With every part set, the category counts as much as the average of its parts;
+    // otherwise as much as your favorite part.
+    const weight = allPartsSet(cat, prefs) ? categoryValue(cat, prefs) : wmax;
+    return { weight, fit: leaningAverage(items), custom: true };
   }
 
   function hasAny(prefs, groups) {
@@ -83,5 +100,5 @@
     };
   }
 
-  window.Match = { score, hasAny, categoryFit, isCustomized, subWeight };
+  window.Match = { score, hasAny, categoryFit, isCustomized, subWeight, allPartsSet, categoryValue };
 })();

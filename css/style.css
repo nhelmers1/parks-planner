@@ -204,3 +204,4 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 .why-row .up { color: #1d6a33; font-weight: 600; }
 .why-row .down { color: #a33a2a; font-weight: 600; }
 .match-why p { margin: 6px 0 0; }
+.pref-row.main.averaged input[type=range] { opacity: .75; }

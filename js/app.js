@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.4.3';
+  const APP_VERSION = '0.4.4';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -546,25 +546,43 @@
       g.categories.forEach(c => {
         const subsBox = el('div', { class: 'pref-subs' });
         const note = el('span', { class: 'pref-custom' });
+        let main;
         const updateNote = () => {
-          note.textContent = Match.isCustomized(c, prefs) ? 'Customized' : '';
+          const all = Match.allPartsSet(c, prefs);
+          note.textContent = all ? 'Average of parts' : Match.isCustomized(c, prefs) ? 'Customized' : '';
+          if (!main) return;
+          const input = main.querySelector('input');
+          input.disabled = all;
+          main.classList.toggle('averaged', all);
+          if (all) {
+            const v = Match.categoryValue(c, prefs);
+            input.value = String(v);
+            main.querySelector('.pref-value').textContent = String(v);
+          }
         };
         const fillSubs = () => {
           const rows = c.subs.map(s => {
             const row = prefSlider(s.name, Match.subWeight(c, s, prefs), v => {
+              const wasAll = Match.allPartsSet(c, prefs);
               prefs.subs[s.id] = v; row.classList.remove('following'); updateNote(); save();
+              // When the last part is set, the category becomes their average.
+              if (!wasAll && Match.allPartsSet(c, prefs)) fillSubs();
             }, 'sub');
             if (prefs.subs[s.id] == null) row.classList.add('following');
             return row;
           });
           const reset = el('button', { type: 'button', class: 'link-button small', text: `Reset parts to follow ${c.name}` });
           reset.addEventListener('click', () => {
+            const avg = Match.categoryValue(c, prefs);
             c.subs.forEach(s => { delete prefs.subs[s.id]; });
+            prefs.cats[c.id] = avg;
+            const input = main.querySelector('input');
+            input.value = String(avg); main.querySelector('.pref-value').textContent = String(avg);
             save(); fillSubs(); updateNote();
           });
           subsBox.replaceChildren(...rows, Match.isCustomized(c, prefs) ? reset : '');
         };
-        const main = prefSlider(c.name, prefs.cats[c.id] || 0, v => {
+        main = prefSlider(c.name, Match.categoryValue(c, prefs), v => {
           prefs.cats[c.id] = v;
           save();
           // Parts you haven't set follow the category slider.
