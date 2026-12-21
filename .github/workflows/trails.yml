@@ -1,11 +1,12 @@
 name: Fetch trails
 
-# Trails from OpenStreetMap with climb from terrain data. Slow (about an hour),
-# so it runs on its own, monthly.
+# Trails from OpenStreetMap with climb from terrain data. Slow (hours), so it works in
+# batches: each run fetches parks for up to 4 hours, saves, and the next run continues.
+# Runs daily; once every park is fresh (under 25 days old) a run finishes in a minute.
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 10 2 * *" # monthly, the 2nd
+    - cron: "0 10 * * *" # daily; quick when there's nothing to do
 
 permissions:
   contents: write
@@ -22,7 +23,7 @@ jobs:
       - name: Trails and climb
         run: |
           pip install --quiet pillow
-          python scripts/fetch_osm_trails.py
+          TIME_BUDGET=14400 python scripts/fetch_osm_trails.py
       - name: Rebuild park extras
         run: python scripts/build_extras.py
       - name: Save changes

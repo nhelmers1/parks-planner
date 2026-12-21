@@ -13,6 +13,7 @@ network). If it fails for a park, that park keeps its previous values.
 """
 import io
 import json
+import os
 import math
 import re
 import sys
@@ -26,6 +27,7 @@ PARKS = ROOT / "data" / "parks.json"
 BOUNDS = ROOT / "data" / "boundaries.geojson"
 SIGNATURE = ROOT / "data" / "hand" / "signature_hikes.txt"
 OUT = ROOT / "data" / "raw" / "osm_trails.json"
+REFRESH_DAYS = 25  # a park's trails are re-fetched once they are this old
 OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
 TILE = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
 ZOOM = 14
@@ -218,16 +220,35 @@ SAC_WORD = {"hiking": "easy path", "mountain_hiking": "mountain trail", "demandi
 def main():
     parks = json.loads(PARKS.read_text())["parks"]
     shapes = {f["properties"]["id"]: f["geometry"] for f in json.loads(BOUNDS.read_text())["features"]}
-    old = json.loads(OUT.read_text())["parks"] if OUT.exists() else {}
+    prev = json.loads(OUT.read_text()) if OUT.exists() else {}
+    old = prev.get("parks", {})
+    # Entries from before batching have no "at": date them by the file's fetch time.
+    try:
+        fetched = time.mktime(time.strptime(prev.get("fetchedAt", ""), "%Y-%m-%dT%H:%M:%SZ")) - time.timezone
+    except ValueError:
+        fetched = 0
+    for v in old.values():
+        v.setdefault("at", int(fetched))
     try:
         elevation = Elevation()
     except Exception as err:
         print(f"Elevation off ({err})"); elevation = None
-    out, started, failed = {}, time.time(), 0
-    for i, p in enumerate(parks):
+    # Works in batches so a run never hits GitHub's time limit: parks done in the last
+    # REFRESH_DAYS are kept, the rest are fetched (oldest first) until TIME_BUDGET runs out,
+    # and whatever got done is saved. The next run picks up where this one stopped.
+    budget = float(os.environ.get("TIME_BUDGET", 4 * 3600))
+    now = time.time()
+    fresh = lambda pid: now - (old.get(pid) or {}).get("at", 0) < REFRESH_DAYS * 86400
+    out, started, failed, skipped_for_time = dict(old), time.time(), 0, 0
+    todo = [p for p in parks if shapes.get(p["id"]) and p.get("type") != "Trail" and not fresh(p["id"])]
+    todo.sort(key=lambda p: (old.get(p["id"]) or {}).get("at", 0))
+    print(f"{len(todo)} parks to fetch, {len(parks) - len(todo)} up to date")
+    for i, p in enumerate(todo):
+        if time.time() - started > budget:
+            skipped_for_time = len(todo) - i
+            print(f"Time budget used; {skipped_for_time} parks left for the next run")
+            break
         pid, geom = p["id"], shapes.get(p["id"])
-        if not geom or p.get("type") == "Trail":
-            continue
         try:
             trails = park_trails(p["bbox"], rings_of(geom))
         except Exception as err:
@@ -246,12 +267,14 @@ def main():
             if t["sac"]:
                 row["sac"] = sorted(t["sac"])[-1]
             rows.append(row)
-        out[pid] = {"count": len(named), "miles": round(sum(t["miles"] for t in named)), "trails": rows}
+        out[pid] = {"count": len(named), "miles": round(sum(t["miles"] for t in named)), "trails": rows,
+                    "at": int(time.time())}
         if i % 25 == 0:
-            print(f"  {i}/{len(parks)} parks, {time.time() - started:.0f}s")
+            print(f"  {i}/{len(todo)} parks, {time.time() - started:.0f}s", flush=True)
         time.sleep(1)
     OUT.write_text(json.dumps({"fetchedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                               "source": "OpenStreetMap contributors (ODbL)", "parks": out}, separators=(",", ":")))
+                               "source": "OpenStreetMap contributors (ODbL)",
+                               "complete": skipped_for_time == 0, "parks": out}, separators=(",", ":")))
     print(f"Saved OSM trails for {len(out)} parks ({failed} failed) in {time.time() - started:.0f}s")
     # How close are we on hikes with published numbers? (for checking, not used in the app)
     sig = [l.split("|") for l in SIGNATURE.read_text().splitlines() if l and not l.startswith("#")]
