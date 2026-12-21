@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.18.1';
+  const APP_VERSION = '0.18.2';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -100,7 +100,7 @@
   // If those tiles fail to load, fall back to OpenStreetMap so the map is never blank.
   const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas';
   const ESRI_CREDIT = '&copy; Esri, HERE, Garmin, OpenStreetMap';
-  let grayFailed = false, grayErrors = 0;
+  let grayFailed = false, grayErrors = 0, grayLoaded = false;
   function setBasemap() {
     const dark = document.documentElement.dataset.theme === 'dark';
     const key = settings.detailedMap || grayFailed ? 'osm' : dark ? 'Dark' : 'Light';
@@ -113,13 +113,14 @@
         { maxZoom: 18, maxNativeZoom: 16, attribution: ESRI_CREDIT });
       const labels = L.tileLayer(`${ESRI}/World_${key}_Gray_Reference/MapServer/tile/{z}/{y}/{x}`,
         { maxZoom: 18, maxNativeZoom: 16 });
+      // Only give up on the gray map if it never worked at all (not for a few tiles lost on bad wifi).
       base.on('tileerror', () => {
-        if (++grayErrors < 4 || grayFailed) return;
+        if (grayLoaded || ++grayErrors < 10 || grayFailed) return;
         grayFailed = true;
         console.warn('Gray map tiles failed; using OpenStreetMap');
         setBasemap();
       });
-      base.on('tileload', () => { grayErrors = 0; });
+      base.on('tileload', () => { grayLoaded = true; });
       baseLayer = L.layerGroup([base, labels]);
     }
     baseLayer.addTo(map);
