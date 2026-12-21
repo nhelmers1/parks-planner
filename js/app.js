@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.6.2';
+  const APP_VERSION = '0.7.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -118,9 +118,12 @@
   const DOT_BELOW_PX = 14; // show a dot when the park outline is smaller than this on screen
 
   let selectedId = null;
+  let routeIds = null; // when a route search is showing, parks not near it are dimmed
+  const shapes = new Map(); // parkId -> boundary geometry, for route distances
 
   function outlineStyle(p) {
     const base = baseOutlineStyle(p);
+    if (routeIds && !routeIds.has(p.id)) return { ...base, opacity: 0.25, fillOpacity: 0.04 };
     if (p.id !== selectedId) return base;
     return { ...base, weight: 4, fillOpacity: Math.min(0.6, base.fillOpacity + 0.2), dashArray: null };
   }
@@ -143,6 +146,7 @@
 
   function dotStyle(p) {
     const style = baseDotStyle(p);
+    if (routeIds && !routeIds.has(p.id)) return { ...style, opacity: 0.3, fillOpacity: 0.25 };
     if (p.id !== selectedId) return style;
     return { ...style, radius: style.radius + 3, color: '#1d2420', weight: 2.5 };
   }
@@ -245,6 +249,7 @@
           const p = parkById.get(feature.properties.id);
           if (!p) return;
           outlineLayers.set(p.id, layer);
+          shapes.set(p.id, feature.geometry);
           layer.bindTooltip(p.name, { sticky: true });
           layer.on('click', () => openDetail(p.id));
         },
@@ -282,10 +287,16 @@
   document.getElementById('detail-close').addEventListener('click', closeDetail);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
 
+  function setPanelOpen(open) {
+    detail.classList.toggle('open', open);
+    detail.setAttribute('aria-hidden', open ? 'false' : 'true');
+    document.body.classList.toggle('panel-open', open);
+    setTimeout(() => map.invalidateSize(), 220);
+  }
+
   function closeDetail() {
     setSelected(null);
-    detail.classList.remove('open');
-    detail.setAttribute('aria-hidden', 'true');
+    setPanelOpen(false);
   }
 
   function scoreBar(label, value, cls) {
@@ -422,7 +433,7 @@
         el('span', { class: 'loc-head-name', text: loc.name }),
         el('span', { class: 'muted small', text: loc.kind }),
       ]) : null,
-      el('div', { class: 'detail-head' }, [
+      el('div', { class: 'park-head' }, [
         el('div', {}, [el('h2', { text: p.name }), el('p', { class: 'muted small', text: metaLine(p) })]),
         matchBadge(p),
       ]),
@@ -438,9 +449,12 @@
         tagsSection(p)]),
       locationsSection(p),
     ].filter(Boolean));
+    if (routeResults) {
+      detailBody.prepend(el('button', { type: 'button', class: 'link-button back-link', text: '← Back to parks along your route',
+        onclick: () => showRouteResults() }));
+    }
     setSelected(p.id);
-    detail.classList.add('open');
-    detail.setAttribute('aria-hidden', 'false');
+    setPanelOpen(true);
     detailBody.scrollTop = 0;
   }
 
@@ -625,6 +639,202 @@
     f.sort.value = defaultSort();
     showView('list');
   });
+
+  // ----- Route search -----
+  const ROUTE_KEY = 'parksPlanner.route.v1';
+  const routeForm = document.getElementById('route-form');
+  const routeStatus = document.getElementById('route-status');
+  const routeStops = document.getElementById('route-stops');
+  const milesInput = document.getElementById('route-miles');
+  const milesValue = document.getElementById('route-miles-value');
+  const routeLayer = L.layerGroup().addTo(map);
+  let routeResults = null; // { list, miles, hours, label }
+  let routeSort = 'match';
+
+  milesInput.addEventListener('input', () => { milesValue.textContent = `${milesInput.value} mi`; });
+
+  // City and address suggestions as you type.
+  function attachSuggest(input) {
+    const box = el('ul', { class: 'suggest', role: 'listbox' });
+    input.parentNode.appendChild(box);
+    let timer = null, seq = 0;
+    const hide = () => { box.replaceChildren(); box.classList.remove('open'); };
+    input.addEventListener('input', () => {
+      delete input.dataset.lat; delete input.dataset.lon;
+      clearTimeout(timer);
+      const q = input.value.trim();
+      if (q.length < 3) return hide();
+      timer = setTimeout(async () => {
+        const mine = ++seq;
+        try {
+          const found = await RouteSearch.geocode(q, 5);
+          if (mine !== seq) return;
+          box.replaceChildren(...found.map(f => {
+            const item = el('li', { role: 'option', text: f.label });
+            item.addEventListener('mousedown', e => {
+              e.preventDefault();
+              input.value = f.label; input.dataset.lat = f.lat; input.dataset.lon = f.lon;
+              hide();
+            });
+            return item;
+          }));
+          box.classList.toggle('open', found.length > 0);
+        } catch (err) { hide(); }
+      }, 300);
+    });
+    input.addEventListener('blur', () => setTimeout(hide, 150));
+  }
+
+  function addStop(value) {
+    const field = el('div', { class: 'place-field' }, [
+      el('span', { class: 'place-tag', text: 'Stop' }),
+      el('input', { class: 'place-input', type: 'text', placeholder: 'City or address', 'aria-label': 'Stop' }),
+      el('button', { type: 'button', class: 'icon-button small', 'aria-label': 'Remove stop', text: '✕',
+        onclick: () => field.remove() }),
+    ]);
+    routeStops.appendChild(field);
+    const input = field.querySelector('input');
+    if (value) { input.value = value.label; input.dataset.lat = value.lat; input.dataset.lon = value.lon; }
+    attachSuggest(input);
+    return input;
+  }
+
+  document.getElementById('route-add-stop').addEventListener('click', () => addStop().focus());
+  attachSuggest(document.getElementById('route-from'));
+  attachSuggest(document.getElementById('route-to'));
+
+  function placeInputs() {
+    return [document.getElementById('route-from'), ...routeStops.querySelectorAll('input'), document.getElementById('route-to')];
+  }
+
+  async function resolvePlace(input) {
+    if (input.dataset.lat) return { label: input.value, lat: Number(input.dataset.lat), lon: Number(input.dataset.lon) };
+    const found = await RouteSearch.geocode(input.value, 1);
+    if (!found.length) throw new Error(`Couldn't find "${input.value}". Try a city and state.`);
+    input.value = found[0].label; input.dataset.lat = found[0].lat; input.dataset.lon = found[0].lon;
+    return found[0];
+  }
+
+  routeForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const inputs = placeInputs().filter(i => i.value.trim());
+    if (inputs.length < 2) { routeStatus.textContent = 'Enter where you are starting and where you are going.'; return; }
+    const btn = document.getElementById('route-go');
+    btn.disabled = true;
+    document.querySelectorAll('.suggest').forEach(x => { x.classList.remove('open'); x.replaceChildren(); });
+    try {
+      routeStatus.textContent = 'Finding places…';
+      const points = [];
+      for (const i of inputs) points.push(await resolvePlace(i));
+      routeStatus.textContent = 'Getting the driving route…';
+      const r = await RouteSearch.route(points);
+      const maxMiles = Number(milesInput.value);
+      const list = RouteSearch.parksNear(r.coords, parks, shapes, maxMiles);
+      localStorage.setItem(ROUTE_KEY, JSON.stringify({ points, maxMiles }));
+      drawRoute(r, points, list);
+      routeResults = { list, miles: r.miles, hours: r.hours, maxMiles,
+        label: `${points[0].label.split(',')[0]} to ${points[points.length - 1].label.split(',')[0]}` };
+      routeStatus.textContent = `${Math.round(r.miles)} miles, about ${formatHours(r.hours)} of driving. `
+        + `${list.length} parks within ${maxMiles} miles.`;
+      showRouteResults();
+    } catch (err) {
+      console.error(err);
+      routeStatus.textContent = err.message || 'Something went wrong. Try again.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('route-clear').addEventListener('click', () => {
+    routeLayer.clearLayers();
+    routeResults = null; routeIds = null;
+    parkById.forEach(p => refreshMarker(p.id));
+    routeStatus.textContent = '';
+    routeStops.replaceChildren();
+    placeInputs().forEach(i => { i.value = ''; delete i.dataset.lat; delete i.dataset.lon; });
+    localStorage.removeItem(ROUTE_KEY);
+    closeDetail();
+  });
+
+  function formatHours(h) {
+    const hrs = Math.floor(h), mins = Math.round((h - hrs) * 60);
+    return hrs ? `${hrs} hr ${mins} min` : `${mins} min`;
+  }
+
+  function drawRoute(r, points, list) {
+    routeLayer.clearLayers();
+    const line = L.polyline(r.coords, { color: '#ffffff', weight: 8, opacity: 0.9, interactive: false }).addTo(routeLayer);
+    L.polyline(r.coords, { color: '#5b3a8c', weight: 4.5, opacity: 0.95, interactive: false }).addTo(routeLayer);
+    points.forEach((pt, i) => {
+      const last = i === points.length - 1;
+      L.circleMarker([pt.lat, pt.lon], { radius: 7, color: '#fff', weight: 2.5, fillColor: i === 0 ? '#2f7a42' : last ? '#a33a2a' : '#5b3a8c', fillOpacity: 1 })
+        .bindTooltip(`${i === 0 ? 'From' : last ? 'To' : 'Stop'}: ${pt.label}`).addTo(routeLayer);
+    });
+    routeIds = new Set(list.map(x => x.park.id));
+    parkById.forEach(p => refreshMarker(p.id));
+    showView('map');
+    setTimeout(() => map.fitBounds(line.getBounds(), { padding: [30, 30] }), 260);
+  }
+
+  function showRouteResults() {
+    if (!routeResults) return;
+    const prefs = UserData.getPrefs();
+    const hasPrefs = Match.hasAny(prefs, groups);
+    const rows = routeResults.list.map(x => ({ ...x, m: hasPrefs ? Match.score(x.park, prefs, groups) : null }));
+    const sortBy = hasPrefs ? routeSort : 'along';
+    rows.sort(sortBy === 'match'
+      ? (a, b) => (b.m ? b.m.pct : 0) - (a.m ? a.m.pct : 0) || a.miles - b.miles
+      : (a, b) => a.alongMiles - b.alongMiles);
+    const sortSel = el('select', { 'aria-label': 'Sort route results' }, [
+      el('option', { value: 'match', text: 'Best match first' }),
+      el('option', { value: 'along', text: 'In order along the route' }),
+    ]);
+    sortSel.value = sortBy;
+    sortSel.disabled = !hasPrefs;
+    sortSel.addEventListener('change', () => { routeSort = sortSel.value; showRouteResults(); });
+    detailBody.replaceChildren(
+      el('h2', { text: 'Parks along your route' }),
+      el('p', { class: 'muted small', text: `${routeResults.label} · ${Math.round(routeResults.miles)} mi · `
+        + `${rows.length} parks within ${routeResults.maxMiles} mi` }),
+      hasPrefs ? sortSel : el('p', { class: 'muted small', text: 'Set your Preferences to rank these by match.' }),
+      el('ul', { class: 'route-list' }, rows.map(x => {
+        const mine = UserData.getPark(x.park.id);
+        return el('li', {}, el('button', { type: 'button', class: 'route-row', onclick: () => openDetail(x.park.id) }, [
+          el('span', { class: 'route-row-main' }, [
+            el('span', { class: 'park-name', text: x.park.name }),
+            el('span', { class: 'muted small', text: `${x.miles < 0.5 ? 'On the route' : `${Math.round(x.miles)} mi off route`}`
+              + ` · at mile ${Math.round(x.alongMiles)}${mine.visited ? ' · Visited' : ''}${mine.want ? ' · Want to visit' : ''}` }),
+          ]),
+          x.m ? el('span', { class: `badge match ${matchClass(x.m.pct)}`, text: `${x.m.pct}%` }) : null,
+        ]));
+      })),
+      ...(rows.length ? [] : [el('p', { text: 'No parks that close to this route. Try a bigger distance.' })]),
+    );
+    setSelected(null);
+    setPanelOpen(true);
+    detailBody.scrollTop = 0;
+  }
+
+  // Bring back the last search's places (without re-running it).
+  (function restoreRoute() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(ROUTE_KEY) || 'null');
+      if (!saved || !saved.points || saved.points.length < 2) return;
+      const set = (input, pt) => { input.value = pt.label; input.dataset.lat = pt.lat; input.dataset.lon = pt.lon; };
+      set(document.getElementById('route-from'), saved.points[0]);
+      saved.points.slice(1, -1).forEach(pt => addStop(pt));
+      set(document.getElementById('route-to'), saved.points[saved.points.length - 1]);
+      milesInput.value = saved.maxMiles || 30;
+      milesValue.textContent = `${milesInput.value} mi`;
+    } catch (err) { /* ignore */ }
+  })();
+
+  // Keep the side panel below the top bar.
+  function syncTopbar() {
+    document.documentElement.style.setProperty('--topbar-h', `${document.querySelector('.topbar').offsetHeight}px`);
+  }
+  window.addEventListener('resize', syncTopbar);
+  syncTopbar();
 
   // ----- Data -----
   async function loadParks() {
