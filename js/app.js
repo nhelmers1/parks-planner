@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.17.2';
+  const APP_VERSION = '0.18.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -263,7 +263,8 @@
     const pct = matchPct(p);
     return pct == null || pct >= settings.minMatch;
   }
-  const isShown = p => isListed(p) && passesMatch(p);
+  // List filters apply to the map and searches too (the open park always shows).
+  const isShown = p => isListed(p) && passesMatch(p) && (p.id === selectedId || passesFilters(p));
   let outlineGroup = null;
 
   let selectedId = null;
@@ -358,6 +359,7 @@
     outlineLayers.forEach((layer, id) => layer.setStyle(outlineStyle(parkById.get(id))));
     updateDots();
     updateKeyPoints();
+    queueLabels();
   }
 
   function refreshMarker(id) {
@@ -375,7 +377,7 @@
   function queueDots() {
     if (dotsQueued) return;
     dotsQueued = true;
-    requestAnimationFrame(() => { dotsQueued = false; updateDots(); applyTrailSetting(); });
+    requestAnimationFrame(() => { dotsQueued = false; updateDots(); applyTrailSetting(); queueLabels(); });
   }
 
   // Blue dashes over the gold border of "visited, want to go back" parks.
@@ -428,6 +430,75 @@
     });
   }
 
+
+  // ----- Park names on the map once zoomed in (national parks first, the rest closer in) -----
+  map.createPane('labels').style.zIndex = 450; // above areas, below markers
+  map.getPane('labels').style.pointerEvents = 'none';
+  const labelLayer = L.layerGroup().addTo(map);
+  const labelById = new Map();
+  const NP_LABEL_ZOOM = 7, LABEL_ZOOM = 9, MAX_LABELS = 70;
+  function updateLabels() {
+    const z = map.getZoom();
+    const view = map.getBounds().pad(0.1);
+    const want = [];
+    markerById.forEach((m, id) => {
+      const p = parkById.get(id);
+      if (!markers.hasLayer(m) || !view.contains(m.getLatLng())) return;
+      const np = p.type === 'National Park';
+      if (z >= LABEL_ZOOM || (np && z >= NP_LABEL_ZOOM)) want.push(p);
+    });
+    // Too many in view: national parks keep their names.
+    const keep = new Set((want.length > MAX_LABELS ? want.filter(p => p.type === 'National Park') : want).slice(0, MAX_LABELS).map(p => p.id));
+    labelById.forEach((lab, id) => { if (!keep.has(id)) { labelLayer.removeLayer(lab); labelById.delete(id); } });
+    keep.forEach(id => {
+      if (labelById.has(id)) return;
+      const p = parkById.get(id);
+      const lab = L.marker([p.lat, p.lon], {
+        pane: 'labels', interactive: false, keyboard: false,
+        icon: L.divIcon({ className: `park-label${p.type === 'National Park' ? ' np' : ''}`, html: el('span', { text: p.name }), iconSize: null, iconAnchor: [0, 0] }),
+      });
+      labelLayer.addLayer(lab);
+      labelById.set(id, lab);
+    });
+  }
+  let labelTimer = null;
+  const queueLabels = () => { clearTimeout(labelTimer); labelTimer = setTimeout(updateLabels, 120); };
+  map.on('moveend zoomend', queueLabels);
+
+  // ----- Find a park by name, from the map -----
+  const finder = L.control({ position: 'topleft' });
+  finder.onAdd = () => {
+    const box = el('div', { class: 'find-park leaflet-bar' });
+    const input = el('input', { type: 'search', placeholder: 'Find a park', 'aria-label': 'Find a park', autocomplete: 'off' });
+    const list = el('ul', { role: 'listbox' });
+    const go = p => {
+      box.classList.remove('open'); input.value = ''; list.replaceChildren(); input.blur();
+      openDetail(p.id);
+      showParkOnMap(p);
+    };
+    const btn = el('button', { type: 'button', 'aria-label': 'Find a park', text: '🔍', onclick: () => {
+      const open = box.classList.toggle('open');
+      if (open) setTimeout(() => input.focus(), 0); else { input.value = ''; list.replaceChildren(); }
+    } });
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      if (q.length < 2) { list.replaceChildren(); return; }
+      const hits = parks.filter(p => isListed(p) && p.name.toLowerCase().includes(q))
+        .sort((a, b) => (b.name.toLowerCase().startsWith(q) - a.name.toLowerCase().startsWith(q)) || (b.type === 'National Park') - (a.type === 'National Park') || a.name.localeCompare(b.name))
+        .slice(0, 8);
+      list.replaceChildren(...(hits.length ? hits.map(p => el('li', { role: 'option', onclick: () => go(p) },
+        [p.name, el('small', { text: (p.states || []).join(', ') })])) : [el('li', { class: 'muted', text: 'No parks found' })]));
+    });
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { const first = list.querySelector('li[role=option]'); if (first) first.click(); }
+      if (e.key === 'Escape') btn.click();
+    });
+    box.append(btn, input, list);
+    L.DomEvent.disableClickPropagation(box);
+    L.DomEvent.disableScrollPropagation(box);
+    return box;
+  };
+  finder.addTo(map);
 
   function updateKeyPoints() {
     if (map.getZoom() >= KEY_POINT_ZOOM) keyPoints.addTo(map);
@@ -809,6 +880,7 @@
   let extras = {};
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
+  let extrasReady = null;
   async function loadExtras() {
     try {
       const res = await fetch('data/extras.json');
@@ -1002,26 +1074,64 @@
 
   const f = {
     search: document.getElementById('f-search'),
-    type: makeMulti(document.getElementById('f-type'), () => renderList()),
-    region: makeMulti(document.getElementById('f-region'), () => renderList()),
-    state: makeMulti(document.getElementById('f-state'), () => renderList()),
-    status: makeMulti(document.getElementById('f-status'), () => renderList()),
+    type: makeMulti(document.getElementById('f-type'), () => filtersChanged()),
+    region: makeMulti(document.getElementById('f-region'), () => filtersChanged()),
+    state: makeMulti(document.getElementById('f-state'), () => filtersChanged()),
+    status: makeMulti(document.getElementById('f-status'), () => filtersChanged()),
+    month: makeMulti(document.getElementById('f-month'), () => filtersChanged()),
     sort: document.getElementById('f-sort'),
   };
+  f.month.setOptions(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    .map((name, i) => ({ value: String(i + 1), label: name })));
   f.status.setOptions([
     { value: 'visited', label: 'Visited' },
     { value: 'want', label: 'Want to visit' },
     { value: 'not-visited', label: 'Not visited yet' },
     { value: 'notes', label: 'Has notes' },
   ]);
-  f.search.addEventListener('input', renderList);
+  // Filters changed: redraw the list now and the map a moment later.
+  let filterTimer = null;
+  function filtersChanged() {
+    renderList();
+    updateFilterButton();
+    clearTimeout(filterTimer);
+    filterTimer = setTimeout(() => { renderMarkers(); applyTrailSetting(); updateFilterNote(); }, 200);
+  }
+  f.search.addEventListener('input', filtersChanged);
   f.sort.addEventListener('input', renderList);
   document.getElementById('f-clear').addEventListener('click', () => {
     f.search.value = '';
-    [f.type, f.region, f.state, f.status].forEach(m => m.reset());
+    [f.type, f.region, f.state, f.status, f.month].forEach(m => m.reset());
     f.sort.value = defaultSort();
-    renderList();
+    filtersChanged();
   });
+
+  // On phones the filter boxes fold behind a "Filters" button so the pinned bar stays small.
+  const controls = document.querySelector('.list-controls');
+  const fToggle = document.getElementById('f-toggle');
+  controls.classList.add('folded');
+  fToggle.addEventListener('click', () => {
+    const open = controls.classList.toggle('folded') === false;
+    fToggle.setAttribute('aria-expanded', String(open));
+  });
+  function updateFilterButton() {
+    const n = [f.type, f.region, f.state, f.status, f.month].filter(m => m.chosen.size).length;
+    fToggle.textContent = n ? `Filters (${n})` : 'Filters';
+    fToggle.classList.toggle('active', n > 0);
+  }
+
+  // A note on the map while List filters are hiding parks there.
+  const filterNote = el('div', { class: 'filter-note', hidden: '' });
+  document.querySelector('.map-box').append(filterNote);
+  function updateFilterNote() {
+    const on = filtersOn();
+    filterNote.hidden = !on;
+    if (!on) return;
+    const n = parks.filter(p => isListed(p) && passesFilters(p)).length;
+    filterNote.replaceChildren(
+      el('span', { text: `List filters on · ${n} parks` }),
+      el('button', { type: 'button', class: 'link-button', text: 'Clear', onclick: () => document.getElementById('f-clear').click() }));
+  }
 
   function setupFilters() {
     const uniq = arr => [...new Set(arr)].sort((a, b) => a.localeCompare(b));
@@ -1033,13 +1143,19 @@
   }
 
   function matches(p) {
-    if (!isListed(p)) return false;
+    return isListed(p) && passesFilters(p);
+  }
+  function filtersOn() {
+    return !!f.search.value.trim() || [f.type, f.region, f.state, f.status, f.month].some(m => m.chosen.size);
+  }
+  function passesFilters(p) {
     const q = f.search.value.trim().toLowerCase();
     if (q && !(`${p.name} ${p.designation} ${(p.states || []).map(s => STATE_NAMES[s] || s).join(' ')}`
       .toLowerCase().includes(q))) return false;
     if (!f.type.has(p.type)) return false;
     if (!f.region.any(p.regions || [])) return false;
     if (!f.state.any(p.states || [])) return false;
+    if (f.month.chosen.size && !f.month.any(((extras[p.id] || {}).bestMonths || []).map(String))) return false;
     if (!f.status.chosen.size) return true;
     const mine = UserData.getPark(p.id);
     const status = [];
@@ -1077,21 +1193,82 @@
     let status = `Showing ${shown.length} of ${total} parks`;
     if (f.sort.value === 'match' && !scores.size) status += '. Set your Preferences to sort by best match.';
     document.getElementById('list-status').textContent = status;
-    list.replaceChildren(...shown.map(p => {
-      const mine = UserData.getPark(p.id);
-      const m = scores.get(p.id);
-      const badges = el('span', { class: 'badges' }, [
-        m ? el('span', { class: `badge match ${matchClass(m.pct)}`, text: `${m.pct}% match` }) : null,
-        mine.visited ? el('span', { class: 'badge visited', text: 'Visited' }) : null,
-        mine.want ? el('span', { class: 'badge want', text: 'Want to visit' }) : null,
-        mine.notes && mine.notes.trim() ? el('span', { class: 'badge', text: 'Notes' }) : null,
-      ]);
-      return el('li', {}, el('button', { type: 'button', class: 'park-row', onclick: () => openDetail(p.id) }, [
+    list.replaceChildren(...shown.map(p => listRow(p, scores.get(p.id))));
+    if (!photos && !listWaiting) { listWaiting = true; Promise.all([photosReady, extrasReady]).then(renderList); }
+  }
+  let listWaiting = false;
+  let previewId = null;
+
+  function thumb(p) {
+    const ph = photos && (photos[p.id] || [])[0];
+    if (!ph) return el('span', { class: 'row-thumb empty' });
+    const img = el('img', { class: 'row-thumb', alt: '', loading: 'lazy', decoding: 'async', src: `${ph.u}?maxwidth=160&autorotate=false` });
+    img.addEventListener('error', () => img.replaceWith(el('span', { class: 'row-thumb empty' })), { once: true });
+    return img;
+  }
+
+  function listRow(p, m) {
+    const mine = UserData.getPark(p.id);
+    const x = extras[p.id];
+    const badges = el('span', { class: 'badges' }, [
+      m ? el('span', { class: `badge match ${matchClass(m.pct)}`, text: `${m.pct}% match` }) : null,
+      mine.visited ? el('span', { class: 'badge visited', text: 'Visited' }) : null,
+      mine.want ? el('span', { class: 'badge want', text: 'Want to visit' }) : null,
+      mine.notes && mine.notes.trim() ? el('span', { class: 'badge', text: 'Notes' }) : null,
+    ]);
+    const li = el('li', { class: previewId === p.id ? 'open' : '' });
+    const row = el('button', { type: 'button', class: 'park-row', 'aria-expanded': String(previewId === p.id),
+      onclick: () => {
+        const was = previewId === p.id;
+        document.querySelectorAll('#park-list li.open').forEach(o => { o.classList.remove('open'); o.querySelector('.park-preview')?.remove(); });
+        previewId = was ? null : p.id;
+        if (!was) {
+          li.classList.add('open');
+          li.append(previewOf(p, m));
+          setTimeout(() => li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30);
+        }
+      } }, [
+      thumb(p),
+      el('span', { class: 'row-text' }, [
         el('span', { class: 'park-name', text: p.name }),
         el('span', { class: 'muted small', text: metaLine(p) }),
+        x && x.bestMonths && x.bestMonths.length ? el('span', { class: 'muted small', text: `Best: ${monthRanges(x.bestMonths)}` }) : null,
         badges,
-      ]));
-    }));
+      ]),
+    ]);
+    li.append(row);
+    if (previewId === p.id) li.append(previewOf(p, m));
+    return li;
+  }
+
+  // The short version of a park, opened right in the list.
+  function previewOf(p, m) {
+    const catName = new Map(groups.flatMap(g => g.categories.map(c => [c.id, c.name])));
+    const top = Object.entries(p.tags || {}).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => catName.get(k)).filter(Boolean);
+    const x = extras[p.id];
+    const mine = UserData.getPark(p.id);
+    const toggle = (key, label) => {
+      const b = el('button', { type: 'button', class: `chip-toggle${mine[key] ? ' on' : ''}`, text: label, 'aria-pressed': String(!!mine[key]) });
+      b.addEventListener('click', () => {
+        const on = !UserData.getPark(p.id)[key];
+        UserData.setPark(p.id, { [key]: on });
+        refreshMarker(p.id);
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', String(on));
+      });
+      return b;
+    };
+    return el('div', { class: 'park-preview' }, [
+      photoBlock(p),
+      p.summary ? el('p', { class: 'small preview-summary', text: p.summary }) : null,
+      top.length ? el('p', { class: 'small' }, [el('strong', { text: 'Known for: ' }), top.join(', ')]) : null,
+      x && x.bestMonths && x.bestMonths.length ? el('p', { class: 'small' }, [el('strong', { text: 'Best time: ' }), monthRanges(x.bestMonths)]) : null,
+      el('div', { class: 'preview-toggles' }, [toggle('visited', 'Visited'), toggle('want', 'Want to visit')]),
+      el('div', { class: 'buttons preview-buttons' }, [
+        el('button', { type: 'button', class: 'primary', text: 'Full details', onclick: () => openDetail(p.id) }),
+        el('button', { type: 'button', class: 'button', text: 'Show on map', onclick: () => { setSelected(p.id); showParkOnMap(p); } }),
+      ]),
+    ]);
   }
 
   // ----- Preferences -----
@@ -1730,5 +1907,5 @@
   }
 
   loadParks();
-  loadExtras();
+  extrasReady = loadExtras();
 })();

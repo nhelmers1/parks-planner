@@ -10,7 +10,7 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=0.17.2">
+  <link rel="stylesheet" href="css/style.css?v=0.18.0">
 </head>
 <body>
   <header class="topbar">
@@ -60,11 +60,15 @@
     <section id="view-list" class="view">
       <div class="panel">
         <div class="list-controls">
-          <input id="f-search" type="search" placeholder="Search parks" aria-label="Search parks">
+          <div class="search-line">
+            <input id="f-search" type="search" placeholder="Search parks" aria-label="Search parks">
+            <button id="f-toggle" class="button filters-btn" type="button" aria-expanded="false">Filters</button>
+          </div>
           <div id="f-type" class="multi" data-all="All types" data-noun="types"></div>
           <div id="f-region" class="multi" data-all="All regions" data-noun="regions"></div>
           <div id="f-state" class="multi" data-all="All states" data-noun="states"></div>
           <div id="f-status" class="multi" data-all="Visited or not" data-noun="statuses"></div>
+          <div id="f-month" class="multi" data-all="Any month" data-noun="months"></div>
           <select id="f-sort" aria-label="Sort by">
             <option value="match">Sort: Best match</option>
             <option value="name">Sort: Name</option>
@@ -181,11 +185,11 @@
   </aside>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="js/storage.js?v=0.17.2"></script>
-  <script src="js/sync-config.js?v=0.17.2"></script>
-  <script src="js/sync.js?v=0.17.2"></script>
-  <script src="js/match.js?v=0.17.2"></script>
-  <script src="js/route.js?v=0.17.2"></script>
-  <script src="js/app.js?v=0.17.2"></script>
+  <script src="js/storage.js?v=0.18.0"></script>
+  <script src="js/sync-config.js?v=0.18.0"></script>
+  <script src="js/sync.js?v=0.18.0"></script>
+  <script src="js/match.js?v=0.18.0"></script>
+  <script src="js/route.js?v=0.18.0"></script>
+  <script src="js/app.js?v=0.18.0"></script>
 </body>
 </html>
