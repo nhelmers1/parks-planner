@@ -462,3 +462,8 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 .lg-sep { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 2px; }
 .lg-shape { display: inline-block; width: 14px; margin-right: 6px; text-align: center; color: #2f7a42; font-size: 12px; }
 .leaflet-control-attribution { font-size: 10px; }
+
+/* iPhone zooms the whole page in when you tap a text box smaller than 16px (and stays zoomed). */
+@media (max-width: 640px) {
+  input[type=text], input[type=search], input:not([type]), textarea, select, .place-input { font-size: 16px; }
+}

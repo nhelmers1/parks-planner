@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.17.1';
+  const APP_VERSION = '0.17.2';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -1278,6 +1278,14 @@
 
   // Route mode = From, To and stops. Near mode = one place and a circle around it.
   let searchMode = 'route';
+  // Is this park the start, end or center you typed? ("Chiricahua National Park, Arizona")
+  // Then it isn't a park "along the way", so it's left off the results.
+  const plainName = t => (t || '').toLowerCase().split(',')[0].replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+  function isPlacePark(p, places) {
+    const name = plainName(p.name);
+    return places.some(pl => pl && plainName(pl.label) === name);
+  }
+
   function setMode(mode) {
     searchMode = mode;
     routeForm.classList.toggle('near', mode === 'near');
@@ -1322,7 +1330,8 @@
       routeStatus.textContent = 'Getting the driving route…';
       const r = await RouteSearch.route(points);
       const maxMiles = Number(milesInput.value);
-      const list = RouteSearch.parksNear(r.coords, parks.filter(isShown), shapes, maxMiles);
+      const ends = [points[0], points[points.length - 1]];
+      const list = RouteSearch.parksNear(r.coords, parks.filter(p => isShown(p) && !isPlacePark(p, ends)), shapes, maxMiles);
       localStorage.setItem(ROUTE_KEY, JSON.stringify({ mode: 'route', points, maxMiles }));
       drawRoute(r, points, list);
       routeResults = { list, miles: r.miles, hours: r.hours, maxMiles,
@@ -1361,7 +1370,7 @@
       routeStatus.textContent = 'Finding the place…';
       const pt = await resolvePlace(input);
       const maxMiles = Number(milesInput.value);
-      const list = RouteSearch.parksNear([[pt.lat, pt.lon], [pt.lat, pt.lon]], parks.filter(isShown), shapes, maxMiles);
+      const list = RouteSearch.parksNear([[pt.lat, pt.lon], [pt.lat, pt.lon]], parks.filter(p => isShown(p) && !isPlacePark(p, [pt])), shapes, maxMiles);
       localStorage.setItem(ROUTE_KEY, JSON.stringify({ mode: 'near', points: [pt], maxMiles }));
       drawCircle(pt, maxMiles, list);
       routeResults = { mode: 'near', center: { lat: pt.lat, lon: pt.lon }, list, maxMiles, label: pt.label === 'Your location' ? 'you' : pt.label.split(',')[0] };
