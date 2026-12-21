@@ -36,10 +36,20 @@
     save(data);
   }
 
-  // prefs: { cats: {catId: 0-10}, subsOn: {catId: bool}, subs: {subId: 0-10} }
+  // prefs: { cats: {catId: 0-10}, subs: {subId: 0-10} }
+  // A sub-category appears in subs only once the person has set it; until then
+  // it follows its category's value.
   function getPrefs() {
     const p = load().prefs || {};
-    return { cats: p.cats || {}, subsOn: p.subsOn || {}, subs: p.subs || {} };
+    const cats = { ...(p.cats || {}) };
+    const subs = { ...(p.subs || {}) };
+    if (p.subsOn) {
+      // Older format filled every sub with the category value when Details opened.
+      Object.keys(subs).forEach(id => {
+        if ((subs[id] || 0) === (cats[id.split('/')[0]] || 0)) delete subs[id];
+      });
+    }
+    return { cats, subs };
   }
 
   function setPrefs(prefs) {

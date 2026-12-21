@@ -1,31 +1,46 @@
 // Match score: how well a park fits the person's preferences, 0-100.
 //
-// Each category slider (0-10) says how much that category matters; 0 means
-// "doesn't matter". A park's fit for a category is its 0-10 score there.
-// With details turned on, the sub-category sliders decide which parts of the
-// category matter most, and the strongest sub slider sets how much the whole
-// category counts.
+// Each category slider (0-10) says how much the person likes that category in
+// general; 0 means "doesn't matter". A park's fit is its 0-10 score there.
+//
+// If the person has set any sub-category sliders, the category is judged by
+// its parts instead: each part's slider says how much that specific thing
+// matters (parts left alone follow the category slider). The park's fit is
+// its best part, scaled by how much the person likes that part, so a park
+// full of hoodoos does well for someone who loves hoodoos even if they're
+// lukewarm on "geology". The category counts as much as the person's
+// favorite part.
+//
 // Match = sum(weight x fit) / sum(weight x 10), as a percent.
 (function () {
   // A park with a main score but no sub-category detail (common outside the
-  // national parks) gets half its main score for each sub-category, so it is
+  // national parks) gets half its main score for each part, so it is
   // neither ignored nor over-credited.
   const NO_DETAIL_FACTOR = 0.5;
 
+  function isCustomized(cat, prefs) {
+    return cat.subs.some(s => prefs.subs && prefs.subs[s.id] != null);
+  }
+
+  function subWeight(cat, sub, prefs) {
+    const v = prefs.subs && prefs.subs[sub.id];
+    return v != null ? v : ((prefs.cats || {})[cat.id] || 0);
+  }
+
   function categoryFit(p, cat, prefs) {
     const main = (p.tags || {})[cat.id] || 0;
-    const useSubs = prefs.subsOn && prefs.subsOn[cat.id] && cat.subs.length;
-    if (!useSubs) return { weight: (prefs.cats || {})[cat.id] || 0, fit: main };
+    if (!isCustomized(cat, prefs)) return { weight: (prefs.cats || {})[cat.id] || 0, fit: main };
     const parkSubs = p.subs || {};
     const hasDetail = cat.subs.some(s => parkSubs[s.id]);
-    let wsum = 0, vsum = 0, wmax = 0;
-    cat.subs.forEach(s => {
-      const w = (prefs.subs || {})[s.id] || 0;
-      if (!w) return;
+    const weights = cat.subs.map(s => subWeight(cat, s, prefs));
+    const wmax = Math.max(0, ...weights);
+    if (!wmax) return { weight: 0, fit: 0 };
+    let fit = 0;
+    cat.subs.forEach((s, i) => {
       const v = hasDetail ? (parkSubs[s.id] || 0) : main * NO_DETAIL_FACTOR;
-      wsum += w; vsum += w * v; wmax = Math.max(wmax, w);
+      fit = Math.max(fit, v * weights[i] / wmax);
     });
-    return { weight: wmax, fit: wsum ? vsum / wsum : 0 };
+    return { weight: wmax, fit };
   }
 
   function hasAny(prefs, groups) {
@@ -51,5 +66,5 @@
     };
   }
 
-  window.Match = { score, hasAny, categoryFit };
+  window.Match = { score, hasAny, categoryFit, isCustomized, subWeight };
 })();

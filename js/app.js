@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.4.0';
+  const APP_VERSION = '0.4.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -518,6 +518,8 @@
     return el('div', { class: `pref-row ${cls || ''}` }, [el('span', { class: 'pref-label', text: label }), input, out]);
   }
 
+  const openDetails = new Set(); // categories whose parts are showing (this visit only)
+
   function renderPrefs() {
     const prefs = UserData.getPrefs();
     const save = () => UserData.setPrefs(prefs);
@@ -525,40 +527,51 @@
       const box = el('div', { class: 'pref-group' }, el('h3', { text: g.name }));
       g.categories.forEach(c => {
         const subsBox = el('div', { class: 'pref-subs' });
+        const note = el('span', { class: 'pref-custom' });
+        const updateNote = () => {
+          note.textContent = Match.isCustomized(c, prefs) ? 'Customized' : '';
+        };
         const fillSubs = () => {
-          subsBox.replaceChildren(...c.subs.map(s => prefSlider(s.name, prefs.subs[s.id] || 0, v => {
-            prefs.subs[s.id] = v; save();
-          }, 'sub')));
+          const rows = c.subs.map(s => {
+            const row = prefSlider(s.name, Match.subWeight(c, s, prefs), v => {
+              prefs.subs[s.id] = v; row.classList.remove('following'); updateNote(); save();
+            }, 'sub');
+            if (prefs.subs[s.id] == null) row.classList.add('following');
+            return row;
+          });
+          const reset = el('button', { type: 'button', class: 'link-button small', text: `Reset parts to follow ${c.name}` });
+          reset.addEventListener('click', () => {
+            c.subs.forEach(s => { delete prefs.subs[s.id]; });
+            save(); fillSubs(); updateNote();
+          });
+          subsBox.replaceChildren(...rows, Match.isCustomized(c, prefs) ? reset : '');
         };
         const main = prefSlider(c.name, prefs.cats[c.id] || 0, v => {
           prefs.cats[c.id] = v;
-          // With details open, the category slider moves all its parts together.
-          if (prefs.subsOn[c.id]) { c.subs.forEach(s => { prefs.subs[s.id] = v; }); fillSubs(); }
           save();
+          // Parts you haven't set follow the category slider.
+          if (openDetails.has(c.id)) fillSubs();
         }, 'main');
-        const on = !!prefs.subsOn[c.id];
-        const toggle = el('button', { type: 'button', class: `pref-toggle${on ? ' on' : ''}`, text: on ? 'Hide details' : 'Details' });
+        const open = openDetails.has(c.id);
+        const toggle = el('button', { type: 'button', class: `pref-toggle${open ? ' on' : ''}`, text: open ? 'Hide details' : 'Details' });
         toggle.addEventListener('click', () => {
-          const nowOn = !prefs.subsOn[c.id];
-          prefs.subsOn[c.id] = nowOn;
-          if (nowOn) {
-            // Sub-categories start at the category's value.
-            const start = prefs.cats[c.id] || 0;
-            c.subs.forEach(s => { if (prefs.subs[s.id] == null) prefs.subs[s.id] = start; });
-          }
-          save();
+          if (openDetails.has(c.id)) openDetails.delete(c.id); else openDetails.add(c.id);
           renderPrefs();
         });
-        if (c.subs.length) main.appendChild(toggle);
-        if (on) fillSubs();
-        box.append(main, on ? subsBox : '');
+        if (c.subs.length) {
+          main.querySelector('.pref-label').appendChild(note);
+          main.appendChild(toggle);
+        }
+        updateNote();
+        if (open) fillSubs();
+        box.append(main, open ? subsBox : '');
       });
       return box;
     }));
   }
 
   document.getElementById('prefs-reset').addEventListener('click', () => {
-    UserData.setPrefs({ cats: {}, subsOn: {}, subs: {} });
+    UserData.setPrefs({ cats: {}, subs: {} });
     renderPrefs();
   });
   document.getElementById('prefs-to-list').addEventListener('click', () => {
