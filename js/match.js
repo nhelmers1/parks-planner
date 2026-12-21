@@ -13,15 +13,18 @@
 // part, or, once every part is set, as much as the simple average of the parts
 // (which is also what the category slider then shows).
 //
-// Strengths count more than weaknesses: when averaging, each item is weighted
-// by (how much you care) x (STRENGTH_BOOST + the park's score). A park great
-// at your top interests is pulled down a little by the things it lacks, but
-// not as much as it is lifted by what it does well.
+// Missing things don't cost points. The match is the average of the park's
+// best TOP_N categories (or fewer, if you rated fewer), each counted as the
+// park's score there times how much you care compared with your favorite
+// category. So a park only needs to be great at a handful of the things you
+// like; lacking the rest doesn't pull it down.
 //
-// Example: Mountains 10 and Coast 10. A beach park with Coast 10 and
-// Mountains 0 gets (10x14x10 + 10x4x0) / (10x14x10 + 10x4x10) = 78%.
+// Example: you rate Mountains 10, Hiking 10, Lakes 5, Canyons 8 and more.
+// A park with Mountains 10, Hiking 9, Lakes 10 (x 5/10 = 5), Waterfalls 8 (rated
+// 8: x 0.8 = 6.4) and Forests 8 (rated 7: 5.6) scores (10+9+6.4+5.6+5)/5 = 72%.
 (function () {
-  const STRENGTH_BOOST = 4;
+  const STRENGTH_BOOST = 4; // used when averaging the parts inside a category
+  const TOP_N = 5;
 
   function isCustomized(cat, prefs) {
     return cat.subs.some(s => prefs.subs && prefs.subs[s.id] != null);
@@ -79,9 +82,9 @@
     return groups.some(g => g.categories.some(c => categoryFit({}, c, prefs).weight > 0));
   }
 
-  // Returns { pct, strong, weak, parts } or null when no preferences are set.
-  // parts: [{ name, weight, fit, custom, pull }] where pull is roughly how many
-  // percentage points this category moves the score up (+) or down (-) from 50%.
+  // Returns { pct, strong, weak, parts, topN } or null when no preferences are set.
+  // parts: [{ name, weight, fit, custom, value, points, counted }], best first.
+  // value = fit x weight / your top weight (0-10); points = what it adds to the match.
   function score(p, prefs, groups) {
     const parts = [];
     groups.forEach(g => g.categories.forEach(c => {
@@ -89,14 +92,18 @@
       if (weight) parts.push({ name: c.name, weight, fit, custom });
     }));
     if (!parts.length) return null;
-    const pct = leaningAverage(parts.map(x => ({ value: x.fit, weight: x.weight }))) * 10;
-    const totalW = parts.reduce((s, x) => s + x.weight * (STRENGTH_BOOST + x.fit), 0);
-    parts.forEach(x => { x.pull = (x.weight * (STRENGTH_BOOST + x.fit) / totalW) * (x.fit * 10 - 50); });
+    const wTop = Math.max(...parts.map(x => x.weight));
+    parts.forEach(x => { x.value = x.fit * x.weight / wTop; });
+    parts.sort((a, b) => b.value - a.value || b.weight - a.weight);
+    const n = Math.min(TOP_N, parts.length);
+    parts.forEach((x, i) => { x.counted = i < n; x.points = x.counted ? (x.value / n) * 10 : 0; });
+    const pct = parts.reduce((t, x) => t + x.points, 0);
     return {
       pct: Math.round(pct),
-      strong: parts.filter(x => x.fit >= 7).sort((a, b) => b.weight * b.fit - a.weight * a.fit).map(x => x.name),
+      topN: n,
+      strong: parts.filter(x => x.fit >= 7).sort((a, b) => b.value - a.value).map(x => x.name),
       weak: parts.filter(x => x.weight >= 5 && x.fit < 3).sort((a, b) => b.weight - a.weight).map(x => x.name),
-      parts: parts.sort((a, b) => b.pull - a.pull),
+      parts,
     };
   }
 

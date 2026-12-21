@@ -390,7 +390,8 @@
   "Indigenous history and culture/Living cultures today": 4,
   "Waterfalls/Roadside and easy-access waterfalls": 3,
   "Waterfalls/Waterfall hikes": 3,
-  "Waterfalls/Cascades and multi-tiered falls": 2
+  "Waterfalls/Cascades and multi-tiered falls": 2,
+  "Canyons/Mountain canyons and valleys": 3
  },
  "cuva": {
   "Waterfalls/Roadside and easy-access waterfalls": 8,
@@ -493,7 +494,8 @@
   "Snow and winter/Winter scenery": 9,
   "Indigenous history and culture/Living cultures today": 4,
   "History/Pioneer and Western history": 4,
-  "History/Industry and engineering": 3
+  "History/Industry and engineering": 3,
+  "Canyons/Mountain canyons and valleys": 6
  },
  "drto": {
   "Military history/Forts": 10,
@@ -600,7 +602,8 @@
   "Snow and winter/Winter scenery": 8,
   "Waterfalls/Waterfall hikes": 3,
   "Waterfalls/Cascades and multi-tiered falls": 4,
-  "Waterfalls/Roadside and easy-access waterfalls": 3
+  "Waterfalls/Roadside and easy-access waterfalls": 3,
+  "Canyons/Mountain canyons and valleys": 6
  },
  "glac": {
   "Mountains/Glaciers": 8,
@@ -649,7 +652,8 @@
   "Indigenous history and culture/Living cultures today": 8,
   "Indigenous history and culture/Rock art": 3,
   "History/Pioneer and Western history": 6,
-  "History/Industry and engineering": 5
+  "History/Industry and engineering": 5,
+  "Canyons/Mountain canyons and valleys": 8
  },
  "grca": {
   "Canyons/Big canyon views": 10,
@@ -739,7 +743,8 @@
   "Waterfalls/Roadside and easy-access waterfalls": 2,
   "Waterfalls/Tall waterfalls": 3,
   "Forests/Giant and old-growth trees": 2,
-  "Forests/Fall colors": 4
+  "Forests/Fall colors": 4,
+  "Canyons/Mountain canyons and valleys": 6
  },
  "grba": {
   "Caves/Guided cave tours": 10,
@@ -774,7 +779,8 @@
   "Indigenous history and culture/Living cultures today": 3,
   "History/Pioneer and Western history": 5,
   "Snow and winter/Winter scenery": 6,
-  "Snow and winter/Snowshoeing": 4
+  "Snow and winter/Snowshoeing": 4,
+  "Canyons/Mountain canyons and valleys": 4
  },
  "grsa": {
   "Desert/Sand dunes": 10,
@@ -847,7 +853,8 @@
   "Snow and winter/Winter hiking": 5,
   "Water sports/Swimming": 3,
   "Water sports/Boating and fishing": 5,
-  "Water sports/Kayaking and canoeing": 2
+  "Water sports/Kayaking and canoeing": 2,
+  "Canyons/Mountain canyons and valleys": 4
  },
  "gumo": {
   "Mountains/High peaks": 9,
@@ -873,7 +880,8 @@
   "History/Pioneer and Western history": 6,
   "Indigenous history and culture/Living cultures today": 5,
   "Canyons/Big canyon views": 5,
-  "Canyons/Slot canyons": 3
+  "Canyons/Slot canyons": 3,
+  "Canyons/Mountain canyons and valleys": 5
  },
  "hale": {
   "Geology/Volcanic and geothermal features": 10,
@@ -1101,7 +1109,8 @@
   "Indigenous history and culture/Living cultures today": 5,
   "Snow and winter/Winter scenery": 8,
   "Snow and winter/Snowshoeing": 5,
-  "Snow and winter/Skiing and snowboarding": 4
+  "Snow and winter/Skiing and snowboarding": 4,
+  "Canyons/Mountain canyons and valleys": 5
  },
  "kova": {
   "Desert/Sand dunes": 10,
@@ -1156,7 +1165,8 @@
   "History/Industry and engineering": 3,
   "History/Pioneer and Western history": 4,
   "Coast and beaches/Islands": 4,
-  "Coast and beaches/Rocky coast and tide pools": 5
+  "Coast and beaches/Rocky coast and tide pools": 5,
+  "Canyons/Mountain canyons and valleys": 5
  },
  "lavo": {
   "Geology/Volcanic and geothermal features": 10,
@@ -1194,7 +1204,8 @@
   "Forests/Giant and old-growth trees": 3,
   "Wildlife/Large mammals": 4,
   "Wildlife/Birds": 6,
-  "Indigenous history and culture/Living cultures today": 5
+  "Indigenous history and culture/Living cultures today": 5,
+  "Canyons/Mountain canyons and valleys": 4
  },
  "maca": {
   "Caves/Guided cave tours": 10,
@@ -1285,7 +1296,8 @@
   "Rivers/Calm rivers": 2,
   "Rivers/Whitewater": 3,
   "Indigenous history and culture/Living cultures today": 4,
-  "History/Industry and engineering": 3
+  "History/Industry and engineering": 3,
+  "Canyons/Mountain canyons and valleys": 6
  },
  "npsa": {
   "Coast and beaches/Islands": 10,
@@ -1384,7 +1396,8 @@
   "Snow and winter/Snowshoeing": 4,
   "Snow and winter/Winter scenery": 7,
   "History/Industry and engineering": 5,
-  "Indigenous history and culture/Living cultures today": 4
+  "Indigenous history and culture/Living cultures today": 4,
+  "Canyons/Mountain canyons and valleys": 8
  },
  "olym": {
   "Forests/Rainforest": 10,
@@ -1436,7 +1449,8 @@
   "Snow and winter/Skiing and snowboarding": 5,
   "Snow and winter/Snowshoeing": 7,
   "Snow and winter/Winter scenery": 7,
-  "Indigenous history and culture/Living cultures today": 8
+  "Indigenous history and culture/Living cultures today": 8,
+  "Canyons/Mountain canyons and valleys": 5
  },
  "pefo": {
   "Geology/Fossils": 10,
@@ -1555,7 +1569,8 @@
   "Forests/Giant and old-growth trees": 3,
   "Forests/Fall colors": 5,
   "History/Pioneer and Western history": 4,
-  "Indigenous history and culture/Living cultures today": 4
+  "Indigenous history and culture/Living cultures today": 4,
+  "Canyons/Mountain canyons and valleys": 6
  },
  "sagu": {
   "Desert/Desert plants": 10,
@@ -1621,7 +1636,8 @@
   "Snow and winter/Winter scenery": 9,
   "Snow and winter/Winter hiking": 7,
   "Indigenous history and culture/Living cultures today": 4,
-  "History/Pioneer and Western history": 4
+  "History/Pioneer and Western history": 4,
+  "Canyons/Mountain canyons and valleys": 10
  },
  "shen": {
   "Scenic drive/Famous scenic roads": 10,
@@ -1653,7 +1669,8 @@
   "History/Industry and engineering": 4,
   "Indigenous history and culture/Living cultures today": 2,
   "Snow and winter/Winter scenery": 4,
-  "Snow and winter/Snowshoeing": 3
+  "Snow and winter/Snowshoeing": 3,
+  "Canyons/Mountain canyons and valleys": 3
  },
  "thro": {
   "Desert/Badlands": 9,
@@ -1815,7 +1832,8 @@
   "Snow and winter/Winter scenery": 10,
   "Snow and winter/Winter hiking": 6,
   "Lakes/Alpine lakes": 4,
-  "Lakes/Scenic lakes": 6
+  "Lakes/Scenic lakes": 6,
+  "Canyons/Mountain canyons and valleys": 6
  },
  "yell": {
   "Geology/Volcanic and geothermal features": 10,
@@ -1867,7 +1885,8 @@
   "Indigenous history and culture/Living cultures today": 6,
   "Military history/Forts": 2,
   "Forests/Fall colors": 3,
-  "Forests/Giant and old-growth trees": 2
+  "Forests/Giant and old-growth trees": 2,
+  "Canyons/Mountain canyons and valleys": 5
  },
  "yose": {
   "Waterfalls/Tall waterfalls": 10,
@@ -1918,7 +1937,8 @@
   "Water sports/Boating and fishing": 5,
   "Indigenous history and culture/Living cultures today": 7,
   "History/Pioneer and Western history": 6,
-  "Indigenous history and culture/Rock art": 2
+  "Indigenous history and culture/Rock art": 2,
+  "Canyons/Mountain canyons and valleys": 10
  },
  "zion": {
   "Canyons/Slot canyons": 10,
@@ -1960,6 +1980,7 @@
   "Indigenous history and culture/Rock art": 5,
   "Indigenous history and culture/Cliff dwellings and pueblos": 3,
   "History/Pioneer and Western history": 6,
-  "Snow and winter/Winter scenery": 3
+  "Snow and winter/Winter scenery": 3,
+  "Canyons/Mountain canyons and valleys": 6
  }
 }

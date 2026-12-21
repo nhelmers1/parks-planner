@@ -105,7 +105,7 @@ daav,Dayton Aviation Heritage National Historical Park,Historic Site or Park,OH,
 deso,De Soto National Memorial,Memorial,FL,0,0,4,0,0,0,4,0,4,0,4,0,0,0,0,0,4,10,7,5
 deva,Death Valley National Park,National Park,CA NV,9,1,0,10,0,10,1,9,0,1,7,9,8,10,2,10,0,8,6,0
 dewa,Delaware Water Gap National Recreation Area,Recreation Area,NJ PA,0,0,1,1,3,4,6,1,10,9,9,10,7,6,7,0,8,5,0,0
-dena,Denali National Park & Preserve,National Park,AK,4,0,0,0,3,8,4,10,7,2,10,9,10,8,9,7,3,4,4,0
+dena,Denali National Park & Preserve,National Park,AK,6,0,0,0,3,8,4,10,7,2,10,9,10,8,9,7,3,4,4,0
 depo,Devils Postpile National Monument,National Monument,CA,0,0,0,0,4,6,0,7,4,9,4,7,4,1,0,10,0,5,0,0
 deto,Devils Tower National Monument,National Monument,WY,0,0,0,1,2,6,0,2,3,0,5,8,6,2,0,10,0,10,7,1
 dino,Dinosaur National Monument,National Monument,CO UT,10,0,1,8,4,10,6,8,9,4,9,10,10,6,6,8,8,10,10,0
@@ -168,8 +168,8 @@ gwca,George Washington Carver National Monument,National Monument,MO,0,0,0,0,0,0
 gwmp,George Washington Memorial Parkway,Parkway,DC MD VA,4,0,2,0,3,3,0,5,1,6,7,0,4,10,0,0,1,10,6,8
 gett,Gettysburg National Military Park,Battlefield or Military,PA,0,0,0,0,3,0,0,4,0,0,9,0,4,7,0,0,0,10,0,10
 gicl,Gila Cliff Dwellings National Monument,National Monument,NM,5,10,0,6,4,10,0,6,6,0,10,7,6,1,0,10,0,8,10,3
-glba,Glacier Bay National Park & Preserve,National Park,AK,1,0,9,0,7,8,2,10,3,6,10,8,9,1,9,5,10,3,9,0
-glac,Glacier National Park,National Park,MT,3,0,0,0,8,9,10,10,7,10,10,9,10,10,8,9,8,6,8,0
+glba,Glacier Bay National Park & Preserve,National Park,AK,6,0,9,0,7,8,2,10,3,6,10,8,9,1,9,5,10,3,9,0
+glac,Glacier National Park,National Park,MT,8,0,0,0,8,9,10,10,7,10,10,9,10,10,8,9,8,6,8,0
 glca,Glen Canyon National Recreation Area,Recreation Area,AZ UT,10,0,4,6,0,10,8,6,7,0,9,2,8,10,0,8,9,8,10,1
 goga,Golden Gate National Recreation Area,Recreation Area,CA,4,0,10,9,6,6,2,5,3,0,10,9,8,6,0,0,5,10,9,10
 gosp,Golden Spike National Historical Park,Historic Site or Park,UT,0,0,0,4,0,0,0,0,0,0,3,0,6,3,0,0,0,10,0,0
@@ -177,11 +177,11 @@ gois,Governors Island National Monument,National Monument,NY,0,0,10,0,3,0,0,0,0,
 grca,Grand Canyon National Park,National Park,AZ,10,3,0,8,4,10,0,3,10,7,7,9,10,10,7,10,7,6,9,0
 para,Grand Canyon-Parashant National Monument,National Monument,AZ,8,0,0,5,4,8,0,6,0,0,4,7,8,6,0,6,0,6,1,0
 grpo,Grand Portage National Monument,National Monument,MN,0,0,1,0,3,3,8,5,5,0,9,10,9,3,6,9,2,10,7,1
-grte,Grand Teton National Park,National Park,WY,4,0,0,0,6,8,10,10,8,5,10,9,10,9,9,8,9,7,4,0
+grte,Grand Teton National Park,National Park,WY,6,0,0,0,6,8,10,10,8,5,10,9,10,9,9,8,9,7,4,0
 grko,Grant-Kohrs Ranch National Historic Site,Historic Site or Park,MT,0,0,0,0,0,0,0,0,6,0,9,0,4,1,0,0,4,10,0,1
-grba,Great Basin National Park,National Park,NV,3,10,0,6,9,9,6,9,1,0,6,7,8,7,6,10,0,5,6,0
+grba,Great Basin National Park,National Park,NV,4,10,0,6,9,9,6,9,1,0,6,7,8,7,6,10,0,5,6,0
 grsa,Great Sand Dunes National Park & Preserve,National Park,CO,2,0,0,10,3,10,4,8,5,3,6,6,7,8,4,10,5,3,4,0
-grsm,Great Smoky Mountains National Park,National Park,NC TN,1,1,0,0,10,4,2,10,8,10,9,9,10,10,6,5,5,8,6,4
+grsm,Great Smoky Mountains National Park,National Park,NC TN,4,1,0,0,10,4,2,10,8,10,9,9,10,10,6,5,5,8,6,4
 gree,Greenbelt Park,Other,MD,0,0,0,0,6,0,0,0,0,0,4,8,5,0,0,0,0,0,0,0
 gumo,Guadalupe Mountains National Park,National Park,TX,8,1,0,9,8,9,0,9,0,0,6,6,10,4,2,10,0,6,5,2
 guco,Guilford Courthouse National Military Park,Battlefield or Military,NC,0,0,0,0,3,2,0,0,1,0,1,0,3,6,0,0,0,10,0,10
@@ -222,7 +222,7 @@ kala,Kalaupapa National Historical Park,Historic Site or Park,HI,0,0,4,0,0,1,0,0
 kaho,Kaloko-Honokōhau National Historical Park,Historic Site or Park,HI,0,0,4,0,0,6,2,4,0,0,9,0,6,0,0,0,3,10,4,0
 kaww,Katahdin Woods and Waters National Monument,National Monument,ME,0,0,0,0,9,5,6,8,7,8,6,2,9,5,9,8,6,6,3,0
 katm,Katmai National Park & Preserve,National Park,AK,4,0,7,0,4,10,8,9,9,6,10,8,9,0,6,6,10,4,6,1
-kefj,Kenai Fjords National Park,National Park,AK,1,0,9,0,5,8,1,10,2,4,10,6,8,2,8,5,10,3,5,0
+kefj,Kenai Fjords National Park,National Park,AK,5,0,9,0,5,8,1,10,2,4,10,6,8,2,8,5,10,3,5,0
 kemo,Kennesaw Mountain National Battlefield Park,Battlefield or Military,GA,1,0,0,0,0,2,0,10,0,0,0,0,5,2,0,0,0,10,3,10
 kewe,Keweenaw National Historical Park,Historic Site or Park,MI,0,0,1,0,3,3,2,1,0,0,1,0,6,2,0,0,0,10,6,1
 kimo,Kings Mountain National Military Park,Battlefield or Military,SC,0,0,0,0,0,0,0,7,0,0,0,0,3,0,0,0,0,7,0,10
@@ -231,11 +231,11 @@ knri,Knife River Indian Villages National Historic Site,Historic Site or Park,ND
 kova,Kobuk Valley National Park,National Park,AK,0,0,0,10,2,9,1,4,9,0,10,9,10,0,9,9,8,2,8,0
 kowa,Korean War Veterans Memorial,Memorial,DC,0,0,0,0,0,2,0,0,0,0,0,0,3,0,0,0,0,7,3,10
 lyba,LBJ Memorial Grove on the Potomac,Memorial,DC,0,0,0,0,4,1,6,4,6,0,9,0,4,1,0,0,6,10,0,0
-lacl,Lake Clark National Park & Preserve,National Park,AK,3,0,6,0,5,9,10,10,8,6,10,9,10,0,8,7,10,5,7,0
+lacl,Lake Clark National Park & Preserve,National Park,AK,5,0,6,0,5,9,10,10,8,6,10,9,10,0,8,7,10,5,7,0
 lake,Lake Mead National Recreation Area,Recreation Area,AZ NV,9,0,4,6,0,10,10,8,9,0,9,9,9,10,0,4,10,8,5,0
 lamr,Lake Meredith National Recreation Area,Recreation Area,TX,3,0,0,4,0,2,7,4,6,0,4,2,4,6,0,0,6,0,0,0
 laro,Lake Roosevelt National Recreation Area,Recreation Area,WA,6,0,4,0,0,7,10,1,10,5,4,8,7,6,0,10,10,4,6,8
-lavo,Lassen Volcanic National Park,National Park,CA,2,2,0,0,7,10,10,9,2,6,6,8,9,8,9,10,7,4,5,0
+lavo,Lassen Volcanic National Park,National Park,CA,4,2,0,0,7,10,10,9,2,6,6,8,9,8,9,10,7,4,5,0
 labe,Lava Beds National Monument,National Monument,CA,0,10,0,5,4,10,2,6,0,0,9,8,8,7,6,10,0,8,10,8
 lecl,Lewis & Clark National Historic Trail,Trail,IA ID IL IN KS KY MO MT NE ND OH OR PA SD WA WV,4,2,6,3,3,10,4,7,7,10,6,5,8,8,7,0,3,10,10,9
 lewi,Lewis and Clark National Historical Park,Historic Site or Park,OR WA,0,0,4,0,10,0,5,1,7,0,9,2,8,1,0,0,4,10,3,9
@@ -271,7 +271,7 @@ mono,Monocacy National Battlefield,Battlefield or Military,MD,0,0,0,0,0,0,6,1,6,
 moca,Montezuma Castle National Monument,National Monument,AZ,0,0,0,8,0,6,0,0,0,0,9,2,3,0,0,6,0,8,8,0
 mocr,Moores Creek National Battlefield,Battlefield or Military,NC,0,0,0,0,3,0,4,2,6,0,4,0,1,3,0,0,4,10,0,10
 morr,Morristown National Historical Park,Historic Site or Park,NJ,0,0,0,0,0,0,0,0,1,0,5,0,6,0,4,0,0,10,1,10
-mora,Mount Rainier National Park,National Park,WA,2,0,0,0,9,9,8,10,6,9,9,8,10,9,10,7,3,5,4,0
+mora,Mount Rainier National Park,National Park,WA,6,0,0,0,9,9,8,10,6,9,9,8,10,9,10,7,3,5,4,0
 moru,Mount Rushmore National Memorial,Memorial,SD,3,0,0,0,4,4,0,9,0,0,4,0,3,5,0,0,0,10,4,0
 muwo,Muir Woods National Monument,National Monument,CA,0,0,2,0,10,1,0,3,5,0,9,0,6,0,0,0,0,7,4,0
 natc,Natchez National Historical Park,Historic Site or Park,MS,0,0,0,0,0,0,0,0,3,0,0,0,5,2,0,0,0,10,3,0
@@ -291,11 +291,11 @@ nico,Nicodemus National Historic Site,Historic Site or Park,KS,0,0,0,0,1,0,0,2,3
 nisi,Ninety Six National Historic Site,Historic Site or Park,SC,0,0,1,0,0,0,7,2,6,0,5,0,6,0,0,0,8,10,6,10
 niob,Niobrara National Scenic River,River,NE,2,0,1,0,6,7,6,3,10,10,10,2,5,8,0,8,8,3,0,8
 noat,Noatak National Preserve,Preserve or Reserve,AK,1,0,0,0,0,1,5,8,6,0,4,7,8,1,5,10,4,2,0,0
-noca,North Cascades National Park,National Park,WA,3,0,0,0,9,9,10,10,7,9,8,9,10,8,8,7,8,5,4,0
+noca,North Cascades National Park,National Park,WA,8,0,0,0,9,9,10,10,7,9,8,9,10,8,8,7,8,5,4,0
 noco,North Country National Scenic Trail,Trail,MI MN ND NY OH PA VT WI,0,0,2,0,10,3,5,6,4,4,9,7,10,6,7,0,1,6,3,7
 obed,Obed Wild & Scenic River,River,TN,0,0,0,0,9,2,0,1,10,0,9,3,4,6,0,8,3,4,4,0
 ocmu,Ocmulgee Mounds National Historical Park,Historic Site or Park,GA,0,0,0,0,0,0,1,0,0,0,9,0,4,0,0,0,0,10,10,8
-olym,Olympic National Park,National Park,WA,2,0,10,0,10,7,9,10,8,9,9,9,10,8,7,7,6,4,8,0
+olym,Olympic National Park,National Park,WA,5,0,10,0,10,7,9,10,8,9,9,9,10,8,7,7,6,4,8,0
 orca,Oregon Caves National Monument & Preserve,National Monument,OR,0,10,0,1,0,8,1,2,0,0,9,8,5,0,2,0,6,4,0,0
 orpi,Organ Pipe Cactus National Monument,National Monument,AZ,0,0,0,10,0,7,1,6,0,0,9,8,8,10,0,10,0,6,4,0
 ozar,Ozark National Scenic Riverways,River,MO,0,10,0,0,6,7,6,6,10,2,10,10,8,10,0,8,9,10,1,7
@@ -330,7 +330,7 @@ rich,Richmond National Battlefield Park,Battlefield or Military,VA,0,0,0,0,3,0,0
 rigr,Rio Grande Wild & Scenic River,River,TX,5,0,0,9,0,10,6,4,10,0,5,10,6,7,0,4,6,2,2,0
 rira,River Raisin National Battlefield Park,Battlefield or Military,MI,0,0,0,0,3,0,6,0,10,0,9,0,6,7,0,0,6,10,10,10
 rocr,Rock Creek Park,Other,DC,0,0,3,0,6,3,6,3,6,2,9,0,8,6,0,7,6,6,6,9
-romo,Rocky Mountain National Park,National Park,CO,3,0,0,0,8,8,10,10,6,8,10,9,10,10,9,9,4,4,4,0
+romo,Rocky Mountain National Park,National Park,CO,6,0,0,0,8,8,10,10,6,8,10,9,10,10,9,9,4,4,4,0
 rowi,Roger Williams National Memorial,Memorial,RI,0,0,0,0,3,0,0,0,1,0,0,0,3,1,0,0,0,10,0,0
 rrbh,Ronald Reagan Boyhood Home National Historic Site,Historic Site or Park,IL,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 rori,Rosie the Riveter WWII Home Front National Historical Park,Historic Site or Park,CA,0,0,1,0,0,0,0,0,0,0,0,0,3,2,0,0,1,10,0,4
@@ -354,8 +354,8 @@ sara,Saratoga National Battlefield Park,Battlefield or Military,NY,0,0,0,0,9,0,1
 sair,Saugus Iron Works National Historic Site,Historic Site or Park,MA,0,0,0,0,3,0,0,4,3,0,1,0,2,0,3,0,0,10,1,0
 scbl,Scotts Bluff National Monument,National Monument,NE,0,0,0,0,0,8,0,4,5,0,4,0,10,7,0,0,0,10,6,7
 semo,Selma To Montgomery National Historic Trail,Trail,AL,0,0,0,0,0,5,0,2,0,0,0,2,5,0,0,0,0,10,4,0
-seki,Sequoia & Kings Canyon National Parks,National Park,CA,9,9,0,1,10,9,8,10,7,7,8,9,10,9,9,8,3,4,4,0
-shen,Shenandoah National Park,National Park,VA,2,0,0,0,10,5,0,9,4,9,7,8,10,10,5,8,1,6,3,3
+seki,Sequoia & Kings Canyon National Parks,National Park,CA,10,9,0,1,10,9,8,10,7,7,8,9,10,9,9,8,3,4,4,0
+shen,Shenandoah National Park,National Park,VA,3,0,0,0,10,5,0,9,4,9,7,8,10,10,5,8,1,6,3,3
 shil,Shiloh National Military Park,Battlefield or Military,TN MS,0,0,0,0,3,0,2,2,3,0,9,2,5,6,0,0,0,9,4,10
 sitk,Sitka National Historical Park,Historic Site or Park,AK,0,0,6,0,8,6,0,5,2,0,9,0,7,1,0,4,0,10,7,7
 slbe,Sleeping Bear Dunes National Lakeshore,Seashore or Lakeshore,MI,4,0,10,10,6,10,10,8,8,0,10,8,8,9,7,8,9,4,6,0
@@ -413,11 +413,11 @@ wotr,Wolf Trap National Park for the Performing Arts,Other,VA,0,0,0,0,3,3,0,0,0,
 wori,Women's Rights National Historical Park,Historic Site or Park,NY,0,0,0,0,3,0,0,0,0,7,0,0,0,0,0,0,0,10,4,0
 wwim,World War I Memorial,Memorial,DC,0,0,0,0,0,2,0,0,0,0,0,0,3,0,0,0,0,7,4,10
 wwii,World War II Memorial,Memorial,DC,0,0,0,0,1,1,0,1,0,0,0,0,3,0,0,0,0,8,0,10
-wrst,Wrangell - St Elias National Park & Preserve,National Park,AK,4,1,5,0,4,9,6,10,8,3,9,9,10,9,10,8,6,8,6,0
+wrst,Wrangell - St Elias National Park & Preserve,National Park,AK,6,1,5,0,4,9,6,10,8,3,9,9,10,9,10,8,6,8,6,0
 wrbr,Wright Brothers National Memorial,Memorial,NC,0,0,0,0,3,0,0,1,3,0,0,0,0,0,0,0,0,10,0,0
 wupa,Wupatki National Monument,National Monument,AZ,1,0,0,8,0,3,0,1,0,0,9,0,6,4,0,0,0,7,10,0
 yell,Yellowstone National Park,National Park,ID MT WY,8,1,0,0,7,10,9,9,9,9,10,10,10,10,10,9,9,7,6,2
-yose,Yosemite National Park,National Park,CA,7,0,0,0,9,10,9,10,7,10,9,9,10,10,9,8,7,6,7,0
+yose,Yosemite National Park,National Park,CA,10,0,0,0,9,10,9,10,7,10,9,9,10,10,9,8,7,6,7,0
 yuho,Yucca House National Monument,National Monument,CO,0,0,0,6,0,0,0,2,0,0,1,0,3,0,0,0,0,7,9,0
 yuch,Yukon - Charley Rivers National Preserve,Preserve or Reserve,AK,0,0,0,0,0,4,6,4,10,0,9,10,8,1,7,10,6,10,4,1
 zion,Zion National Park,National Park,UT,10,1,0,10,3,10,0,8,8,7,7,9,10,9,3,9,5,6,6,0

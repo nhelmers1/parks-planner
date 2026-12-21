@@ -8,7 +8,7 @@ import re
 
 GROUPS = [
     ("Landscapes and nature", [
-        ("Canyons", ["Big canyon views", "River gorges", "Slot canyons"]),
+        ("Canyons", ["Big canyon views", "Mountain canyons and valleys", "River gorges", "Slot canyons"]),
         ("Caves", ["Guided cave tours", "Lava tubes", "Wild caving"]),
         ("Coast and beaches", ["Islands", "Lighthouses", "Rocky coast and tide pools", "Sandy beaches", "Sea cliffs"]),
         ("Desert", ["Badlands", "Desert plants", "Red rock country", "Sand dunes"]),

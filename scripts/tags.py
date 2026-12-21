@@ -236,6 +236,8 @@ SUB_RULES = {
     "Canyons": {
         "Big canyon views": [(N, r"canyon", 6), (P, r"\brim\b|canyon (overlook|view)|point\b", 4),
                              (T, {"Canyons and Canyonlands"}, 3)],
+        "Mountain canyons and valleys": [(X, r"glacial valley|glacier[- ]carved|u-shaped|valley floor|deep valleys?", 5),
+                                         (P, r"valley (view|overlook)", 3)],
         "River gorges": [(N, r"gorge", 6), (X, r"gorge|river canyon|carved by", 5), (P, r"gorge", 3)],
         "Slot canyons": [(X, r"slot canyon|narrows", 6), (P, r"slot|narrows", 5), (A, {"Canyoneering"}, 4)],
     },
