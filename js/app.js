@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.19.0';
+  const APP_VERSION = '0.19.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -1492,6 +1492,7 @@
     milesInput.max = mode === 'near' ? '250' : '100';
     milesValue.textContent = `${milesInput.value} mi`;
     routeStatus.textContent = '';
+    if (typeof updateSaveBtn === 'function') updateSaveBtn();
   }
   document.querySelectorAll('.mode-toggle button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
 
@@ -1558,10 +1559,12 @@
       collapseSearch(`${tripName() || routeResults.label} · ${maxMiles} mi`);
       routeStatus.textContent = `${Math.round(r.miles)} miles, about ${formatHours(r.hours)} of driving. `
         + `${list.length} ${list.length === 1 ? 'park' : 'parks'} within ${maxMiles} miles.`;
-      if (opts.open) openDetail(opts.open); else showRouteResults();
+      if (opts.open) openDetail(opts.open); else showRouteResults({ askSave: wantSave });
+      wantSave = false;
       renderTrips();
     } catch (err) {
       console.error(err);
+      wantSave = false;
       routeStatus.textContent = err.message || 'Something went wrong. Try again.';
     } finally {
       btn.disabled = false;
@@ -1629,7 +1632,7 @@
   }
 
   // The trip box at the top of the route results: each place, the drive between them, and Save.
-  function tripSection() {
+  function tripSection(askSave) {
     const pts = routeResults.points || [];
     const legs = routeResults.legs || [];
     const rows = [];
@@ -1663,12 +1666,14 @@
         collapseSearch(`${name} · ${routeResults.maxMiles} mi`);
         renderTrips();
         showSaved();
+        if (isPhone()) setSheet('peek');
       };
       input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); save(); } });
       saveRow.replaceChildren(input, el('button', { type: 'button', class: 'primary small', text: 'Save', onclick: save }));
       input.focus(); input.select();
     };
-    if (tripName()) showSaved();
+    if (askSave) setTimeout(() => askName(tripName()), 0);
+    else if (tripName()) showSaved();
     else saveRow.replaceChildren(el('button', { type: 'button', class: 'button small', text: 'Save this trip', onclick: () => askName() }));
 
     return el('section', { class: 'trip-box' }, [
@@ -1679,10 +1684,28 @@
     ]);
   }
 
+  // Save trip button by the search box (and in the folded search bar on phones).
+  const saveBtn = document.getElementById('route-save');
+  let wantSave = false;
+  function updateSaveBtn() {
+    const filled = placeInputs().filter(i => i.value.trim()).length >= 2;
+    saveBtn.hidden = searchMode !== 'route' || !filled;
+    const saved = !!tripName() && !!routeResults;
+    saveBtn.textContent = saved ? '★ Saved' : '☆ Save trip';
+    saveBtn.classList.toggle('saved', saved);
+  }
+  saveBtn.addEventListener('click', () => {
+    if (routeResults && routeResults.points) { showRouteResults({ askSave: true }); return; }
+    wantSave = true;
+    routeForm.requestSubmit();
+  });
+  routeForm.addEventListener('input', updateSaveBtn);
+
   // Saved trips, listed under the search box.
   const tripsBox = document.getElementById('route-trips');
   function renderTrips() {
     const trips = UserData.getTrips();
+    updateSaveBtn();
     tripsBox.hidden = !trips.length;
     tripsBox.replaceChildren(
       el('span', { class: 'muted small', text: 'My trips:' }),
@@ -1808,6 +1831,13 @@
       .on('click', () => { lastParkTap = Date.now(); showRouteResults(); }).addTo(routeLayer);
     points.forEach((pt, i) => {
       const last = i === points.length - 1;
+      if (i > 0 && !last) {
+        // Stops: a numbered pin with the place's name beside it.
+        L.marker([pt.lat, pt.lon], { pane: 'markerPane', zIndexOffset: 1000, icon: L.divIcon({ className: 'stop-pin', html: `<span>${i}</span>`, iconSize: [24, 24], iconAnchor: [12, 12] }) })
+          .bindTooltip(shortLabel(pt), { permanent: true, direction: 'right', offset: [12, 0], className: 'stop-label' })
+          .on('click', () => { lastParkTap = Date.now(); if (pt.parkId) openDetail(pt.parkId); else showRouteResults(); }).addTo(routeLayer);
+        return;
+      }
       L.circleMarker([pt.lat, pt.lon], { radius: 7, color: '#fff', weight: 2.5, fillColor: i === 0 ? '#2f7a42' : last ? '#a33a2a' : '#5b3a8c', fillOpacity: 1 })
         .bindTooltip(`${i === 0 ? 'From' : last ? 'To' : 'Stop'}: ${shortLabel(pt)}`).on('click', () => { lastParkTap = Date.now(); showRouteResults(); }).addTo(routeLayer);
     });
@@ -1817,7 +1847,7 @@
     setTimeout(() => map.fitBounds(line.getBounds(), fitPad(30)), 260);
   }
 
-  function showRouteResults() {
+  function showRouteResults(opts = {}) {
     if (!routeResults) return;
     const prefs = UserData.getPrefs();
     const hasPrefs = Match.hasAny(prefs, groups);
@@ -1835,7 +1865,7 @@
     sortSel.disabled = !hasPrefs;
     sortSel.addEventListener('change', () => { routeSort = sortSel.value; showRouteResults(); });
     detailBody.replaceChildren(...[
-      near ? null : tripSection(),
+      near ? null : tripSection(opts.askSave),
       el('h2', { text: near ? `Parks near ${routeResults.label}` : 'Parks along your route' }),
       el('p', { class: 'muted small', text: near ? `${rows.length} ${rows.length === 1 ? 'park' : 'parks'} within ${routeResults.maxMiles} mi`
         : `${routeResults.label} · ${Math.round(routeResults.miles)} mi · ${rows.length} ${rows.length === 1 ? 'park' : 'parks'} within ${routeResults.maxMiles} mi` }),
@@ -1886,6 +1916,7 @@
       milesValue.textContent = `${milesInput.value} mi`;
     } catch (err) { /* ignore */ }
   })();
+  updateSaveBtn();
 
   // Keep the side panel below the top bar.
   function syncTopbar() {
