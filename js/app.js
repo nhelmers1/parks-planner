@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.12.1';
+  const APP_VERSION = '0.13.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -99,6 +99,49 @@
     defs.appendChild(pat);
   }
 
+  // ----- Marker shapes: star = national park, circle = nature, diamond = history -----
+  const HISTORY_TYPES = new Set(['Historic Site or Park', 'Battlefield or Military', 'Memorial']);
+  const NATURE_TAGS = ['canyons', 'caves', 'coast-and-beaches', 'desert', 'forests', 'geology', 'lakes', 'mountains', 'rivers', 'waterfalls', 'wildlife'];
+  const HISTORY_TAGS = ['history', 'indigenous-history-and-culture', 'military-history'];
+  const shapeCache = new Map();
+  function shapeOf(p) {
+    if (shapeCache.has(p.id)) return shapeCache.get(p.id);
+    let shape = 'circle';
+    if (p.type === 'National Park') shape = 'star';
+    else if (HISTORY_TYPES.has(p.type)) shape = 'diamond';
+    else if (p.type === 'National Monument' || p.type === 'Other') {
+      // Monuments can be either (Devils Tower vs. Statue of Liberty): go by their scores.
+      const t = p.tags || {};
+      const top = keys => Math.max(0, ...keys.map(k => t[k] || 0));
+      if (top(HISTORY_TAGS) > top(NATURE_TAGS)) shape = 'diamond';
+    }
+    shapeCache.set(p.id, shape);
+    return shape;
+  }
+  const ShapeMarker = L.CircleMarker.extend({
+    _updatePath() {
+      const shape = this.options.shape;
+      if (!shape || shape === 'circle' || this._empty() || !this._renderer._setPath) {
+        return L.CircleMarker.prototype._updatePath.call(this);
+      }
+      const { x, y } = this._point, r = this._radius;
+      let d;
+      if (shape === 'diamond') {
+        const a = r * 1.3;
+        d = `M${x},${y - a}L${x + a},${y}L${x},${y + a}L${x - a},${y}Z`;
+      } else {
+        const outer = r * 1.7, inner = outer * 0.48;
+        d = '';
+        for (let i = 0; i < 10; i++) {
+          const rad = i % 2 ? inner : outer, ang = -Math.PI / 2 + i * Math.PI / 5;
+          d += `${i ? 'L' : 'M'}${(x + rad * Math.cos(ang)).toFixed(1)},${(y + rad * Math.sin(ang)).toFixed(1)}`;
+        }
+        d += 'Z';
+      }
+      this._renderer._setPath(this, d);
+    },
+  });
+
   const legend = L.control({ position: 'bottomleft' });
   legend.onAdd = () => {
     const box = el('div', { class: `legend${window.matchMedia('(max-width: 640px)').matches ? ' folded' : ''}` });
@@ -109,7 +152,10 @@
     el('div', {}, [el('span', { class: 'lg-box', style: `background:${STATUS_COLORS.want}` }), 'Want to visit']),
     el('div', {}, [el('span', { class: 'lg-box', style: `background:${STATUS_COLORS.visited}` }), 'Visited']),
     el('div', {}, [el('span', { class: 'lg-box lg-stripes' }), 'Visited, want to go back']),
-    el('div', { class: 'lg-note', text: 'Zoom in to see the smaller sites' }),
+    el('div', { class: 'lg-sep' }, [el('span', { class: 'lg-shape', text: '★' }), 'National park']),
+    el('div', {}, [el('span', { class: 'lg-shape', text: '●' }), 'Nature site']),
+    el('div', {}, [el('span', { class: 'lg-shape', text: '◆' }), 'History site']),
+    el('div', { class: 'lg-note', text: 'Faded = weaker match for you. Zoom in to see the smaller sites.' }),
     ]));
     L.DomEvent.disableClickPropagation(box);
     return box;
@@ -138,15 +184,22 @@
   // On the map and in searches: also hide weak matches when that setting is on.
   // Parks you marked (want to visit, visited) and the open park always show.
   let matchCache = null;
+  // Match % for a park, or null when no preferences are set. Cached until anything changes.
+  function matchPct(p) {
+    if (!matchCache) {
+      matchCache = new Map();
+      matchCache.on = Match.hasAny(UserData.getPrefs(), groups);
+    }
+    if (!matchCache.on) return null;
+    if (!matchCache.has(p.id)) matchCache.set(p.id, Match.score(p, UserData.getPrefs(), groups).pct);
+    return matchCache.get(p.id);
+  }
   function passesMatch(p) {
     if (!settings.minMatch || p.id === selectedId) return true;
     const mine = UserData.getPark(p.id);
     if (mine.visited || mine.want) return true;
-    const prefs = UserData.getPrefs();
-    if (!Match.hasAny(prefs, groups)) return true;
-    if (!matchCache) matchCache = new Map();
-    if (!matchCache.has(p.id)) matchCache.set(p.id, Match.score(p, prefs, groups).pct);
-    return matchCache.get(p.id) >= settings.minMatch;
+    const pct = matchPct(p);
+    return pct == null || pct >= settings.minMatch;
   }
   const isShown = p => isListed(p) && passesMatch(p);
   let outlineGroup = null;
@@ -159,7 +212,10 @@
   function outlineStyle(p) {
     const base = baseOutlineStyle(p);
     if (routeIds && !routeIds.has(p.id)) return { ...base, opacity: 0.25, fillOpacity: 0.04 };
-    if (p.id !== selectedId) return base;
+    if (p.id !== selectedId) {
+      const k = matchFade(p);
+      return k === 1 ? base : { ...base, opacity: Math.max(0.35, k), fillOpacity: base.fillOpacity * k };
+    }
     return { ...base, weight: 4, fillOpacity: Math.min(0.6, base.fillOpacity + 0.2), dashArray: null };
   }
 
@@ -180,10 +236,21 @@
     return { color: c, weight: st === 'none' ? 1.2 : 2, fillColor: c, fillOpacity: st === 'none' ? 0.18 : 0.3 };
   }
 
+  // Weaker matches fade so the good fits stand out. Marked parks never fade.
+  function matchFade(p) {
+    if (statusOf(p) !== 'none') return 1;
+    const pct = matchPct(p);
+    if (pct == null) return 1;
+    return pct >= 70 ? 1 : pct >= 45 ? 0.6 : 0.3;
+  }
+
   function dotStyle(p) {
-    const style = baseDotStyle(p);
+    const style = { ...baseDotStyle(p), shape: shapeOf(p) };
     if (routeIds && !routeIds.has(p.id)) return { ...style, opacity: 0.3, fillOpacity: 0.25 };
-    if (p.id !== selectedId) return style;
+    if (p.id !== selectedId) {
+      const k = matchFade(p);
+      return k === 1 ? style : { ...style, opacity: k, fillOpacity: style.fillOpacity * k };
+    }
     return { ...style, radius: style.radius + 3, color: '#1d2420', weight: 2.5 };
   }
 
@@ -208,7 +275,7 @@
     keyPointLayers.clear();
     parks.forEach(p => {
       if (p.lat == null || p.lon == null) return;
-      const m = L.circleMarker([p.lat, p.lon], dotStyle(p))
+      const m = new ShapeMarker([p.lat, p.lon], dotStyle(p))
         .bindTooltip(p.name)
         .on('click', () => { lastParkTap = Date.now(); openDetail(p.id); });
       markerById.set(p.id, m);
@@ -1388,9 +1455,13 @@
   let prefTimer = null;
   UserData.onChange(() => {
     matchCache = null;
-    if (!settings.minMatch) return;
     clearTimeout(prefTimer);
-    prefTimer = setTimeout(() => { renderMarkers(); applyTrailSetting(); showMinMatch(); }, 300);
+    prefTimer = setTimeout(() => {
+      matchCache = null;
+      markerById.forEach((m, id) => m.setStyle(dotStyle(parkById.get(id))));
+      outlineLayers.forEach((layer, id) => layer.setStyle(outlineStyle(parkById.get(id))));
+      if (settings.minMatch) { updateDots(); applyTrailSetting(); showMinMatch(); }
+    }, 300);
   });
 
   // Light / dark look
@@ -1486,6 +1557,7 @@
     syncStatus.dataset.state = s.state;
   });
   Sync.onApplied(() => {
+    matchCache = null;
     renderBackupSummary();
     renderMarkers();
     renderList();
