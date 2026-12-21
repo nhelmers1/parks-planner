@@ -34,7 +34,7 @@
     "KY"
    ],
    "regions": [
-    "South"
+    "Appalachia"
    ],
    "lat": 37.58587,
    "lon": -85.67331,
@@ -101,7 +101,7 @@
     "ME"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 44.40929,
    "lon": -68.2475,
@@ -240,7 +240,7 @@
     "MA"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 42.2554,
    "lon": -71.0116,
@@ -313,7 +313,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.71453,
    "lon": -74.00447,
@@ -423,7 +423,7 @@
     "HI"
    ],
    "regions": [
-    "Hawaii and Pacific"
+    "Pacific"
    ],
    "lat": 19.14467,
    "lon": -155.89073,
@@ -575,7 +575,7 @@
     "TX"
    ],
    "regions": [
-    "Texas"
+    "South Central"
    ],
    "lat": 35.58197,
    "lon": -101.6717,
@@ -654,7 +654,7 @@
     "PA"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.42977,
    "lon": -78.57432,
@@ -751,7 +751,7 @@
     "CO"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 38.04962,
    "lon": -102.32903,
@@ -818,7 +818,7 @@
     "MP"
    ],
    "regions": [
-    "Hawaii and Pacific"
+    "Pacific"
    ],
    "lat": 15.2168,
    "lon": 145.72311,
@@ -921,7 +921,7 @@
     "TX"
    ],
    "regions": [
-    "Texas"
+    "South Central"
    ],
    "lat": 29.5354,
    "lon": -101.07582,
@@ -1091,7 +1091,7 @@
     "TN"
    ],
    "regions": [
-    "South"
+    "Appalachia"
    ],
    "lat": 36.15625,
    "lon": -82.83709,
@@ -1231,7 +1231,7 @@
     "MD"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 39.46763,
    "lon": -77.73828,
@@ -1492,10 +1492,10 @@
     "WV"
    ],
    "regions": [
-    "New England",
+    "Northeast",
     "Southeast",
-    "Mid-Atlantic",
-    "South"
+    "East",
+    "Appalachia"
    ],
    "lat": 40.4103,
    "lon": -76.43375,
@@ -1586,7 +1586,7 @@
     "VA"
    ],
    "regions": [
-    "Southeast"
+    "Appalachia"
    ],
    "lat": 37.38022,
    "lon": -78.79857,
@@ -1822,7 +1822,7 @@
     "AR"
    ],
    "regions": [
-    "South"
+    "South Central"
    ],
    "lat": 34.0039,
    "lon": -91.30837,
@@ -1877,7 +1877,7 @@
     "VA"
    ],
    "regions": [
-    "Southeast"
+    "Appalachia"
    ],
    "lat": 38.8822,
    "lon": -77.07348,
@@ -1939,8 +1939,8 @@
     "VA"
    ],
    "regions": [
-    "Mid-Atlantic",
-    "Southeast"
+    "East",
+    "Appalachia"
    ],
    "lat": 38.05593,
    "lon": -75.24525,
@@ -2388,7 +2388,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.89232,
    "lon": -77.00382,
@@ -2449,7 +2449,7 @@
     "CO"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 38.03978,
    "lon": -103.42665,
@@ -2595,7 +2595,7 @@
     "TX"
    ],
    "regions": [
-    "Texas"
+    "South Central"
    ],
    "lat": 29.29818,
    "lon": -103.22979,
@@ -2843,7 +2843,7 @@
     "MT"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 45.64647,
    "lon": -113.64584,
@@ -2941,7 +2941,7 @@
     "TN"
    ],
    "regions": [
-    "South"
+    "Appalachia"
    ],
    "lat": 36.53484,
    "lon": -84.66507,
@@ -3026,7 +3026,7 @@
     "TX"
    ],
    "regions": [
-    "Texas"
+    "South Central"
    ],
    "lat": 30.45798,
    "lon": -94.38674,
@@ -3166,7 +3166,7 @@
     "WY"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 45.13154,
    "lon": -108.14439,
@@ -3305,7 +3305,7 @@
     "AL"
    ],
    "regions": [
-    "South"
+    "Southeast"
    ],
    "lat": 33.51543,
    "lon": -86.81467,
@@ -3463,7 +3463,7 @@
     "CO"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 38.5778,
    "lon": -107.72428,
@@ -3603,7 +3603,7 @@
     "MA"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 41.87758,
    "lon": -71.38243,
@@ -3742,7 +3742,7 @@
     "TX"
    ],
    "regions": [
-    "Texas"
+    "South Central"
    ],
    "lat": 30.3058,
    "lon": -104.02255,
@@ -3798,7 +3798,8 @@
     "VA"
    ],
    "regions": [
-    "Southeast"
+    "Southeast",
+    "Appalachia"
    ],
    "lat": 35.56572,
    "lon": -82.48648,
@@ -3937,7 +3938,7 @@
     "WV"
    ],
    "regions": [
-    "Southeast"
+    "Appalachia"
    ],
    "lat": 37.56577,
    "lon": -80.98367,
@@ -4004,7 +4005,7 @@
     "VA"
    ],
    "regions": [
-    "Southeast"
+    "Appalachia"
    ],
    "lat": 37.11521,
    "lon": -79.73186,
@@ -4065,7 +4066,7 @@
     "MA"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 42.35908,
    "lon": -71.06764,
@@ -4180,7 +4181,7 @@
     "MA"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 42.30906,
    "lon": -70.93941,
@@ -4319,7 +4320,7 @@
     "MA"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 42.36957,
    "lon": -71.05537,
@@ -4458,7 +4459,7 @@
     "MS"
    ],
    "regions": [
-    "South"
+    "Southeast"
    ],
    "lat": 34.50612,
    "lon": -88.72889,
@@ -4894,7 +4895,7 @@
     "AR"
    ],
    "regions": [
-    "South"
+    "South Central"
    ],
    "lat": 36.04116,
    "lon": -92.90762,
@@ -5003,7 +5004,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 32.67225,
    "lon": -117.2416,
@@ -5124,7 +5125,7 @@
     "KY"
    ],
    "regions": [
-    "South"
+    "Appalachia"
    ],
    "lat": 37.79702,
    "lon": -84.59817,
@@ -5276,7 +5277,7 @@
     "LA"
    ],
    "regions": [
-    "South"
+    "South Central"
    ],
    "lat": 31.65408,
    "lon": -93.00132,
@@ -5555,7 +5556,7 @@
     "MA"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 41.92381,
    "lon": -70.0432,
@@ -6117,8 +6118,8 @@
     "NY"
    ],
    "regions": [
-    "Southeast",
-    "Mid-Atlantic"
+    "Appalachia",
+    "East"
    ],
    "lat": 38.9716,
    "lon": -76.48336,
@@ -6493,7 +6494,7 @@
     "PA"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.2094,
    "lon": -77.17971,
@@ -6639,7 +6640,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.91089,
    "lon": -77.02431,
@@ -6816,7 +6817,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.70348,
    "lon": -74.01681,
@@ -6871,7 +6872,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 35.29156,
    "lon": -115.09356,
@@ -6919,7 +6920,7 @@
     "MD"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 39.65068,
    "lon": -77.46418,
@@ -7155,7 +7156,7 @@
     "VA"
    ],
    "regions": [
-    "Southeast"
+    "Appalachia"
    ],
    "lat": 39.00936,
    "lon": -78.30619,
@@ -7385,7 +7386,7 @@
     "TX"
    ],
    "regions": [
-    "Texas"
+    "South Central"
    ],
    "lat": 31.7673,
    "lon": -106.4544,
@@ -7482,7 +7483,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 33.9868,
    "lon": -119.91127,
@@ -7890,8 +7891,8 @@
     "WV"
    ],
    "regions": [
-    "Mid-Atlantic",
-    "Southeast"
+    "East",
+    "Appalachia"
    ],
    "lat": 39.00028,
    "lon": -77.24814,
@@ -8032,7 +8033,7 @@
    ],
    "regions": [
     "Southeast",
-    "South"
+    "Appalachia"
    ],
    "lat": 34.94318,
    "lon": -85.2875,
@@ -8171,7 +8172,7 @@
     "OK"
    ],
    "regions": [
-    "Great Plains"
+    "South Central"
    ],
    "lat": 34.46051,
    "lon": -97.00716,
@@ -8354,7 +8355,7 @@
     "ID"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 42.0699,
    "lon": -113.71241,
@@ -8493,7 +8494,7 @@
     "MD"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.96763,
    "lon": -77.1401,
@@ -8554,7 +8555,7 @@
     "VA"
    ],
    "regions": [
-    "Southeast"
+    "Appalachia"
    ],
    "lat": 37.22824,
    "lon": -76.61998,
@@ -8651,7 +8652,7 @@
     "CO"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 39.05045,
    "lon": -108.69207,
@@ -8772,7 +8773,7 @@
     "CT"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 41.75617,
    "lon": -72.66334,
@@ -8937,7 +8938,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.89094,
    "lon": -77.04409,
@@ -9174,7 +9175,7 @@
     "OR"
    ],
    "regions": [
-    "Pacific Northwest"
+    "Pacific Coast"
    ],
    "lat": 42.94066,
    "lon": -122.13384,
@@ -9277,7 +9278,7 @@
     "ID"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 43.20346,
    "lon": -113.47916,
@@ -9388,8 +9389,7 @@
     "VA"
    ],
    "regions": [
-    "South",
-    "Southeast"
+    "Appalachia"
    ],
    "lat": 36.62503,
    "lon": -83.61141,
@@ -9613,7 +9613,7 @@
     "CO"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 38.46585,
    "lon": -107.33034,
@@ -9819,7 +9819,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 35.22729,
    "lon": -118.56158,
@@ -10057,7 +10057,7 @@
     "NV"
    ],
    "regions": [
-    "California",
+    "Pacific Coast",
     "Southwest"
    ],
    "lat": 36.48754,
@@ -10198,7 +10198,7 @@
     "PA"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 41.12793,
    "lon": -74.94751,
@@ -10476,7 +10476,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 37.61526,
    "lon": -119.08739,
@@ -10537,7 +10537,7 @@
     "WY"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 44.59065,
    "lon": -104.71563,
@@ -10617,7 +10617,7 @@
     "UT"
    ],
    "regions": [
-    "Rocky Mountains",
+    "Rocky Mountain",
     "Southwest"
    ],
    "lat": 40.5074,
@@ -10860,7 +10860,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.88695,
    "lon": -77.01874,
@@ -10915,7 +10915,7 @@
     "WA"
    ],
    "regions": [
-    "Pacific Northwest"
+    "Pacific Coast"
    ],
    "lat": 48.21403,
    "lon": -122.68772,
@@ -10994,7 +10994,7 @@
     "PA"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 39.96195,
    "lon": -75.15001,
@@ -11097,7 +11097,7 @@
     "PA"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 39.79578,
    "lon": -77.26508,
@@ -11376,7 +11376,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 41.76208,
    "lon": -73.89894,
@@ -11475,7 +11475,7 @@
    ],
    "regions": [
     "Great Lakes",
-    "South"
+    "Southeast"
    ],
    "lat": 33.9711,
    "lon": -90.3698,
@@ -11536,7 +11536,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 37.82604,
    "lon": -122.02716,
@@ -11736,7 +11736,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.70731,
    "lon": -74.01026,
@@ -11809,7 +11809,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.69669,
    "lon": -73.00013,
@@ -11980,7 +11980,7 @@
     "PA"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 39.83077,
    "lon": -75.56354,
@@ -12077,7 +12077,7 @@
     "PA"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.06061,
    "lon": -78.89457,
@@ -12168,7 +12168,7 @@
     "CO"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 38.91261,
    "lon": -105.28034,
@@ -12259,7 +12259,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.89669,
    "lon": -77.02578,
@@ -12369,7 +12369,7 @@
     "TX"
    ],
    "regions": [
-    "Texas"
+    "South Central"
    ],
    "lat": 30.5993,
    "lon": -103.89619,
@@ -12425,7 +12425,7 @@
     "TN"
    ],
    "regions": [
-    "South"
+    "Appalachia"
    ],
    "lat": 36.49019,
    "lon": -87.92446,
@@ -12637,7 +12637,7 @@
     "WY"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 42.20302,
    "lon": -104.54591,
@@ -12934,7 +12934,7 @@
     "MD"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 39.26395,
    "lon": -76.58044,
@@ -13007,7 +13007,7 @@
     "VA"
    ],
    "regions": [
-    "Southeast"
+    "Appalachia"
    ],
    "lat": 37.01733,
    "lon": -76.30103,
@@ -13074,7 +13074,7 @@
     "PA"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 39.81306,
    "lon": -79.59033,
@@ -13183,7 +13183,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 37.80837,
    "lon": -122.47375,
@@ -13506,8 +13506,7 @@
     "OK"
    ],
    "regions": [
-    "South",
-    "Great Plains"
+    "South Central"
    ],
    "lat": 35.38835,
    "lon": -94.43129,
@@ -13592,7 +13591,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 43.21053,
    "lon": -75.45558,
@@ -13824,7 +13823,7 @@
     "ND"
    ],
    "regions": [
-    "Rocky Mountains",
+    "Rocky Mountain",
     "Great Plains"
    ],
    "lat": 48.00076,
@@ -13881,7 +13880,7 @@
     "WA"
    ],
    "regions": [
-    "Pacific Northwest"
+    "Pacific Coast"
    ],
    "lat": 45.62235,
    "lon": -122.6617,
@@ -13984,7 +13983,7 @@
     "MD"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.7117,
    "lon": -77.0302,
@@ -14069,7 +14068,7 @@
     "WY"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 41.85635,
    "lon": -110.76248,
@@ -14172,7 +14171,7 @@
     "ME"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 44.0052,
    "lon": -69.5568,
@@ -14220,7 +14219,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.88341,
    "lon": -77.04312,
@@ -14293,7 +14292,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.86298,
    "lon": -76.98508,
@@ -14348,7 +14347,7 @@
     "MA"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 42.32424,
    "lon": -71.13203,
@@ -14487,7 +14486,7 @@
     "VA"
    ],
    "regions": [
-    "Southeast"
+    "Appalachia"
    ],
    "lat": 38.29378,
    "lon": -77.46734,
@@ -14626,7 +14625,7 @@
     "AL"
    ],
    "regions": [
-    "South"
+    "Southeast"
    ],
    "lat": 33.63527,
    "lon": -85.90643,
@@ -14711,7 +14710,7 @@
     "PA"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 39.77543,
    "lon": -79.92504,
@@ -14955,7 +14954,7 @@
     "NJ"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.56536,
    "lon": -73.91711,
@@ -15094,7 +15093,7 @@
     "WV"
    ],
    "regions": [
-    "Southeast"
+    "Appalachia"
    ],
    "lat": 38.20615,
    "lon": -81.00421,
@@ -15155,7 +15154,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.81333,
    "lon": -73.96332,
@@ -15313,7 +15312,7 @@
     "VA"
    ],
    "regions": [
-    "Southeast"
+    "Appalachia"
    ],
    "lat": 38.19363,
    "lon": -76.92079,
@@ -15449,8 +15448,8 @@
     "VA"
    ],
    "regions": [
-    "Mid-Atlantic",
-    "Southeast"
+    "East",
+    "Appalachia"
    ],
    "lat": 38.9628,
    "lon": -77.1495,
@@ -15589,7 +15588,7 @@
     "PA"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 39.81557,
    "lon": -77.23247,
@@ -15934,7 +15933,7 @@
     "MT"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 48.68415,
    "lon": -113.80093,
@@ -16213,7 +16212,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 37.85983,
    "lon": -122.60074,
@@ -16491,7 +16490,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.69164,
    "lon": -74.01671,
@@ -16861,7 +16860,7 @@
     "WY"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 43.81854,
    "lon": -110.70547,
@@ -17000,7 +16999,7 @@
     "MT"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 46.41359,
    "lon": -112.7467,
@@ -17212,7 +17211,7 @@
     "CO"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 37.79257,
    "lon": -105.59196,
@@ -17323,7 +17322,7 @@
    ],
    "regions": [
     "Southeast",
-    "South"
+    "Appalachia"
    ],
    "lat": 35.60116,
    "lon": -83.50818,
@@ -17462,7 +17461,7 @@
     "MD"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.98328,
    "lon": -76.89722,
@@ -17529,7 +17528,7 @@
     "TX"
    ],
    "regions": [
-    "Texas"
+    "South Central"
    ],
    "lat": 31.92304,
    "lon": -104.88553,
@@ -17772,8 +17771,7 @@
     "MS"
    ],
    "regions": [
-    "Southeast",
-    "South"
+    "Southeast"
    ],
    "lat": 30.3211,
    "lon": -87.2304,
@@ -17912,7 +17910,7 @@
     "ID"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 42.79074,
    "lon": -114.94431,
@@ -17979,7 +17977,7 @@
     "HI"
    ],
    "regions": [
-    "Hawaii and Pacific"
+    "Pacific"
    ],
    "lat": 20.70693,
    "lon": -156.15918,
@@ -18088,7 +18086,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.81872,
    "lon": -73.94878,
@@ -18149,7 +18147,7 @@
     "MD"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 39.41753,
    "lon": -76.58781,
@@ -18230,8 +18228,8 @@
     "MD"
    ],
    "regions": [
-    "Southeast",
-    "Mid-Atlantic"
+    "Appalachia",
+    "East"
    ],
    "lat": 39.31866,
    "lon": -77.74089,
@@ -18370,7 +18368,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 42.91289,
    "lon": -76.56467,
@@ -18443,7 +18441,7 @@
     "MD"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.45486,
    "lon": -76.13735,
@@ -18577,7 +18575,7 @@
     "HI"
    ],
    "regions": [
-    "Hawaii and Pacific"
+    "Pacific"
    ],
    "lat": 19.3355,
    "lon": -155.47003,
@@ -18801,7 +18799,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 41.7664,
    "lon": -73.92517,
@@ -19019,7 +19017,7 @@
     "HI"
    ],
    "regions": [
-    "Hawaii and Pacific"
+    "Pacific"
    ],
    "lat": 21.38818,
    "lon": -158.0575,
@@ -19194,7 +19192,7 @@
     "PA"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.20611,
    "lon": -75.76766,
@@ -19261,7 +19259,7 @@
     "AL"
    ],
    "regions": [
-    "South"
+    "Southeast"
    ],
    "lat": 32.97669,
    "lon": -85.73414,
@@ -19364,7 +19362,7 @@
     "AR"
    ],
    "regions": [
-    "South"
+    "South Central"
    ],
    "lat": 34.52414,
    "lon": -93.06333,
@@ -19504,7 +19502,7 @@
     "UT"
    ],
    "regions": [
-    "Rocky Mountains",
+    "Rocky Mountain",
     "Southwest"
    ],
    "lat": 37.39134,
@@ -19742,7 +19740,7 @@
     "PA"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 39.94746,
    "lon": -75.14794,
@@ -20178,7 +20176,7 @@
     "LA"
    ],
    "regions": [
-    "South"
+    "South Central"
    ],
    "lat": 29.8174,
    "lon": -90.14022,
@@ -20421,7 +20419,7 @@
     "OR"
    ],
    "regions": [
-    "Pacific Northwest"
+    "Pacific Coast"
    ],
    "lat": 44.62567,
    "lon": -119.88115,
@@ -20512,7 +20510,7 @@
     "MA"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 42.34694,
    "lon": -71.12324,
@@ -20573,7 +20571,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 37.98284,
    "lon": -122.13261,
@@ -20646,7 +20644,7 @@
     "PA"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.34585,
    "lon": -78.77449,
@@ -20713,7 +20711,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 33.91419,
    "lon": -115.83981,
@@ -20852,7 +20850,7 @@
     "HI"
    ],
    "regions": [
-    "Hawaii and Pacific"
+    "Pacific"
    ],
    "lat": 21.17311,
    "lon": -156.95116,
@@ -20991,7 +20989,7 @@
     "HI"
    ],
    "regions": [
-    "Hawaii and Pacific"
+    "Pacific"
    ],
    "lat": 19.68083,
    "lon": -156.03069,
@@ -21064,7 +21062,7 @@
     "ME"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 45.95676,
    "lon": -68.71229,
@@ -21943,7 +21941,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.88784,
    "lon": -77.04774,
@@ -21998,7 +21996,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.87858,
    "lon": -77.05146,
@@ -22260,7 +22258,7 @@
     "TX"
    ],
    "regions": [
-    "Texas"
+    "South Central"
    ],
    "lat": 35.61926,
    "lon": -101.68201,
@@ -22333,7 +22331,7 @@
     "WA"
    ],
    "regions": [
-    "Pacific Northwest"
+    "Pacific Coast"
    ],
    "lat": 48.17149,
    "lon": -118.35137,
@@ -22472,7 +22470,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 40.49355,
    "lon": -121.4076,
@@ -22611,7 +22609,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 41.75916,
    "lon": -121.51722,
@@ -22766,12 +22764,11 @@
    ],
    "regions": [
     "Great Plains",
-    "Rocky Mountains",
+    "Rocky Mountain",
     "Great Lakes",
-    "South",
-    "Pacific Northwest",
-    "Mid-Atlantic",
-    "Southeast"
+    "Appalachia",
+    "Pacific Coast",
+    "East"
    ],
    "lat": 41.26461,
    "lon": -95.92451,
@@ -22911,7 +22908,7 @@
     "WA"
    ],
    "regions": [
-    "Pacific Northwest"
+    "Pacific Coast"
    ],
    "lat": 46.21179,
    "lon": -123.96386,
@@ -23166,7 +23163,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.88927,
    "lon": -77.05018,
@@ -23233,7 +23230,7 @@
     "MT"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 45.55633,
    "lon": -107.41836,
@@ -23300,7 +23297,7 @@
     "AL"
    ],
    "regions": [
-    "South"
+    "Southeast"
    ],
    "lat": 34.41462,
    "lon": -85.61734,
@@ -23355,7 +23352,7 @@
     "AR"
    ],
    "regions": [
-    "South"
+    "South Central"
    ],
    "lat": 34.73695,
    "lon": -92.29988,
@@ -23434,7 +23431,7 @@
     "MA"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 42.37699,
    "lon": -71.12637,
@@ -23519,7 +23516,7 @@
     "MA"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 42.64554,
    "lon": -71.31589,
@@ -23598,7 +23595,7 @@
     "TX"
    ],
    "regions": [
-    "Texas"
+    "South Central"
    ],
    "lat": 30.25197,
    "lon": -98.60692,
@@ -23737,7 +23734,7 @@
     "VA"
    ],
    "regions": [
-    "Southeast"
+    "Appalachia"
    ],
    "lat": 37.54781,
    "lon": -77.43747,
@@ -23798,7 +23795,7 @@
     "KY"
    ],
    "regions": [
-    "South"
+    "Appalachia"
    ],
    "lat": 37.1976,
    "lon": -86.1309,
@@ -23937,7 +23934,7 @@
     "VA"
    ],
    "regions": [
-    "Southeast"
+    "Appalachia"
    ],
    "lat": 38.8171,
    "lon": -77.53535,
@@ -24079,8 +24076,8 @@
    ],
    "regions": [
     "Southwest",
-    "Pacific Northwest",
-    "South"
+    "Pacific Coast",
+    "Appalachia"
    ],
    "lat": 35.88096,
    "lon": -106.30214,
@@ -24219,7 +24216,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 36.72559,
    "lon": -118.15472,
@@ -24352,7 +24349,7 @@
     "VT"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 43.63349,
    "lon": -72.53425,
@@ -24467,7 +24464,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.88623,
    "lon": -77.04422,
@@ -24583,7 +24580,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 42.3682,
    "lon": -73.70834,
@@ -24650,7 +24647,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.90819,
    "lon": -77.03097,
@@ -24705,7 +24702,7 @@
     "MS"
    ],
    "regions": [
-    "South"
+    "Southeast"
    ],
    "lat": 32.34096,
    "lon": -90.21265,
@@ -24760,7 +24757,7 @@
     "CO"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 37.23908,
    "lon": -108.4624,
@@ -24899,7 +24896,7 @@
     "KY"
    ],
    "regions": [
-    "South"
+    "Appalachia"
    ],
    "lat": 37.06882,
    "lon": -84.73754,
@@ -24997,8 +24994,8 @@
     "WA"
    ],
    "regions": [
-    "Rocky Mountains",
-    "Pacific Northwest"
+    "Rocky Mountain",
+    "Pacific Coast"
    ],
    "lat": 42.678,
    "lon": -114.2465,
@@ -25077,7 +25074,7 @@
     "MA"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 42.45628,
    "lon": -71.30739,
@@ -25532,7 +25529,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 35.12486,
    "lon": -115.51683,
@@ -25635,7 +25632,7 @@
     "MD"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 39.36084,
    "lon": -77.39638,
@@ -25878,7 +25875,7 @@
     "NJ"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.76508,
    "lon": -74.53455,
@@ -25987,7 +25984,7 @@
     "WA"
    ],
    "regions": [
-    "Pacific Northwest"
+    "Pacific Coast"
    ],
    "lat": 46.86075,
    "lon": -121.70439,
@@ -26211,7 +26208,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 37.89658,
    "lon": -122.5808,
@@ -26290,7 +26287,7 @@
     "MS"
    ],
    "regions": [
-    "South"
+    "Southeast"
    ],
    "lat": 31.54698,
    "lon": -91.39041,
@@ -26359,7 +26356,8 @@
     "TN"
    ],
    "regions": [
-    "South"
+    "Southeast",
+    "Appalachia"
    ],
    "lat": 33.78002,
    "lon": -89.03092,
@@ -26498,7 +26496,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.8659,
    "lon": -76.994,
@@ -26637,7 +26635,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.8899,
    "lon": -77.026,
@@ -26776,7 +26774,7 @@
     "AS"
    ],
    "regions": [
-    "Hawaii and Pacific"
+    "Pacific"
    ],
    "lat": -14.22866,
    "lon": -169.85038,
@@ -27001,7 +26999,7 @@
     "MA"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 41.63541,
    "lon": -70.92322,
@@ -27063,7 +27061,7 @@
     "CT"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 42.29158,
    "lon": -72.52428,
@@ -27130,7 +27128,7 @@
     "LA"
    ],
    "regions": [
-    "South"
+    "South Central"
    ],
    "lat": 29.96303,
    "lon": -90.0675,
@@ -27246,7 +27244,7 @@
     "WV"
    ],
    "regions": [
-    "Southeast"
+    "Appalachia"
    ],
    "lat": 37.86879,
    "lon": -80.99956,
@@ -27388,8 +27386,8 @@
     "WA"
    ],
    "regions": [
-    "Rocky Mountains",
-    "Pacific Northwest"
+    "Rocky Mountain",
+    "Pacific Coast"
    ],
    "lat": 46.07019,
    "lon": -115.87613,
@@ -27928,7 +27926,7 @@
     "WA"
    ],
    "regions": [
-    "Pacific Northwest"
+    "Pacific Coast"
    ],
    "lat": 48.71172,
    "lon": -121.20694,
@@ -28076,8 +28074,8 @@
    "regions": [
     "Great Lakes",
     "Great Plains",
-    "Mid-Atlantic",
-    "New England"
+    "East",
+    "Northeast"
    ],
    "lat": 46.3344,
    "lon": -90.81656,
@@ -28125,7 +28123,7 @@
     "TN"
    ],
    "regions": [
-    "South"
+    "Appalachia"
    ],
    "lat": 36.1056,
    "lon": -84.59792,
@@ -28283,7 +28281,7 @@
     "WA"
    ],
    "regions": [
-    "Pacific Northwest"
+    "Pacific Coast"
    ],
    "lat": 47.80393,
    "lon": -123.66638,
@@ -28422,7 +28420,7 @@
     "OR"
    ],
    "regions": [
-    "Pacific Northwest"
+    "Pacific Coast"
    ],
    "lat": 42.10319,
    "lon": -123.40186,
@@ -28755,7 +28753,7 @@
     "TX"
    ],
    "regions": [
-    "Texas"
+    "South Central"
    ],
    "lat": 27.05381,
    "lon": -97.35901,
@@ -28894,7 +28892,7 @@
     "TX"
    ],
    "regions": [
-    "Texas"
+    "South Central"
    ],
    "lat": 26.02387,
    "lon": -97.46296,
@@ -29021,7 +29019,7 @@
     "NJ"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.91585,
    "lon": -74.18021,
@@ -29069,7 +29067,7 @@
     "AR"
    ],
    "regions": [
-    "South"
+    "South Central"
    ],
    "lat": 36.45438,
    "lon": -94.03468,
@@ -29166,7 +29164,7 @@
     "HI"
    ],
    "regions": [
-    "Hawaii and Pacific"
+    "Pacific"
    ],
    "lat": 21.36707,
    "lon": -157.93858,
@@ -29330,7 +29328,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.89427,
    "lon": -77.02507,
@@ -29464,7 +29462,7 @@
     "VA"
    ],
    "regions": [
-    "Southeast"
+    "Appalachia"
    ],
    "lat": 37.1911,
    "lon": -77.47595,
@@ -30014,7 +30012,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 36.49029,
    "lon": -121.18136,
@@ -30281,7 +30279,7 @@
     "MD"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.6929,
    "lon": -77.067,
@@ -30378,7 +30376,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 38.05511,
    "lon": -122.87978,
@@ -30517,7 +30515,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 38.05685,
    "lon": -122.03016,
@@ -30584,7 +30582,7 @@
     "LA"
    ],
    "regions": [
-    "South"
+    "South Central"
    ],
    "lat": 32.64244,
    "lon": -91.4083,
@@ -30639,7 +30637,7 @@
     "AR"
    ],
    "regions": [
-    "South"
+    "South Central"
    ],
    "lat": 33.66758,
    "lon": -93.59642,
@@ -30706,7 +30704,7 @@
     "VA"
    ],
    "regions": [
-    "Southeast"
+    "Appalachia"
    ],
    "lat": 38.58589,
    "lon": -77.38911,
@@ -30912,7 +30910,7 @@
     "HI"
    ],
    "regions": [
-    "Hawaii and Pacific"
+    "Pacific"
    ],
    "lat": 19.41269,
    "lon": -155.90088,
@@ -31015,7 +31013,7 @@
     "HI"
    ],
    "regions": [
-    "Hawaii and Pacific"
+    "Pacific"
    ],
    "lat": 20.02772,
    "lon": -155.82116,
@@ -31258,7 +31256,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 41.37237,
    "lon": -124.03181,
@@ -31397,7 +31395,7 @@
     "VA"
    ],
    "regions": [
-    "Southeast"
+    "Appalachia"
    ],
    "lat": 37.48774,
    "lon": -77.29108,
@@ -31512,7 +31510,7 @@
     "TX"
    ],
    "regions": [
-    "Texas"
+    "South Central"
    ],
    "lat": 29.881,
    "lon": -102.3188,
@@ -31736,7 +31734,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.95125,
    "lon": -77.05003,
@@ -31875,7 +31873,7 @@
     "CO"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 40.35569,
    "lon": -105.69729,
@@ -32014,7 +32012,7 @@
     "RI"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 41.8299,
    "lon": -71.41057,
@@ -32123,7 +32121,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 37.90999,
    "lon": -122.36016,
@@ -32232,7 +32230,7 @@
     "AL"
    ],
    "regions": [
-    "South"
+    "Southeast"
    ],
    "lat": 34.97402,
    "lon": -85.8156,
@@ -32287,7 +32285,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.88579,
    "lon": -73.49686,
@@ -32505,7 +32503,7 @@
     "ME"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 45.12859,
    "lon": -67.13364,
@@ -32622,7 +32620,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.89284,
    "lon": -73.82577,
@@ -32677,7 +32675,7 @@
     "NH"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 43.49972,
    "lon": -72.37334,
@@ -32744,7 +32742,7 @@
     "MA"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 42.52025,
    "lon": -70.88641,
@@ -32981,7 +32979,7 @@
     "TX"
    ],
    "regions": [
-    "Texas"
+    "South Central"
    ],
    "lat": 29.31262,
    "lon": -98.42895,
@@ -33102,7 +33100,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 37.81006,
    "lon": -122.42444,
@@ -33163,7 +33161,7 @@
     "WA"
    ],
    "regions": [
-    "Pacific Northwest"
+    "Pacific Coast"
    ],
    "lat": 48.51242,
    "lon": -123.06103,
@@ -33357,7 +33355,7 @@
     "CO"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 38.56414,
    "lon": -102.51695,
@@ -33436,7 +33434,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 34.09778,
    "lon": -118.77086,
@@ -33563,7 +33561,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 42.99523,
    "lon": -73.63386,
@@ -33702,7 +33700,7 @@
     "MA"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 42.46831,
    "lon": -71.0077,
@@ -33902,7 +33900,7 @@
     "AL"
    ],
    "regions": [
-    "South"
+    "Southeast"
    ],
    "lat": 32.27082,
    "lon": -86.72824,
@@ -34035,7 +34033,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 36.71277,
    "lon": -118.58743,
@@ -34174,7 +34172,7 @@
     "VA"
    ],
    "regions": [
-    "Southeast"
+    "Appalachia"
    ],
    "lat": 38.49237,
    "lon": -78.46908,
@@ -34314,7 +34312,8 @@
     "MS"
    ],
    "regions": [
-    "South"
+    "Appalachia",
+    "Southeast"
    ],
    "lat": 35.13851,
    "lon": -88.34211,
@@ -34707,7 +34706,7 @@
     "MA"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 42.10864,
    "lon": -72.57967,
@@ -34768,7 +34767,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.6898,
    "lon": -74.0451,
@@ -34902,7 +34901,7 @@
     "PA"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 41.40758,
    "lon": -75.67037,
@@ -34957,7 +34956,7 @@
     "TN"
    ],
    "regions": [
-    "South"
+    "Appalachia"
    ],
    "lat": 35.87609,
    "lon": -86.43078,
@@ -35036,7 +35035,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.73378,
    "lon": -74.00069,
@@ -35249,7 +35248,7 @@
     "PA"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 39.94345,
    "lon": -75.14732,
@@ -35297,7 +35296,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.89542,
    "lon": -77.03654,
@@ -35400,7 +35399,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.73865,
    "lon": -73.98904,
@@ -35455,7 +35454,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 42.90147,
    "lon": -78.87248,
@@ -35503,7 +35502,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.89584,
    "lon": -77.06242,
@@ -35709,7 +35708,7 @@
     "NJ"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.7855,
    "lon": -74.23821,
@@ -35770,7 +35769,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.88101,
    "lon": -77.03633,
@@ -35837,7 +35836,7 @@
     "MD"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.52934,
    "lon": -77.03781,
@@ -36177,7 +36176,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 41.88728,
    "lon": -121.37448,
@@ -36408,7 +36407,7 @@
     "MS"
    ],
    "regions": [
-    "South"
+    "Southeast"
    ],
    "lat": 34.25558,
    "lon": -88.73709,
@@ -36475,7 +36474,7 @@
     "AL"
    ],
    "regions": [
-    "South"
+    "Southeast"
    ],
    "lat": 32.45539,
    "lon": -85.67983,
@@ -36530,7 +36529,7 @@
     "AL"
    ],
    "regions": [
-    "South"
+    "Southeast"
    ],
    "lat": 32.42962,
    "lon": -85.70488,
@@ -36714,7 +36713,7 @@
     "PA"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 41.66173,
    "lon": -75.03862,
@@ -36992,7 +36991,7 @@
     "PA"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 40.10055,
    "lon": -75.44582,
@@ -37131,7 +37130,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 41.79698,
    "lon": -73.94206,
@@ -37205,7 +37204,8 @@
     "LA"
    ],
    "regions": [
-    "South"
+    "Southeast",
+    "South Central"
    ],
    "lat": 32.36213,
    "lon": -90.8503,
@@ -37344,7 +37344,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.89096,
    "lon": -77.04766,
@@ -37714,7 +37714,7 @@
     "TX"
    ],
    "regions": [
-    "Texas"
+    "South Central"
    ],
    "lat": 31.60466,
    "lon": -97.17606,
@@ -37824,7 +37824,7 @@
     "GU"
    ],
    "regions": [
-    "Hawaii and Pacific"
+    "Pacific"
    ],
    "lat": 13.43796,
    "lon": 144.69225,
@@ -37933,7 +37933,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.88948,
    "lon": -77.03521,
@@ -38000,7 +38000,7 @@
     "OK"
    ],
    "regions": [
-    "Great Plains"
+    "South Central"
    ],
    "lat": 35.62084,
    "lon": -99.70445,
@@ -38085,7 +38085,7 @@
     "CT"
    ],
    "regions": [
-    "New England"
+    "Northeast"
    ],
    "lat": 41.25886,
    "lon": -73.45453,
@@ -38146,7 +38146,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 40.6136,
    "lon": -122.60227,
@@ -38382,7 +38382,7 @@
     "WA"
    ],
    "regions": [
-    "Pacific Northwest"
+    "Pacific Coast"
    ],
    "lat": 46.04119,
    "lon": -118.46294,
@@ -38710,7 +38710,7 @@
     "VA"
    ],
    "regions": [
-    "Southeast"
+    "Appalachia"
    ],
    "lat": 38.93855,
    "lon": -77.26509,
@@ -38795,7 +38795,7 @@
     "NY"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 42.90817,
    "lon": -76.81656,
@@ -38868,7 +38868,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.8959,
    "lon": -77.0329,
@@ -38923,7 +38923,7 @@
     "DC"
    ],
    "regions": [
-    "Mid-Atlantic"
+    "East"
    ],
    "lat": 38.88924,
    "lon": -77.04038,
@@ -39289,7 +39289,7 @@
     "WY"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 44.59824,
    "lon": -110.54717,
@@ -39428,7 +39428,7 @@
     "CA"
    ],
    "regions": [
-    "California"
+    "Pacific Coast"
    ],
    "lat": 37.84883,
    "lon": -119.55719,
@@ -39567,7 +39567,7 @@
     "CO"
    ],
    "regions": [
-    "Rocky Mountains"
+    "Rocky Mountain"
    ],
    "lat": 37.24779,
    "lon": -108.68613,

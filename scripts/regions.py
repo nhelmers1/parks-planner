@@ -1,19 +1,18 @@
-"""Familiar travel regions, assigned by state."""
+"""Travel regions, assigned by state (Nick's region map, Dec 2026)."""
 
 REGIONS = {
-    "New England": ["ME", "NH", "VT", "MA", "RI", "CT"],
-    "Mid-Atlantic": ["NY", "NJ", "PA", "DE", "MD", "DC"],
-    "Southeast": ["VA", "WV", "NC", "SC", "GA", "FL"],
-    "South": ["KY", "TN", "AL", "MS", "AR", "LA"],
+    "Northeast": ["ME", "NH", "VT", "MA", "RI", "CT"],
+    "East": ["NY", "NJ", "PA", "DE", "MD", "DC"],
+    "Appalachia": ["VA", "WV", "KY", "TN"],
+    "Southeast": ["NC", "SC", "GA", "FL", "AL", "MS"],
+    "South Central": ["TX", "OK", "AR", "LA"],
     "Great Lakes": ["OH", "MI", "IN", "IL", "WI", "MN"],
-    "Great Plains": ["ND", "SD", "NE", "KS", "IA", "MO", "OK"],
-    "Texas": ["TX"],
+    "Great Plains": ["ND", "SD", "NE", "KS", "IA", "MO"],
     "Southwest": ["AZ", "NM", "UT", "NV"],
-    "Rocky Mountains": ["CO", "WY", "MT", "ID"],
-    "Pacific Northwest": ["WA", "OR"],
-    "California": ["CA"],
+    "Rocky Mountain": ["CO", "WY", "MT", "ID"],
+    "Pacific Coast": ["WA", "OR", "CA"],
     "Alaska": ["AK"],
-    "Hawaii and Pacific": ["HI", "AS", "GU", "MP"],
+    "Pacific": ["HI", "AS", "GU", "MP"],
     "Caribbean": ["PR", "VI"],
 }
 
