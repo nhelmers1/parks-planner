@@ -20,7 +20,12 @@
 //
 // Example: a park with Mountains 10, Hiking 9, Snow 8. You: Mountains 10,
 // Hiking 10, Snow 5. For you: 10, 9, 4. Match = (10x1 + 9x0.6 + 4x0.36) /
-// (1 + 0.6 + 0.36) = 16.84 / 1.96 = 8.6 -> 86%.
+// (1 + 0.6 + 0.36) = 16.84 / 1.96 = 8.6.
+//
+// Finally that 0-10 value is put on a grade-like curve:
+// match = 100 x (1 - (1 - value/10)^CURVE). Calibrated with Nick's picks:
+// Capitol Reef (7.8 -> 93), Grand Teton (8.1 -> 94), Cedar Breaks (5.6 -> 75).
+// The example above: 8.6 -> 96%.
 (function () {
 
   function isCustomized(cat, prefs) {
@@ -72,6 +77,7 @@
   // parts: [{ name, weight, fit, custom, value, points, counted }], best first.
   // value = fit x weight / your top weight (0-10); points = what it adds to the match.
   const DECAY = 0.6;
+  const CURVE = 1.7;
 
   function score(p, prefs, groups) {
     if (!hasAny(prefs, groups)) return null;
@@ -86,7 +92,10 @@
     let wsum = 0;
     ranked.forEach((x, i) => { x.rankWeight = Math.pow(DECAY, i); wsum += x.rankWeight; });
     parts.forEach(x => { x.points = (x.forYou * x.rankWeight / wsum) * 10; });
-    const pct = parts.reduce((t, x) => t + x.points, 0);
+    const raw = parts.reduce((t, x) => t + x.points, 0); // 0-100
+    // Grade curve: so 90+ means you'd really enjoy it, 80s good, 70s a quick stop.
+    const pct = 100 * (1 - Math.pow(1 - raw / 100, CURVE));
+    if (raw > 0) parts.forEach(x => { x.points *= pct / raw; });
     parts.sort((a, b) => b.fit - a.fit || b.weight - a.weight);
     return {
       pct: Math.round(pct),

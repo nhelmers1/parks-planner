@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.6.1';
+  const APP_VERSION = '0.6.2';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -342,7 +342,8 @@
     why.appendChild(el('p', { class: 'muted small', text:
       'For each thing the park has, its value for you is Park x You / 10. The best of those counts fully, '
       + 'the next counts 60% as much, the next 36%, and so on, so your favorite things at a park drive the match '
-      + "and middling extras barely move it. Things the park doesn't have don't count. Points add up to the match." }));
+      + "and middling extras barely move it. Things the park doesn't have don't count. The total is then put on a "
+      + 'grade-like curve (90+ you\'d really enjoy it, 80s good, 70s a quick stop). Points add up to the match.' }));
     lines.push(why);
     return el('div', { class: 'match-box' }, lines);
   }
