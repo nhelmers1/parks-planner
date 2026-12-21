@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.6.0';
+  const APP_VERSION = '0.6.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -340,8 +340,9 @@
       ]));
     });
     why.appendChild(el('p', { class: 'muted small', text:
-      'Each thing the park has gets a share based on how big it is there (its score out of the total of all its scores). '
-      + "Points are that share times how much you care. Things the park doesn't have don't count, so any park can reach 100%." }));
+      'For each thing the park has, its value for you is Park x You / 10. The best of those counts fully, '
+      + 'the next counts 60% as much, the next 36%, and so on, so your favorite things at a park drive the match '
+      + "and middling extras barely move it. Things the park doesn't have don't count. Points add up to the match." }));
     lines.push(why);
     return el('div', { class: 'match-box' }, lines);
   }

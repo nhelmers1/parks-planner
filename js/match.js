@@ -9,17 +9,18 @@
 // there. Bryce Geology: park 10, made of hoodoos 10 and arches 7; you set
 // hoodoos 8 and arches 8, so you care 8.
 //
-// The match asks: of everything this park has, how much do you love it?
-// Each thing the park has gets a share of the park based on how big it is
-// there (its score out of the total of all its scores). The match is those
-// shares times how much you care (out of 10). Things the park doesn't have
-// don't count at all, so any park, big or small, can reach 100% if you love
-// everything it offers.
+// The match asks: how good are the best things this park has, for you?
+// For each thing the park has, "for you" = park score x your score / 10
+// (so Mountains 10 that you rate 10 is a 10; Snow 10 that you rate 5 is a 5).
+// Those are ranked best first and averaged, with each one counting a bit less
+// than the one before it (DECAY): the best counts fully, the 2nd counts 60%,
+// the 3rd 36%, and so on. Your favorite things at a park drive the match;
+// middling extras barely move it; missing things don't count at all. Any
+// park can reach 100% if what it has best is what you love most.
 //
-// Match = sum(park x you) / sum(park x 10), over everything the park has.
-//
-// Example: a park with Geology 9 and Hiking 6 (total 15). You: Geology 8,
-// Hiking 10. Match = (9x8 + 6x10) / (15x10) = 132 / 150 = 88%.
+// Example: a park with Mountains 10, Hiking 9, Snow 8. You: Mountains 10,
+// Hiking 10, Snow 5. For you: 10, 9, 4. Match = (10x1 + 9x0.6 + 4x0.36) /
+// (1 + 0.6 + 0.36) = 16.84 / 1.96 = 8.6 -> 86%.
 (function () {
 
   function isCustomized(cat, prefs) {
@@ -70,23 +71,28 @@
   // Returns { pct, strong, weak, parts, topN } or null when no preferences are set.
   // parts: [{ name, weight, fit, custom, value, points, counted }], best first.
   // value = fit x weight / your top weight (0-10); points = what it adds to the match.
+  const DECAY = 0.6;
+
   function score(p, prefs, groups) {
     if (!hasAny(prefs, groups)) return null;
     const parts = [];
     groups.forEach(g => g.categories.forEach(c => {
       const { weight, fit, custom } = categoryFit(p, c, prefs);
-      if (fit > 0) parts.push({ name: c.name, weight, fit, custom });
+      if (fit > 0) parts.push({ name: c.name, weight, fit, custom, forYou: fit * weight / 10 });
     }));
-    const den = parts.reduce((t, x) => t + x.fit * 10, 0);
-    if (!den) return { pct: 0, size: 0, strong: [], weak: [], parts };
-    parts.forEach(x => { x.points = (x.fit * x.weight / den) * 100; });
+    if (!parts.length) return { pct: 0, size: 0, strong: [], weak: [], parts };
+    // Rank by how good each thing is for you, best first, and weight them down the list.
+    const ranked = [...parts].sort((a, b) => b.forYou - a.forYou);
+    let wsum = 0;
+    ranked.forEach((x, i) => { x.rankWeight = Math.pow(DECAY, i); wsum += x.rankWeight; });
+    parts.forEach(x => { x.points = (x.forYou * x.rankWeight / wsum) * 10; });
     const pct = parts.reduce((t, x) => t + x.points, 0);
     parts.sort((a, b) => b.fit - a.fit || b.weight - a.weight);
     return {
       pct: Math.round(pct),
-      size: den, // how much the park has overall; used to break ties
-      strong: parts.filter(x => x.weight >= 5 && x.fit >= 7).map(x => x.name),
-      weak: parts.filter(x => x.fit >= 5 && x.weight <= 2).map(x => x.name),
+      size: parts.reduce((t, x) => t + x.forYou, 0),
+      strong: ranked.filter(x => x.forYou >= 7).map(x => x.name),
+      weak: [],
       parts,
     };
   }
