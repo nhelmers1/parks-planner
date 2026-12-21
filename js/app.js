@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.10.2';
+  const APP_VERSION = '0.11.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -513,21 +513,38 @@
       const last = runs[runs.length - 1];
       if (last && last[1] % 12 + 1 === m) last[1] = m; else runs.push([m, m]);
     }
-    const words = runs.map(([a, b]) => a === b ? MONTHS[a - 1] : `${MONTHS[a - 1]} to ${MONTHS[b - 1]}`);
+    const words = runs.flatMap(([a, b]) => a === b ? [MONTHS[a - 1]] : (a % 12) + 1 === b ? [MONTHS[a - 1], MONTHS[b - 1]] : [`${MONTHS[a - 1]} to ${MONTHS[b - 1]}`]);
     return words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}` : words[0];
+  }
+
+  function signatureBlock(x) {
+    const list = x.signature || [];
+    if (!list.length) return [];
+    const kindWord = k => ({ 'round-trip': 'round trip', loop: 'loop', 'one-way': 'one way' }[k] || '');
+    const hrs = h => h < 1 ? 'under an hour' : `about ${h % 1 ? h.toFixed(1) : h} hr`;
+    return [
+      el('h3', { text: 'Signature hikes' }),
+      el('ul', { class: 'hike-list' }, list.map(h => el('li', {}, [
+        el('span', { class: 'hike-name' }, [el('span', { text: h.name }),
+          h.level ? el('span', { class: `level level-${h.level.toLowerCase().replace(' ', '-')}`, text: h.level }) : null]),
+        h.miles ? el('span', { class: 'muted small', text: `${h.miles} mi ${kindWord(h.kind)} · ${h.gain.toLocaleString()} ft climb · ${hrs(h.hours)}` }) : null,
+      ]))),
+      el('p', { class: 'muted small', text: 'Difficulty and time are estimates from distance and climb (2 mph plus an hour per 2,000 ft). Check the park website for permits and closures.' }),
+    ];
   }
 
   function hikesBlock(p, x) {
     // Only show hikes when the park service gives distances for at least two of them.
     const hikes = (x.hikes || []).filter(h => h.miles);
     if (hikes.length < 2) {
+      if (x.signature) return [];
       return (p.tags || {}).hiking >= 3 || (x.hikes || []).length
         ? [el('h3', { text: 'Hikes' }), el('p', { class: 'muted small', text: 'Limited trail info: the park service doesn\'t list hike distances for this park. Check the official website for trails.' })]
         : [];
     }
     const kindWord = k => ({ 'round-trip': 'round trip', roundtrip: 'round trip', loop: 'loop', 'one-way': 'one way', 'out-and-back': 'out and back' }[k] || '');
     return [
-      el('h3', { text: 'Hikes' }),
+      el('h3', { text: x.signature ? 'More hikes from the park service' : 'Hikes' }),
       el('p', { class: 'muted small', text: x.hikeCount > hikes.length
         ? `The park service lists ${x.hikeCount} hikes here. The longest ones with a stated distance:` : 'Hikes the park service lists here, longest first:' }),
       el('ul', { class: 'hike-list' }, hikes.map(h => el('li', {}, [
@@ -585,6 +602,7 @@
       el('div', { class: 'month-wrap' }, table),
       detail,
       el('p', { class: 'muted small', text: notes.join(' ') }),
+      ...signatureBlock(x),
       ...hikesBlock(p, x),
       air.length ? el('h3', { text: 'Nearest airports' }) : null,
       air.length ? el('ul', { class: 'airport-list' }, air.map(a => el('li', {}, [

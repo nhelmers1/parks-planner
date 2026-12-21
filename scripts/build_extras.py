@@ -25,6 +25,32 @@ PARKS = ROOT / "data" / "parks.json"
 BOUNDS = ROOT / "data" / "boundaries.geojson"
 OUT = ROOT / "data" / "extras.json"
 HIKES = ROOT / "data" / "raw" / "nps_hikes.json"
+SIGNATURE = ROOT / "data" / "hand" / "signature_hikes.txt"
+
+
+def hike_effort(miles, gain):
+    """Difficulty and rough hiking time from distance and climb.
+    Effort miles = miles + 2 per 1,000 ft of climb. Time = 2 mph plus 1 hour per 2,000 ft."""
+    effort = miles + 2 * gain / 1000
+    level = "Easy" if effort < 4 else "Moderate" if effort < 8 else "Hard" if effort < 14 else "Very hard"
+    hours = miles / 2 + gain / 2000
+    return level, round(hours * 2) / 2
+
+
+def load_signature():
+    out = {}
+    for line in SIGNATURE.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        park, name, miles, gain, kind = [x.strip() for x in line.split("|")]
+        miles, gain = float(miles), int(gain)
+        h = {"name": name, "kind": {"rt": "round-trip", "loop": "loop", "ow": "one-way"}[kind]}
+        if miles:
+            h["miles"], h["gain"] = miles, gain
+            h["level"], h["hours"] = hike_effort(miles, gain)
+        out.setdefault(park, []).append(h)
+    return out
 
 AIRPORTS_URL = "https://raw.githubusercontent.com/davidmegginson/ourairports-data/main/airports.csv"
 NORMALS_URL = ("https://noaa-normals-pds.s3.amazonaws.com/normals-monthly/1991-2020/archive/"
@@ -277,6 +303,7 @@ def main():
     stations = attempt("Weather stations", load_stations)
     visits = attempt("Visits", lambda: load_visits([p["id"] for p in parks]))
     hikes = attempt("Hikes", load_hikes)
+    signature = load_signature()
 
     out = {}
     for p in parks:
@@ -291,6 +318,7 @@ def main():
             e["hikes"], e["hikeCount"] = prev.get("hikes"), prev.get("hikeCount")
         elif h:
             e["hikes"], e["hikeCount"] = h["list"], h["count"]
+        e["signature"] = signature.get(pid)
         out[pid] = {k: v for k, v in e.items() if v}
     OUT.write_text(json.dumps({"generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "parks": out},
                               separators=(",", ":")))

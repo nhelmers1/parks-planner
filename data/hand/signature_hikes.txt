@@ -1,0 +1,228 @@
+# Signature hikes for the 63 national parks, hand-picked.
+# park | hike | miles | elevation gain (ft) | rt = round trip, loop, ow = one way
+# Figures are the commonly published ones (park service and trail guides); check
+# conditions and closures before going.
+acad|Beehive Loop|1.4|520|loop
+acad|Jordan Pond Path|3.3|50|loop
+acad|Cadillac North Ridge Trail|4.4|1150|rt
+acad|Precipice Trail|2.1|1000|loop
+arch|Delicate Arch|3.2|630|rt
+arch|Devils Garden Primitive Loop|7.8|1100|loop
+arch|Windows Loop and Turret Arch|1.0|140|loop
+arch|Fiery Furnace (permit)|2.0|250|loop
+badl|Notch Trail|1.5|130|rt
+badl|Castle Trail|10.0|500|rt
+badl|Door and Window Trails|1.5|40|rt
+bibe|Lost Mine Trail|4.8|1100|rt
+bibe|Santa Elena Canyon Trail|1.7|80|rt
+bibe|Emory Peak|10.5|2400|rt
+bibe|South Rim Loop|12.6|2000|loop
+bisc|Spite Highway, Elliott Key|7.0|0|rt
+blca|Warner Point Nature Trail|1.5|180|rt
+blca|Oak Flat Loop|2.0|400|loop
+blca|Gunnison Route (steep, to the river)|2.0|1800|rt
+brca|Navajo Loop and Queens Garden|2.9|625|loop
+brca|Fairyland Loop|8.0|1700|loop
+brca|Peekaboo Loop|5.5|1550|loop
+brca|Rim Trail, Sunrise to Inspiration Point|1.6|300|ow
+cany|Mesa Arch|0.7|80|loop
+cany|Grand View Point Trail|1.8|50|rt
+cany|Chesler Park Loop (Needles)|10.6|1300|loop
+cany|Upheaval Dome Overlooks|1.8|350|rt
+care|Cassidy Arch|3.4|670|rt
+care|Hickman Bridge|1.8|400|rt
+care|Navajo Knobs|9.4|1950|rt
+care|Capitol Gorge and the Tanks|2.0|200|rt
+cave|Big Room Trail|1.25|0|loop
+cave|Natural Entrance Trail|1.25|750|ow
+cave|Rattlesnake Canyon|6.0|700|rt
+chis|Potato Harbor (Santa Cruz Island)|5.0|500|rt
+chis|Cavern Point Loop (Santa Cruz Island)|2.0|300|loop
+chis|Inspiration Point (Anacapa Island)|2.0|100|rt
+chir|Big Loop: Echo Canyon, Hailstone, Heart of Rocks|9.5|1300|loop
+chir|Echo Canyon Loop|3.3|500|loop
+chir|Sugarloaf Mountain|1.8|500|rt
+cong|Boardwalk Loop|2.6|0|loop
+cong|Weston Lake Loop|4.6|0|loop
+cong|Kingsnake Trail|11.1|0|rt
+crla|Garfield Peak|3.4|1000|rt
+crla|Cleetwood Cove Trail|2.2|700|rt
+crla|Mount Scott|4.4|1250|rt
+crla|Watchman Peak|1.6|420|rt
+cuva|Brandywine Falls and Gorge Loop|1.5|200|loop
+cuva|Ledges Trail|2.2|150|loop
+cuva|Towpath Trail, Boston to Brandywine|4.0|50|rt
+deva|Golden Canyon to Red Cathedral|3.0|700|rt
+deva|Mosaic Canyon|4.0|1100|rt
+deva|Telescope Peak|14.0|3000|rt
+deva|Badwater Salt Flat|1.0|0|rt
+dena|Savage River Loop|1.7|60|loop
+dena|Mount Healy Overlook|4.5|1700|rt
+dena|Horseshoe Lake Trail|2.0|250|loop
+dena|Triple Lakes Trail|9.5|1000|ow
+drto|Fort Jefferson Moat Wall Walk|0.7|0|loop
+drto|Bush Key beach walk (seasonal)|1.0|0|rt
+ever|Anhinga Trail|0.8|0|loop
+ever|Shark Valley Tram Road (walk or bike)|15.0|0|loop
+ever|Mahogany Hammock|0.5|0|loop
+ever|Coastal Prairie Trail|15.0|0|rt
+gaar|Off-trail backpacking only (no marked trails)|0|0|rt
+jeff|Gateway Arch grounds and riverfront loop|1.5|50|loop
+glba|Forest Loop Trail, Bartlett Cove|1.0|0|loop
+glba|Bartlett River Trail|4.0|50|rt
+glba|Point Gustavus beach walk|12.0|0|rt
+glac|Highline Trail to Granite Park Chalet|11.8|800|ow
+glac|Grinnell Glacier|10.6|1600|rt
+glac|Avalanche Lake|5.9|500|rt
+glac|Hidden Lake Overlook|2.8|540|rt
+glac|Iceberg Lake|9.7|1450|rt
+grca|Bright Angel Trail to 3-Mile Resthouse|6.0|2100|rt
+grca|South Kaibab Trail to Ooh Aah Point|1.8|780|rt
+grca|South Kaibab to Skeleton Point|6.0|2040|rt
+grca|Rim Trail, Mather Point to Hermits Rest|13.0|200|ow
+grca|North Kaibab to Coconino Overlook (North Rim)|1.5|800|rt
+grte|Cascade Canyon via Jenny Lake boat|9.0|1100|rt
+grte|Taggart and Bradley Lakes Loop|5.9|900|loop
+grte|Delta Lake (unofficial, steep)|7.4|2300|rt
+grte|Paintbrush Canyon and Cascade Canyon Loop|19.0|4350|loop
+grte|String Lake Loop|3.4|250|loop
+grba|Bristlecone and Glacier Trail|4.6|1100|rt
+grba|Wheeler Peak Summit|8.6|3000|rt
+grba|Alpine Lakes Loop|2.7|600|loop
+grba|Lehman Caves tour|0.6|0|rt
+grsa|High Dune|2.5|700|rt
+grsa|Star Dune (tallest in North America)|8.0|1000|rt
+grsa|Zapata Falls|1.0|200|rt
+grsa|Mosca Pass Trail|7.0|1400|rt
+grsm|Alum Cave Trail to Mount LeConte|11.0|2800|rt
+grsm|Charlies Bunion|8.0|1640|rt
+grsm|Rainbow Falls|5.4|1500|rt
+grsm|Laurel Falls|2.6|400|rt
+grsm|Abrams Falls|5.0|350|rt
+gumo|Guadalupe Peak|8.4|3000|rt
+gumo|McKittrick Canyon to the Grotto|6.8|500|rt
+gumo|Devils Hall|4.2|550|rt
+hale|Sliding Sands Trail to Ka Lu'u o ka O'o|5.5|1600|rt
+hale|Pipiwai Trail to Waimoku Falls|4.0|900|rt
+hale|Halemau'u Trail to the switchbacks overlook|2.2|400|rt
+havo|Kilauea Iki Trail|3.3|400|loop
+havo|Crater Rim Trail, Kilauea Overlook to Keanakako'i|3.0|200|rt
+havo|Puhimau and Devastation Trail|1.0|50|rt
+havo|Pu'u Loa Petroglyphs|1.5|100|rt
+hosp|Hot Springs Mountain Trail|1.7|400|loop
+hosp|Sunset Trail (full)|10.0|1500|ow
+hosp|Grand Promenade|0.5|50|ow
+indu|Dune Succession Trail|0.9|250|loop
+indu|Cowles Bog Trail|4.7|150|loop
+indu|3 Dune Challenge (state park, next door)|1.5|550|loop
+isro|Scoville Point|4.2|200|rt
+isro|Mount Ojibway Tower|3.6|350|rt
+isro|Greenstone Ridge Trail (end to end)|40.0|5000|ow
+jotr|Ryan Mountain|3.0|1050|rt
+jotr|Barker Dam Loop|1.3|50|loop
+jotr|Lost Palms Oasis|7.5|800|rt
+jotr|Hidden Valley|1.0|100|loop
+jotr|Skull Rock Loop|1.7|160|loop
+katm|Dumpling Mountain|3.0|1500|rt
+katm|Brooks Falls viewing platforms|1.2|0|rt
+katm|Valley of Ten Thousand Smokes, Ukak Falls|3.0|700|rt
+kefj|Harding Icefield Trail|8.2|3800|rt
+kefj|Exit Glacier Edge of the Glacier Trail|2.2|300|rt
+kefj|Glacier View Loop|1.0|50|loop
+kova|Great Kobuk Sand Dunes (off-trail)|2.0|200|rt
+lacl|Tanalian Falls|2.5|200|rt
+lacl|Tanalian Mountain|8.5|3400|rt
+lavo|Lassen Peak|5.0|2000|rt
+lavo|Bumpass Hell|3.0|300|rt
+lavo|Kings Creek Falls|2.3|700|rt
+lavo|Cinder Cone|4.0|800|rt
+maca|Green River Bluffs Trail|1.4|150|loop
+maca|Cedar Sink Trail|1.0|100|loop
+maca|Grand Avenue Cave Tour|4.0|0|ow
+meve|Petroglyph Point Trail|2.4|300|loop
+meve|Balcony House tour|0.5|100|rt
+meve|Point Lookout Trail|2.2|400|rt
+mora|Skyline Trail Loop (Paradise)|5.5|1700|loop
+mora|Naches Peak Loop|3.2|500|loop
+mora|Burroughs Mountain (Sunrise)|9.0|2500|rt
+mora|Tolmie Peak Lookout|5.6|1100|rt
+mora|Grove of the Patriarchs|1.5|50|rt
+npsa|Mount Alava Trail|7.4|1600|rt
+npsa|Lower Sauma Ridge Trail|0.6|200|rt
+npsa|Tuafanua Trail|2.0|600|rt
+neri|Long Point Trail|3.2|200|rt
+neri|Endless Wall Trail|2.4|150|ow
+neri|Grandview Rim Trail|3.2|100|rt
+noca|Maple Pass Loop (just outside the park)|7.2|2000|loop
+noca|Diablo Lake Trail|7.6|1400|rt
+noca|Cascade Pass|7.4|1800|rt
+noca|Thunder Knob|3.6|650|rt
+olym|Hurricane Hill|3.2|700|rt
+olym|Hoh River Trail, Hall of Mosses|0.8|100|loop
+olym|Sol Duc Falls|1.6|200|rt
+olym|Rialto Beach to Hole-in-the-Wall|3.3|50|rt
+olym|Marymere Falls|1.8|200|rt
+pefo|Blue Mesa Trail|1.0|100|loop
+pefo|Crystal Forest|0.75|0|loop
+pefo|Long Logs and Agate House|2.6|100|loop
+pinn|High Peaks and Condor Gulch Loop|5.3|1500|loop
+pinn|Bear Gulch Cave and Reservoir|2.2|300|loop
+pinn|Balconies Cave Loop|2.4|300|loop
+redw|Tall Trees Grove (permit)|4.0|800|rt
+redw|Fern Canyon Loop|1.1|100|loop
+redw|Lady Bird Johnson Grove|1.4|100|loop
+redw|James Irvine and Clintonia Loop|10.0|800|loop
+romo|Sky Pond via Glacier Gorge|9.0|1700|rt
+romo|Emerald Lake (Bear Lake corridor)|3.6|650|rt
+romo|Chasm Lake|8.5|2500|rt
+romo|Longs Peak Keyhole Route|14.5|5100|rt
+romo|Ouzel Falls (Wild Basin)|5.4|950|rt
+sagu|Wasson Peak via King Canyon|7.0|1800|rt
+sagu|Valley View Overlook|0.8|50|rt
+sagu|Signal Hill Petroglyphs|0.3|50|rt
+sagu|Tanque Verde Ridge|6.9|2000|rt
+seki|General Sherman Tree and Congress Trail|2.9|500|loop
+seki|Moro Rock|0.5|300|rt
+seki|Mist Falls (Kings Canyon)|8.0|800|rt
+seki|Alta Peak|13.8|3900|rt
+seki|Lakes Trail to Pear Lake|12.0|2300|rt
+shen|Old Rag Loop (permit)|9.4|2400|loop
+shen|Whiteoak Canyon to the upper falls|4.6|1000|rt
+shen|Dark Hollow Falls|1.4|450|rt
+shen|Stony Man|1.6|300|loop
+shen|Hawksbill Summit|2.9|700|loop
+thro|Painted Canyon Trail|4.3|500|loop
+thro|Buck Hill|0.2|50|rt
+thro|Caprock Coulee Loop (North Unit)|4.1|500|loop
+thro|Wind Canyon|0.4|50|loop
+viis|Reef Bay Trail|5.4|900|rt
+viis|Ram Head Trail|2.0|400|rt
+viis|Cinnamon Bay Loop|0.5|50|loop
+voya|Cruiser Lake Trail|9.4|500|rt
+voya|Blind Ash Bay Trail|2.6|200|loop
+voya|Echo Bay Trail|2.6|100|loop
+whsa|Alkali Flat Trail|5.0|300|loop
+whsa|Dune Life Nature Trail|1.0|100|loop
+whsa|Interdune Boardwalk|0.4|0|rt
+wica|Rankin Ridge Trail|1.0|150|loop
+wica|Lookout Point and Centennial Trail Loop|4.5|500|loop
+wica|Natural Entrance cave tour|0.5|0|rt
+wrst|Root Glacier Trail (Kennecott)|4.0|300|rt
+wrst|Bonanza Mine Trail|9.0|3800|rt
+wrst|Erie Mine Trail|5.0|1400|rt
+yell|Grand Prismatic Overlook (Fairy Falls trailhead)|1.6|150|rt
+yell|Uncle Tom's Trail and Brink of Lower Falls|1.5|600|rt
+yell|Mount Washburn|6.4|1400|rt
+yell|Upper Geyser Basin and Observation Point|3.0|200|loop
+yell|Lone Star Geyser|4.8|100|rt
+yose|Mist Trail to Vernal and Nevada Falls|6.4|2000|loop
+yose|Half Dome (permit)|16.0|4800|rt
+yose|Upper Yosemite Fall|7.2|2700|rt
+yose|Clouds Rest|14.5|1775|rt
+yose|Mirror Lake Loop|5.0|100|loop
+yose|Sentinel Dome and Taft Point|5.1|1000|loop
+zion|Angels Landing (permit)|5.4|1500|rt
+zion|The Narrows to Big Spring (bottom-up)|9.4|500|rt
+zion|Observation Point via East Mesa|6.7|700|rt
+zion|Canyon Overlook|1.0|160|rt
+zion|Watchman Trail|3.3|370|rt
