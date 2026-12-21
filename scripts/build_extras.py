@@ -26,6 +26,24 @@ BOUNDS = ROOT / "data" / "boundaries.geojson"
 OUT = ROOT / "data" / "extras.json"
 HIKES = ROOT / "data" / "raw" / "nps_hikes.json"
 SIGNATURE = ROOT / "data" / "hand" / "signature_hikes.txt"
+TRAILS = ROOT / "data" / "raw" / "nps_trails.json"
+
+
+def load_trails():
+    """Official NPS trails: count, total miles, and the longest named ones with climb."""
+    if not TRAILS.exists():
+        return {}
+    out = {}
+    for unit, t in json.loads(TRAILS.read_text())["parks"].items():
+        rows = []
+        for r in t.get("trails") or []:
+            row = {"name": r["name"], "miles": r["miles"]}
+            if "up" in r:
+                row["climb"] = max(r["up"], r["down"])
+                row["level"], row["hours"] = hike_effort(r["miles"], row["climb"])
+            rows.append(row)
+        out[unit] = {"count": t.get("count", 0), "miles": t.get("miles", 0), "list": rows}
+    return out
 
 
 def hike_effort(miles, gain):
@@ -304,6 +322,7 @@ def main():
     visits = attempt("Visits", lambda: load_visits([p["id"] for p in parks]))
     hikes = attempt("Hikes", load_hikes)
     signature = load_signature()
+    official = load_trails()
 
     out = {}
     for p in parks:
@@ -319,6 +338,7 @@ def main():
         elif h:
             e["hikes"], e["hikeCount"] = h["list"], h["count"]
         e["signature"] = signature.get(pid)
+        e["trails"] = official.get(pid) if official.get(pid, {}).get("list") else None
         out[pid] = {k: v for k, v in e.items() if v}
     OUT.write_text(json.dumps({"generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "parks": out},
                               separators=(",", ":")))
@@ -326,7 +346,8 @@ def main():
           f"{sum(1 for e in out.values() if e.get('airports'))} with airports, "
           f"{sum(1 for e in out.values() if e.get('climate'))} with weather, "
           f"{sum(1 for e in out.values() if e.get('visits'))} with visitor counts, "
-          f"{sum(1 for e in out.values() if e.get('hikes'))} with hikes")
+          f"{sum(1 for e in out.values() if e.get('hikes'))} with hikes, "
+          f"{sum(1 for e in out.values() if e.get('trails'))} with official trails")
 
 
 if __name__ == "__main__":

@@ -533,11 +533,27 @@
     ];
   }
 
+  function officialTrailsBlock(x) {
+    const t = x.trails;
+    if (!t || !t.list.length) return [];
+    const hrs = h => h < 1 ? 'under an hour' : `about ${h % 1 ? h.toFixed(1) : h} hr`;
+    return [
+      el('h3', { text: 'Official trails' }),
+      el('p', { class: 'muted small', text: `${t.count} named trails, about ${t.miles.toLocaleString()} miles of trail in all. The longest:` }),
+      el('ul', { class: 'hike-list' }, t.list.map(r => el('li', {}, [
+        el('span', { class: 'hike-name' }, [el('span', { text: r.name }),
+          r.level ? el('span', { class: `level level-${r.level.toLowerCase().replace(' ', '-')}`, text: r.level }) : null]),
+        el('span', { class: 'muted small', text: [`${r.miles} mi one way`, r.climb != null ? `${r.climb.toLocaleString()} ft climb` : null, r.hours != null ? hrs(r.hours) : null].filter(Boolean).join(' · ') }),
+      ]))),
+      el('p', { class: 'muted small', text: 'From the park service trail map. Lengths are one way, end to end; climb is the uphill direction, measured from elevation data, so treat it as approximate.' }),
+    ];
+  }
+
   function hikesBlock(p, x) {
     // Only show hikes when the park service gives distances for at least two of them.
     const hikes = (x.hikes || []).filter(h => h.miles);
     if (hikes.length < 2) {
-      if (x.signature) return [];
+      if (x.signature || x.trails) return [];
       return (p.tags || {}).hiking >= 3 || (x.hikes || []).length
         ? [el('h3', { text: 'Hikes' }), el('p', { class: 'muted small', text: 'Limited trail info: the park service doesn\'t list hike distances for this park. Check the official website for trails.' })]
         : [];
@@ -604,6 +620,7 @@
       el('p', { class: 'muted small', text: notes.join(' ') }),
       ...signatureBlock(x),
       ...hikesBlock(p, x),
+      ...officialTrailsBlock(x),
       air.length ? el('h3', { text: 'Nearest airports' }) : null,
       air.length ? el('ul', { class: 'airport-list' }, air.map(a => el('li', {}, [
         el('span', { class: 'airport-code', text: a.code }),

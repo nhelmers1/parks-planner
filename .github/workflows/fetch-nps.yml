@@ -26,7 +26,11 @@ jobs:
         run: python scripts/fetch_boundaries.py
       - name: Build app data
         run: python scripts/build_parks.py
-      - name: Airports, weather and crowds
+      - name: Official trails with climb
+        run: |
+          pip install --quiet pillow
+          python scripts/fetch_trails.py
+      - name: Airports, weather, crowds and trails
         run: python scripts/build_extras.py
       - name: Save changes
         run: |
