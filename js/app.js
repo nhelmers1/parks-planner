@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.15.2';
+  const APP_VERSION = '0.16.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -65,6 +65,7 @@
   // ----- Map -----
   const map = L.map('map', { zoomControl: true }).setView(US_CENTER, 4);
   map.attributionControl.setPrefix(false); // keep the credit line short
+  if (location.hash === '#debug') window.__map = map; // for testing
   // Background map: a clean gray one (CARTO) by default, so our green park areas stand out;
   // the detailed OpenStreetMap one (forests, land use) is a setting.
   const OSM_CREDIT = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
@@ -227,7 +228,12 @@
   const markerById = new Map();
   const outlineLayers = new Map();
   const keyPointLayers = new Map(); // "parkId|index" -> layer
-  const DOT_BELOW_PX = 14; // show a dot when the park outline is smaller than this on screen
+  // One rule for marker vs. area, by how big the park is on screen right now:
+  //  - smaller than AREA_FROM_PX across: marker only (a tiny area just looks like a smudge)
+  //  - from AREA_FROM_PX: the area shows, and the area itself is the marker for small sites
+  //  - national parks keep their star until the area is STAR_UNTIL_PX across, then just the area
+  const AREA_FROM_PX = 36;
+  const STAR_UNTIL_PX = 140;
 
   // App settings (saved on this device).
   const SETTINGS_KEY = 'parksPlanner.settings.v1';
@@ -399,26 +405,32 @@
     || !!(routeIds && routeIds.has(p.id));
   const onMapNow = p => isShown(p) && (map.getZoom() > FAR_ZOOM || keepWhenFar(p));
   // Areas (outlines) wait until you zoom in; far out, parks are just their markers.
-  const areaNow = p => onMapNow(p) && (map.getZoom() > FAR_ZOOM || p.id === selectedId);
+  const boundsCache = new Map();
+  function screenSize(id) {
+    const o = outlineLayers.get(id);
+    if (!o) return 0;
+    if (!boundsCache.has(id)) boundsCache.set(id, o.getBounds());
+    const b = boundsCache.get(id);
+    const ne = map.latLngToLayerPoint(b.getNorthEast()), sw = map.latLngToLayerPoint(b.getSouthWest());
+    return Math.max(Math.abs(ne.x - sw.x), Math.abs(ne.y - sw.y));
+  }
+  const areaNow = p => onMapNow(p) && (p.id === selectedId
+    || (map.getZoom() > FAR_ZOOM && screenSize(p.id) >= AREA_FROM_PX));
 
   // A park gets a dot only when its outline is too small to see or click.
   function updateDots() {
     markerById.forEach((m, id) => {
-      const outline = outlineLayers.get(id);
-      let show = true;
-      if (outline) {
-        const b = outline.getBounds();
-        const ne = map.latLngToLayerPoint(b.getNorthEast());
-        const sw = map.latLngToLayerPoint(b.getSouthWest());
-        // National parks always keep their star, even when their area is big on screen.
-        show = parkById.get(id).type === 'National Park' || map.getZoom() <= FAR_ZOOM
-          || Math.max(Math.abs(ne.x - sw.x), Math.abs(ne.y - sw.y)) < DOT_BELOW_PX;
+      const p = parkById.get(id);
+      let show = onMapNow(p);
+      if (show && outlineLayers.has(id) && map.getZoom() > FAR_ZOOM) {
+        const px = screenSize(id);
+        show = px < (p.type === 'National Park' ? STAR_UNTIL_PX : AREA_FROM_PX);
       }
-      if (!onMapNow(parkById.get(id))) show = false;
       if (show) markers.addLayer(m);
       else markers.removeLayer(m);
     });
   }
+
 
   function updateKeyPoints() {
     if (map.getZoom() >= KEY_POINT_ZOOM) keyPoints.addTo(map);
@@ -427,10 +439,8 @@
   map.on('zoomend', () => {
     markerById.forEach((m, id) => m.setStyle(dotStyle(parkById.get(id))));
     updateDots(); updateKeyPoints();
-    const far = map.getZoom() <= FAR_ZOOM;
-    if (far !== wasFar) { wasFar = far; applyTrailSetting(); }
+    applyTrailSetting();
   });
-  let wasFar = true;
 
   async function loadOutlines() {
     try {
