@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.4.2';
+  const APP_VERSION = '0.4.3';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 8;
   const KIND_COLORS = {
@@ -327,6 +327,24 @@
     const lines = [el('span', { class: `match-pill ${matchClass(m.pct)}`, text: `${m.pct}% match` })];
     if (m.strong.length) lines.push(el('span', { class: 'small', text: `Great for: ${m.strong.slice(0, 4).join(', ')}` }));
     if (m.weak.length) lines.push(el('span', { class: 'small muted', text: `Not much: ${m.weak.slice(0, 3).join(', ')}` }));
+    const why = el('details', { class: 'match-why' }, el('summary', { text: 'How this score works' }));
+    why.appendChild(el('div', { class: 'why-row why-head' }, [
+      el('span', { text: 'Category' }), el('span', { text: 'You' }), el('span', { text: 'Park' }), el('span', { text: 'Effect' }),
+    ]));
+    m.parts.forEach(x => {
+      const pull = Math.round(x.pull);
+      why.appendChild(el('div', { class: 'why-row' }, [
+        el('span', { text: x.custom ? `${x.name} (your parts)` : x.name }),
+        el('span', { text: String(x.weight) }),
+        el('span', { text: String(Math.round(x.fit * 10) / 10) }),
+        el('span', { class: pull > 0 ? 'up' : pull < 0 ? 'down' : '', text: pull > 0 ? `+${pull}` : String(pull) }),
+      ]));
+    });
+    why.appendChild(el('p', { class: 'muted small', text:
+      'You: how much it matters to you. Park: how the park scores for it (for categories where you set parts, '
+      + 'its score on the parts you like). Effect: roughly how many points it moves the match up or down from 50%. '
+      + "A park's strengths count more than what it lacks." }));
+    lines.push(why);
     return el('div', { class: 'match-box' }, lines);
   }
 

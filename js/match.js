@@ -5,19 +5,23 @@
 //
 // If the person has set any sub-category sliders, the category is judged by
 // its parts instead: each part's slider says how much that specific thing
-// matters (parts left alone follow the category slider). Only the parts the
-// park actually has are used: the park's fit is the average, over those parts,
-// of the park's score times how much the person likes that part compared with
-// their favorite part. A park with no part-by-part detail uses its overall
-// category score for every part. Parts set to 0 are skipped. The category counts as much as the person's
-// favorite part.
+// matters (parts left alone follow the category slider; parts set to 0 are
+// skipped). Only the parts the park actually has are used. Each part counts as
+// the park's score times how much the person likes it compared with their
+// favorite part. A park with no part-by-part detail uses its overall category
+// score for every part. The category counts as much as the person's favorite
+// part.
 //
-// Example: hoodoos 8, arches 8 (favorites), fossils 4. Bryce has hoodoos 10
-// and arches 7, so its fit is (10 + 7) / 2 = 8.5. A park with only fossils 10
-// gets 10 x 4/8 = 5.
+// Strengths count more than weaknesses: when averaging, each item is weighted
+// by (how much you care) x (STRENGTH_BOOST + the park's score). A park great
+// at your top interests is pulled down a little by the things it lacks, but
+// not as much as it is lifted by what it does well.
 //
-// Match = sum(weight x fit) / sum(weight x 10), as a percent.
+// Example: Mountains 10 and Coast 10. A beach park with Coast 10 and
+// Mountains 0 gets (10x14x10 + 10x4x0) / (10x14x10 + 10x4x10) = 78%.
 (function () {
+  const STRENGTH_BOOST = 4;
+
   function isCustomized(cat, prefs) {
     return cat.subs.some(s => prefs.subs && prefs.subs[s.id] != null);
   }
@@ -27,44 +31,55 @@
     return v != null ? v : ((prefs.cats || {})[cat.id] || 0);
   }
 
+  // Average of values (0-10) with importance weights, leaning toward the high values.
+  function leaningAverage(items) {
+    let num = 0, den = 0;
+    items.forEach(({ value, weight }) => {
+      const w = weight * (STRENGTH_BOOST + value);
+      num += w * value; den += w;
+    });
+    return den ? num / den : 0;
+  }
+
   function categoryFit(p, cat, prefs) {
     const main = (p.tags || {})[cat.id] || 0;
-    if (!isCustomized(cat, prefs)) return { weight: (prefs.cats || {})[cat.id] || 0, fit: main };
+    if (!isCustomized(cat, prefs)) return { weight: (prefs.cats || {})[cat.id] || 0, fit: main, custom: false };
     const parkSubs = p.subs || {};
     const hasDetail = cat.subs.some(s => parkSubs[s.id]);
     const weights = cat.subs.map(s => subWeight(cat, s, prefs));
     const wmax = Math.max(0, ...weights);
-    if (!wmax) return { weight: 0, fit: 0 };
-    let sum = 0, count = 0;
+    if (!wmax) return { weight: 0, fit: 0, custom: true };
+    const items = [];
     cat.subs.forEach((s, i) => {
       const v = hasDetail ? (parkSubs[s.id] || 0) : main;
       if (!v || !weights[i]) return; // the park doesn't have this part, or it doesn't matter to you
-      sum += v * weights[i] / wmax; count += 1;
+      items.push({ value: v * weights[i] / wmax, weight: 1 });
     });
-    const fit = count ? sum / count : 0;
-    return { weight: wmax, fit };
+    return { weight: wmax, fit: leaningAverage(items), custom: true };
   }
 
   function hasAny(prefs, groups) {
     return groups.some(g => g.categories.some(c => categoryFit({}, c, prefs).weight > 0));
   }
 
-  // Returns { pct, strong: [category names], weak: [...] } or null when no preferences are set.
+  // Returns { pct, strong, weak, parts } or null when no preferences are set.
+  // parts: [{ name, weight, fit, custom, pull }] where pull is roughly how many
+  // percentage points this category moves the score up (+) or down (-) from 50%.
   function score(p, prefs, groups) {
-    let num = 0, den = 0;
     const parts = [];
     groups.forEach(g => g.categories.forEach(c => {
-      const { weight, fit } = categoryFit(p, c, prefs);
-      if (!weight) return;
-      num += weight * fit; den += weight * 10;
-      parts.push({ name: c.name, weight, fit });
+      const { weight, fit, custom } = categoryFit(p, c, prefs);
+      if (weight) parts.push({ name: c.name, weight, fit, custom });
     }));
-    if (!den) return null;
-    const important = parts.filter(x => x.weight >= 5);
+    if (!parts.length) return null;
+    const pct = leaningAverage(parts.map(x => ({ value: x.fit, weight: x.weight }))) * 10;
+    const totalW = parts.reduce((s, x) => s + x.weight * (STRENGTH_BOOST + x.fit), 0);
+    parts.forEach(x => { x.pull = (x.weight * (STRENGTH_BOOST + x.fit) / totalW) * (x.fit * 10 - 50); });
     return {
-      pct: Math.round((num / den) * 100),
+      pct: Math.round(pct),
       strong: parts.filter(x => x.fit >= 7).sort((a, b) => b.weight * b.fit - a.weight * a.fit).map(x => x.name),
-      weak: important.filter(x => x.fit < 3).sort((a, b) => b.weight - a.weight).map(x => x.name),
+      weak: parts.filter(x => x.weight >= 5 && x.fit < 3).sort((a, b) => b.weight - a.weight).map(x => x.name),
+      parts: parts.sort((a, b) => b.pull - a.pull),
     };
   }
 

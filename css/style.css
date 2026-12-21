@@ -196,3 +196,11 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 .pref-row.sub.following .pref-value { font-weight: 400; opacity: .6; }
 .pref-row.sub.following input[type=range] { opacity: .6; }
 .pref-subs .link-button.small { font-size: 12.5px; margin: 4px 0 2px; }
+.match-why { margin-top: 4px; font-size: 13px; }
+.match-why summary { cursor: pointer; color: var(--green, #2f5d3a); font-weight: 600; }
+.why-row { display: grid; grid-template-columns: 1fr 40px 44px 52px; gap: 6px; padding: 2px 0; border-bottom: 1px solid #f0f2f0; }
+.why-row span:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.why-head { font-weight: 600; color: var(--muted); }
+.why-row .up { color: #1d6a33; font-weight: 600; }
+.why-row .down { color: #a33a2a; font-weight: 600; }
+.match-why p { margin: 6px 0 0; }
