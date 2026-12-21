@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.19.6';
+  const APP_VERSION = '0.19.7';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 6; // ...or just the open park's, from further out
@@ -1239,6 +1239,8 @@
     const li = el('li', { class: previewId === p.id ? 'open' : '' });
     const row = el('button', { type: 'button', class: 'park-row', 'aria-expanded': String(previewId === p.id),
       onclick: () => {
+        // A park's full details are already open beside the list: show this park's there instead.
+        if (detail.classList.contains('open') && selectedId && selectedId !== p.id) { openDetail(p.id); return; }
         const was = previewId === p.id;
         document.querySelectorAll('#park-list li.open').forEach(o => { o.classList.remove('open'); o.querySelector('.park-preview')?.remove(); });
         previewId = was ? null : p.id;

@@ -218,7 +218,13 @@ def nearest_station(points, stations):
 
 
 # ---------- Crowds ----------
+# Parks whose visitor counts are reported under other unit codes (summed together).
+VISIT_ALIASES = {"seki": ["SEQU", "KICA"], "obed": ["OBRI"], "thje": ["JEFM"], "valr": ["VALR", "PERL"]}
+
+
 def load_visits(codes):
+    alias_of = {a.lower(): pid for pid, al in VISIT_ALIASES.items() for a in al}
+    codes = [c for c in codes if c not in VISIT_ALIASES] + [a.lower() for al in VISIT_ALIASES.values() for a in al]
     year = time.gmtime().tm_year
     y0, y1 = year - 3, year - 1
     totals = {}
@@ -231,17 +237,18 @@ def load_visits(codes):
         rows = data if isinstance(data, list) else data.get("data") or data.get("Data") or []
         for r in rows:
             code = (r.get("UnitCode") or r.get("unitCode") or "").lower()
+            code = alias_of.get(code, code)
             month = int(r.get("Month") or r.get("month") or 0)
             n = r.get("RecreationVisitors", r.get("recreationVisitors"))
             if not code or not 1 <= month <= 12 or n is None:
                 continue
-            t = totals.setdefault(code, [[0, 0] for _ in range(12)])
-            t[month - 1][0] += float(n)
-            t[month - 1][1] += 1
+            yr = int(r.get("Year") or r.get("year") or 0)
+            t = totals.setdefault(code, [{} for _ in range(12)])
+            t[month - 1][yr] = t[month - 1].get(yr, 0) + float(n)
         time.sleep(0.5)
     out = {}
     for code, months in totals.items():
-        avg = [s / c if c else 0 for s, c in months]
+        avg = [sum(m.values()) / len(m) if m else 0 for m in months]
         if sum(avg) > 0:
             out[code] = [round(v) for v in avg]
     return out
@@ -270,8 +277,11 @@ def load_hikes():
 
 # ---------- Best months ----------
 def best_months(climate, visits):
-    """Score each month 0-100 from comfortable daytime highs and how busy it is."""
-    scores = []
+    """Score each month 0-100. Mostly from when people actually visit (visitor
+    counts show when roads, trails and facilities are open and conditions are
+    good, which weather stations in a valley can miss), adjusted for
+    comfortable weather and a little for peak crowds."""
+    weather = []
     for m in range(12):
         s = 50.0
         if climate:
@@ -292,14 +302,19 @@ def best_months(climate, visits):
             snow = (climate.get("snow") or [0] * 12)[m]
             if snow > 20:
                 s -= 15
+        weather.append(max(0, min(100, s)))
+    scores = []
+    for m in range(12):
         if visits and max(visits) > 0:
             share = visits[m] / max(visits)
-            s -= 20 * share  # busier = a bit worse
-            if share < 0.05:
-                s -= 15  # nearly nobody goes: likely closed or snowed in
+            s = 0.65 * 100 * share ** 0.6 + 0.35 * weather[m]
+            if share > 0.9:
+                s -= 5  # the very busiest months: a bit worse
+        else:
+            s = weather[m]
         scores.append(round(max(0, min(100, s))))
     top = max(scores)
-    best = [m + 1 for m in range(12) if scores[m] >= top - 8]
+    best = [m + 1 for m in range(12) if scores[m] >= top - 10]
     return scores, best
 
 
