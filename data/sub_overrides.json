@@ -57,7 +57,7 @@
   "Camping/RV-friendly": 4,
   "Wildlife/Large mammals": 2,
   "Wildlife/Rare or unusual species": 3,
-  "Indigenous history and culture/Rock art": 7,
+  "Indigenous history and culture/Rock art": 5,
   "Indigenous history and culture/Living cultures today": 2,
   "History/Pioneer and Western history": 4,
   "Snow and winter/Winter scenery": 3
@@ -84,7 +84,7 @@
   "Camping/Dispersed camping": 5,
   "Camping/Backcountry camping": 5,
   "Camping/RV-friendly": 6,
-  "History/Pioneer and Western history": 6,
+  "History/Pioneer and Western history": 4,
   "Indigenous history and culture/Living cultures today": 6,
   "Snow and winter/Winter scenery": 4
  },
@@ -151,7 +151,7 @@
   "Canyons/River gorges": 10,
   "Canyons/Big canyon views": 10,
   "Mountains/Rugged mountains": 6,
-  "Mountains/Mountain overlooks": 8,
+  "Mountains/Mountain overlooks": 4,
   "Rivers/Whitewater": 7,
   "Rivers/River overlooks": 9,
   "Rivers/River recreation": 6,
@@ -178,7 +178,7 @@
   "Geology/Natural arches and windows": 7,
   "Desert/Red rock country": 9,
   "Canyons/Big canyon views": 8,
-  "Mountains/Mountain overlooks": 7,
+  "Mountains/Mountain overlooks": 3,
   "Mountains/High peaks": 2,
   "Mountains/Alpine meadows and basins": 2,
   "Forests/Giant and old-growth trees": 4,
@@ -276,7 +276,7 @@
   "Desert/Red rock country": 3,
   "Geology/Fossils": 6,
   "Mountains/Rugged mountains": 5,
-  "Wildlife/Birds": 8,
+  "Wildlife/Birds": 6,
   "Wildlife/Rare or unusual species": 7,
   "Wildlife/Large mammals": 2,
   "Hiking/Day hikes": 5,
@@ -286,7 +286,7 @@
   "Stargazing/Astronomy programs": 4,
   "Stargazing/Dark sky parks": 8,
   "Stargazing/Milky Way viewing": 8,
-  "Camping/Backcountry camping": 5
+  "Camping/Backcountry camping": 3
  },
  "chis": {
   "Coast and beaches/Islands": 10,
@@ -322,7 +322,7 @@
   "Mountains/Mountain overlooks": 8,
   "Desert/Desert plants": 6,
   "Forests/Fall colors": 4,
-  "Wildlife/Birds": 10,
+  "Wildlife/Birds": 7,
   "Wildlife/Rare or unusual species": 8,
   "Wildlife/Large mammals": 4,
   "Hiking/Day hikes": 9,
@@ -448,14 +448,14 @@
   "Camping/Backcountry camping": 6,
   "Camping/Dispersed camping": 7,
   "Camping/RV-friendly": 8,
-  "Wildlife/Rare or unusual species": 8,
+  "Wildlife/Rare or unusual species": 7,
   "Wildlife/Large mammals": 3,
   "Wildlife/Birds": 4,
   "History/Industry and engineering": 8,
   "History/Pioneer and Western history": 8,
   "Indigenous history and culture/Living cultures today": 6,
   "Indigenous history and culture/Rock art": 5,
-  "Snow and winter/Winter scenery": 4
+  "Snow and winter/Winter scenery": 2
  },
  "dena": {
   "Wildlife/Large mammals": 10,
@@ -479,8 +479,8 @@
   "Scenic drive/Famous scenic roads": 7,
   "Scenic drive/Backroads and 4x4": 2,
   "Scenic drive/Overlooks and pullouts": 8,
-  "Stargazing/Northern lights": 9,
-  "Stargazing/Dark sky parks": 6,
+  "Stargazing/Northern lights": 7,
+  "Stargazing/Dark sky parks": 5,
   "Stargazing/Milky Way viewing": 5,
   "Stargazing/Astronomy programs": 4,
   "Camping/Backcountry camping": 9,
@@ -491,7 +491,7 @@
   "Snow and winter/Snowshoeing": 6,
   "Snow and winter/Winter hiking": 7,
   "Snow and winter/Winter scenery": 9,
-  "Indigenous history and culture/Living cultures today": 6,
+  "Indigenous history and culture/Living cultures today": 4,
   "History/Pioneer and Western history": 4,
   "History/Industry and engineering": 3
  },
@@ -573,7 +573,7 @@
   "Rivers/River overlooks": 6,
   "Rivers/Calm rivers": 3,
   "Rivers/River recreation": 2,
-  "Hiking/Easy walks": 5
+  "Hiking/Easy walks": 3
  },
  "glba": {
   "Mountains/Glaciers": 10,
@@ -594,7 +594,7 @@
   "Hiking/Easy walks": 4,
   "Camping/Backcountry camping": 8,
   "Camping/Drive-up campgrounds": 4,
-  "Stargazing/Northern lights": 6,
+  "Stargazing/Northern lights": 4,
   "Stargazing/Dark sky parks": 5,
   "Indigenous history and culture/Living cultures today": 9,
   "Snow and winter/Winter scenery": 8,
@@ -664,7 +664,7 @@
   "Rivers/River overlooks": 10,
   "Rivers/River recreation": 8,
   "Waterfalls/Tall waterfalls": 6,
-  "Waterfalls/Waterfall hikes": 8,
+  "Waterfalls/Waterfall hikes": 7,
   "Waterfalls/Cascades and multi-tiered falls": 5,
   "Waterfalls/Roadside and easy-access waterfalls": 1,
   "Hiking/Day hikes": 10,
@@ -781,7 +781,7 @@
   "Mountains/High peaks": 8,
   "Mountains/Rugged mountains": 5,
   "Mountains/Alpine meadows and basins": 5,
-  "Lakes/Alpine lakes": 5,
+  "Lakes/Alpine lakes": 4,
   "Hiking/Day hikes": 7,
   "Hiking/Strenuous hikes": 7,
   "Hiking/Backpacking": 5,
@@ -910,7 +910,7 @@
  },
  "havo": {
   "Geology/Volcanic and geothermal features": 10,
-  "Caves/Lava tubes": 10,
+  "Caves/Lava tubes": 8,
   "Caves/Guided cave tours": 3,
   "Mountains/High peaks": 8,
   "Mountains/Rugged mountains": 4,
@@ -959,7 +959,7 @@
   "Wildlife/Birds": 4
  },
  "indu": {
-  "Desert/Sand dunes": 9,
+  "Desert/Sand dunes": 4,
   "Coast and beaches/Sandy beaches": 9,
   "Coast and beaches/Sea cliffs": 3,
   "Lakes/Scenic lakes": 10,
@@ -1205,7 +1205,7 @@
   "Forests/Fall colors": 7,
   "Forests/Giant and old-growth trees": 4,
   "Wildlife/Birds": 6,
-  "Wildlife/Rare or unusual species": 8,
+  "Wildlife/Rare or unusual species": 7,
   "Wildlife/Large mammals": 4,
   "Hiking/Easy walks": 6,
   "Hiking/Day hikes": 7,
@@ -1656,7 +1656,7 @@
   "Snow and winter/Snowshoeing": 3
  },
  "thro": {
-  "Desert/Badlands": 10,
+  "Desert/Badlands": 9,
   "Desert/Desert plants": 4,
   "Wildlife/Large mammals": 10,
   "Wildlife/Birds": 7,
@@ -1715,9 +1715,9 @@
  "voya": {
   "Lakes/Scenic lakes": 10,
   "Lakes/Paddling lakes": 10,
-  "Coast and beaches/Islands": 9,
-  "Coast and beaches/Rocky coast and tide pools": 5,
-  "Coast and beaches/Sandy beaches": 3,
+  "Coast and beaches/Islands": 3,
+  "Coast and beaches/Rocky coast and tide pools": 2,
+  "Coast and beaches/Sandy beaches": 2,
   "Water sports/Kayaking and canoeing": 10,
   "Water sports/Boating and fishing": 10,
   "Water sports/Swimming": 6,
@@ -1753,7 +1753,7 @@
   "Stargazing/Dark sky parks": 9,
   "Stargazing/Milky Way viewing": 9,
   "Camping/Backcountry camping": 3,
-  "Wildlife/Rare or unusual species": 7,
+  "Wildlife/Rare or unusual species": 6,
   "Wildlife/Large mammals": 2,
   "Military history/World wars and later": 7,
   "Indigenous history and culture/Living cultures today": 3
@@ -1960,6 +1960,6 @@
   "Indigenous history and culture/Rock art": 5,
   "Indigenous history and culture/Cliff dwellings and pueblos": 3,
   "History/Pioneer and Western history": 6,
-  "Snow and winter/Winter scenery": 5
+  "Snow and winter/Winter scenery": 3
  }
 }

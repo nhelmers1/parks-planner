@@ -37,7 +37,7 @@
   "Scenic drive": 8,
   "Stargazing": 9,
   "History": 2,
-  "Indigenous history and culture": 4,
+  "Indigenous history and culture": 5,
   "Military history": 0,
   "Camping": 5,
   "Water sports": 0,
@@ -49,7 +49,7 @@
   "Wildlife": 8,
   "Geology": 10,
   "Mountains": 1,
-  "Desert": 5,
+  "Desert": 8,
   "Canyons": 4,
   "Caves": 0,
   "Coast and beaches": 0,
@@ -58,7 +58,7 @@
   "Forests": 0,
   "Scenic drive": 8,
   "Stargazing": 9,
-  "History": 3,
+  "History": 4,
   "Indigenous history and culture": 6,
   "Military history": 0,
   "Camping": 6,
@@ -114,7 +114,7 @@
   "Waterfalls": 1,
   "Wildlife": 5,
   "Geology": 10,
-  "Mountains": 5,
+  "Mountains": 4,
   "Desert": 2,
   "Canyons": 10,
   "Caves": 0,
@@ -129,15 +129,15 @@
   "Military history": 0,
   "Camping": 6,
   "Water sports": 3,
-  "Snow and winter": 4
+  "Snow and winter": 6
  },
  "brca": {
   "Hiking": 9,
   "Waterfalls": 0,
   "Wildlife": 4,
   "Geology": 10,
-  "Mountains": 5,
-  "Desert": 5,
+  "Mountains": 3,
+  "Desert": 7,
   "Canyons": 8,
   "Caves": 0,
   "Coast and beaches": 0,
@@ -151,7 +151,7 @@
   "Military history": 0,
   "Camping": 6,
   "Water sports": 0,
-  "Snow and winter": 6
+  "Snow and winter": 8
  },
  "cany": {
   "Hiking": 9,
@@ -200,7 +200,7 @@
  "cave": {
   "Hiking": 5,
   "Waterfalls": 0,
-  "Wildlife": 5,
+  "Wildlife": 6,
   "Geology": 10,
   "Mountains": 4,
   "Desert": 8,
@@ -215,7 +215,7 @@
   "History": 3,
   "Indigenous history and culture": 4,
   "Military history": 0,
-  "Camping": 2,
+  "Camping": 3,
   "Water sports": 0,
   "Snow and winter": 0
  },
@@ -244,7 +244,7 @@
  "chir": {
   "Hiking": 8,
   "Waterfalls": 0,
-  "Wildlife": 6,
+  "Wildlife": 7,
   "Geology": 10,
   "Mountains": 7,
   "Desert": 6,
@@ -264,7 +264,7 @@
   "Snow and winter": 3
  },
  "cong": {
-  "Hiking": 5,
+  "Hiking": 7,
   "Waterfalls": 0,
   "Wildlife": 7,
   "Geology": 2,
@@ -332,7 +332,7 @@
  "deva": {
   "Hiking": 7,
   "Waterfalls": 1,
-  "Wildlife": 5,
+  "Wildlife": 6,
   "Geology": 10,
   "Mountains": 8,
   "Desert": 10,
@@ -365,9 +365,9 @@
   "Rivers": 7,
   "Forests": 3,
   "Scenic drive": 7,
-  "Stargazing": 3,
+  "Stargazing": 6,
   "History": 4,
-  "Indigenous history and culture": 3,
+  "Indigenous history and culture": 4,
   "Military history": 0,
   "Camping": 8,
   "Water sports": 3,
@@ -396,7 +396,7 @@
   "Snow and winter": 0
  },
  "ever": {
-  "Hiking": 4,
+  "Hiking": 6,
   "Waterfalls": 0,
   "Wildlife": 10,
   "Geology": 2,
@@ -440,7 +440,7 @@
   "Snow and winter": 10
  },
  "jeff": {
-  "Hiking": 1,
+  "Hiking": 3,
   "Waterfalls": 0,
   "Wildlife": 1,
   "Geology": 0,
@@ -462,7 +462,7 @@
   "Snow and winter": 0
  },
  "glba": {
-  "Hiking": 6,
+  "Hiking": 7,
   "Waterfalls": 6,
   "Wildlife": 10,
   "Geology": 8,
@@ -475,9 +475,9 @@
   "Rivers": 3,
   "Forests": 7,
   "Scenic drive": 1,
-  "Stargazing": 3,
+  "Stargazing": 4,
   "History": 3,
-  "Indigenous history and culture": 6,
+  "Indigenous history and culture": 8,
   "Military history": 0,
   "Camping": 6,
   "Water sports": 9,
@@ -507,7 +507,7 @@
  },
  "grca": {
   "Hiking": 10,
-  "Waterfalls": 4,
+  "Waterfalls": 6,
   "Wildlife": 6,
   "Geology": 10,
   "Mountains": 3,
@@ -525,7 +525,7 @@
   "Military history": 0,
   "Camping": 8,
   "Water sports": 7,
-  "Snow and winter": 4
+  "Snow and winter": 6
  },
  "grte": {
   "Hiking": 10,
@@ -559,9 +559,9 @@
   "Canyons": 3,
   "Caves": 10,
   "Coast and beaches": 0,
-  "Lakes": 3,
+  "Lakes": 5,
   "Rivers": 1,
-  "Forests": 6,
+  "Forests": 8,
   "Scenic drive": 7,
   "Stargazing": 10,
   "History": 4,
@@ -581,10 +581,10 @@
   "Canyons": 2,
   "Caves": 0,
   "Coast and beaches": 0,
-  "Lakes": 0,
+  "Lakes": 4,
   "Rivers": 5,
   "Forests": 3,
-  "Scenic drive": 3,
+  "Scenic drive": 6,
   "Stargazing": 10,
   "History": 3,
   "Indigenous history and culture": 4,
@@ -627,7 +627,7 @@
   "Coast and beaches": 0,
   "Lakes": 0,
   "Rivers": 0,
-  "Forests": 4,
+  "Forests": 7,
   "Scenic drive": 2,
   "Stargazing": 10,
   "History": 6,
@@ -639,8 +639,8 @@
  },
  "hale": {
   "Hiking": 8,
-  "Waterfalls": 5,
-  "Wildlife": 6,
+  "Waterfalls": 7,
+  "Wildlife": 8,
   "Geology": 10,
   "Mountains": 10,
   "Desert": 4,
@@ -662,12 +662,12 @@
  "havo": {
   "Hiking": 8,
   "Waterfalls": 0,
-  "Wildlife": 5,
+  "Wildlife": 7,
   "Geology": 10,
   "Mountains": 8,
   "Desert": 5,
   "Canyons": 2,
-  "Caves": 5,
+  "Caves": 7,
   "Coast and beaches": 7,
   "Lakes": 0,
   "Rivers": 0,
@@ -706,10 +706,10 @@
  "indu": {
   "Hiking": 7,
   "Waterfalls": 0,
-  "Wildlife": 7,
+  "Wildlife": 8,
   "Geology": 7,
   "Mountains": 1,
-  "Desert": 0,
+  "Desert": 4,
   "Canyons": 0,
   "Caves": 0,
   "Coast and beaches": 7,
@@ -734,7 +734,7 @@
   "Desert": 0,
   "Canyons": 0,
   "Caves": 0,
-  "Coast and beaches": 7,
+  "Coast and beaches": 8,
   "Lakes": 10,
   "Rivers": 1,
   "Forests": 8,
@@ -762,7 +762,7 @@
   "Forests": 1,
   "Scenic drive": 8,
   "Stargazing": 10,
-  "History": 4,
+  "History": 6,
   "Indigenous history and culture": 5,
   "Military history": 0,
   "Camping": 8,
@@ -770,7 +770,7 @@
   "Snow and winter": 2
  },
  "katm": {
-  "Hiking": 6,
+  "Hiking": 7,
   "Waterfalls": 6,
   "Wildlife": 10,
   "Geology": 9,
@@ -814,12 +814,12 @@
   "Snow and winter": 8
  },
  "kova": {
-  "Hiking": 5,
+  "Hiking": 7,
   "Waterfalls": 0,
   "Wildlife": 9,
   "Geology": 9,
   "Mountains": 4,
-  "Desert": 6,
+  "Desert": 8,
   "Canyons": 0,
   "Caves": 0,
   "Coast and beaches": 0,
@@ -836,7 +836,7 @@
   "Snow and winter": 9
  },
  "lacl": {
-  "Hiking": 7,
+  "Hiking": 8,
   "Waterfalls": 5,
   "Wildlife": 10,
   "Geology": 9,
@@ -882,7 +882,7 @@
  "maca": {
   "Hiking": 6,
   "Waterfalls": 1,
-  "Wildlife": 5,
+  "Wildlife": 6,
   "Geology": 9,
   "Mountains": 1,
   "Desert": 0,
@@ -919,7 +919,7 @@
   "History": 9,
   "Indigenous history and culture": 10,
   "Military history": 0,
-  "Camping": 5,
+  "Camping": 7,
   "Water sports": 0,
   "Snow and winter": 3
  },
@@ -1034,7 +1034,7 @@
   "Snow and winter": 7
  },
  "pefo": {
-  "Hiking": 5,
+  "Hiking": 6,
   "Waterfalls": 0,
   "Wildlife": 3,
   "Geology": 10,
@@ -1058,7 +1058,7 @@
  "pinn": {
   "Hiking": 8,
   "Waterfalls": 0,
-  "Wildlife": 7,
+  "Wildlife": 8,
   "Geology": 9,
   "Mountains": 6,
   "Desert": 3,
@@ -1193,7 +1193,7 @@
   "Wildlife": 10,
   "Geology": 9,
   "Mountains": 3,
-  "Desert": 4,
+  "Desert": 7,
   "Canyons": 6,
   "Caves": 0,
   "Coast and beaches": 0,
@@ -1212,7 +1212,7 @@
  "viis": {
   "Hiking": 7,
   "Waterfalls": 0,
-  "Wildlife": 6,
+  "Wildlife": 8,
   "Geology": 4,
   "Mountains": 4,
   "Desert": 0,
@@ -1240,7 +1240,7 @@
   "Desert": 0,
   "Canyons": 0,
   "Caves": 0,
-  "Coast and beaches": 0,
+  "Coast and beaches": 3,
   "Lakes": 10,
   "Rivers": 3,
   "Forests": 8,
@@ -1254,9 +1254,9 @@
   "Snow and winter": 8
  },
  "whsa": {
-  "Hiking": 4,
+  "Hiking": 6,
   "Waterfalls": 0,
-  "Wildlife": 3,
+  "Wildlife": 5,
   "Geology": 10,
   "Mountains": 2,
   "Desert": 10,
@@ -1310,7 +1310,7 @@
   "Lakes": 6,
   "Rivers": 8,
   "Forests": 4,
-  "Scenic drive": 6,
+  "Scenic drive": 8,
   "Stargazing": 6,
   "History": 6,
   "Indigenous history and culture": 5,
@@ -1338,7 +1338,7 @@
   "Indigenous history and culture": 6,
   "Military history": 2,
   "Camping": 10,
-  "Water sports": 6,
+  "Water sports": 8,
   "Snow and winter": 8
  },
  "yose": {
@@ -1369,7 +1369,7 @@
   "Wildlife": 6,
   "Geology": 10,
   "Mountains": 7,
-  "Desert": 7,
+  "Desert": 8,
   "Canyons": 10,
   "Caves": 1,
   "Coast and beaches": 0,
@@ -1383,6 +1383,6 @@
   "Military history": 0,
   "Camping": 7,
   "Water sports": 4,
-  "Snow and winter": 2
+  "Snow and winter": 3
  }
 }

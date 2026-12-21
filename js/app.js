@@ -133,7 +133,8 @@
   function baseOutlineStyle(p) {
     const st = statusOf(p);
     if (st === 'again') {
-      return { color: STATUS_COLORS.visited, weight: 2.5, fillColor: 'url(#again-stripes)', fillOpacity: 0.45 };
+      // Gold line here; a dashed blue line on top (againDashes) makes it alternate.
+      return { color: STATUS_COLORS.want, weight: 2.5, fillColor: 'url(#again-stripes)', fillOpacity: 0.45 };
     }
     const c = STATUS_COLORS[st];
     return { color: c, weight: st === 'none' ? 1.2 : 2, fillColor: c, fillOpacity: st === 'none' ? 0.18 : 0.3 };
@@ -187,6 +188,24 @@
     if (m) m.setStyle(dotStyle(p));
     const o = outlineLayers.get(id);
     if (o) o.setStyle(outlineStyle(p));
+    updateAgainDash(p);
+  }
+
+  // Blue dashes over the gold border of "visited, want to go back" parks.
+  const againDashes = L.layerGroup().addTo(map);
+  const dashById = new Map();
+  function updateAgainDash(p) {
+    const old = dashById.get(p.id);
+    if (old) { againDashes.removeLayer(old); dashById.delete(p.id); }
+    const o = outlineLayers.get(p.id);
+    if (!o || statusOf(p) !== 'again') return;
+    const weight = p.id === selectedId ? 4 : 2.5;
+    const dash = L.geoJSON(o.feature, {
+      style: { color: STATUS_COLORS.visited, weight, dashArray: '8 8', lineCap: 'butt', fill: false },
+      interactive: false,
+    });
+    againDashes.addLayer(dash);
+    dashById.set(p.id, dash);
   }
 
   // A park gets a dot only when its outline is too small to see or click.
@@ -229,6 +248,7 @@
           layer.on('click', () => openDetail(p.id));
         },
       }).addTo(outlines);
+      parkById.forEach(p => updateAgainDash(p));
       addStripePattern();
       updateDots();
     } catch (err) {
