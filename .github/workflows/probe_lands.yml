@@ -1,0 +1,11 @@
+name: Probe land data
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          RIDB_API_KEY: ${{ secrets.RIDB_API_KEY }}
+        run: python3 scripts/probe_lands.py
