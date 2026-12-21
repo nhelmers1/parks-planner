@@ -1,0 +1,39 @@
+name: Fetch trails
+
+# Trails from OpenStreetMap with climb from terrain data. Slow (about an hour),
+# so it runs on its own, monthly.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 10 2 * *" # monthly, the 2nd
+
+permissions:
+  contents: write
+
+jobs:
+  trails:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Trails and climb
+        run: |
+          pip install --quiet pillow
+          python scripts/fetch_osm_trails.py
+      - name: Rebuild park extras
+        run: python scripts/build_extras.py
+      - name: Save changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update trail data"
+            git pull --rebase
+            git push
+          fi

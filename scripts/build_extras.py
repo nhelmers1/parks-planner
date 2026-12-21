@@ -26,7 +26,7 @@ BOUNDS = ROOT / "data" / "boundaries.geojson"
 OUT = ROOT / "data" / "extras.json"
 HIKES = ROOT / "data" / "raw" / "nps_hikes.json"
 SIGNATURE = ROOT / "data" / "hand" / "signature_hikes.txt"
-TRAILS = ROOT / "data" / "raw" / "nps_trails.json"
+TRAILS = ROOT / "data" / "raw" / "osm_trails.json"
 
 
 def load_trails():
@@ -38,6 +38,8 @@ def load_trails():
         rows = []
         for r in t.get("trails") or []:
             row = {"name": r["name"], "miles": r["miles"]}
+            if r.get("sac"):
+                row["sac"] = r["sac"]
             if "up" in r:
                 row["climb"] = max(r["up"], r["down"])
                 row["level"], row["hours"] = hike_effort(r["miles"], row["climb"])
