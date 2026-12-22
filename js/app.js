@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.21.0';
+  const APP_VERSION = '0.21.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 6; // ...or just the open park's, from further out
@@ -1122,7 +1122,7 @@
       hover(k);
     });
     const node = el('div', { class: 'mini-wrap' }, [svg, caption]);
-    return { node, update() { shapes.forEach(([n, k]) => n.classList.toggle('on', chosen.has(k))); } };
+    return { node, hover, update() { shapes.forEach(([n, k]) => n.classList.toggle('on', chosen.has(k))); } };
   }
 
   function makeMulti(box, onChange, mapKind) {
@@ -1166,11 +1166,18 @@
           cb.checked = chosen.has(o.value);
           cb.addEventListener('change', () => {
             cb.checked ? chosen.add(o.value) : chosen.delete(o.value);
+            if (mini) { mini.update(); mini.hover(o.value); }
             button.textContent = label();
             box.classList.toggle('active', chosen.size > 0);
             onChange();
           });
-          return el('label', { class: 'multi-option' }, [cb, el('span', { text: o.label })]);
+          const row = el('label', { class: 'multi-option' }, [cb, el('span', { text: o.label })]);
+          if (mini) {
+            // Pointing at a name lights it up on the mini map too.
+            row.addEventListener('mouseenter', () => mini.hover(o.value));
+            row.addEventListener('mouseleave', () => mini.hover(null));
+          }
+          return row;
         }));
     }
     render();
