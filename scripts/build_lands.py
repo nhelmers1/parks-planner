@@ -80,6 +80,58 @@ FACILITY_KINDS = [
 SKIP_FACILITY = r"permit|ticket|pass\b|lottery|parking|toilet|restroom|boat ramp|launch|day use|picnic|fee"
 
 
+# Forest Service recreation sites (from the overnight research run): kind, weight, extra activities
+USFS_SITE_KINDS = {
+    "TRAILHEAD": ("Trailhead", 62, ["Hiking"]),
+    "CAMPGROUND": ("Campground", 46, ["Camping"]), "GROUP CAMPGROUND": ("Campground", 40, ["Camping"]),
+    "HORSE CAMP": ("Campground", 38, ["Camping", "Horse Trekking"]), "CAMPING AREA": ("Campground", 30, ["Camping"]),
+    "LOOKOUT/CABIN": ("Campground", 44, ["Camping"]),
+    "INTERPRETIVE VISITOR CENTER (MAJOR)": ("Visitor center", 95, []),
+    "INTERPRETIVE VISITOR CENTER (MINOR)": ("Visitor center", 90, []),
+    "OBSERVATION SITE": ("Viewpoint", 52, ["Scenic Driving"]), "INTERPRETIVE SITE": ("Viewpoint", 36, []),
+    "SWIMMING SITE": ("Highlight", 40, ["Freshwater Swimming"]), "CLIMBING AREA": ("Highlight", 38, ["Climbing"]),
+    "WILDLIFE VIEWING SITE": ("Highlight", 38, ["Wildlife Watching"]),
+    "BOATING SITE": (None, 0, ["Canoeing"]), "FISHING SITE": (None, 0, ["Fishing"]),
+    "SKI AREA ALPINE": (None, 0, ["Skiing"]), "SKI AREA NORDIC": (None, 0, ["Cross-Country Skiing"]),
+    "SNOWPARK": (None, 0, ["Snowshoeing"]), "SNOWPLAY AREA": (None, 0, ["Snowshoeing"]),
+}
+SITE_HIGHLIGHT = r"hot springs?|\bfalls\b|\blake\b|\bcave\b|arch\b|natural bridge|overlook|vista|summit|peak\b"
+
+
+def load_usfs_sites():
+    """Open Forest Service sites as {name, kind, weight, acts, lat, lon}."""
+    path = RAW / "usfs_sites.json"
+    if not path.exists():
+        return []
+    out = []
+    for r in json.loads(path.read_text()):
+        if (r.get("development_status") or "EXISTING") != "EXISTING":
+            continue
+        kind, w, acts = USFS_SITE_KINDS.get((r.get("site_type") or "").upper(), (None, 0, []))
+        name = (r.get("public_site_name") or r.get("site_name") or "").strip()
+        if not name or r.get("_lat") is None:
+            continue
+        if re.search(SITE_HIGHLIGHT, name, re.I) and kind in (None, "Campground", "Viewpoint"):
+            kind, w = ("Highlight", 48) if kind != "Viewpoint" else (kind, w)
+        if name.isupper():
+            name = name.title()
+        out.append({"name": tidy_name(name), "kind": kind, "w": w, "acts": acts, "lat": r["_lat"], "lon": r["_lon"]})
+    return out
+
+
+def wilderness_story(raw):
+    """The area's own write-up from its wilderness.net page, without the site's stock text."""
+    if not raw:
+        return ""
+    t = raw
+    m = re.search(r"threats wilderness areas face today ?\.?", t)
+    if m:
+        t = t[m.end():]
+    t = re.split(r"\nLeave No Trace\n|\nLocation\nMaps\n", t)[0]
+    lines = [x.strip() for x in t.split("\n") if len(x.strip()) > 40]
+    return " ".join(lines).strip()
+
+
 def clean_text(s):
     s = re.sub(r"<[^>]+>", " ", s or "")
     s = re.sub(r"#+", " ", s)
@@ -363,6 +415,25 @@ def main():
                 fac_by_unit.setdefault(i, []).append({"name": tidy_name(f["name"]), "kind": k[0], "lat": round(lat, 5),
                                                       "lon": round(lon, 5), "_w": k[1]})
 
+    # Forest Service sites: inside an area, or (for wilderness) a trailhead just outside the line,
+    # which is how you usually get in.
+    sites = load_usfs_sites()
+    acts_by_unit = {}
+    for st in sites:
+        pt = Point(st["lon"], st["lat"])
+        for i in tree.query(pt.buffer(0.02)):
+            g = simple[i]
+            inside = g.contains(pt)
+            if not inside and not (units[i]["type"] == "Wilderness" and st["kind"] == "Trailhead" and g.distance(pt) < 0.02):
+                continue
+            if inside:
+                acts_by_unit.setdefault(i, []).extend(st["acts"])
+            if st["kind"]:
+                fac_by_unit.setdefault(i, []).append({"name": st["name"], "kind": st["kind"], "lat": round(st["lat"], 5),
+                                                      "lon": round(st["lon"], 5), "_w": st["w"]})
+    print(f"Forest Service sites: {len(sites)}, placed in {len(fac_by_unit)} areas")
+    wild_text = json.loads((RAW / "wild_text.json").read_text()) if (RAW / "wild_text.json").exists() else {}
+
     from lands_relief import relief_for
     relief = relief_for([{"properties": {"id": u["id"]}, "geometry": mapping(u["geom"].simplify(0.01))} for u in units])
     print(f"Relief for {len(relief)} areas")
@@ -384,12 +455,17 @@ def main():
                     rec = r
         if rec:
             matched += 1
-        desc = clean_text((rec or {}).get("desc")) or clean_text(u.get("wildDesc"))
+        story = wilderness_story(wild_text.get(u["id"].split("-", 1)[1])) if u["id"].startswith("wild-") else ""
+        desc = clean_text((rec or {}).get("desc"))
+        if len(story) > len(desc):
+            desc = story
+        desc = desc or clean_text(u.get("wildDesc"))
         acts = []
         for a in (rec or {}).get("acts", []):
             acts += ACT_MAP.get((a or "").upper(), [])
         if u["type"] == "Wilderness":
             acts += ["Hiking", "Backcountry Hiking", "Camping"]
+        acts += acts_by_unit.get(i, [])
         locs = sorted(fac_by_unit.get(i, []), key=lambda c: (-c["_w"], c["name"]))
         chosen = []
         for c in locs:
@@ -424,10 +500,28 @@ def main():
                 else 4 if rise > 500 else 2 if rise > 250 else 0
             if lo_hi[1] > 3500:
                 terrain = min(10, terrain + 1)
-            tags["Mountains"] = max(tags.get("Mountains", 0), terrain)
+            # The ground itself is the best judge here; long write-ups mention "mountains" loosely.
+            tags["Mountains"] = terrain
         if tags.get("Desert", 0) <= 1:
             tags["Desert"] = 0  # a stray point from rough geography, not real desert
         subs, tags = score_subs(fake, places, tags, main_is_fixed=False)
+        # Long wilderness write-ups trip word rules meant for short park blurbs: keep a few honest.
+        if not re.search(r"\bocean|\bsea\b|\bbeach|seashore|\bcoast", hay, re.I):
+            tags["Coast and beaches"] = 0
+        if not re.search(r"canyon|gorge", hay, re.I):
+            tags["Canyons"] = 0
+        for t in ("History", "Indigenous history and culture", "Military history"):
+            if t in tags:
+                tags[t] = min(tags[t], 5)
+        if lo_hi:
+            tags["Mountains"] = terrain
+        # "about 130 lakes", "hundreds of high alpine lakes": a real lake country.
+        m = re.search(r"\b(hundreds|dozens|[\d,]{2,})\s+(?:of\s+)?(?:\w+\s+){0,3}lakes\b", hay, re.I)
+        if m:
+            n = m.group(1).lower()
+            big = n == "hundreds" or (n.replace(",", "").isdigit() and int(n.replace(",", "")) >= 50)
+            tags["Lakes"] = max(tags.get("Lakes", 0), 9 if big else 7)
+        subs = {k: v for k, v in subs.items() if tags.get(k.split("/", 1)[0])}
         sm = g.simplify(SIMPLIFY, preserve_topology=True)
         if sm.geom_type == "MultiPolygon":
             parts = [x for x in sm.geoms if x.area > SIMPLIFY * SIMPLIFY * 4]  # drop specks
