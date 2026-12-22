@@ -163,8 +163,12 @@ def main():
     geoms = [u["_g"] for u in units]
     tree = STRtree(geoms)
     places_by = collections.defaultdict(list)
+    seen = set()
     for st, pts in osm.items():
         for pt in pts:
+            if (pt["lat"], pt["lon"], pt["k"]) in seen:  # neighbouring map squares overlap
+                continue
+            seen.add((pt["lat"], pt["lon"], pt["k"]))
             k = OSM_KINDS.get(pt["k"])
             if not k:
                 continue

@@ -18,7 +18,7 @@ from build_state import STATE_NAMES  # noqa: E402
 
 RAW = Path(__file__).resolve().parent.parent / "data" / "raw" / "state"
 BUDGET = float(sys.argv[1]) if len(sys.argv) > 1 else 3.5 * 3600
-OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
+OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
 UA = {"User-Agent": "parks-planner (personal trip planner)"}
 
 
@@ -30,7 +30,7 @@ def get(url, params=None, data=None, timeout=90):
         return json.loads(r.read())
 
 
-def wiki(start):
+def wiki(start, reserve=0):
     path = RAW / "wiki.json"
     done = json.loads(path.read_text()) if path.exists() else {}
     units = json.loads((RAW / "units.json").read_text())
@@ -40,8 +40,8 @@ def wiki(start):
     api = "https://en.wikipedia.org/api/rest_v1/page/summary/"
     pause = 1.0
     for i, u in enumerate(todo):
-        if time.time() - start > BUDGET:
-            print("time budget reached")
+        if time.time() - start > BUDGET - reserve:
+            print("time budget reached", flush=True)
             break
         state = STATE_NAMES.get(u["state"], u["state"])
         found, failed = None, False
@@ -75,7 +75,7 @@ def wiki(start):
             done[u["id"]] = found or {"none": 1}
             pause = max(1.0, pause * 0.9)
         if i % 50 == 0:
-            print(f"  {i}/{len(todo)} found so far: {sum(1 for v in done.values() if v.get('text'))}")
+            print(f"  {i}/{len(todo)} found so far: {sum(1 for v in done.values() if v.get('text'))}", flush=True)
             path.write_text(json.dumps(done, ensure_ascii=False, separators=(",", ":")))
         time.sleep(pause)
     path.write_text(json.dumps(done, ensure_ascii=False, separators=(",", ":")))
@@ -83,18 +83,17 @@ def wiki(start):
           len(units) - len(done), "left")
 
 
-QUERY = """[out:json][timeout:600];
-area["ISO3166-2"="US-{st}"]->.s;
+QUERY = """[out:json][timeout:180][bbox:{bb}];
 (
-  node["highway"="trailhead"](area.s);
-  nwr["tourism"="camp_site"](area.s);
-  node["tourism"="viewpoint"](area.s);
-  node["waterway"="waterfall"](area.s);
-  node["natural"="waterfall"](area.s);
-  nwr["tourism"="information"]["information"="office"](area.s);
-  nwr["natural"="beach"]["name"](area.s);
-  node["natural"="cave_entrance"]["name"](area.s);
-  node["natural"="arch"](area.s);
+  node["highway"="trailhead"];
+  nwr["tourism"="camp_site"];
+  node["tourism"="viewpoint"];
+  node["waterway"="waterfall"];
+  node["natural"="waterfall"];
+  nwr["tourism"="information"]["information"="office"];
+  nwr["natural"="beach"]["name"];
+  node["natural"="cave_entrance"]["name"];
+  node["natural"="arch"];
 );
 out center tags;"""
 
@@ -113,40 +112,58 @@ def kind(t):
     return {"beach": "beach", "cave_entrance": "cave", "arch": "arch"}.get(t.get("natural"))
 
 
-def osm(start):
+def osm(start, budget):
+    """Small boxes around the parks, one map square (1 degree) at a time: whole-state queries kept timing out."""
     path = RAW / "osm_points.json"
     done = json.loads(path.read_text()) if path.exists() else {}
-    states = sorted({u["state"] for u in json.loads((RAW / "units.json").read_text())} - set(done))
-    print(f"openstreetmap: {len(states)} states to fetch")
-    for i, st in enumerate(states):
-        if time.time() - start > BUDGET:
-            print("time budget reached")
+    done = {k: v for k, v in done.items() if "," in k}  # old whole-state results
+    cells = {}
+    for u in json.loads((RAW / "units.json").read_text()):
+        key = f"{int(u['lat'] // 1)},{int(u['lon'] // 1)}"
+        b = cells.setdefault(key, [999, 999, -999, -999])
+        x0, y0, x1, y1 = u["bbox"]
+        cells[key] = [min(b[0], y0), min(b[1], x0), max(b[2], y1), max(b[3], x1)]
+    todo = [k for k in cells if k not in done]
+    print(f"openstreetmap: {len(todo)} of {len(cells)} squares to fetch", flush=True)
+    t0, bad = time.time(), 0
+    for i, key in enumerate(todo):
+        if time.time() - t0 > budget or time.time() - start > BUDGET:
+            print("time budget reached", flush=True)
             break
-        body = urllib.parse.urlencode({"data": QUERY.replace("{st}", st)}).encode()
+        s_, w, n, e = cells[key]
+        bb = f"{s_ - 0.01:.4f},{w - 0.01:.4f},{n + 0.01:.4f},{e + 0.01:.4f}"
+        body = urllib.parse.urlencode({"data": QUERY.replace("{bb}", bb)}).encode()
         for attempt in range(4):
             try:
-                d = get(OVERPASS[attempt % 2], data=body, timeout=700)
+                d = get(OVERPASS[attempt % 2], data=body, timeout=200)
                 pts = []
-                for e in d.get("elements", []):
-                    lat = e.get("lat") or (e.get("center") or {}).get("lat")
-                    lon = e.get("lon") or (e.get("center") or {}).get("lon")
-                    k = kind(e.get("tags", {}))
+                for el in d.get("elements", []):
+                    lat = el.get("lat") or (el.get("center") or {}).get("lat")
+                    lon = el.get("lon") or (el.get("center") or {}).get("lon")
+                    k = kind(el.get("tags", {}))
                     if lat and k:
-                        pts.append({"n": (e.get("tags", {}).get("name") or "")[:80], "k": k,
+                        pts.append({"n": (el.get("tags", {}).get("name") or "")[:80], "k": k,
                                     "lat": round(lat, 5), "lon": round(lon, 5)})
-                done[st] = pts
-                print(f"  {st}: {len(pts)} places")
+                done[key] = pts
                 break
             except Exception as err:  # noqa: BLE001
-                print(f"  {st} try {attempt + 1}: {err}")
-                time.sleep(60)
-        path.write_text(json.dumps(done, ensure_ascii=False, separators=(",", ":")))
+                print(f"  {key} try {attempt + 1}: {str(err)[:120]}", flush=True)
+                time.sleep(15 * (attempt + 1))
+        else:
+            bad += 1
+        if i % 25 == 0:
+            path.write_text(json.dumps(done, ensure_ascii=False, separators=(",", ":")))
+            print(f"  {i}/{len(todo)} squares, {bad} failed", flush=True)
+        time.sleep(1)
+    path.write_text(json.dumps(done, ensure_ascii=False, separators=(",", ":")))
+    print(f"openstreetmap: {len(done)} of {len(cells)} squares done, {bad} failed this run", flush=True)
 
 
 if __name__ == "__main__":
     t0 = time.time()
     what = sys.argv[2] if len(sys.argv) > 2 else "both"
-    if what in ("both", "osm"):
-        osm(t0)
+    # Wikipedia first (it's what most areas need); OpenStreetMap gets the last 50 minutes.
     if what in ("both", "wiki"):
-        wiki(t0)
+        wiki(t0, reserve=3000 if what == "both" else 0)
+    if what in ("both", "osm"):
+        osm(t0, BUDGET)
