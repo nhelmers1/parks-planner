@@ -10,7 +10,7 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=0.24.0">
+  <link rel="stylesheet" href="css/style.css?v=0.25.0">
 </head>
 <body>
   <header class="topbar">
@@ -90,7 +90,9 @@
         <h2>Preferences</h2>
         <p class="muted">Slide each category to how much it matters to you. 0 means it doesn't matter.
           Every park gets a match score from these, and the list can sort by best match.
-          Tap <strong>Details</strong> to fine-tune the parts of a category.</p>
+          Tap <strong>Details</strong> to fine-tune the parts of a category, or <strong>Must have</strong> to hide
+          parks that don't have it at all.</p>
+        <p id="must-note" class="must-note" hidden></p>
         <div class="prefs-actions">
           <button id="prefs-to-list" class="primary" type="button">See best matches</button>
           <button id="prefs-reset" class="link-button" type="button">Reset all to 0</button>
@@ -197,11 +199,11 @@
   </aside>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="js/storage.js?v=0.24.0"></script>
-  <script src="js/sync-config.js?v=0.24.0"></script>
-  <script src="js/sync.js?v=0.24.0"></script>
-  <script src="js/match.js?v=0.24.0"></script>
-  <script src="js/route.js?v=0.24.0"></script>
-  <script src="js/app.js?v=0.24.0"></script>
+  <script src="js/storage.js?v=0.25.0"></script>
+  <script src="js/sync-config.js?v=0.25.0"></script>
+  <script src="js/sync.js?v=0.25.0"></script>
+  <script src="js/match.js?v=0.25.0"></script>
+  <script src="js/route.js?v=0.25.0"></script>
+  <script src="js/app.js?v=0.25.0"></script>
 </body>
 </html>

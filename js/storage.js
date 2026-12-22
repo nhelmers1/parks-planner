@@ -67,7 +67,7 @@
     save(data);
   }
 
-  // prefs: { cats: {catId: 0-10}, subs: {subId: 0-10} }
+  // prefs: { cats: {catId: 0-10}, subs: {subId: 0-10}, must: {catId: true} }
   // A sub-category appears in subs only once the person has set it; until then
   // it follows its category's value.
   function getPrefs() {
@@ -80,7 +80,7 @@
         if ((subs[id] || 0) === (cats[id.split('/')[0]] || 0)) delete subs[id];
       });
     }
-    return { cats, subs };
+    return { cats, subs, must: { ...(p.must || {}) } };
   }
 
   function setPrefs(prefs) {

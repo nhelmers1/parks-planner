@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.24.0';
+  const APP_VERSION = '0.25.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -289,8 +289,19 @@
     const pct = matchPct(p);
     return pct == null || pct >= settings.minMatch;
   }
+  // "Must have" categories (Preferences): a park needs at least 3 of 10 in each one.
+  const MUST_MIN = 3;
+  const mustList = () => Object.keys(UserData.getPrefs().must || {}).filter(id => UserData.getPrefs().must[id]);
+  let mustCache = null;
+  function passesMust(p) {
+    if (mustCache == null) mustCache = mustList();
+    if (!mustCache.length || p.id === selectedId) return true;
+    const mine = UserData.getPark(p.id);
+    if (mine.visited || mine.want) return true;
+    return mustCache.every(id => ((p.tags || {})[id] || 0) >= MUST_MIN);
+  }
   // List filters apply to the map and searches too (the open park always shows).
-  const isShown = p => isListed(p) && passesMatch(p) && (p.id === selectedId || passesFilters(p));
+  const isShown = p => isListed(p) && passesMatch(p) && passesMust(p) && (p.id === selectedId || passesFilters(p));
   let outlineGroup = null;
 
   let selectedId = null;
@@ -1289,7 +1300,7 @@
   }
 
   function matches(p) {
-    return isListed(p) && passesFilters(p);
+    return isListed(p) && passesMust(p) && passesFilters(p);
   }
   function filtersOn() {
     return !!f.search.value.trim() || [f.type, f.region, f.state, f.status, f.month].some(m => m.chosen.size);
@@ -1337,6 +1348,7 @@
     }
     const total = parks.filter(isListed).length;
     let status = `Showing ${shown.length} of ${total} parks`;
+    if (mustList().length) status += ' (Must have is on in Preferences)';
     if (f.sort.value === 'match' && !scores.size) status += '. Set your Preferences to sort by best match.';
     document.getElementById('list-status').textContent = status;
     list.replaceChildren(...shown.map(p => listRow(p, scores.get(p.id))));
@@ -1438,7 +1450,17 @@
 
   const openDetails = new Set(); // categories whose parts are showing (this visit only)
 
+  function showMustNote() {
+    const box = document.getElementById('must-note');
+    if (!box) return;
+    const prefs = UserData.getPrefs();
+    const names = groups.flatMap(g => g.categories).filter(c => prefs.must[c.id]).map(c => c.name);
+    box.hidden = !names.length;
+    box.textContent = names.length ? `Must have: ${names.join(', ')}. Parks without ${names.length > 1 ? 'all of these' : 'it'} are hidden from the map, list and routes (except ones you've marked).` : '';
+  }
+
   function renderPrefs() {
+    showMustNote();
     const prefs = UserData.getPrefs();
     const save = () => UserData.setPrefs(prefs);
     prefsBody.replaceChildren(...groups.map(g => {
@@ -1494,6 +1516,14 @@
           if (openDetails.has(c.id)) openDetails.delete(c.id); else openDetails.add(c.id);
           renderPrefs();
         });
+        const must = el('button', { type: 'button', class: `pref-toggle must${prefs.must[c.id] ? ' on' : ''}`, text: 'Must have',
+          title: `Only show parks with at least some ${c.name.toLowerCase()} (${MUST_MIN}+ out of 10)` });
+        must.addEventListener('click', () => {
+          if (prefs.must[c.id]) delete prefs.must[c.id]; else prefs.must[c.id] = true;
+          must.classList.toggle('on', !!prefs.must[c.id]);
+          save(); showMustNote();
+        });
+        main.appendChild(must);
         if (c.subs.length) {
           main.querySelector('.pref-label').appendChild(note);
           main.appendChild(toggle);
@@ -1507,7 +1537,7 @@
   }
 
   document.getElementById('prefs-reset').addEventListener('click', () => {
-    UserData.setPrefs({ cats: {}, subs: {} });
+    UserData.setPrefs({ cats: {}, subs: {}, must: UserData.getPrefs().must });
     renderPrefs();
   });
   document.getElementById('prefs-to-list').addEventListener('click', () => {
@@ -2278,14 +2308,16 @@
 
   // Preferences or marks changed: weak-match hiding needs a fresh look.
   let prefTimer = null;
+  let hadMust = false;
   UserData.onChange(() => {
-    matchCache = null;
+    matchCache = null; mustCache = null;
     clearTimeout(prefTimer);
     prefTimer = setTimeout(() => {
-      matchCache = null;
+      matchCache = null; mustCache = null;
       markerById.forEach((m, id) => m.setStyle(dotStyle(parkById.get(id))));
       outlineLayers.forEach((layer, id) => layer.setStyle(outlineStyle(parkById.get(id))));
-      if (settings.minMatch) { updateDots(); applyTrailSetting(); showMinMatch(); }
+      if (settings.minMatch || mustList().length || hadMust) { updateDots(); applyTrailSetting(); showMinMatch(); }
+      hadMust = mustList().length > 0;
     }, 300);
   });
 
