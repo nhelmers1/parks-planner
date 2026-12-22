@@ -14,6 +14,7 @@ places and both stay.
 Recreation.gov (RIDB) adds descriptions, activities, photos and campgrounds.
 Interest scores come from the same rules as the NPS parks (scripts/tags.py).
 """
+import collections
 import json
 import re
 import sys
@@ -433,6 +434,7 @@ def main():
                                                       "lon": round(st["lon"], 5), "_w": st["w"]})
     print(f"Forest Service sites: {len(sites)}, placed in {len(fac_by_unit)} areas")
     wild_text = json.loads((RAW / "wild_text.json").read_text()) if (RAW / "wild_text.json").exists() else {}
+    wiki = json.loads((RAW / "wiki_text.json").read_text()) if (RAW / "wiki_text.json").exists() else {}
 
     from lands_relief import relief_for
     relief = relief_for([{"properties": {"id": u["id"]}, "geometry": mapping(u["geom"].simplify(0.01))} for u in units])
@@ -459,6 +461,11 @@ def main():
         desc = clean_text((rec or {}).get("desc"))
         if len(story) > len(desc):
             desc = story
+        wk = wiki.get(u["id"]) or {}
+        if len(desc) < 40:
+            desc = ""  # "." and other stubs
+        if wk.get("text") and len(desc) < 200:
+            desc = clean_text(wk["text"])
         desc = desc or clean_text(u.get("wildDesc"))
         acts = []
         for a in (rec or {}).get("acts", []):
@@ -542,6 +549,7 @@ def main():
             "bbox": [round(minx, 4), round(miny, 4), round(maxx, 4), round(maxy, 4)],
             "hasBoundary": True, "url": url, "recUrl": rec_url,
             "summary": short_summary(desc),
+            "summarySource": "Wikipedia" if wk.get("text") and desc == clean_text(wk["text"]) else None,
             "tags": {slug_tag(t): v for t, v in tags.items() if v},
             "subs": {sub_slug(k): v for k, v in subs.items() if v},
             "trailheads": sum(1 for x in locs if x["kind"] == "Trailhead"),
@@ -553,6 +561,11 @@ def main():
                    "FWS": "the Fish and Wildlife Service"}.get(u["agency"], u["agency"])
             entry["summary"] = (f"A {u['designation'].rstrip('s').lower()} of about {entry['acres']:,} acres"
                                 f"{' in ' + ', '.join(states) if states else ''}, managed by {who}.")
+            nk = collections.Counter(x["kind"] for x in locs)
+            bits = [f"{n} {k.lower()}{'s' if n > 1 else ''}" for k, n in
+                    (("Trailhead", nk["Trailhead"]), ("Campground", nk["Campground"])) if n]
+            if bits:
+                entry["summary"] += f" It has {' and '.join(bits)}."
         if u.get("alsoKnownAs"):
             entry["aka"] = u["alsoKnownAs"][:3]
         out.append(entry)

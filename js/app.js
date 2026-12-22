@@ -862,6 +862,7 @@
       matchSection(p),
       trackingSection(p),
       p.summary ? el('p', { class: 'summary', text: p.summary }) : null,
+      p.summarySource ? el('p', { class: 'muted small', text: `Description: ${p.summarySource}` }) : null,
       el('div', { class: 'buttons' }, [
         el('button', { type: 'button', class: 'primary', onclick: () => showParkOnMap(p), text: 'Show on map' }),
         routeResults && routeResults.points ? (isStop(p.id)
