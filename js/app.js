@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.25.1';
+  const APP_VERSION = '0.25.2';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -64,8 +64,9 @@
     if (name === 'prefs') renderPrefs();
   }
 
-  // Picking regions or states in the List moves the map there when you come back to it.
-  // Only when the pick changed: if you've moved the map since, it stays where you put it.
+  // Picking regions or states in the List moves the map there when you come back to it, and
+  // clearing them goes back to the whole country. Only when the pick changed: if you've moved
+  // the map since, it stays where you put it.
   let placeKeyAtList = null;
   const placeKey = () => {
     try { return [...f.region.chosen].sort().join(',') + '|' + [...f.state.chosen].sort().join(','); } catch (e) { return ''; }
@@ -73,18 +74,28 @@
   function zoomToPlaceFilter() {
     const key = placeKey(), was = placeKeyAtList;
     placeKeyAtList = null;
-    if (was == null || key === was || key === '|') return;
+    if (was == null || key === was) return;
+    if (key === '|') { map.setView(US_CENTER, 4, { animate: false }); return; } // cleared: back to the whole country
     const pts = [];
     // Guam and the other far-Pacific islands sit across the date line: count them west of Hawaii.
     const lon = x => (x > 0 ? x - 360 : x);
+    // Only places entirely inside the picked area: a long trail through Tennessee
+    // has its middle somewhere else and would pull the map out to the whole country.
+    const regionOf = (miniMapData && miniMapData.region) || {};
+    const inPick = st => (!f.state.chosen.size || f.state.chosen.has(st)) &&
+      (!f.region.chosen.size || f.region.chosen.has(regionOf[st]));
     parks.forEach(p => {
-      if (!isListed(p) || !f.region.any(p.regions || []) || !f.state.any(p.states || [])) return;
-      if (p.lat == null) return;
+      const sts = p.states || [];
+      if (!isListed(p) || p.lat == null || !sts.length || !sts.every(inPick)) return;
       pts.push([p.lat, lon(p.lon)]);
-      // A park in one state can use its whole outline; one spread over several states only its center.
-      if (p.bbox && (p.states || []).length === 1) pts.push([p.bbox[1], lon(p.bbox[0])], [p.bbox[3], lon(p.bbox[2])]);
+      if (p.bbox) pts.push([p.bbox[1], lon(p.bbox[0])], [p.bbox[3], lon(p.bbox[2])]);
     });
-    if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], maxZoom: 9 });
+    if (!pts.length) return;
+    // Fit snugly: allow a quarter step of zoom so a region fills a phone screen instead of half of it.
+    const snap = map.options.zoomSnap;
+    map.options.zoomSnap = 0.25;
+    map.fitBounds(L.latLngBounds(pts), { padding: [12, 12], maxZoom: 9, animate: false });
+    map.options.zoomSnap = snap;
   }
 
   // ----- Map -----
@@ -1280,6 +1291,7 @@
   f.search.addEventListener('input', filtersChanged);
   f.sort.addEventListener('input', renderList);
   document.getElementById('f-clear').addEventListener('click', () => {
+    if (placeKey() !== '|' && document.getElementById('view-map').classList.contains('active')) map.setView(US_CENTER, 4);
     f.search.value = '';
     [f.type, f.region, f.state, f.status, f.month].forEach(m => m.reset());
     f.sort.value = defaultSort();
