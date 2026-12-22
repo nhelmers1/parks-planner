@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.25.2';
+  const APP_VERSION = '0.25.3';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -75,7 +75,7 @@
     const key = placeKey(), was = placeKeyAtList;
     placeKeyAtList = null;
     if (was == null || key === was) return;
-    if (key === '|') { map.setView(US_CENTER, 4, { animate: false }); return; } // cleared: back to the whole country
+    if (key === '|') { showWholeCountry(); return; } // cleared: back to the whole country
     const pts = [];
     // Guam and the other far-Pacific islands sit across the date line: count them west of Hawaii.
     const lon = x => (x > 0 ? x - 360 : x);
@@ -100,6 +100,15 @@
 
   // ----- Map -----
   const map = L.map('map', { zoomControl: true }).setView(US_CENTER, 4);
+  // The lower 48 fitted to the screen: on a phone a fixed zoom only showed the middle of the country.
+  const LOWER_48 = [[24.4, -124.8], [49.4, -66.9]];
+  function showWholeCountry() {
+    const snap = map.options.zoomSnap;
+    map.options.zoomSnap = 0.25;
+    map.fitBounds(LOWER_48, { padding: [6, 6], animate: false });
+    map.options.zoomSnap = snap;
+  }
+  showWholeCountry();
   map.attributionControl.setPrefix(false); // keep the credit line short
   if (location.hash === '#debug') window.__map = map; // for testing
   // Background map: a clean gray one (CARTO) by default, so our green park areas stand out;
@@ -1291,7 +1300,7 @@
   f.search.addEventListener('input', filtersChanged);
   f.sort.addEventListener('input', renderList);
   document.getElementById('f-clear').addEventListener('click', () => {
-    if (placeKey() !== '|' && document.getElementById('view-map').classList.contains('active')) map.setView(US_CENTER, 4);
+    if (placeKey() !== '|' && document.getElementById('view-map').classList.contains('active')) showWholeCountry();
     f.search.value = '';
     [f.type, f.region, f.state, f.status, f.month].forEach(m => m.reset());
     f.sort.value = defaultSort();
