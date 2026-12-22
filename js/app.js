@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.20.3';
+  const APP_VERSION = '0.20.4';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 6; // ...or just the open park's, from further out
@@ -1902,6 +1902,8 @@
   }
 
   document.getElementById('route-clear').addEventListener('click', () => {
+    // The form opens up and the map box moves; keep looking at the same place.
+    const keepCenter = map.getCenter(), keepZoom = map.getZoom();
     routeLayer.clearLayers();
     routeResults = null; routeIds = null; currentTrip = null;
     routeForm.classList.remove('collapsed');
@@ -1912,6 +1914,8 @@
     placeInputs().forEach(i => { i.value = ''; delete i.dataset.lat; delete i.dataset.lon; });
     localStorage.removeItem(ROUTE_KEY);
     closeDetail();
+    requestAnimationFrame(() => { map.invalidateSize({ pan: false }); map.setView(keepCenter, keepZoom, { animate: false }); });
+    setTimeout(() => { map.invalidateSize({ pan: false }); map.setView(keepCenter, keepZoom, { animate: false }); }, 350);
   });
 
   function formatHours(h) {
