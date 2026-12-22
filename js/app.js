@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.20.5';
+  const APP_VERSION = '0.21.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 6; // ...or just the open park's, from further out
@@ -1073,10 +1073,63 @@
 
   // ----- List -----
   // A dropdown where you can tick several options. Nothing ticked = no filter.
-  function makeMulti(box, onChange) {
+  // ----- Mini US map in the Regions and States filter menus: hover (or tap) to see, tap to pick -----
+  let miniMapData = null;
+  fetch('data/us_minimap.json').then(r => r.json()).then(d => {
+    miniMapData = d;
+    try { f.region.refresh(); f.state.refresh(); } catch (e) { /* filters not set up yet */ }
+  }).catch(() => {});
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  function buildMiniMap(kind, chosen, changed) {
+    const d = miniMapData;
+    const keyOf = s => kind === 'region' ? d.region[s] : s;
+    const nameOf = k => kind === 'region' ? k : (STATE_NAMES[k] || k);
+    const svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${d.w} ${d.h}`);
+    svg.setAttribute('class', 'mini-map');
+    const shapes = []; // [element, key]
+    const add = (node, s) => {
+      const k = keyOf(s);
+      if (!k) return;
+      node.dataset.k = k;
+      const t = document.createElementNS(SVGNS, 'title'); t.textContent = nameOf(k); node.append(t);
+      svg.append(node); shapes.push([node, k]);
+    };
+    Object.entries(d.paths).forEach(([s, dd]) => {
+      if (!dd) return;
+      const pth = document.createElementNS(SVGNS, 'path'); pth.setAttribute('d', dd); add(pth, s);
+    });
+    Object.entries(d.dots).forEach(([s, [x, y]]) => {
+      const c = document.createElementNS(SVGNS, 'circle');
+      c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', 4.5); add(c, s);
+      const t = document.createElementNS(SVGNS, 'text');
+      t.setAttribute('x', x); t.setAttribute('y', y - 7); t.setAttribute('class', 'mini-dot-label'); t.textContent = s;
+      svg.append(t);
+    });
+    const caption = el('div', { class: 'mini-caption', text: kind === 'region' ? 'Tap a region to pick it' : 'Tap states to pick them' });
+    const hover = k => {
+      shapes.forEach(([n, kk]) => n.classList.toggle('hover', kk === k));
+      caption.textContent = k ? nameOf(k) + (chosen.has(k) ? ' (picked)' : '') : (kind === 'region' ? 'Tap a region to pick it' : 'Tap states to pick them');
+    };
+    svg.addEventListener('mouseover', e => { const k = e.target.dataset && e.target.dataset.k; if (k) hover(k); });
+    svg.addEventListener('mouseleave', () => hover(null));
+    svg.addEventListener('click', e => {
+      e.stopPropagation();
+      const k = e.target.dataset && e.target.dataset.k;
+      if (!k) return;
+      chosen.has(k) ? chosen.delete(k) : chosen.add(k);
+      changed();
+      hover(k);
+    });
+    const node = el('div', { class: 'mini-wrap' }, [svg, caption]);
+    return { node, update() { shapes.forEach(([n, k]) => n.classList.toggle('on', chosen.has(k))); } };
+  }
+
+  function makeMulti(box, onChange, mapKind) {
     const allLabel = box.dataset.all, noun = box.dataset.noun;
     const chosen = new Set();
     let options = [];
+    let mini = null; // the little US map in the Regions and States menus
     const button = el('button', { type: 'button', class: 'multi-button', 'aria-haspopup': 'true', 'aria-expanded': 'false' });
     const pop = el('div', { class: 'multi-pop' });
     box.append(button, pop);
@@ -1097,7 +1150,11 @@
     function render() {
       button.textContent = label();
       box.classList.toggle('active', chosen.size > 0);
+      if (mapKind && !mini && miniMapData) mini = buildMiniMap(mapKind, chosen, () => { render(); onChange(); });
+      if (mini) mini.update();
+      pop.classList.toggle('has-map', !!mini);
       pop.replaceChildren(
+        ...(mini ? [mini.node] : []),
         el('div', { class: 'multi-actions' }, [
           el('button', { type: 'button', class: 'link-button small multi-all', text: 'Select all',
             onclick: () => { options.forEach(o => chosen.add(o.value)); render(); onChange(); } }),
@@ -1120,6 +1177,7 @@
     return {
       chosen,
       setOptions(list) { options = list; render(); },
+      refresh() { render(); },
       reset() { chosen.clear(); render(); close(); },
       has(v) { return !chosen.size || chosen.has(v); },
       any(vs) { return !chosen.size || vs.some(v => chosen.has(v)); },
@@ -1129,8 +1187,8 @@
   const f = {
     search: document.getElementById('f-search'),
     type: makeMulti(document.getElementById('f-type'), () => filtersChanged()),
-    region: makeMulti(document.getElementById('f-region'), () => filtersChanged()),
-    state: makeMulti(document.getElementById('f-state'), () => filtersChanged()),
+    region: makeMulti(document.getElementById('f-region'), () => filtersChanged(), 'region'),
+    state: makeMulti(document.getElementById('f-state'), () => filtersChanged(), 'state'),
     status: makeMulti(document.getElementById('f-status'), () => filtersChanged()),
     month: makeMulti(document.getElementById('f-month'), () => filtersChanged()),
     sort: document.getElementById('f-sort'),

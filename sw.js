@@ -1,6 +1,6 @@
 // Keeps the app shell available offline. App files load network-first so
 // updates show up right away; when offline, the last saved copy is used.
-const CACHE = 'parks-planner-v77';
+const CACHE = 'parks-planner-v78';
 const PHOTOS = 'parks-planner-photos'; // kept across versions
 const SHELL = [
   './',
@@ -27,6 +27,7 @@ const SHELL = [
   'data/state_borders.geojson',
   'data/roads.geojson',
   'data/lands.json',
+  'data/us_minimap.json',
   'data/lands_boundaries.geojson',
   'data/lands_photos.json',
 ];

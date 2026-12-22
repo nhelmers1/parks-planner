@@ -578,3 +578,14 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 .trip-open .button.small { padding: 6px 12px; font-size: 14px; text-decoration: none; }
 .pref-custom { white-space: nowrap; display: inline-block; }
 .trip-open .trip-clear { order: 3; margin-left: auto; }
+/* Mini US map in the Regions and States menus */
+.multi-pop.has-map { min-width: 320px; max-height: min(560px, 75vh); }
+.mini-wrap { padding: 8px 10px 4px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+.mini-map { display: block; width: 100%; height: auto; }
+.mini-map path, .mini-map circle { fill: rgba(127,127,127,.22); stroke: var(--card); stroke-width: .6; cursor: pointer; transition: fill .12s; }
+.mini-map .hover { fill: rgba(63,140,85,.45); }
+.mini-map .on { fill: var(--green, #2f7a42); }
+.mini-map .on.hover { fill: #46a060; }
+.mini-dot-label { font-size: 7px; text-anchor: middle; fill: currentColor; opacity: .7; pointer-events: none; }
+.mini-caption { font-size: 13px; text-align: center; min-height: 18px; padding-top: 2px; opacity: .85; }
+@media (max-width: 700px) { .multi-pop.has-map { min-width: min(320px, 92vw); } }
