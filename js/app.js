@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.23.0';
+  const APP_VERSION = '0.23.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -1811,6 +1811,47 @@
   }
 
   // The trip box at the top of the route results: each place, the drive between them, and Save.
+  // ----- Sharing a trip: the whole trip rides in the link, nothing is uploaded -----
+  const b64url = str => btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const unb64url = str => decodeURIComponent(escape(atob(str.replace(/-/g, '+').replace(/_/g, '/'))));
+  function shareLink() {
+    const data = { n: tripName() || routeResults.label, m: routeResults.maxMiles,
+      p: routeResults.points.map(pt => [pt.label, +(+pt.lat).toFixed(4), +(+pt.lon).toFixed(4), pt.parkId || 0]) };
+    return `${location.origin}${location.pathname}#trip=${b64url(JSON.stringify(data))}`;
+  }
+  async function shareTrip(btn) {
+    const url = shareLink(), title = tripName() || routeResults.label;
+    if (navigator.share) {
+      try { await navigator.share({ title, text: `Trip: ${title}`, url }); return; } catch (err) { if (err && err.name === 'AbortError') return; }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      btn.textContent = 'Link copied ✓';
+    } catch (err) {
+      window.prompt('Copy this link:', url); // last resort
+    }
+    setTimeout(() => { btn.textContent = 'Share trip'; }, 2500);
+  }
+  let sharedName = '';
+  function openSharedTrip() {
+    const m = location.hash.match(/^#trip=([A-Za-z0-9_-]+)/);
+    if (!m) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    try {
+      const d = JSON.parse(unb64url(m[1]));
+      const points = (d.p || []).map(([label, lat, lon, parkId]) => ({ label, lat, lon, ...(parkId ? { parkId } : {}) }));
+      if (points.length < 2) return;
+      currentTrip = null;
+      sharedName = String(d.n || '').slice(0, 80);
+      milesInput.value = d.m || 30;
+      milesValue.textContent = `${milesInput.value} mi`;
+      showView('map');
+      runRoute(points).then(() => { if (routeResults) showRouteResults({ askSave: true }); });
+    } catch (err) {
+      console.warn('Could not open shared trip', err);
+    }
+  }
+
   function tripSection(askSave) {
     const pts = routeResults.points || [];
     const legs = routeResults.legs || [];
@@ -1837,9 +1878,10 @@
       el('span', { class: 'small', text: `✓ Saved as "${tripName()}"` }),
       el('button', { type: 'button', class: 'link-button small', text: 'Rename', onclick: () => askName(tripName()) }));
     const askName = (value) => {
-      const input = el('input', { type: 'text', class: 'trip-name-input', placeholder: 'Trip name', 'aria-label': 'Trip name', value: value || routeResults.label });
+      const input = el('input', { type: 'text', class: 'trip-name-input', placeholder: 'Trip name', 'aria-label': 'Trip name', value: value || sharedName || routeResults.label });
       const save = () => {
         const name = input.value.trim() || routeResults.label;
+        sharedName = '';
         currentTrip = UserData.saveTrip(currentTrip, { name, points: routeResults.points, maxMiles: routeResults.maxMiles,
           route: packRoute(routeResults) });
         saveForOffline(routeResults.list, routeResults.points);
@@ -1858,7 +1900,7 @@
     else saveRow.replaceChildren(el('button', { type: 'button', class: 'button small', text: 'Save this trip', onclick: () => askName() }));
 
     return el('section', { class: 'trip-box' }, [
-      el('h3', { text: tripName() || 'Your trip' }),
+      el('h3', { text: tripName() || (sharedName ? `Shared trip: ${sharedName}` : 'Your trip') }),
       el('ol', { class: 'trip-stops' }, rows),
       el('p', { class: 'muted small', text: `Total: ${Math.round(routeResults.miles)} mi, about ${formatHours(routeResults.hours)} of driving.`
         + (routeResults.offline ? ' (Saved copy, you are offline.)' : '') }),
@@ -1867,6 +1909,8 @@
           onclick: () => document.getElementById('route-clear').click() }),
         el('a', { class: 'button small', href: l.apple, target: '_blank', rel: 'noopener', text: 'Open in Apple Maps' }),
         el('a', { class: 'link-button small', href: l.google, target: '_blank', rel: 'noopener', text: 'Google Maps' }),
+        (() => { const b = el('button', { type: 'button', class: 'link-button small trip-share', text: 'Share trip' });
+          b.addEventListener('click', () => shareTrip(b)); return b; })(),
       ]); })(),
       saveRow,
     ]);
@@ -2275,7 +2319,7 @@
     f.sort.value = defaultSort();
     renderMarkers();
     renderList();
-    loadOutlines();
+    loadOutlines().finally(openSharedTrip);
   }
 
   // ----- Backup -----
