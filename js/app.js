@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.21.8';
+  const APP_VERSION = '0.22.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -77,10 +77,21 @@
   const lineSets = [];
   map.createPane('lines').style.zIndex = 250; // above the background, below parks
   map.getPane('lines').style.pointerEvents = 'none';
-  function addLines(url, style, showAt, filter) {
+  function addLines(url, style, showAt, filter, named) {
     fetch(url).then(r => (r.ok ? r.json() : null)).then(geo => {
       if (!geo) return;
-      const set = { layer: L.geoJSON(geo, { pane: 'lines', interactive: false, filter, style: () => style() }), style, showAt };
+      // Named lines (highways) show their name when you point at them; a wide invisible
+      // copy underneath makes the thin line easy to hit.
+      const layer = L.geoJSON(geo, { pane: 'lines', interactive: false, filter, style: () => style() });
+      let hit = null;
+      if (named) {
+        hit = L.geoJSON(geo, { pane: 'lines', filter: f => (!filter || filter(f)) && !!f.properties.n,
+          style: () => ({ weight: 12, opacity: 0, color: '#000' }),
+          onEachFeature: (f, l) => l.bindTooltip(f.properties.n, { sticky: true, className: 'road-tip', direction: 'top', offset: [0, -6] })
+            .on('mouseover', () => layer.eachLayer(x => { if (x.feature.properties.n === f.properties.n) x.setStyle({ opacity: 0.9, weight: 2 }); }))
+            .on('mouseout', () => layer.setStyle(style())) });
+      }
+      const set = { layer: hit ? L.layerGroup([layer, hit]) : layer, lines: layer, style, showAt };
       lineSets.push(set);
       syncLines();
     }).catch(() => {});
@@ -89,14 +100,14 @@
     const z = map.getZoom();
     lineSets.forEach(set => { if (set.showAt(z)) set.layer.addTo(map); else set.layer.remove(); });
   }
-  function restyleLines() { lineSets.forEach(set => set.layer.setStyle(set.style())); }
+  function restyleLines() { lineSets.forEach(set => set.lines.setStyle(set.style())); }
   const isDark = () => document.documentElement.dataset.theme === 'dark';
   addLines('data/country_borders.geojson', () => ({ color: isDark() ? '#9aa7a0' : '#6f7c75', weight: 1.3, opacity: 0.85 }), z => z <= 8);
   addLines('data/state_borders.geojson', () => ({ color: isDark() ? '#a3aea8' : '#76817b', weight: 1.3, opacity: 0.85, dashArray: '5 4' }), z => z >= 3);
   // Interstates first; smaller highways join two zoom steps later.
   const roadStyle = () => ({ color: isDark() ? '#8a8172' : '#b39a6f', weight: 0.8, opacity: 0.35 });
-  addLines('data/roads.geojson', roadStyle, z => z >= 5 && z <= 11, f => f.properties.r <= 4);
-  addLines('data/roads.geojson', roadStyle, z => z >= 7 && z <= 11, f => f.properties.r > 4);
+  addLines('data/roads.geojson', roadStyle, z => z >= 5 && z <= 11, f => f.properties.r <= 4, true);
+  addLines('data/roads.geojson', roadStyle, z => z >= 7 && z <= 11, f => f.properties.r > 4, true);
   map.on('zoomend', syncLines);
   // Clean gray background: Esri's Light/Dark Gray Canvas (base + labels on top).
   // If those tiles fail to load, fall back to OpenStreetMap so the map is never blank.
