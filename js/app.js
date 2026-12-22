@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.20.4';
+  const APP_VERSION = '0.20.5';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 6; // ...or just the open park's, from further out
@@ -1090,6 +1090,7 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     function label() {
       if (!chosen.size) return allLabel;
+      if (options.every(o => chosen.has(o.value))) return `All ${noun}`;
       if (chosen.size === 1) { const o = options.find(o => chosen.has(o.value)); return o ? o.label : allLabel; }
       return `${chosen.size} ${noun}`;
     }
@@ -1097,8 +1098,12 @@
       button.textContent = label();
       box.classList.toggle('active', chosen.size > 0);
       pop.replaceChildren(
-        el('button', { type: 'button', class: 'link-button small multi-none', text: 'Clear these',
-          onclick: () => { chosen.clear(); render(); onChange(); } }),
+        el('div', { class: 'multi-actions' }, [
+          el('button', { type: 'button', class: 'link-button small multi-all', text: 'Select all',
+            onclick: () => { options.forEach(o => chosen.add(o.value)); render(); onChange(); } }),
+          el('button', { type: 'button', class: 'link-button small multi-none', text: 'Clear these',
+            onclick: () => { chosen.clear(); render(); onChange(); } }),
+        ]),
         ...options.map(o => {
           const cb = el('input', { type: 'checkbox' });
           cb.checked = chosen.has(o.value);
