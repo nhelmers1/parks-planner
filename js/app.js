@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.25.0';
+  const APP_VERSION = '0.25.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -58,10 +58,33 @@
   function showView(name) {
     tabs.forEach(t => t.classList.toggle('active', t.dataset.view === name));
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${name}`));
-    if (name === 'map') setTimeout(() => map.invalidateSize(), 0);
+    if (name === 'map') setTimeout(() => { map.invalidateSize(); zoomToPlaceFilter(); }, 0);
     if (name === 'settings') renderBackupSummary();
-    if (name === 'list') renderList();
+    if (name === 'list') { placeKeyAtList = placeKey(); renderList(); }
     if (name === 'prefs') renderPrefs();
+  }
+
+  // Picking regions or states in the List moves the map there when you come back to it.
+  // Only when the pick changed: if you've moved the map since, it stays where you put it.
+  let placeKeyAtList = null;
+  const placeKey = () => {
+    try { return [...f.region.chosen].sort().join(',') + '|' + [...f.state.chosen].sort().join(','); } catch (e) { return ''; }
+  };
+  function zoomToPlaceFilter() {
+    const key = placeKey(), was = placeKeyAtList;
+    placeKeyAtList = null;
+    if (was == null || key === was || key === '|') return;
+    const pts = [];
+    // Guam and the other far-Pacific islands sit across the date line: count them west of Hawaii.
+    const lon = x => (x > 0 ? x - 360 : x);
+    parks.forEach(p => {
+      if (!isListed(p) || !f.region.any(p.regions || []) || !f.state.any(p.states || [])) return;
+      if (p.lat == null) return;
+      pts.push([p.lat, lon(p.lon)]);
+      // A park in one state can use its whole outline; one spread over several states only its center.
+      if (p.bbox && (p.states || []).length === 1) pts.push([p.bbox[1], lon(p.bbox[0])], [p.bbox[3], lon(p.bbox[2])]);
+    });
+    if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], maxZoom: 9 });
   }
 
   // ----- Map -----
