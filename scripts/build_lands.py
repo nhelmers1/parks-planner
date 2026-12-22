@@ -133,6 +133,18 @@ def wilderness_story(raw):
     return " ".join(lines).strip()
 
 
+GENERIC = {"national", "forest", "forests", "grassland", "grasslands", "area", "recreation", "monument", "conservation",
+           "scenic", "the", "and", "of", "in", "mount", "mt"}
+
+
+def wiki_fits(name, title):
+    """A Wikipedia article fits only if every word of its title is in the area's name
+    ("Columbia River Gorge" fits; "Grand Island Township" or "Red Rock Canyon" don't)."""
+    norm = lambda s: set(re.findall(r"[a-z]{3,}", s.lower().replace("–", " ").replace("mt.", "mount"))) - GENERIC
+    t, n = norm(re.sub(r"\(.*?\)", "", title)), norm(name)
+    return bool(t) and t <= n
+
+
 def clean_text(s):
     s = re.sub(r"<[^>]+>", " ", s or "")
     s = re.sub(r"#+", " ", s)
@@ -462,6 +474,8 @@ def main():
         if len(story) > len(desc):
             desc = story
         wk = wiki.get(u["id"]) or {}
+        if wk.get("title") and not wiki_fits(u["name"], wk["title"]):
+            wk = {}
         if len(desc) < 40:
             desc = ""  # "." and other stubs
         if wk.get("text") and len(desc) < 200:

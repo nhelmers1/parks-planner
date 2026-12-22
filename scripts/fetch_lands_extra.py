@@ -112,7 +112,7 @@ def wiki_text(start):
     out_path = RAW / "wiki_text.json"
     done = json.loads(out_path.read_text()) if out_path.exists() else {}
     lands = json.loads((RAW.parent.parent / "lands.json").read_text())["parks"]
-    todo = [p for p in lands if p["type"] != "Wilderness" and p["id"] not in done]
+    todo = [p for p in lands if p["type"] != "Wilderness" and not done.get(p["id"])]
     print(f"wikipedia summaries to fetch: {len(todo)}")
     api = "https://en.wikipedia.org/api/rest_v1/page/summary/"
     words = lambda s: set(re.findall(r"[a-z]{4,}", s.lower())) - {"national", "forest", "forests", "area", "recreation",
@@ -121,7 +121,7 @@ def wiki_text(start):
         if time.time() - start > BUDGET:
             print("time budget reached")
             break
-        found = None
+        found, failed = None, False
         titles = [p["name"]]
         try:
             hits = get("https://en.wikipedia.org/w/api.php", {"action": "query", "list": "search", "format": "json",
@@ -129,6 +129,8 @@ def wiki_text(start):
             titles += [h["title"] for h in hits.get("query", {}).get("search", [])]
         except Exception as err:  # noqa: BLE001
             print("  search failed:", p["name"], err)
+            failed = True
+            time.sleep(30)
         for t in titles:
             try:
                 d = get(api + urllib.parse.quote(t.replace(" ", "_")), tries=1)
@@ -139,13 +141,14 @@ def wiki_text(start):
             if d.get("type") == "standard" and len(ex) > 80 and words(p["name"]) & words(d.get("title", "") + " " + ex[:300]):
                 found = {"title": d.get("title"), "text": ex, "url": (d.get("content_urls") or {}).get("desktop", {}).get("page")}
                 break
-        done[p["id"]] = found or {}
+        if found or not failed:
+            done[p["id"]] = found or {"none": 1}  # {"none": 1}: looked, nothing fits
         if i % 25 == 0:
             print(f"  {i}/{len(todo)}")
             out_path.write_text(json.dumps(done, ensure_ascii=False, separators=(",", ":")))
-        time.sleep(0.5)
+        time.sleep(1.5)
     out_path.write_text(json.dumps(done, ensure_ascii=False, separators=(",", ":")))
-    print("wikipedia found:", sum(1 for v in done.values() if v), "of", len(done))
+    print("wikipedia found:", sum(1 for v in done.values() if v.get("text")), "of", len(done))
 
 
 if __name__ == "__main__":
