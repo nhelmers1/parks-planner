@@ -592,3 +592,5 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 /* The map stays put at the top; only the list under it scrolls. */
 .multi-pop.has-map { padding-top: 0; }
 .multi-pop.has-map .mini-wrap { position: sticky; top: 0; z-index: 2; background: var(--card); }
+.park-preview .photo-frame { max-width: 410px; } /* keep 16:9 so photos aren't cropped into a thin strip */
+@media (max-width: 640px) { .park-preview .photo-frame { max-width: 302px; } }
