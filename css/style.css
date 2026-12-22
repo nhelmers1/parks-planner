@@ -592,5 +592,10 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 /* The map stays put at the top; only the list under it scrolls. */
 .multi-pop.has-map { padding-top: 0; }
 .multi-pop.has-map .mini-wrap { position: sticky; top: 0; z-index: 2; background: var(--card); }
-.park-preview .photo-frame { max-width: 410px; } /* keep 16:9 so photos aren't cropped into a thin strip */
-@media (max-width: 640px) { .park-preview .photo-frame { max-width: 302px; } }
+/* Wide rows: photo on the left, words beside it, so the photo keeps its shape and nothing sits empty. */
+.park-preview { container-type: inline-size; }
+@container (min-width: 600px) {
+  .preview-inner:has(> .park-photo) { display: grid; grid-template-columns: minmax(0, 46%) 1fr; gap: 16px; align-items: start; }
+  .preview-inner:has(> .park-photo) .photo-frame { max-height: none; }
+  .preview-text > p:first-child { margin-top: 0; }
+}

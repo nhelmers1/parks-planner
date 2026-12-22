@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.21.3';
+  const APP_VERSION = '0.21.4';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 6; // ...or just the open park's, from further out
@@ -1379,8 +1379,10 @@
       });
       return b;
     };
-    return el('div', { class: 'park-preview' }, [
-      photoBlock(p),
+    const photo = photoBlock(p);
+    return el('div', { class: 'park-preview' }, [el('div', { class: 'preview-inner' }, [
+      photo,
+      el('div', { class: 'preview-text' }, [
       p.summary ? el('p', { class: 'small preview-summary', text: p.summary }) : null,
       top.length ? el('p', { class: 'small' }, [el('strong', { text: 'Known for: ' }), top.join(', ')]) : null,
       x && x.bestMonths && x.bestMonths.length ? el('p', { class: 'small' }, [el('strong', { text: 'Best time: ' }), monthRanges(x.bestMonths)]) : null,
@@ -1389,7 +1391,8 @@
         el('button', { type: 'button', class: 'primary', text: 'Full details', onclick: () => openDetail(p.id) }),
         el('button', { type: 'button', class: 'button', text: 'Show on map', onclick: () => { setSelected(p.id); showParkOnMap(p); } }),
       ]),
-    ]);
+      ]),
+    ])]);
   }
 
   // ----- Preferences -----
