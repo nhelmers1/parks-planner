@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.21.1';
+  const APP_VERSION = '0.21.2';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 6; // ...or just the open park's, from further out

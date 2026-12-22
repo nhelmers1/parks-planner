@@ -589,3 +589,6 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 .mini-dot-label { font-size: 7px; text-anchor: middle; fill: currentColor; opacity: .7; pointer-events: none; }
 .mini-caption { font-size: 13px; text-align: center; min-height: 18px; padding-top: 2px; opacity: .85; }
 @media (max-width: 700px) { .multi-pop.has-map { min-width: min(320px, 92vw); } }
+/* The map stays put at the top; only the list under it scrolls. */
+.multi-pop.has-map { padding-top: 0; }
+.multi-pop.has-map .mini-wrap { position: sticky; top: 0; z-index: 2; background: var(--card); }
