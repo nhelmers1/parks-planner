@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.21.6';
+  const APP_VERSION = '0.21.7';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -415,7 +415,7 @@
 
   // Zoomed out to the whole country: only national parks, parks you marked,
   // the open park and search results show (dots and areas).
-  const FAR_ZOOM = 4;
+  const FAR_ZOOM = 5;
   const keepWhenFar = p => p.type === 'National Park' || p.id === selectedId || statusOf(p) !== 'none'
     || !!(routeIds && routeIds.has(p.id));
   // Forests, BLM land and wilderness are many: their markers wait until zoom 7, unless
