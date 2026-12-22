@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.22.1';
+  const APP_VERSION = '0.23.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -253,7 +253,7 @@
 
   // App settings (saved on this device).
   const SETTINGS_KEY = 'parksPlanner.settings.v1';
-  const SETTING_DEFAULTS = { showTrails: false, showRivers: true, showParkways: true, minMatch: 0, fadeBelow: 70, theme: 'auto', detailedMap: false, allAreas: false, showLands: true };
+  const SETTING_DEFAULTS = { showTrails: false, showRivers: true, showParkways: true, minMatch: 0, fadeBelow: 70, theme: 'auto', detailedMap: false, allAreas: false, showLands: true, routeKinds: { forest: false, wild: true, other: true } };
   const settings = (() => {
     try { return { ...SETTING_DEFAULTS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; }
     catch (err) { return { ...SETTING_DEFAULTS }; }
@@ -290,6 +290,11 @@
   let selectedId = null;
   let lastParkTap = 0; // so a tap on a park isn't also read as a tap on the route
   let routeIds = null; // when a route search is showing, parks not near it are dimmed
+  // Route results can leave out kinds of public land (a mountain drive crosses forest after forest).
+  const ROUTE_KINDS = [['forest', 'National forests'], ['wild', 'Wilderness'], ['other', 'Monuments & BLM']];
+  const routeKindOf = p => !isLand(p) ? null : p.type === 'National Forest or Grassland' ? 'forest' : p.type === 'Wilderness' ? 'wild' : 'other';
+  const routeKindOn = p => { const k = routeKindOf(p); return !k || (settings.routeKinds || {})[k] !== false; };
+  const routeVisible = list => list.filter(x => routeKindOn(x.park));
   const shapes = new Map(); // parkId -> boundary geometry, for route distances
 
   function outlineStyle(p) {
@@ -1980,7 +1985,7 @@
       fillColor: '#5b3a8c', fillOpacity: 0.06, interactive: false }).addTo(routeLayer);
     L.circleMarker([pt.lat, pt.lon], { radius: 7, color: '#fff', weight: 2.5, fillColor: '#5b3a8c', fillOpacity: 1 })
       .bindTooltip(pt.label).on('click', () => { lastParkTap = Date.now(); showRouteResults(); }).addTo(routeLayer);
-    routeIds = new Set(list.map(x => x.park.id));
+    routeIds = new Set(routeVisible(list).map(x => x.park.id));
     parkById.forEach(p => refreshMarker(p.id));
     showView('map');
     setTimeout(() => map.fitBounds(circle.getBounds(), fitPad(20)), 260);
@@ -2028,7 +2033,7 @@
       L.circleMarker([pt.lat, pt.lon], { radius: 7, color: '#fff', weight: 2.5, fillColor: i === 0 ? '#2f7a42' : last ? '#a33a2a' : '#5b3a8c', fillOpacity: 1 })
         .bindTooltip(`${i === 0 ? 'From' : last ? 'To' : 'Stop'}: ${shortLabel(pt)}`).on('click', () => { lastParkTap = Date.now(); showRouteResults(); }).addTo(routeLayer);
     });
-    routeIds = new Set([...list.map(x => x.park.id), ...(stopIds || [])]);
+    routeIds = new Set([...routeVisible(list).map(x => x.park.id), ...(stopIds || [])]);
     parkById.forEach(p => refreshMarker(p.id));
     showView('map');
     setTimeout(() => map.fitBounds(line.getBounds(), fitPad(30)), 260);
@@ -2038,7 +2043,25 @@
     if (!routeResults) return;
     const prefs = UserData.getPrefs();
     const hasPrefs = Match.hasAny(prefs, groups);
-    const rows = routeResults.list.map(x => ({ ...x, m: hasPrefs ? Match.score(x.park, prefs, groups) : null }));
+    const hiddenCount = routeResults.list.length - routeVisible(routeResults.list).length;
+    const rows = routeVisible(routeResults.list).map(x => ({ ...x, m: hasPrefs ? Match.score(x.park, prefs, groups) : null }));
+    const kindsRow = routeResults.list.some(x => isLand(x.park)) ? el('div', { class: 'route-kinds' }, [
+      el('span', { class: 'muted small', text: 'Show:' }),
+      ...ROUTE_KINDS.map(([k, label]) => {
+        const cb = el('input', { type: 'checkbox' });
+        cb.checked = (settings.routeKinds || {})[k] !== false;
+        cb.addEventListener('change', () => {
+          settings.routeKinds = { ...(settings.routeKinds || {}), [k]: cb.checked };
+          saveSettings();
+          const keep = new Set(routeVisible(routeResults.list).map(x => x.park.id));
+          (routeIds || new Set()).forEach(id => { if (!routeResults.list.some(x => x.park.id === id)) keep.add(id); }); // trip stops stay
+          routeIds = keep;
+          parkById.forEach(pk => refreshMarker(pk.id));
+          showRouteResults();
+        });
+        return el('label', { class: 'route-kind' }, [cb, el('span', { text: label })]);
+      }),
+    ]) : null;
     const near = routeResults.mode === 'near';
     const sortBy = hasPrefs ? routeSort : 'along';
     rows.sort(sortBy === 'match'
@@ -2056,6 +2079,8 @@
       el('h2', { text: near ? `Parks near ${routeResults.label}` : 'Parks along your route' }),
       el('p', { class: 'muted small', text: near ? `${rows.length} ${rows.length === 1 ? 'park' : 'parks'} within ${routeResults.maxMiles} mi`
         : `${routeResults.label} · ${Math.round(routeResults.miles)} mi · ${rows.length} ${rows.length === 1 ? 'park' : 'parks'} within ${routeResults.maxMiles} mi` }),
+      kindsRow,
+      hiddenCount ? el('p', { class: 'muted small', text: `${hiddenCount} hidden by the switches above.` }) : null,
       hasPrefs ? sortSel : el('p', { class: 'muted small', text: 'Set your Preferences to rank these by match.' }),
       near ? null : el('p', { class: 'muted small', text: 'Tap + to add a park to your trip. It goes in where it fits along the drive.' }),
       el('ul', { class: 'route-list' }, rows.map(x => {
