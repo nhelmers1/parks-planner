@@ -1,11 +1,11 @@
 """Descriptions and key places for state parks (runs on GitHub Actions):
   - Wikipedia's lead summary and picture for each area (text CC BY-SA, credited in the app);
   - OpenStreetMap trailheads, campgrounds, viewpoints, waterfalls, beaches, caves and
-    visitor centers, one query per state.
+    visitor centers, one query per 1-degree map square.
 Both pick up where they left off. Saved to data/raw/state/wiki.json and osm_points.json.
 """
 import json
-import re
+import socket
 import sys
 import time
 import urllib.parse
@@ -19,7 +19,11 @@ from build_state import STATE_NAMES  # noqa: E402
 RAW = Path(__file__).resolve().parent.parent / "data" / "raw" / "state"
 BUDGET = float(sys.argv[1]) if len(sys.argv) > 1 else 3.5 * 3600
 OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
-UA = {"User-Agent": "parks-planner (personal trip planner)"}
+UA = {"User-Agent": "parks-planner/1.0 (personal trip planner; python-urllib)"}
+OVERPASS.append("https://maps.mail.ru/osm/tools/overpass/api/interpreter")
+
+_gai = socket.getaddrinfo
+socket.getaddrinfo = lambda host, *a, **k: [r for r in _gai(host, *a, **k) if r[0] == socket.AF_INET] or _gai(host, *a, **k)
 
 
 def get(url, params=None, data=None, timeout=90):
@@ -27,7 +31,11 @@ def get(url, params=None, data=None, timeout=90):
         url += "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, data=data, headers=UA)
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read())
+        raw = r.read()
+    try:
+        return json.loads(raw)
+    except ValueError:
+        raise RuntimeError("not JSON: " + raw[:150].decode("utf-8", "replace").replace("\n", " ")) from None
 
 
 def wiki(start, reserve=0):
@@ -37,7 +45,6 @@ def wiki(start, reserve=0):
     units.sort(key=lambda u: (not u["sp"], -u["acres"]))
     todo = [u for u in units if u["id"] not in done]
     print(f"wikipedia: {len(todo)} to look up")
-    api = "https://en.wikipedia.org/api/rest_v1/page/summary/"
     pause = 1.0
     for i, u in enumerate(todo):
         if time.time() - start > BUDGET - reserve:
@@ -45,31 +52,30 @@ def wiki(start, reserve=0):
             break
         state = STATE_NAMES.get(u["state"], u["state"])
         found, failed = None, False
-        titles = [u["name"], f"{u['name']} ({state})"]
+        # One request per area: search, and get the top results' intros and pictures in the same call.
         try:
-            hits = get("https://en.wikipedia.org/w/api.php", {"action": "query", "list": "search", "format": "json",
-                                                               "srsearch": f"{u['name']} {state}", "srlimit": 3})
-            titles += [h["title"] for h in hits.get("query", {}).get("search", [])]
+            d = get("https://en.wikipedia.org/w/api.php", {
+                "action": "query", "format": "json", "formatversion": 2, "redirects": 1, "maxlag": 5,
+                "generator": "search", "gsrsearch": f"{u['name']} {state}", "gsrlimit": 4,
+                "prop": "extracts|pageimages|pageprops|info|description", "exintro": 1, "explaintext": 1,
+                "exlimit": 4, "piprop": "thumbnail", "pithumbsize": 960, "ppprop": "disambiguation",
+                "inprop": "url"})
+            if "error" in d:
+                raise RuntimeError(d["error"].get("code"))
+            pages = sorted(d.get("query", {}).get("pages", []), key=lambda pg: pg.get("index", 99))
         except Exception as err:  # noqa: BLE001
-            failed = True
-            print("  search failed:", u["name"], err)
+            failed, pages = True, []
+            print("  search failed:", u["name"], err, flush=True)
             pause = min(pause * 2, 30)
             time.sleep(pause * 5)
-        for t in dict.fromkeys(titles):
-            if not wiki_fits(u["name"], t):
+        for pg in pages:
+            ex = pg.get("extract") or ""
+            if "disambiguation" in (pg.get("pageprops") or {}) or not wiki_fits(u["name"], pg.get("title", "")):
                 continue
-            try:
-                d = get(api + urllib.parse.quote(t.replace(" ", "_")))
-            except Exception:  # noqa: BLE001
-                continue
-            ex = d.get("extract") or ""
             # The article has to be about this place, in this state.
-            in_state = state in ex or state in (d.get("description") or "")
-            if d.get("type") == "standard" and len(ex) > 80 and wiki_fits(u["name"], d.get("title", "")) and in_state:
-                img = (d.get("thumbnail") or {}).get("source") or ""
-                img = re.sub(r"/\d+px-", "/960px-", img) if "/thumb/" in img else img
-                found = {"title": d.get("title"), "text": ex, "img": img,
-                         "url": (d.get("content_urls") or {}).get("desktop", {}).get("page")}
+            if len(ex) > 80 and (state in ex or state in (pg.get("description") or "")):
+                found = {"title": pg["title"], "text": ex, "img": (pg.get("thumbnail") or {}).get("source") or "",
+                         "url": pg.get("fullurl")}
                 break
         if found or not failed:
             done[u["id"]] = found or {"none": 1}
@@ -133,9 +139,9 @@ def osm(start, budget):
         s_, w, n, e = cells[key]
         bb = f"{s_ - 0.01:.4f},{w - 0.01:.4f},{n + 0.01:.4f},{e + 0.01:.4f}"
         body = urllib.parse.urlencode({"data": QUERY.replace("{bb}", bb)}).encode()
-        for attempt in range(4):
+        for attempt in range(3):
             try:
-                d = get(OVERPASS[attempt % 2], data=body, timeout=200)
+                d = get(OVERPASS[attempt % len(OVERPASS)], data=body, timeout=200)
                 pts = []
                 for el in d.get("elements", []):
                     lat = el.get("lat") or (el.get("center") or {}).get("lat")
