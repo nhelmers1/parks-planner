@@ -1,8 +1,8 @@
 (function () {
-  const APP_VERSION = '0.21.5';
+  const APP_VERSION = '0.21.6';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
-  const KEY_POINT_SELECTED_ZOOM = 6; // ...or just the open park's, from further out
+  const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
   const KIND_COLORS = {
     'Visitor center': '#2f5d3a', 'Entrance': '#8a4b0f', 'Trailhead': '#1f5f99',
     'Viewpoint': '#7a3d8f', 'Highlight': '#b8860b', 'Campground': '#4f6f2f',
