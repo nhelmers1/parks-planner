@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.23.1';
+  const APP_VERSION = '0.24.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -47,7 +47,7 @@
   }
 
   function metaLine(p) {
-    const agency = p.agency && p.agency !== 'NPS' ? { USFS: 'Forest Service', BLM: 'BLM', FWS: 'Fish & Wildlife Service' }[p.agency] || p.agency : null;
+    const agency = p.agency && p.agency !== 'NPS' && p.agency !== 'STATE' ? { USFS: 'Forest Service', BLM: 'BLM', FWS: 'Fish & Wildlife Service' }[p.agency] || p.agency : null;
     return [p.designation, agency, (p.states || []).join(', '), (p.regions || []).join(', ')].filter(Boolean).join(' · ');
   }
 
@@ -182,6 +182,7 @@
     if (shapeCache.has(p.id)) return shapeCache.get(p.id);
     let shape = 'circle';
     if (p.type === 'National Park') shape = 'star';
+    else if (isState(p)) shape = 'square';
     else if (isLand(p)) shape = 'triangle';
     else if (HISTORY_TYPES.has(p.type)) shape = 'diamond';
     else if (p.type === 'National Monument' || p.type === 'Other') {
@@ -201,7 +202,10 @@
       }
       const { x, y } = this._point, r = this._radius;
       let d;
-      if (shape === 'diamond') {
+      if (shape === 'square') {
+        const a = r * 1.05;
+        d = `M${x - a},${y - a}L${x + a},${y - a}L${x + a},${y + a}L${x - a},${y + a}Z`;
+      } else if (shape === 'diamond') {
         const a = r * 1.3;
         d = `M${x},${y - a}L${x + a},${y}L${x},${y + a}L${x - a},${y}Z`;
       } else if (shape === 'triangle') {
@@ -233,6 +237,7 @@
     el('div', { class: 'lg-sep' }, [el('span', { class: 'lg-shape', text: '★' }), 'National park']),
     el('div', {}, [el('span', { class: 'lg-shape', text: '●' }), 'Nature site']),
     el('div', {}, [el('span', { class: 'lg-shape', text: '◆' }), 'History site']),
+    el('div', {}, [el('span', { class: 'lg-shape', text: '■' }), 'State park']),
     el('div', {}, [el('span', { class: 'lg-shape', text: '▲' }), 'Forest, BLM or wilderness']),
     el('div', { class: 'lg-note', text: 'Faded = weaker match for you. Zoom in to see forests, wilderness and smaller sites, then visitor centers and campgrounds.' }),
     ]));
@@ -253,16 +258,17 @@
 
   // App settings (saved on this device).
   const SETTINGS_KEY = 'parksPlanner.settings.v1';
-  const SETTING_DEFAULTS = { showTrails: false, showRivers: true, showParkways: true, minMatch: 0, fadeBelow: 70, theme: 'auto', detailedMap: false, allAreas: false, showLands: true, routeKinds: { forest: false, wild: true, other: true } };
+  const SETTING_DEFAULTS = { showTrails: false, showRivers: true, showParkways: true, minMatch: 0, fadeBelow: 70, theme: 'auto', detailedMap: false, allAreas: false, showLands: true, showState: true, routeKinds: { forest: false, wild: true, other: true, state: true } };
   const settings = (() => {
     try { return { ...SETTING_DEFAULTS, ...JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') }; }
     catch (err) { return { ...SETTING_DEFAULTS }; }
   })();
   const saveSettings = () => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
   // In the app at all (list, map, searches): long trails and rivers can be switched off.
-  const isLand = p => p.agency && p.agency !== 'NPS'; // forests, BLM, wilderness
+  const isState = p => p.agency === 'STATE'; // state parks
+  const isLand = p => p.agency && p.agency !== 'NPS' && !isState(p); // forests, BLM, wilderness
   const isListed = p => (settings.showTrails || p.type !== 'Trail') && (settings.showRivers || p.type !== 'River')
-    && (settings.showParkways || p.type !== 'Parkway') && (settings.showLands || !isLand(p));
+    && (settings.showParkways || p.type !== 'Parkway') && (settings.showLands || !isLand(p)) && (settings.showState || !isState(p));
   // On the map and in searches: also hide weak matches when that setting is on.
   // Parks you marked (want to visit, visited) and the open park always show.
   let matchCache = null;
@@ -291,8 +297,8 @@
   let lastParkTap = 0; // so a tap on a park isn't also read as a tap on the route
   let routeIds = null; // when a route search is showing, parks not near it are dimmed
   // Route results can leave out kinds of public land (a mountain drive crosses forest after forest).
-  const ROUTE_KINDS = [['forest', 'National forests'], ['wild', 'Wilderness'], ['other', 'Monuments & BLM']];
-  const routeKindOf = p => !isLand(p) ? null : p.type === 'National Forest or Grassland' ? 'forest' : p.type === 'Wilderness' ? 'wild' : 'other';
+  const ROUTE_KINDS = [['state', 'State parks'], ['forest', 'National forests'], ['wild', 'Wilderness'], ['other', 'Monuments & BLM']];
+  const routeKindOf = p => isState(p) ? 'state' : !isLand(p) ? null : p.type === 'National Forest or Grassland' ? 'forest' : p.type === 'Wilderness' ? 'wild' : 'other';
   const routeKindOn = p => { const k = routeKindOf(p); return !k || (settings.routeKinds || {})[k] !== false; };
   const routeVisible = list => list.filter(x => routeKindOn(x.park));
   const shapes = new Map(); // parkId -> boundary geometry, for route distances
@@ -439,7 +445,7 @@
   const LAND_ZOOM = 7;
   const keepLand = p => p.id === selectedId || statusOf(p) !== 'none' || !!(routeIds && routeIds.has(p.id));
   const onMapNow = p => isShown(p) && (map.getZoom() > FAR_ZOOM || keepWhenFar(p))
-    && (!isLand(p) || map.getZoom() >= LAND_ZOOM || keepLand(p));
+    && (!(isLand(p) || isState(p)) || map.getZoom() >= LAND_ZOOM || keepLand(p));
   // Areas (outlines) wait until you zoom in; far out, parks are just their markers.
   const boundsCache = new Map();
   function screenSize(id) {
@@ -555,12 +561,16 @@
       if (outlineGroup) return; // already loaded
       const landsP = fetch('data/lands_boundaries.geojson', { cache: 'no-cache' })
         .then(r => (r.ok ? r.json() : null)).catch(() => null);
+      const stateP = fetch('data/state_boundaries.geojson', { cache: 'no-cache' })
+        .then(r => (r.ok ? r.json() : null)).catch(() => null);
       const res = await fetch('data/boundaries.geojson', { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const geo = await res.json();
       const lands = await landsP;
+      const state = await stateP;
       // Forests and other lands first, so park areas sit on top of them.
       if (lands && lands.features) geo.features = [...lands.features, ...geo.features];
+      if (state && state.features) geo.features = [...geo.features, ...state.features];
       outlineGroup = L.geoJSON(geo, {
         style: feature => {
           const p = parkById.get(feature.properties.id);
@@ -874,7 +884,7 @@
           ? el('button', { type: 'button', class: 'button', text: 'Remove from trip',
             onclick: () => removeStop(routeResults.points.findIndex(pt => pt.parkId === p.id)) })
           : el('button', { type: 'button', class: 'button', text: '+ Add to trip', onclick: () => addParkToTrip(p.id) })) : null,
-        safeLink(p.url, 'Official website'),
+        safeLink(p.url, p.agency === 'STATE' ? 'Wikipedia' : 'Official website'),
         safeLink(p.recUrl, 'Recreation.gov'),
       ].filter(Boolean)),
       visitSection(p),
@@ -896,8 +906,8 @@
   // ----- Park photos (from the park service) -----
   let photos = null;
   const getJson = url => fetch(url).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
-  const photosReady = Promise.all([getJson('data/photos.json'), getJson('data/lands_photos.json')])
-    .then(([a, b]) => { photos = { ...b, ...a }; });
+  const photosReady = Promise.all([getJson('data/photos.json'), getJson('data/lands_photos.json'), getJson('data/state_photos.json')])
+    .then(([a, b, c]) => { photos = { ...c, ...b, ...a }; });
 
   // Photos sit in a strip you swipe through (phone) or step with arrows (computer).
   function photoBlock(p) {
@@ -2089,7 +2099,7 @@
     const hasPrefs = Match.hasAny(prefs, groups);
     const hiddenCount = routeResults.list.length - routeVisible(routeResults.list).length;
     const rows = routeVisible(routeResults.list).map(x => ({ ...x, m: hasPrefs ? Match.score(x.park, prefs, groups) : null }));
-    const kindsRow = routeResults.list.some(x => isLand(x.park)) ? el('div', { class: 'route-kinds' }, [
+    const kindsRow = routeResults.list.some(x => routeKindOf(x.park)) ? el('div', { class: 'route-kinds' }, [
       el('span', { class: 'muted small', text: 'Show:' }),
       ...ROUTE_KINDS.map(([k, label]) => {
         const cb = el('input', { type: 'checkbox' });
@@ -2209,6 +2219,12 @@
     settings.showLands = landsBox.checked;
     saveSettings();
     refreshShown();
+  });  const stateBox = document.getElementById('set-state');
+  stateBox.checked = settings.showState;
+  stateBox.addEventListener('change', () => {
+    settings.showState = stateBox.checked;
+    saveSettings();
+    refreshShown();
   });
   const parkwaysBox = document.getElementById('set-parkways');
   parkwaysBox.checked = settings.showParkways;
@@ -2304,10 +2320,11 @@
     const status = document.getElementById('list-status');
     try {
       const landsP = fetch('data/lands.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : { parks: [] })).catch(() => ({ parks: [] }));
+      const stateP = fetch('data/state_parks.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : { parks: [] })).catch(() => ({ parks: [] }));
       const res = await fetch('data/parks.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const payload = await res.json();
-      parks = [...(payload.parks || []), ...((await landsP).parks || [])];
+      parks = [...(payload.parks || []), ...((await landsP).parks || []), ...((await stateP).parks || [])];
       groups = payload.categories || [];
       parkById = new Map(parks.map(p => [p.id, p]));
     } catch (err) {

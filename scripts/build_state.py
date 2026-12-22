@@ -120,16 +120,23 @@ def nps_overlap(units):
         ids.append(f["properties"]["id"])
     tree = STRtree(shapes)
     names = {norm(p["name"]) for p in parks}
+    pname = {p["id"]: p["name"] for p in parks}
+    generic = {"national", "park", "parks", "state", "recreation", "area", "seashore", "lakeshore", "preserve", "monument",
+               "historical", "historic", "site", "and", "the", "of", "river", "trail"}
+    words = lambda n: {w.rstrip("s") for w in norm(n).split()} - generic
     out = []
     for u in units:
         g = u["_g"]
         drop = None
         for i in tree.query(g):
             inter = shapes[i].intersection(g).area
-            if inter >= 0.6 * g.area:
+            # Inside a national park unit AND named for the same thing (the Redwoods state parks
+            # inside Redwood): a duplicate. Mount Tamalpais inside Golden Gate is its own place.
+            if inter >= 0.6 * g.area and words(u["name"]) & words(pname.get(ids[i], "")):
                 drop = f"inside NPS {ids[i]}"
                 break
-        if not drop and norm(u["name"]).replace("state park", "national park") in names:
+        near = [q for q in parks if abs((q.get("lat") or 0) - u["lat"]) < 1 and abs((q.get("lon") or 0) - u["lon"]) < 1]
+        if not drop and norm(u["name"]).replace("state park", "national park") in {norm(q["name"]) for q in near}:
             drop = "same as an NPS park"
         if drop:
             print("  dup:", u["name"], "->", drop)

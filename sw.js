@@ -1,6 +1,6 @@
 // Keeps the app shell available offline. App files load network-first so
 // updates show up right away; when offline, the last saved copy is used.
-const CACHE = 'parks-planner-v90';
+const CACHE = 'parks-planner-v91';
 const PHOTOS = 'parks-planner-photos'; // kept across versions
 const SHELL = [
   './',
@@ -30,10 +30,14 @@ const SHELL = [
   'data/us_minimap.json',
   'data/lands_boundaries.geojson',
   'data/lands_photos.json',
+  'data/state_parks.json',
+  'data/state_boundaries.geojson',
+  'data/state_photos.json',
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));
+  // One missing file shouldn't stop the app from installing: cache each on its own.
+  event.waitUntil(caches.open(CACHE).then(cache => Promise.all(SHELL.map(u => cache.add(u).catch(() => null)))));
   self.skipWaiting();
 });
 
