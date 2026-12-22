@@ -1,0 +1,260 @@
+"""State parks for the app, from PAD-US outlines (fetch_state_parks.py) plus Wikipedia
+write-ups and OpenStreetMap places (fetch_state_extra.py).
+
+  python scripts/build_state.py --units   # merge parcels into parks -> data/raw/state/units.json
+  python scripts/build_state.py           # full build -> data/state_parks.json, state_boundaries.geojson, state_photos.json
+
+Every state park is kept. Other state-run areas (recreation areas, natural areas,
+forest preserves...) are kept only if they have their own Wikipedia article, which
+catches Enchanted Rock or the Adirondacks without thousands of boat ramps.
+"""
+import collections
+import json
+import math
+import re
+import sys
+from pathlib import Path
+
+from shapely.geometry import shape, mapping, Point, MultiPolygon
+from shapely.ops import unary_union
+from shapely.strtree import STRtree
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tags import score_park, score_subs  # noqa: E402
+from regions import regions_for  # noqa: E402
+from build_lands import (LAND_HINTS, short_summary, clean_text, wiki_fits, round_coords, slug_tag, sub_slug,  # noqa: E402
+                         tidy_name)
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "data" / "raw" / "state"
+UNITS = RAW / "units.json"
+OUT = ROOT / "data" / "state_parks.json"
+OUT_BOUNDS = ROOT / "data" / "state_boundaries.geojson"
+OUT_PHOTOS = ROOT / "data" / "state_photos.json"
+SIMPLIFY = 0.002
+MAX_LOCATIONS = 12
+STATE_NAMES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California", "CO": "Colorado",
+               "CT": "Connecticut", "DE": "Delaware", "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho",
+               "IL": "Illinois", "IN": "Indiana", "IA": "Iowa", "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana",
+               "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota",
+               "MS": "Mississippi", "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada",
+               "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York", "NC": "North Carolina",
+               "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon", "PA": "Pennsylvania",
+               "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas",
+               "UT": "Utah", "VT": "Vermont", "VA": "Virginia", "WA": "Washington", "WV": "West Virginia",
+               "WI": "Wisconsin", "WY": "Wyoming", "PR": "Puerto Rico", "VI": "Virgin Islands", "GU": "Guam"}
+OSM_KINDS = {"trailhead": ("Trailhead", 60), "visitor": ("Visitor center", 95), "camp": ("Campground", 45),
+             "view": ("Viewpoint", 50), "falls": ("Highlight", 55), "beach": ("Highlight", 35), "peak": ("Highlight", 30),
+             "cave": ("Highlight", 45), "arch": ("Highlight", 50), "spring": ("Highlight", 40)}
+
+
+def norm(name):
+    n = name.lower().replace("st.", "state").replace("&", "and")
+    return re.sub(r"[^a-z0-9]+", " ", n).strip()
+
+
+def slug(s):
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def tidy(name):
+    name = re.sub(r"\s+", " ", (name or "").strip())
+    name = re.sub(r"\bSt\.? Pk\b|\bSP\b$", "State Park", name)
+    return tidy_name(name.title() if name.isupper() else name)
+
+
+def make_units():
+    raw = json.loads((RAW / "padus_state.json").read_text())["features"]
+    groups = collections.OrderedDict()
+    for f in raw:
+        p = f["properties"]
+        name = tidy(p.get("Unit_Nm") or p.get("Loc_Nm") or "")
+        st = (p.get("State_Nm") or "").strip()
+        if not name or len(name) < 4 or not st:
+            continue
+        try:
+            g = shape(f["geometry"])
+            g = g if g.is_valid else g.buffer(0)
+        except Exception:  # noqa: BLE001
+            continue
+        if g.is_empty:
+            continue
+        k = (norm(name), st)
+        u = groups.setdefault(k, {"name": name, "state": st, "parts": [], "acres": 0, "sp": False, "desig": collections.Counter(),
+                                  "manager": p.get("Loc_Mang") or ""})
+        u["parts"].append(g)
+        u["acres"] += p.get("GIS_Acres") or 0
+        u["sp"] |= p.get("Des_Tp") == "SP"
+        u["desig"][p.get("Loc_Ds") or ("State Park" if p.get("Des_Tp") == "SP" else "State land")] += 1
+    units = []
+    for (n, st), u in groups.items():
+        g = unary_union(u["parts"])
+        desig = "State Park" if u["sp"] else u["desig"].most_common(1)[0][0]
+        m = re.search(r"state (beach|recreation area|natural area|historic \w+|forest|preserve)", u["name"], re.I)
+        if m and not u["sp"]:
+            desig = m.group(0).title()
+        # Hunting, fishing and timber land isn't what people mean by a park.
+        if not u["sp"] and re.search(r"wildlife|game|hunting|fishing|trust|land board|habitat|access|mitigation|"
+                                     r"timber|school|^\d+$|^[A-Z]{2,4}$|state land$|state forest", desig + " " + u["name"], re.I):
+            continue
+        c = g.representative_point()
+        units.append({"id": f"sp-{slug(u['name'])}-{st.lower()}", "name": u["name"], "state": st, "sp": u["sp"],
+                      "designation": desig, "acres": round(u["acres"]), "manager": u["manager"],
+                      "lat": round(c.y, 5), "lon": round(c.x, 5), "bbox": [round(x, 4) for x in g.bounds],
+                      "geom": mapping(g)})
+    return units
+
+
+def main_units():
+    units = make_units()
+    UNITS.write_text(json.dumps(units, separators=(",", ":")))
+    print(f"{len(units)} areas ({sum(u['sp'] for u in units)} state parks) -> {UNITS} {UNITS.stat().st_size // 1024} KB")
+
+
+def nps_overlap(units):
+    parks = json.loads((ROOT / "data" / "parks.json").read_text())["parks"]
+    shapes, ids = [], []
+    for f in json.loads((ROOT / "data" / "boundaries.geojson").read_text())["features"]:
+        g = shape(f["geometry"])
+        shapes.append(g if g.is_valid else g.buffer(0))
+        ids.append(f["properties"]["id"])
+    tree = STRtree(shapes)
+    names = {norm(p["name"]) for p in parks}
+    out = []
+    for u in units:
+        g = u["_g"]
+        drop = None
+        for i in tree.query(g):
+            inter = shapes[i].intersection(g).area
+            if inter >= 0.6 * g.area:
+                drop = f"inside NPS {ids[i]}"
+                break
+        if not drop and norm(u["name"]).replace("state park", "national park") in names:
+            drop = "same as an NPS park"
+        if drop:
+            print("  dup:", u["name"], "->", drop)
+        else:
+            out.append(u)
+    return out
+
+
+def main():
+    units = json.loads(UNITS.read_text())
+    wiki = json.loads((RAW / "wiki.json").read_text()) if (RAW / "wiki.json").exists() else {}
+    osm = json.loads((RAW / "osm_points.json").read_text()) if (RAW / "osm_points.json").exists() else {}
+    for u in units:
+        g = shape(u["geom"])
+        u["_g"] = g if g.is_valid else g.buffer(0)
+        wk = wiki.get(u["id"]) or {}
+        u["_wiki"] = wk if wk.get("text") and wiki_fits(u["name"], wk.get("title", "")) else {}
+    # Not a state park: keep only if notable enough to have its own article.
+    units = [u for u in units if u["sp"] or u["_wiki"]]
+    units = nps_overlap(units)
+    print(f"{len(units)} areas to build")
+
+    # OpenStreetMap places into areas (a little slack at the edge: trailheads sit on the boundary).
+    geoms = [u["_g"] for u in units]
+    tree = STRtree(geoms)
+    places_by = collections.defaultdict(list)
+    for st, pts in osm.items():
+        for pt in pts:
+            k = OSM_KINDS.get(pt["k"])
+            if not k:
+                continue
+            P = Point(pt["lon"], pt["lat"])
+            for i in tree.query(P.buffer(0.004)):
+                if geoms[i].distance(P) < 0.004:
+                    places_by[i].append({"name": pt.get("n") or "", "kind": k[0], "lat": round(pt["lat"], 5),
+                                         "lon": round(pt["lon"], 5), "_w": k[1], "_k": pt["k"]})
+
+    from lands_relief import relief_for
+    relief = relief_for([{"properties": {"id": u["id"]}, "geometry": mapping(u["_g"].simplify(0.005))} for u in units])
+
+    out, feats, photos = [], [], {}
+    for i, u in enumerate(units):
+        g, wk = u["_g"], u["_wiki"]
+        desc = clean_text(wk.get("text", ""))
+        pl = places_by.get(i, [])
+        named = sorted([x for x in pl if x["name"]], key=lambda x: (-x["_w"], x["name"]))
+        chosen = []
+        for x in named:
+            if any(abs(x["lat"] - y["lat"]) < 0.002 and abs(x["lon"] - y["lon"]) < 0.002 for y in chosen):
+                continue
+            chosen.append({k: v for k, v in x.items() if not k.startswith("_")})
+            if len(chosen) >= MAX_LOCATIONS:
+                break
+        kinds = collections.Counter(x["_k"] for x in pl)
+        acts = []
+        if kinds["trailhead"]:
+            acts += ["Hiking"]
+        if kinds["camp"]:
+            acts += ["Camping"]
+        fake = {"fullName": u["name"], "description": desc, "designation": u["designation"],
+                "activities": [{"name": a} for a in acts], "topics": [], "latitude": u["lat"], "longitude": u["lon"],
+                "states": u["state"]}
+        places = [{"title": f"{x['name']} {x['kind']}", "tags": [x["kind"]]} for x in pl if x["name"]]
+        tags = score_park(fake, places)
+        hay = f"{u['name']} {desc}"
+        for tag, pat, pts in LAND_HINTS:
+            if re.search(pat, hay, re.I):
+                tags[tag] = max(tags.get(tag, 0), pts)
+        if kinds["falls"]:
+            tags["Waterfalls"] = max(tags.get("Waterfalls", 0), min(9, 5 + kinds["falls"]))
+        if kinds["trailhead"] >= 2 or re.search(r"\bmiles? of trails?\b|hiking", desc, re.I):
+            tags["Hiking"] = max(tags.get("Hiking", 0), 6 if kinds["trailhead"] < 5 else 7)
+        if kinds["camp"]:
+            tags["Camping"] = max(tags.get("Camping", 0), 6)
+        if kinds["beach"] or re.search(r"\bbeach", u["name"], re.I):
+            tags["Coast and beaches" if re.search(r"ocean|gulf|atlantic|pacific|sea\b|bay\b", hay, re.I) else "Water sports"] = 6
+        if re.search(r"\blake\b|reservoir", u["name"], re.I):
+            tags["Lakes"] = max(tags.get("Lakes", 0), 7)
+            tags["Water sports"] = max(tags.get("Water sports", 0), 5)
+        if re.search(r"\briver\b|creek", u["name"], re.I):
+            tags["Rivers"] = max(tags.get("Rivers", 0), 6)
+        subs, tags = score_subs(fake, places, tags, main_is_fixed=False)
+        lo_hi = relief.get(u["id"])
+        if lo_hi:
+            rise = lo_hi[1] - lo_hi[0]
+            tags["Mountains"] = 10 if rise > 2000 else 9 if rise > 1500 else 8 if rise > 1100 else 6 if rise > 800 \
+                else 4 if rise > 500 else 2 if rise > 250 else 0
+        if not re.search(r"\bocean|\bsea\b|\bbeach|seashore|\bcoast", hay, re.I):
+            tags["Coast and beaches"] = 0
+        if not re.search(r"canyon|gorge", hay, re.I):
+            tags["Canyons"] = 0
+        if tags.get("Desert", 0) <= 1:
+            tags["Desert"] = 0
+        subs = {k: v for k, v in subs.items() if tags.get(k.split("/", 1)[0])}
+        sm = g.simplify(SIMPLIFY, preserve_topology=True)
+        if sm.geom_type == "MultiPolygon":
+            parts = [x for x in sm.geoms if x.area > SIMPLIFY * SIMPLIFY * 2]
+            if parts:
+                sm = MultiPolygon(parts)
+        if sm.is_empty:
+            sm = g
+        gj = mapping(sm)
+        summary = short_summary(desc) if desc else (
+            f"A {u['designation'].lower()} of about {u['acres']:,} acres in {STATE_NAMES.get(u['state'], u['state'])}"
+            + (f", run by {u['manager']}." if u["manager"] and u["manager"].lower() != "unknown" else "."))
+        out.append({
+            "id": u["id"], "name": u["name"], "designation": u["designation"], "type": "State Park",
+            "agency": "STATE", "states": [u["state"]], "regions": regions_for([u["state"]]),
+            "lat": u["lat"], "lon": u["lon"], "bbox": u["bbox"], "hasBoundary": True,
+            "url": wk.get("url"), "summary": summary, "summarySource": "Wikipedia" if desc else None,
+            "tags": {slug_tag(t): v for t, v in tags.items() if v},
+            "subs": {sub_slug(k): v for k, v in subs.items() if v},
+            "trailheads": kinds["trailhead"], "locations": chosen, "acres": u["acres"],
+        })
+        feats.append({"type": "Feature", "properties": {"id": u["id"]},
+                      "geometry": {"type": gj["type"], "coordinates": round_coords(gj["coordinates"])}})
+        if (wk.get("img") or "").startswith("https://"):
+            photos[u["id"]] = [{"u": wk["img"], "t": u["name"], "c": "Wikipedia"}]
+    OUT.write_text(json.dumps({"source": "PAD-US 4.1 (USGS), Wikipedia, OpenStreetMap", "parks": out},
+                              separators=(",", ":"), ensure_ascii=False))
+    OUT_BOUNDS.write_text(json.dumps({"type": "FeatureCollection", "features": feats}, separators=(",", ":")))
+    OUT_PHOTOS.write_text(json.dumps(photos, separators=(",", ":")))
+    print(f"Wrote {len(out)} state areas ({sum(1 for x in out if x['summarySource'])} with Wikipedia), "
+          f"outlines {OUT_BOUNDS.stat().st_size // 1024} KB, photos {len(photos)}")
+
+
+if __name__ == "__main__":
+    main_units() if "--units" in sys.argv else main()
