@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.21.7';
+  const APP_VERSION = '0.21.8';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -92,9 +92,9 @@
   function restyleLines() { lineSets.forEach(set => set.layer.setStyle(set.style())); }
   const isDark = () => document.documentElement.dataset.theme === 'dark';
   addLines('data/country_borders.geojson', () => ({ color: isDark() ? '#9aa7a0' : '#6f7c75', weight: 1.3, opacity: 0.85 }), z => z <= 8);
-  addLines('data/state_borders.geojson', () => ({ color: isDark() ? '#a3aea8' : '#76817b', weight: 1.1, opacity: 0.75, dashArray: '5 4' }), z => z >= 3);
+  addLines('data/state_borders.geojson', () => ({ color: isDark() ? '#a3aea8' : '#76817b', weight: 1.3, opacity: 0.85, dashArray: '5 4' }), z => z >= 3);
   // Interstates first; smaller highways join two zoom steps later.
-  const roadStyle = () => ({ color: isDark() ? '#8a8172' : '#b39a6f', weight: 1.2, opacity: 0.6 });
+  const roadStyle = () => ({ color: isDark() ? '#8a8172' : '#b39a6f', weight: 0.8, opacity: 0.35 });
   addLines('data/roads.geojson', roadStyle, z => z >= 5 && z <= 11, f => f.properties.r <= 4);
   addLines('data/roads.geojson', roadStyle, z => z >= 7 && z <= 11, f => f.properties.r > 4);
   map.on('zoomend', syncLines);
