@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.25.3';
+  const APP_VERSION = '0.25.4';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -157,6 +157,14 @@
   const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas';
   const ESRI_CREDIT = '&copy; Esri, HERE, Garmin, OpenStreetMap';
   let grayFailed = false, grayErrors = 0, grayLoaded = false;
+  // Zoomed out to the whole country, "UNITED STATES" in the middle of it is just clutter:
+  // the place-name layer waits until you've zoomed in past the country view.
+  const NAMES_ZOOM = 5.5;
+  function fadeCountryNames() {
+    const l = baseLayer && baseLayer.labels;
+    if (l) l.setOpacity(map.getZoom() < NAMES_ZOOM ? 0 : 1);
+  }
+  map.on('zoomend', fadeCountryNames);
   function setBasemap() {
     const dark = document.documentElement.dataset.theme === 'dark';
     const key = settings.detailedMap || grayFailed ? 'osm' : dark ? 'Dark' : 'Light';
@@ -178,10 +186,12 @@
       });
       base.on('tileload', () => { grayLoaded = true; });
       baseLayer = L.layerGroup([base, labels]);
+      baseLayer.labels = labels;
     }
     baseLayer.addTo(map);
     if (baseLayer.bringToBack) baseLayer.bringToBack(); else baseLayer.eachLayer(l => l.bringToBack && l.bringToBack());
     restyleLines();
+    fadeCountryNames();
     map.getContainer().classList.toggle('osm-tiles', key === 'osm');
     baseKey = key;
   }
