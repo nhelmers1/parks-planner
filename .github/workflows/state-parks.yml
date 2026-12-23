@@ -4,6 +4,10 @@ name: State parks
 # then rebuilds the app's state park data. Monthly; lookups pick up where they left off.
 on:
   workflow_dispatch:
+    inputs:
+      part:
+        description: "both, wiki or osm (osm only saves its lookups, no rebuild)"
+        default: both
   schedule:
     - cron: "0 9 3 * *"
 
@@ -25,8 +29,9 @@ jobs:
           pip install shapely pillow
           python scripts/build_state.py --units
       - name: Wikipedia and OpenStreetMap
-        run: python scripts/fetch_state_extra.py 12600
+        run: python scripts/fetch_state_extra.py 12600 ${{ inputs.part || 'both' }}
       - name: Build
+        if: ${{ (inputs.part || 'both') != 'osm' }}
         run: python scripts/build_state.py
       - name: Save
         # Save the lookups even if the build broke, so hours of work aren't lost.
@@ -34,7 +39,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/raw/state data/state_parks.json data/state_boundaries.geojson data/state_photos.json 2>/dev/null || git add data/raw/state
+          if [ "${{ inputs.part }}" = "osm" ]; then git checkout -- data/raw/state/units.json 2>/dev/null || true; git add data/raw/state/osm_points.json; else
+          git add data/raw/state data/state_parks.json data/state_boundaries.geojson data/state_photos.json 2>/dev/null || git add data/raw/state; fi
           if git diff --cached --quiet; then echo "No changes"; else
             git commit -m "State parks data"
             for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 10; done
