@@ -210,6 +210,10 @@ def main():
         for tag, pat, pts in LAND_HINTS:
             if re.search(pat, hay, re.I):
                 tags[tag] = max(tags.get(tag, 0), pts)
+        # Rock features the write-ups name (Enchanted Rock's granite dome, Kodachrome's chimneys...)
+        if re.search(r"granite|batholith|\bdomes?\b|monolith|hoodoos?|rock formations?|sandstone|fossil|volcan|lava|"
+                     r"\barch(es)?\b|natural bridge|bluffs?|geolog", hay, re.I):
+            tags["Geology"] = max(tags.get("Geology", 0), 6)
         if kinds["falls"]:
             tags["Waterfalls"] = max(tags.get("Waterfalls", 0), min(9, 5 + kinds["falls"]))
         if kinds["trailhead"] >= 2 or re.search(r"\bmiles? of trails?\b|hiking", desc, re.I):
