@@ -47,7 +47,8 @@
     if (allPartsSet(cat, prefs)) {
       return Math.round(cat.subs.reduce((t, s) => t + prefs.subs[s.id], 0) / cat.subs.length);
     }
-    return (prefs.cats || {})[cat.id] || 0;
+    const v = (prefs.cats || {})[cat.id];
+    return v != null ? v : (prefs.base || 0);
   }
 
   // Returns { fit: the park's own score for the category, weight: how much you
@@ -70,7 +71,7 @@
   }
 
   function hasAny(prefs, groups) {
-    return Object.values(prefs.cats || {}).some(v => v > 0) || Object.values(prefs.subs || {}).some(v => v > 0);
+    return (prefs.base || 0) > 0 || Object.values(prefs.cats || {}).some(v => v > 0) || Object.values(prefs.subs || {}).some(v => v > 0);
   }
 
   // Returns { pct, strong, weak, parts, topN } or null when no preferences are set.

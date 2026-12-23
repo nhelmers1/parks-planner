@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.25.4';
+  const APP_VERSION = '0.25.5';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -1591,7 +1591,7 @@
   }
 
   document.getElementById('prefs-reset').addEventListener('click', () => {
-    UserData.setPrefs({ cats: {}, subs: {}, must: UserData.getPrefs().must });
+    UserData.setPrefs({ cats: {}, subs: {}, must: UserData.getPrefs().must, base: 5 });
     renderPrefs();
   });
   document.getElementById('prefs-to-list').addEventListener('click', () => {

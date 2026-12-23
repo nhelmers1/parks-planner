@@ -80,7 +80,10 @@
         if ((subs[id] || 0) === (cats[id.split('/')[0]] || 0)) delete subs[id];
       });
     }
-    return { cats, subs, must: { ...(p.must || {}) } };
+    // base: what a category you haven't touched counts as. New people start everything at 5;
+    // people who set preferences before that existed keep untouched ones at 0.
+    const base = p.base != null ? p.base : (Object.keys(cats).length || Object.keys(subs).length ? 0 : 5);
+    return { cats, subs, must: { ...(p.must || {}) }, base };
   }
 
   function setPrefs(prefs) {
