@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.25.5';
+  const APP_VERSION = '0.25.6';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -344,6 +344,7 @@
   }
   // "Must have" categories (Preferences): a park needs at least 3 of 10 in each one.
   const MUST_MIN = 3;
+  const mustLevel = v => (typeof v === 'number' ? v : MUST_MIN); // older saves stored true
   const mustList = () => Object.keys(UserData.getPrefs().must || {}).filter(id => UserData.getPrefs().must[id]);
   let mustCache = null;
   function passesMust(p) {
@@ -351,7 +352,8 @@
     if (!mustCache.length || p.id === selectedId) return true;
     const mine = UserData.getPark(p.id);
     if (mine.visited || mine.want) return true;
-    return mustCache.every(id => ((p.tags || {})[id] || 0) >= MUST_MIN);
+    const must = UserData.getPrefs().must;
+    return mustCache.every(id => ((p.tags || {})[id] || 0) >= mustLevel(must[id]));
   }
   // List filters apply to the map and searches too (the open park always shows).
   const isShown = p => isListed(p) && passesMatch(p) && passesMust(p) && (p.id === selectedId || passesFilters(p));
@@ -1508,9 +1510,9 @@
     const box = document.getElementById('must-note');
     if (!box) return;
     const prefs = UserData.getPrefs();
-    const names = groups.flatMap(g => g.categories).filter(c => prefs.must[c.id]).map(c => c.name);
+    const names = groups.flatMap(g => g.categories).filter(c => prefs.must[c.id]).map(c => `${c.name} ${mustLevel(prefs.must[c.id])}+`);
     box.hidden = !names.length;
-    box.textContent = names.length ? `Must have: ${names.join(', ')}. Parks without ${names.length > 1 ? 'all of these' : 'it'} are hidden from the map, list and routes (except ones you've marked).` : '';
+    box.textContent = names.length ? `Must have: ${names.join(', ')}. Parks scoring lower are hidden from the map, list and routes (except ones you've marked).` : '';
   }
 
   function renderPrefs() {
@@ -1571,12 +1573,26 @@
           renderPrefs();
         });
         const must = el('button', { type: 'button', class: `pref-toggle must${prefs.must[c.id] ? ' on' : ''}`, text: 'Must have',
-          title: `Only show parks with at least some ${c.name.toLowerCase()} (${MUST_MIN}+ out of 10)` });
+          title: `Only show parks that score at least this much for ${c.name.toLowerCase()}` });
+        // When on, a small slider sets how much the park needs (1-10).
+        const mustRow = el('div', { class: 'pref-row must-row' });
+        const fillMust = () => {
+          if (!prefs.must[c.id]) { mustRow.replaceChildren(); mustRow.hidden = true; return; }
+          mustRow.hidden = false;
+          const lvl = mustLevel(prefs.must[c.id]);
+          const out = el('span', { class: 'pref-value', text: String(lvl) });
+          const input = el('input', { type: 'range', min: '1', max: '10', step: '1', value: String(lvl), 'aria-label': `${c.name} must have at least` });
+          input.addEventListener('input', () => {
+            prefs.must[c.id] = Number(input.value); out.textContent = input.value; save(); showMustNote();
+          });
+          mustRow.replaceChildren(el('span', { class: 'pref-label', text: `Must have at least` }), input, out);
+        };
         must.addEventListener('click', () => {
-          if (prefs.must[c.id]) delete prefs.must[c.id]; else prefs.must[c.id] = true;
+          if (prefs.must[c.id]) delete prefs.must[c.id]; else prefs.must[c.id] = MUST_MIN;
           must.classList.toggle('on', !!prefs.must[c.id]);
-          save(); showMustNote();
+          save(); showMustNote(); fillMust();
         });
+        fillMust();
         main.appendChild(must);
         if (c.subs.length) {
           main.querySelector('.pref-label').appendChild(note);
@@ -1584,7 +1600,7 @@
         }
         updateNote();
         if (open) fillSubs();
-        box.append(main, open ? subsBox : '');
+        box.append(main, mustRow, open ? subsBox : '');
       });
       return box;
     }));
