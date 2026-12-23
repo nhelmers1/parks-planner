@@ -102,6 +102,8 @@ def kind(t):
         return "falls"
     if t.get("tourism") == "information":
         return "visitor"
+    if t.get("highway") in ("path", "footway"):
+        return "path"
     return {"beach": "beach", "cave_entrance": "cave", "arch": "arch"}.get(t.get("natural"))
 
 
@@ -109,19 +111,21 @@ QUERY_PARTS = ['node["highway"="trailhead"]', 'nwr["tourism"="camp_site"]', 'nod
                'node["waterway"="waterfall"]', 'node["natural"="waterfall"]',
                'nwr["tourism"="information"]["information"="office"]', 'nwr["natural"="beach"]["name"]',
                'node["natural"="cave_entrance"]["name"]', 'node["natural"="arch"]']
+# Named footpaths: most state parks never map a trailhead, but their trails have names.
+PATH_PARTS = ['way["highway"~"^(path|footway)$"]["name"]']
 CHUNK = 12  # parks per request
 
 
-def chunk_query(boxes):
+def chunk_query(boxes, parts=None):
     """One request for a handful of parks, each searched only inside its own box (cheap for the server)."""
-    lines = [f"  {q}({s:.4f},{w:.4f},{n:.4f},{e:.4f});" for s, w, n, e in boxes for q in QUERY_PARTS]
+    lines = [f"  {q}({s:.4f},{w:.4f},{n:.4f},{e:.4f});" for s, w, n, e in boxes for q in (parts or QUERY_PARTS)]
     return "[out:json][timeout:120];\n(\n" + "\n".join(lines) + "\n);\nout center tags;"
 
 
-def osm(start, budget):
+def osm(start, budget, parts=None, file="osm_points.json"):
     """A few parks per request, each searched inside its own outline's box. Whole states, then whole
     map squares, kept timing out on the free servers. Results are saved per 1-degree map square."""
-    path = RAW / "osm_points.json"
+    path = RAW / file
     done = json.loads(path.read_text()) if path.exists() else {}
     done = {k: v for k, v in done.items() if "," in k}  # old whole-state results
     cells = {}
@@ -146,7 +150,7 @@ def osm(start, budget):
             sub = f"{key}#{j}"
             if sub in done:
                 continue
-            body = urllib.parse.urlencode({"data": chunk_query(part)}).encode()
+            body = urllib.parse.urlencode({"data": chunk_query(part, parts)}).encode()
             for attempt in range(3):
                 try:
                     d = get(OVERPASS[attempt % len(OVERPASS)], data=body, timeout=150)
@@ -187,3 +191,5 @@ if __name__ == "__main__":
         wiki(t0, reserve=3000 if what == "both" else 0)
     if what in ("both", "osm"):
         osm(t0, BUDGET)
+    if what == "paths":
+        osm(t0, BUDGET, PATH_PARTS, "osm_paths.json")

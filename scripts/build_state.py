@@ -150,6 +150,7 @@ def main():
     units = json.loads(UNITS.read_text())
     wiki = json.loads((RAW / "wiki.json").read_text()) if (RAW / "wiki.json").exists() else {}
     osm = json.loads((RAW / "osm_points.json").read_text()) if (RAW / "osm_points.json").exists() else {}
+    paths = json.loads((RAW / "osm_paths.json").read_text()) if (RAW / "osm_paths.json").exists() else {}
     for u in units:
         g = shape(u["geom"])
         u["_g"] = g if g.is_valid else g.buffer(0)
@@ -178,6 +179,17 @@ def main():
                 if geoms[i].distance(P) < 0.004:
                     places_by[i].append({"name": pt.get("n") or "", "kind": k[0], "lat": round(pt["lat"], 5),
                                          "lon": round(pt["lon"], 5), "_w": k[1], "_k": pt["k"]})
+
+    # Named footpaths inside each area: the best sign of hiking where nobody mapped a trailhead.
+    path_names = collections.defaultdict(set)
+    for pts in paths.values():
+        for pt in pts:
+            if not pt.get("n"):
+                continue
+            P = Point(pt["lon"], pt["lat"])
+            for i in tree.query(P):
+                if geoms[i].distance(P) < 0.002:
+                    path_names[i].add(pt["n"].lower())
 
     from lands_relief import relief_for
     relief = relief_for([{"properties": {"id": u["id"]}, "geometry": mapping(u["_g"].simplify(0.005))} for u in units])
@@ -218,6 +230,12 @@ def main():
             tags["Waterfalls"] = max(tags.get("Waterfalls", 0), min(9, 5 + kinds["falls"]))
         if kinds["trailhead"] >= 2 or re.search(r"\bmiles? of trails?\b|hiking", desc, re.I):
             tags["Hiking"] = max(tags.get("Hiking", 0), 6 if kinds["trailhead"] < 5 else 7)
+        n_paths = len(path_names.get(i, ()))
+        if n_paths:
+            tags["Hiking"] = max(tags.get("Hiking", 0), 7 if n_paths >= 8 else 6 if n_paths >= 3 else 5)
+        if not n_paths and (kinds["trailhead"] or re.search(r"\btrails?\b|\bhikes?\b|backpack", hay, re.I)):
+            # One mapped trailhead, or the write-up mentions trails: some hiking, not a hiking destination.
+            tags["Hiking"] = max(tags.get("Hiking", 0), 5)
         if kinds["camp"]:
             tags["Camping"] = max(tags.get("Camping", 0), 6)
         if kinds["beach"] or re.search(r"\bbeach", u["name"], re.I):
