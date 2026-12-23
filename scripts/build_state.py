@@ -57,9 +57,15 @@ def slug(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
+# Typos in the source data that would also stop the Wikipedia match.
+NAME_FIXES = {"Ricketts Glenn": "Ricketts Glen"}
+
+
 def tidy(name):
     name = re.sub(r"\s+", " ", (name or "").strip())
     name = re.sub(r"\bSt\.? Pk\b|\bSP\b$", "State Park", name)
+    for bad, good in NAME_FIXES.items():
+        name = name.replace(bad, good)
     return tidy_name(name.title() if name.isupper() else name)
 
 
@@ -227,7 +233,11 @@ def main():
                      r"\barch(es)?\b|natural bridge|bluffs?|geolog", hay, re.I):
             tags["Geology"] = max(tags.get("Geology", 0), 6)
         if kinds["falls"]:
-            tags["Waterfalls"] = max(tags.get("Waterfalls", 0), min(9, 5 + kinds["falls"]))
+            # Mapped falls count for a lot only when the write-up or name is about them too: a huge
+            # desert park can hold a few seasonal falls without being a waterfall destination.
+            known = re.search(r"waterfalls?|\bfalls\b|cascades?", hay, re.I)
+            tags["Waterfalls"] = max(tags.get("Waterfalls", 0),
+                                     min(9, 5 + kinds["falls"]) if known else min(5, 3 + kinds["falls"]))
         if kinds["trailhead"] >= 2 or re.search(r"\bmiles? of trails?\b|hiking", desc, re.I):
             tags["Hiking"] = max(tags.get("Hiking", 0), 6 if kinds["trailhead"] < 5 else 7)
         n_paths = len(path_names.get(i, ()))
