@@ -10,6 +10,7 @@ import socket
 import sys
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -30,8 +31,13 @@ def get(url, params=None, data=None, timeout=90):
     if params:
         url += "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, data=data, headers=UA)
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        raw = r.read()
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read()
+    except urllib.error.HTTPError as err:  # say what the server objected to
+        body = err.read().decode("utf-8", "replace")
+        m = re.search(r"Error</strong>:?(.{0,140})", body, re.S)
+        raise RuntimeError(f"HTTP {err.code}: " + (m.group(1) if m else body[:140]).replace("\n", " ")) from None
     try:
         return json.loads(raw)
     except ValueError:
@@ -112,7 +118,7 @@ QUERY_PARTS = ['node["highway"="trailhead"]', 'nwr["tourism"="camp_site"]', 'nod
                'nwr["tourism"="information"]["information"="office"]', 'nwr["natural"="beach"]["name"]',
                'node["natural"="cave_entrance"]["name"]', 'node["natural"="arch"]']
 # Named footpaths: most state parks never map a trailhead, but their trails have names.
-PATH_PARTS = ['way["highway"~"^(path|footway)$"]["name"]']
+PATH_PARTS = ['way["highway"="path"]["name"]', 'way["highway"="footway"]["name"]']
 CHUNK = 12  # parks per request
 
 
