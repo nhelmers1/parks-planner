@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.25.6';
+  const APP_VERSION = '0.25.7';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -818,16 +818,24 @@
       cats
         .sort((a, b) => p.tags[b.id] - p.tags[a.id])
         .forEach(c => {
+          const main = p.tags[c.id];
           const subs = c.subs.filter(s => (p.subs || {})[s.id]);
-          const row = scoreBar(c.name, p.tags[c.id], 'main');
-          if (subs.length) {
-            const details = el('details', { class: 'sub-details' }, [el('summary', {}, row)]);
-            subs.sort((a, b) => p.subs[b.id] - p.subs[a.id])
-              .forEach(s => details.appendChild(scoreBar(s.name, p.subs[s.id], 'sub')));
-            box.appendChild(details);
-          } else {
-            box.appendChild(row);
+          // What set the score, when it wasn't the parts below (the lay of the land, places on the map).
+          const basis = (p.basis || {})[c.id];
+          const row = scoreBar(c.name, main, 'main');
+          if (!subs.length && !basis) { box.appendChild(row); return; }
+          const details = el('details', { class: 'sub-details' }, [el('summary', {}, row)]);
+          if (basis) details.appendChild(scoreBar(basis[0], basis[1], 'sub basis'));
+          subs.sort((a, b) => p.subs[b.id] - p.subs[a.id])
+            .forEach(s => details.appendChild(scoreBar(s.name, p.subs[s.id], 'sub')));
+          // The parts are what the park's write-up and places mention, not pieces that add up.
+          const best = Math.max(basis ? basis[1] : 0, ...subs.map(s => p.subs[s.id]));
+          if (main - best >= 2) {
+            details.appendChild(el('p', { class: 'sub-note muted small',
+              text: basis ? `The rest of the ${main} comes from the park's description and activities.`
+                : `The ${main} comes from the park's description and activities as a whole; the parts are the specific things it mentions.` }));
           }
+          box.appendChild(details);
         });
       wrap.appendChild(box);
     });

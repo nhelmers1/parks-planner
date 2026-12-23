@@ -214,6 +214,7 @@ def main():
             if len(chosen) >= MAX_LOCATIONS:
                 break
         kinds = collections.Counter(x["_k"] for x in pl)
+        basis = {}  # category -> (what set its score, score), shown under the category in the app
         acts = []
         if kinds["trailhead"]:
             acts += ["Hiking"]
@@ -236,18 +237,22 @@ def main():
             # Mapped falls count for a lot only when the write-up or name is about them too: a huge
             # desert park can hold a few seasonal falls without being a waterfall destination.
             known = re.search(r"waterfalls?|\bfalls\b|cascades?", hay, re.I)
-            tags["Waterfalls"] = max(tags.get("Waterfalls", 0),
-                                     min(9, 5 + kinds["falls"]) if known else min(5, 3 + kinds["falls"]))
+            v = min(9, 5 + kinds["falls"]) if known else min(5, 3 + kinds["falls"])
+            tags["Waterfalls"] = max(tags.get("Waterfalls", 0), v)
+            basis["Waterfalls"] = (f"Waterfalls on the map ({kinds['falls']})", v)
         if kinds["trailhead"] >= 2 or re.search(r"\bmiles? of trails?\b|hiking", desc, re.I):
             tags["Hiking"] = max(tags.get("Hiking", 0), 6 if kinds["trailhead"] < 5 else 7)
         n_paths = len(path_names.get(i, ()))
         if n_paths:
-            tags["Hiking"] = max(tags.get("Hiking", 0), 7 if n_paths >= 8 else 6 if n_paths >= 3 else 5)
+            v = 7 if n_paths >= 8 else 6 if n_paths >= 3 else 5
+            tags["Hiking"] = max(tags.get("Hiking", 0), v)
+            basis["Hiking"] = (f"Named trails on the map ({n_paths})", v)
         if not n_paths and (kinds["trailhead"] or re.search(r"\btrails?\b|\bhikes?\b|backpack", hay, re.I)):
             # One mapped trailhead, or the write-up mentions trails: some hiking, not a hiking destination.
             tags["Hiking"] = max(tags.get("Hiking", 0), 5)
         if kinds["camp"]:
             tags["Camping"] = max(tags.get("Camping", 0), 6)
+            basis["Camping"] = (f"Campsites on the map ({kinds['camp']})", 6)
         if kinds["beach"] or re.search(r"\bbeach", u["name"], re.I):
             tags["Coast and beaches" if re.search(r"ocean|gulf|atlantic|pacific|sea\b|bay\b", hay, re.I) else "Water sports"] = 6
         if re.search(r"\blake\b|reservoir", u["name"], re.I):
@@ -261,6 +266,7 @@ def main():
             rise = lo_hi[1] - lo_hi[0]
             tags["Mountains"] = 10 if rise > 2000 else 9 if rise > 1500 else 8 if rise > 1100 else 6 if rise > 800 \
                 else 4 if rise > 500 else 2 if rise > 250 else 0
+            basis["Mountains"] = ("Terrain: how much the land rises and falls", tags["Mountains"])
         if not re.search(r"\bocean|\bsea\b|\bbeach|seashore|\bcoast", hay, re.I):
             tags["Coast and beaches"] = 0
         if not re.search(r"canyon|gorge", hay, re.I):
@@ -285,6 +291,7 @@ def main():
             "lat": u["lat"], "lon": u["lon"], "bbox": u["bbox"], "hasBoundary": True,
             "url": wk.get("url"), "summary": summary, "summarySource": "Wikipedia" if desc else None,
             "tags": {slug_tag(t): v for t, v in tags.items() if v},
+            "basis": {slug_tag(t): [lab, v] for t, (lab, v) in basis.items() if tags.get(t) and v},
             "subs": {sub_slug(k): v for k, v in subs.items() if v},
             "trailheads": kinds["trailhead"], "locations": chosen, "acres": u["acres"],
         })

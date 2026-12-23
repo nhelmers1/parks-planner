@@ -514,6 +514,7 @@ def main():
             if re.search(pat, hay, re.I):
                 tags[tag] = max(tags.get(tag, 0), pts)
         # Mountains from the lay of the land: how much the ground rises across the area.
+        basis = {}
         lo_hi = relief.get(u["id"])
         if lo_hi:
             rise = lo_hi[1] - lo_hi[0]
@@ -523,6 +524,7 @@ def main():
                 terrain = min(10, terrain + 1)
             # The ground itself is the best judge here; long write-ups mention "mountains" loosely.
             tags["Mountains"] = terrain
+            basis["Mountains"] = ("Terrain: how much the land rises and falls", terrain)
         if tags.get("Desert", 0) <= 1:
             tags["Desert"] = 0  # a stray point from rough geography, not real desert
         subs, tags = score_subs(fake, places, tags, main_is_fixed=False)
@@ -565,6 +567,7 @@ def main():
             "summary": short_summary(desc),
             "summarySource": "Wikipedia" if wk.get("text") and desc == clean_text(wk["text"]) else None,
             "tags": {slug_tag(t): v for t, v in tags.items() if v},
+            "basis": {slug_tag(t): [lab, v] for t, (lab, v) in basis.items() if tags.get(t) and v},
             "subs": {sub_slug(k): v for k, v in subs.items() if v},
             "trailheads": sum(1 for x in locs if x["kind"] == "Trailhead"),
             "locations": chosen,
