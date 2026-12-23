@@ -95,7 +95,8 @@ def make_units():
             desig = m.group(0).title()
         # Hunting, fishing and timber land isn't what people mean by a park.
         if not u["sp"] and re.search(r"wildlife|game|hunting|fishing|trust|land board|habitat|access|mitigation|"
-                                     r"timber|school|^\d+$|^[A-Z]{2,4}$|state land$", desig + " " + u["name"], re.I):
+                                     r"timber|school|^\d+$|^[A-Z]{2,4}$|state land$|prison|correctional|department of|commission|"
+                                     r"agricultural|experimental|sovereign|university|biological station", desig + " " + u["name"], re.I):
             continue
         c = g.representative_point()
         units.append({"id": f"sp-{slug(u['name'])}-{st.lower()}", "name": u["name"], "state": st, "sp": u["sp"],
