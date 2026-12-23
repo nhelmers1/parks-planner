@@ -5,6 +5,7 @@
 Both pick up where they left off. Saved to data/raw/state/wiki.json and osm_points.json.
 """
 import json
+import re
 import socket
 import sys
 import time
@@ -20,7 +21,6 @@ RAW = Path(__file__).resolve().parent.parent / "data" / "raw" / "state"
 BUDGET = float(sys.argv[1]) if len(sys.argv) > 1 else 3.5 * 3600
 OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
 UA = {"User-Agent": "parks-planner/1.0 (personal trip planner; python-urllib)"}
-OVERPASS.append("https://maps.mail.ru/osm/tools/overpass/api/interpreter")
 
 _gai = socket.getaddrinfo
 socket.getaddrinfo = lambda host, *a, **k: [r for r in _gai(host, *a, **k) if r[0] == socket.AF_INET] or _gai(host, *a, **k)
@@ -35,7 +35,9 @@ def get(url, params=None, data=None, timeout=90):
     try:
         return json.loads(raw)
     except ValueError:
-        raise RuntimeError("not JSON: " + raw[:150].decode("utf-8", "replace").replace("\n", " ")) from None
+        txt = raw.decode("utf-8", "replace")
+        m = re.search(r"Error</strong>:?(.{0,140})", txt, re.S)
+        raise RuntimeError("not JSON: " + (m.group(1) if m else txt[:150]).replace("\n", " ")) from None
 
 
 def wiki(start, reserve=0):
@@ -89,21 +91,6 @@ def wiki(start, reserve=0):
           len(units) - len(done), "left")
 
 
-QUERY = """[out:json][timeout:180][bbox:{bb}];
-(
-  node["highway"="trailhead"];
-  nwr["tourism"="camp_site"];
-  node["tourism"="viewpoint"];
-  node["waterway"="waterfall"];
-  node["natural"="waterfall"];
-  nwr["tourism"="information"]["information"="office"];
-  nwr["natural"="beach"]["name"];
-  node["natural"="cave_entrance"]["name"];
-  node["natural"="arch"];
-);
-out center tags;"""
-
-
 def kind(t):
     if t.get("highway") == "trailhead":
         return "trailhead"
@@ -118,17 +105,34 @@ def kind(t):
     return {"beach": "beach", "cave_entrance": "cave", "arch": "arch"}.get(t.get("natural"))
 
 
+QUERY_PARTS = ['node["highway"="trailhead"]', 'nwr["tourism"="camp_site"]', 'node["tourism"="viewpoint"]',
+               'node["waterway"="waterfall"]', 'node["natural"="waterfall"]',
+               'nwr["tourism"="information"]["information"="office"]', 'nwr["natural"="beach"]["name"]',
+               'node["natural"="cave_entrance"]["name"]', 'node["natural"="arch"]']
+CHUNK = 12  # parks per request
+
+
+def chunk_query(boxes):
+    """One request for a handful of parks, each searched only inside its own box (cheap for the server)."""
+    lines = [f"  {q}({s:.4f},{w:.4f},{n:.4f},{e:.4f});" for s, w, n, e in boxes for q in QUERY_PARTS]
+    return "[out:json][timeout:120];\n(\n" + "\n".join(lines) + "\n);\nout center tags;"
+
+
 def osm(start, budget):
-    """Small boxes around the parks, one map square (1 degree) at a time: whole-state queries kept timing out."""
+    """A few parks per request, each searched inside its own outline's box. Whole states, then whole
+    map squares, kept timing out on the free servers. Results are saved per 1-degree map square."""
     path = RAW / "osm_points.json"
     done = json.loads(path.read_text()) if path.exists() else {}
     done = {k: v for k, v in done.items() if "," in k}  # old whole-state results
     cells = {}
     for u in json.loads((RAW / "units.json").read_text()):
         key = f"{int(u['lat'] // 1)},{int(u['lon'] // 1)}"
-        b = cells.setdefault(key, [999, 999, -999, -999])
         x0, y0, x1, y1 = u["bbox"]
-        cells[key] = [min(b[0], y0), min(b[1], x0), max(b[2], y1), max(b[3], x1)]
+        # Huge areas (big state forests): cap the box around the center so one request stays small.
+        if x1 - x0 > 0.6 or y1 - y0 > 0.6:
+            x0, x1 = max(x0, u["lon"] - 0.3), min(x1, u["lon"] + 0.3)
+            y0, y1 = max(y0, u["lat"] - 0.3), min(y1, u["lat"] + 0.3)
+        cells.setdefault(key, []).append((y0 - 0.01, x0 - 0.01, y1 + 0.01, x1 + 0.01))
     todo = [k for k in cells if k not in done]
     print(f"openstreetmap: {len(todo)} of {len(cells)} squares to fetch", flush=True)
     t0, bad = time.time(), 0
@@ -136,33 +140,43 @@ def osm(start, budget):
         if time.time() - t0 > budget or time.time() - start > BUDGET:
             print("time budget reached", flush=True)
             break
-        s_, w, n, e = cells[key]
-        bb = f"{s_ - 0.01:.4f},{w - 0.01:.4f},{n + 0.01:.4f},{e + 0.01:.4f}"
-        body = urllib.parse.urlencode({"data": QUERY.replace("{bb}", bb)}).encode()
-        for attempt in range(3):
-            try:
-                d = get(OVERPASS[attempt % len(OVERPASS)], data=body, timeout=200)
-                pts = []
-                for el in d.get("elements", []):
-                    lat = el.get("lat") or (el.get("center") or {}).get("lat")
-                    lon = el.get("lon") or (el.get("center") or {}).get("lon")
-                    k = kind(el.get("tags", {}))
-                    if lat and k:
-                        pts.append({"n": (el.get("tags", {}).get("name") or "")[:80], "k": k,
-                                    "lat": round(lat, 5), "lon": round(lon, 5)})
-                done[key] = pts
-                break
-            except Exception as err:  # noqa: BLE001
-                print(f"  {key} try {attempt + 1}: {str(err)[:120]}", flush=True)
-                time.sleep(15 * (attempt + 1))
+        boxes = sorted(set(cells[key]))
+        parts = [boxes[j:j + CHUNK] for j in range(0, len(boxes), CHUNK)]
+        for j, part in enumerate(parts):
+            sub = f"{key}#{j}"
+            if sub in done:
+                continue
+            body = urllib.parse.urlencode({"data": chunk_query(part)}).encode()
+            for attempt in range(3):
+                try:
+                    d = get(OVERPASS[attempt % len(OVERPASS)], data=body, timeout=150)
+                    if d.get("remark") and "error" in d["remark"].lower():
+                        raise RuntimeError(d["remark"][:140])
+                    pts = []
+                    for el in d.get("elements", []):
+                        lat = el.get("lat") or (el.get("center") or {}).get("lat")
+                        lon = el.get("lon") or (el.get("center") or {}).get("lon")
+                        k = kind(el.get("tags", {}))
+                        if lat and k:
+                            pts.append({"n": (el.get("tags", {}).get("name") or "")[:80], "k": k,
+                                        "lat": round(lat, 5), "lon": round(lon, 5)})
+                    done[sub] = pts
+                    break
+                except Exception as err:  # noqa: BLE001
+                    print(f"  {sub} try {attempt + 1}: {str(err)[:140]}", flush=True)
+                    time.sleep(10 * (attempt + 1))
+            time.sleep(1)
+        subs = [f"{key}#{j}" for j in range(len(parts))]
+        if all(x in done for x in subs):
+            done[key] = [pt for x in subs for pt in done.pop(x)]
         else:
             bad += 1
-        if i % 25 == 0:
+        if i % 10 == 0:
             path.write_text(json.dumps(done, ensure_ascii=False, separators=(",", ":")))
             print(f"  {i}/{len(todo)} squares, {bad} failed", flush=True)
-        time.sleep(1)
     path.write_text(json.dumps(done, ensure_ascii=False, separators=(",", ":")))
-    print(f"openstreetmap: {len(done)} of {len(cells)} squares done, {bad} failed this run", flush=True)
+    print(f"openstreetmap: {sum(1 for k in done if '#' not in k)} of {len(cells)} squares done, {bad} failed this run",
+          flush=True)
 
 
 if __name__ == "__main__":
