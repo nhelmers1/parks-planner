@@ -239,20 +239,20 @@ def main():
             known = re.search(r"waterfalls?|\bfalls\b|cascades?", hay, re.I)
             v = min(9, 5 + kinds["falls"]) if known else min(5, 3 + kinds["falls"])
             tags["Waterfalls"] = max(tags.get("Waterfalls", 0), v)
-            basis["Waterfalls"] = (f"Waterfalls on the map ({kinds['falls']})", v)
+            basis["Waterfalls"] = (f"Known waterfalls ({kinds['falls']})", v)
         if kinds["trailhead"] >= 2 or re.search(r"\bmiles? of trails?\b|hiking", desc, re.I):
             tags["Hiking"] = max(tags.get("Hiking", 0), 6 if kinds["trailhead"] < 5 else 7)
         n_paths = len(path_names.get(i, ()))
         if n_paths:
             v = 7 if n_paths >= 8 else 6 if n_paths >= 3 else 5
             tags["Hiking"] = max(tags.get("Hiking", 0), v)
-            basis["Hiking"] = (f"Named trails on the map ({n_paths})", v)
+            basis["Hiking"] = (f"Named trails ({n_paths})", v)
         if not n_paths and (kinds["trailhead"] or re.search(r"\btrails?\b|\bhikes?\b|backpack", hay, re.I)):
             # One mapped trailhead, or the write-up mentions trails: some hiking, not a hiking destination.
             tags["Hiking"] = max(tags.get("Hiking", 0), 5)
         if kinds["camp"]:
             tags["Camping"] = max(tags.get("Camping", 0), 6)
-            basis["Camping"] = (f"Campsites on the map ({kinds['camp']})", 6)
+            basis["Camping"] = (f"Campsites ({kinds['camp']})", 6)
         if kinds["beach"] or re.search(r"\bbeach", u["name"], re.I):
             tags["Coast and beaches" if re.search(r"ocean|gulf|atlantic|pacific|sea\b|bay\b", hay, re.I) else "Water sports"] = 6
         if re.search(r"\blake\b|reservoir", u["name"], re.I):
@@ -266,7 +266,7 @@ def main():
             rise = lo_hi[1] - lo_hi[0]
             tags["Mountains"] = 10 if rise > 2000 else 9 if rise > 1500 else 8 if rise > 1100 else 6 if rise > 800 \
                 else 4 if rise > 500 else 2 if rise > 250 else 0
-            basis["Mountains"] = ("Terrain: how much the land rises and falls", tags["Mountains"])
+            basis["Mountains"] = ("Terrain", tags["Mountains"])
         if not re.search(r"\bocean|\bsea\b|\bbeach|seashore|\bcoast", hay, re.I):
             tags["Coast and beaches"] = 0
         if not re.search(r"canyon|gorge", hay, re.I):

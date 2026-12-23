@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.25.8';
+  const APP_VERSION = '0.25.9';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -828,15 +828,6 @@
           if (basis) details.appendChild(scoreBar(basis[0], basis[1], 'sub basis'));
           subs.sort((a, b) => p.subs[b.id] - p.subs[a.id])
             .forEach(s => details.appendChild(scoreBar(s.name, p.subs[s.id], 'sub')));
-          // The parts are what the park's write-up and places mention, not pieces that add up.
-          const best = Math.max(basis ? basis[1] : 0, ...subs.map(s => p.subs[s.id]));
-          // Forest, wilderness and state data carries its own sources; data cached from before that
-          // doesn't, and then the gap would get the wrong explanation, so say nothing.
-          if (main - best >= 2 && (p.basis || p.agency === 'NPS')) {
-            details.appendChild(el('p', { class: 'sub-note muted small',
-              text: basis ? `The rest of the ${main} comes from the park's description and activities.`
-                : `The ${main} comes from the park's description and activities as a whole; the parts are the specific things it mentions.` }));
-          }
           box.appendChild(details);
         });
       wrap.appendChild(box);
@@ -965,7 +956,8 @@
       ].filter(Boolean)),
       visitSection(p),
       el('section', {}, [el('h3', { text: 'What it offers' }),
-        el('p', { class: 'muted small', text: 'Scores from 0 to 10. Tap a category to see its details.' }),
+        el('p', { class: 'muted small offers-note', text: "Scores from 0 to 10, based on the park's terrain, description, activities "
+          + "and known places. Tap a category for details: the lines under it are specific features, so they don't add up to it." }),
         tagsSection(p)]),
       locationsSection(p),
     ].filter(Boolean));

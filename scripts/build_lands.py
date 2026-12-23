@@ -524,7 +524,7 @@ def main():
                 terrain = min(10, terrain + 1)
             # The ground itself is the best judge here; long write-ups mention "mountains" loosely.
             tags["Mountains"] = terrain
-            basis["Mountains"] = ("Terrain: how much the land rises and falls", terrain)
+            basis["Mountains"] = ("Terrain", terrain)
         if tags.get("Desert", 0) <= 1:
             tags["Desert"] = 0  # a stray point from rough geography, not real desert
         subs, tags = score_subs(fake, places, tags, main_is_fixed=False)

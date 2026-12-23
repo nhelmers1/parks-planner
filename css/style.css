@@ -612,4 +612,4 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 .route-kind input { accent-color: var(--green); width: 16px; height: 16px; }
 
 .bar-row.sub.basis .bar-label { font-style: italic; }
-.sub-note { margin: 2px 0 6px 18px; }
+.offers-note { margin: -4px 0 8px; }
