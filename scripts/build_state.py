@@ -262,6 +262,10 @@ def nps_overlap(units):
     return out
 
 
+HAND_SCORES = (json.loads((ROOT / "data" / "hand" / "canada_np_scores.json").read_text())["parks"]
+               if (ROOT / "data" / "hand" / "canada_np_scores.json").exists() else {})
+
+
 def main():
     units = json.loads(UNITS.read_text())
     wiki = json.loads((RAW / "wiki.json").read_text()) if (RAW / "wiki.json").exists() else {}
@@ -384,6 +388,10 @@ def main():
             rise = lo_hi[1] - lo_hi[0]
             tags["Mountains"] = 10 if rise > 2000 else 9 if rise > 1500 else 8 if rise > 1100 else 6 if rise > 800 \
                 else 4 if rise > 500 else 2 if rise > 250 else 0
+            if CANADA:
+                # The coarse terrain tiles miss the highest peaks, so a high top counts too.
+                hi = lo_hi[1]
+                tags["Mountains"] = max(tags["Mountains"], 9 if hi > 2800 and rise > 1000 else 8 if hi > 2300 and rise > 800 else 0)
             basis["Mountains"] = ("Terrain", tags["Mountains"])
         if not re.search(r"\bocean|\bsea\b|\bbeach|seashore|\bcoast", hay, re.I):
             tags["Coast and beaches"] = 0
@@ -395,6 +403,9 @@ def main():
             # Every Canadian national park has a trail network and campgrounds, mapped or not.
             tags["Hiking"] = max(tags.get("Hiking", 0), 7)
             tags["Camping"] = max(tags.get("Camping", 0), 6)
+        hand = HAND_SCORES.get(u["name"]) if CANADA else None
+        if hand:  # hand scores for national parks always win
+            tags = dict(hand)
         if CANADA and u.get("kind") == "nhs":
             tags["History"] = max(tags.get("History", 0), 7)
         subs = {k: v for k, v in subs.items() if tags.get(k.split("/", 1)[0])}
