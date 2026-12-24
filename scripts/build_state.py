@@ -391,6 +391,12 @@ def main():
             tags["Canyons"] = 0
         if tags.get("Desert", 0) <= 1:
             tags["Desert"] = 0
+        if CANADA and u.get("kind") == "np":
+            # Every Canadian national park has a trail network and campgrounds, mapped or not.
+            tags["Hiking"] = max(tags.get("Hiking", 0), 7)
+            tags["Camping"] = max(tags.get("Camping", 0), 6)
+        if CANADA and u.get("kind") == "nhs":
+            tags["History"] = max(tags.get("History", 0), 7)
         subs = {k: v for k, v in subs.items() if tags.get(k.split("/", 1)[0])}
         sm = g.simplify(SIMPLIFY, preserve_topology=True)
         if sm.geom_type == "MultiPolygon":
