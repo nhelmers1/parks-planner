@@ -1,31 +1,15 @@
-"""One-off look for Parks Canada historic sites (Wikidata, ArcGIS)."""
+"""One-off: which state parks does the PAD-US state-park query miss? (Oregon, Missouri, North Carolina...)"""
 import json, urllib.parse, urllib.request
-UA = {"User-Agent": "parks-planner/1.0 (personal trip planner)"}
-def get(url, params):
-    url += "?" + urllib.parse.urlencode(params)
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+BASE = "https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/Fee_Managers_PADUS/FeatureServer/0/query"
+def get(p):
+    with urllib.request.urlopen(urllib.request.Request(BASE + "?" + urllib.parse.urlencode(p), headers={"User-Agent": "parks-planner"}), timeout=180) as r:
         return json.loads(r.read())
-for s in ["National Historic Site of Canada", "Parks Canada"]:
-    d = get("https://www.wikidata.org/w/api.php", {"action": "wbsearchentities", "search": s, "language": "en", "format": "json", "limit": 4})
-    print(s, [(x["id"], x.get("description")) for x in d["search"]])
-def sparql(q):
-    return get("https://query.wikidata.org/sparql", {"query": q, "format": "json"})["results"]["bindings"]
-# What does Banff / Fort Langley / Signal Hill say?
-for name in ["Fort Langley National Historic Site", "Signal Hill National Historic Site", "Fortress of Louisbourg"]:
-    d = get("https://www.wikidata.org/w/api.php", {"action": "wbsearchentities", "search": name, "language": "en", "format": "json", "limit": 1})
-    if d["search"]:
-        qid = d["search"][0]["id"]
-        rows = sparql(f"SELECT ?p ?v ?vLabel WHERE {{ wd:{qid} ?p ?v. FILTER(?p IN (wdt:P1435, wdt:P137, wdt:P31, wdt:P126, wdt:P127)) SERVICE wikibase:label {{ bd:serviceParam wikibase:language 'en'. }} }}")
-        print(name, qid, [(r['p']['value'].split('/')[-1], r['v']['value'].split('/')[-1], r['vLabel']['value']) for r in rows])
-base = "https://services.arcgis.com/As5CFN3ThbQpy8Ph/ArcGIS/rest/services/ParksCanadaRevised/FeatureServer"
-try:
-    d = get(base, {"f": "json"})
-    print("layers:", [(l["id"], l["name"]) for l in d.get("layers", [])])
-    for l in d.get("layers", [])[:4]:
-        m = get(f"{base}/{l['id']}", {"f": "json"})
-        print(l["name"], [f["name"] for f in m.get("fields", [])])
-        s = get(f"{base}/{l['id']}/query", {"where": "1=1", "outFields": "*", "returnGeometry": "false", "resultRecordCount": 3, "f": "json"})
-        print(json.dumps([f["attributes"] for f in s.get("features", [])])[:800])
-        print("count", get(f"{base}/{l['id']}/query", {"where": "1=1", "returnCountOnly": "true", "f": "json"}))
-except Exception as e:
-    print("arcgis failed", e)
+def group(where, fld):
+    d = get({"where": where, "groupByFieldsForStatistics": fld, "f": "json",
+             "outStatistics": json.dumps([{"statisticType": "count", "onStatisticField": "OBJECTID", "outStatisticFieldName": "n"}])})
+    return sorted(((f["attributes"][fld], f["attributes"]["n"]) for f in d.get("features", [])), key=lambda x: -x[1])
+for st in ["OR", "MO", "NC", "NH", "AZ", "VT", "SD"]:
+    w = f"State_Nm='{st}' AND (Unit_Nm LIKE '%State Park%' OR Loc_Nm LIKE '%State Park%' OR Unit_Nm LIKE '%State Natural Area%' OR Unit_Nm LIKE '%Scenic%Corridor%')"
+    print(st, "by Mang_Type", group(w, "Mang_Type")[:6], "by Des_Tp", group(w, "Des_Tp")[:8], "by Mang_Name", group(w, "Mang_Name")[:5])
+    d = get({"where": w + " AND Des_Tp<>'SP'", "outFields": "Unit_Nm,Des_Tp,Mang_Type,Mang_Name,GIS_Acres,Pub_Access", "returnGeometry": "false", "resultRecordCount": 6, "f": "json"})
+    print("   samples", [f["attributes"] for f in d.get("features", [])])
