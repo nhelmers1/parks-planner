@@ -1,29 +1,31 @@
-"""One-off look at Canada's protected areas database (CPCAD) and Parks Canada historic sites."""
+"""One-off look for Parks Canada historic sites (Wikidata, ArcGIS)."""
 import json, urllib.parse, urllib.request
-BASE = "https://services6.arcgis.com/qbvcda5wBEAxsCzs/arcgis/rest/services/Protected_Conserved_Area/FeatureServer/0"
 UA = {"User-Agent": "parks-planner/1.0 (personal trip planner)"}
 def get(url, params):
     url += "?" + urllib.parse.urlencode(params)
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
         return json.loads(r.read())
-def group(fld, where="1=1", extra=""):
-    d = get(BASE + "/query", {"where": where, "groupByFieldsForStatistics": fld + extra, "f": "json",
-        "outStatistics": json.dumps([{"statisticType": "count", "onStatisticField": "OBJECTID", "outStatisticFieldName": "n"},
-                                     {"statisticType": "min", "onStatisticField": "NAME_E", "outStatisticFieldName": "ex"}])})
-    return sorted(((f["attributes"].get(fld), f["attributes"].get("n"), f["attributes"].get("ex")) for f in d.get("features", [])), key=lambda x: -(x[1] or 0))
-print("LOC:", group("LOC"))
-print("TYPES all:")
-for r in group("TYPE_E"): print("  ", r)
-print("federal types:", group("TYPE_E", "OWNER_TYPE=1"))
-print("STATUS:", group("STATUS"))
-print("national parks:", [f["attributes"]["NAME_E"] for f in get(BASE + "/query", {"where": "TYPE_E LIKE 'National Park%'", "outFields": "NAME_E,TYPE_E,LOC", "returnGeometry": "false", "f": "json"})["features"]])
-q = """SELECT ?s ?sLabel ?coord ?article WHERE { ?s wdt:P1435 wd:Q1568567; wdt:P137 wd:Q349450; wdt:P625 ?coord.
-OPTIONAL { ?article schema:about ?s; schema:isPartOf <https://en.wikipedia.org/> }
-SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } }"""
+for s in ["National Historic Site of Canada", "Parks Canada"]:
+    d = get("https://www.wikidata.org/w/api.php", {"action": "wbsearchentities", "search": s, "language": "en", "format": "json", "limit": 4})
+    print(s, [(x["id"], x.get("description")) for x in d["search"]])
+def sparql(q):
+    return get("https://query.wikidata.org/sparql", {"query": q, "format": "json"})["results"]["bindings"]
+# What does Banff / Fort Langley / Signal Hill say?
+for name in ["Fort Langley National Historic Site", "Signal Hill National Historic Site", "Fortress of Louisbourg"]:
+    d = get("https://www.wikidata.org/w/api.php", {"action": "wbsearchentities", "search": name, "language": "en", "format": "json", "limit": 1})
+    if d["search"]:
+        qid = d["search"][0]["id"]
+        rows = sparql(f"SELECT ?p ?v ?vLabel WHERE {{ wd:{qid} ?p ?v. FILTER(?p IN (wdt:P1435, wdt:P137, wdt:P31, wdt:P126, wdt:P127)) SERVICE wikibase:label {{ bd:serviceParam wikibase:language 'en'. }} }}")
+        print(name, qid, [(r['p']['value'].split('/')[-1], r['v']['value'].split('/')[-1], r['vLabel']['value']) for r in rows])
+base = "https://services.arcgis.com/As5CFN3ThbQpy8Ph/ArcGIS/rest/services/ParksCanadaRevised/FeatureServer"
 try:
-    d = get("https://query.wikidata.org/sparql", {"query": q, "format": "json"})
-    rows = d["results"]["bindings"]
-    print("wikidata NHS run by Parks Canada:", len(rows), "with article:", sum(1 for r in rows if "article" in r))
-    print([r["sLabel"]["value"] for r in rows[:40]])
+    d = get(base, {"f": "json"})
+    print("layers:", [(l["id"], l["name"]) for l in d.get("layers", [])])
+    for l in d.get("layers", [])[:4]:
+        m = get(f"{base}/{l['id']}", {"f": "json"})
+        print(l["name"], [f["name"] for f in m.get("fields", [])])
+        s = get(f"{base}/{l['id']}/query", {"where": "1=1", "outFields": "*", "returnGeometry": "false", "resultRecordCount": 3, "f": "json"})
+        print(json.dumps([f["attributes"] for f in s.get("features", [])])[:800])
+        print("count", get(f"{base}/{l['id']}/query", {"where": "1=1", "returnCountOnly": "true", "f": "json"}))
 except Exception as e:
-    print("wikidata failed", e)
+    print("arcgis failed", e)
