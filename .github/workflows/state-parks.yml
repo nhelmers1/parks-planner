@@ -43,5 +43,5 @@ jobs:
           git add data/raw/state data/state_parks.json data/state_boundaries.geojson data/state_photos.json 2>/dev/null || git add data/raw/state; fi
           if git diff --cached --quiet; then echo "No changes"; else
             git commit -m "State parks data"
-            for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 10; done
+            for i in 1 2 3; do git pull --rebase --autostash -X theirs && git push && break; sleep 10; done
           fi
