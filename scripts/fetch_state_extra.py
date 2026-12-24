@@ -128,7 +128,7 @@ def chunk_query(boxes, parts=None):
     return "[out:json][timeout:120];\n(\n" + "\n".join(lines) + "\n);\nout center tags;"
 
 
-def osm(start, budget, parts=None, file="osm_points.json"):
+def osm(start, budget, query_parts=None, file="osm_points.json"):
     """A few parks per request, each searched inside its own outline's box. Whole states, then whole
     map squares, kept timing out on the free servers. Results are saved per 1-degree map square."""
     path = RAW / file
@@ -156,7 +156,7 @@ def osm(start, budget, parts=None, file="osm_points.json"):
             sub = f"{key}#{j}"
             if sub in done:
                 continue
-            body = urllib.parse.urlencode({"data": chunk_query(part, parts)}).encode()
+            body = urllib.parse.urlencode({"data": chunk_query(part, query_parts)}).encode()
             for attempt in range(3):
                 try:
                     d = get(OVERPASS[attempt % len(OVERPASS)], data=body, timeout=150)
