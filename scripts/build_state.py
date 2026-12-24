@@ -78,6 +78,7 @@ NAME_FIXES = {"Ricketts Glenn": "Ricketts Glen"}
 def tidy(name):
     name = re.sub(r"\s+", " ", (name or "").strip())
     name = re.sub(r"\bSt\.? Pk\b|\bSP\b$", "State Park", name)
+    name = re.sub(r"\s*-\s*Iansr\b.*$", "", name, flags=re.I)  # Ice Age Reserve pieces of Devils Lake
     for bad, good in NAME_FIXES.items():
         name = name.replace(bad, good)
     return tidy_name(name.title() if name.isupper() else name)
@@ -262,8 +263,9 @@ def nps_overlap(units):
     return out
 
 
-HAND_SCORES = (json.loads((ROOT / "data" / "hand" / "canada_np_scores.json").read_text())["parks"]
-               if (ROOT / "data" / "hand" / "canada_np_scores.json").exists() else {})
+# Hand scores for the best-known parks ("Name" or "Name (ST)"), like tag_overrides.json for NPS parks.
+_HAND = ROOT / "data" / "hand" / ("canada_np_scores.json" if CANADA else "state_scores.json")
+HAND_SCORES = json.loads(_HAND.read_text())["parks"] if _HAND.exists() else {}
 
 
 def main():
@@ -403,7 +405,7 @@ def main():
             # Every Canadian national park has a trail network and campgrounds, mapped or not.
             tags["Hiking"] = max(tags.get("Hiking", 0), 7)
             tags["Camping"] = max(tags.get("Camping", 0), 6)
-        hand = HAND_SCORES.get(u["name"]) if CANADA else None
+        hand = HAND_SCORES.get(f"{u['name']} ({u['state']})") or HAND_SCORES.get(u["name"])
         if hand:  # hand scores for national parks always win
             tags = dict(hand)
         if CANADA and u.get("kind") == "nhs":
