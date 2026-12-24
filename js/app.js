@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.25.10';
+  const APP_VERSION = '0.25.11';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -1242,6 +1242,8 @@
   }
 
   function makeMulti(box, onChange, mapKind) {
+    // A page saved from an older version may not have this menu yet: make a stand-in.
+    if (!box) box = el('div', { class: 'multi', hidden: '', 'data-all': 'All', 'data-noun': 'items' });
     let allLabel = box.dataset.all, noun = box.dataset.noun;
     const chosen = new Set();
     let options = [];
@@ -1401,7 +1403,7 @@
     f.type.setOptions(opts(uniq(parks.map(p => p.type))));
     const countries = COUNTRY_ORDER.filter(c => parks.some(p => countryOf(p) === c));
     f.country.setOptions(countries.map(c => ({ value: c, label: COUNTRY_NAMES[c] })));
-    document.getElementById('f-country').hidden = countries.length < 2;
+    { const fc = document.getElementById('f-country'); if (fc) fc.hidden = countries.length < 2; }
     setPlaceOptions();
   }
   // Regions and states (or provinces) of the countries picked: the US ones first, then Canada's.
