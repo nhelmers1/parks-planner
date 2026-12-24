@@ -16,9 +16,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_lands import wiki_fits  # noqa: E402
-from build_state import STATE_NAMES  # noqa: E402
-
-RAW = Path(__file__).resolve().parent.parent / "data" / "raw" / "state"
+from build_state import STATE_NAMES, RAW, CANADA  # noqa: E402  (DATASET=canada switches both)
+import unicodedata  # noqa: E402
 BUDGET = float(sys.argv[1]) if len(sys.argv) > 1 else 3.5 * 3600
 OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
 UA = {"User-Agent": "parks-planner/1.0 (personal trip planner; python-urllib)"}
@@ -81,7 +80,9 @@ def wiki(start, reserve=0):
             if "disambiguation" in (pg.get("pageprops") or {}) or not wiki_fits(u["name"], pg.get("title", "")):
                 continue
             # The article has to be about this place, in this state.
-            if len(ex) > 80 and (state in ex or state in (pg.get("description") or "")):
+            plain = lambda t: unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
+            where = plain(ex + " " + (pg.get("description") or ""))
+            if len(ex) > 80 and (state in where or (CANADA and u.get("kind") in ("np", "pc", "nhs") and "Canada" in where)):
                 found = {"title": pg["title"], "text": ex, "img": (pg.get("thumbnail") or {}).get("source") or "",
                          "url": pg.get("fullurl")}
                 break
@@ -128,6 +129,12 @@ def chunk_query(boxes, parts=None):
     return "[out:json][timeout:120];\n(\n" + "\n".join(lines) + "\n);\nout center tags;"
 
 
+def frange(a, b, step):
+    while a < b:
+        yield a
+        a += step
+
+
 def osm(start, budget, query_parts=None, file="osm_points.json"):
     """A few parks per request, each searched inside its own outline's box. Whole states, then whole
     map squares, kept timing out on the free servers. Results are saved per 1-degree map square."""
@@ -138,6 +145,16 @@ def osm(start, budget, query_parts=None, file="osm_points.json"):
     for u in json.loads((RAW / "units.json").read_text()):
         key = f"{int(u['lat'] // 1)},{int(u['lon'] // 1)}"
         x0, y0, x1, y1 = u["bbox"]
+        if u.get("kind") == "np" and (x1 - x0 > 0.6 or y1 - y0 > 0.6):
+            # Big national parks (Banff, Jasper): search the whole park, in half-degree boxes.
+            from shapely.geometry import shape, box
+            g = shape(u["geom"]).simplify(0.01)
+            tiles = [(y, x) for y in frange(y0, y1, 0.5) for x in frange(x0, x1, 0.5)
+                     if g.intersects(box(x, y, x + 0.5, y + 0.5))][:60]
+            for y, x in tiles:
+                cells.setdefault(f"{int(y // 1)},{int(x // 1)}", []).append(
+                    (round(y, 3), round(x, 3), round(min(y + 0.5, y1), 3), round(min(x + 0.5, x1), 3)))
+            continue
         # Huge areas (big state forests): cap the box around the center so one request stays small.
         if x1 - x0 > 0.6 or y1 - y0 > 0.6:
             x0, x1 = max(x0, u["lon"] - 0.3), min(x1, u["lon"] + 0.3)

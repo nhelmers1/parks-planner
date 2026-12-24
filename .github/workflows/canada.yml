@@ -1,0 +1,51 @@
+name: Canada parks
+
+# Downloads Canada's national and provincial park outlines (CPCAD) and Parks Canada historic
+# sites, looks up descriptions and key places, then rebuilds the app's Canada data.
+# Monthly; lookups pick up where they left off.
+on:
+  workflow_dispatch:
+    inputs:
+      part:
+        description: "both, wiki, osm or paths (osm/paths only save their lookups, no rebuild)"
+        default: both
+  schedule:
+    - cron: "0 9 5 * *"
+
+permissions:
+  contents: write
+
+env:
+  DATASET: canada
+
+jobs:
+  canada:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Outlines
+        run: |
+          [ -f data/raw/canada/cpcad.json ] && [ "${{ github.event_name }}" != "schedule" ] || python scripts/fetch_canada.py
+          pip install shapely pillow
+          python scripts/build_state.py --units
+      - name: Wikipedia and OpenStreetMap
+        run: python scripts/fetch_state_extra.py 12600 ${{ inputs.part || 'both' }}
+      - name: Build
+        if: ${{ (inputs.part || 'both') != 'osm' && inputs.part != 'paths' }}
+        run: python scripts/build_state.py
+      - name: Save
+        # Save the lookups even if the build broke, so hours of work aren't lost.
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "${{ inputs.part }}" = "osm" ] || [ "${{ inputs.part }}" = "paths" ]; then git checkout -- data/raw/canada/units.json 2>/dev/null || true; git add data/raw/canada/osm_points.json; [ -f data/raw/canada/osm_paths.json ] && git add data/raw/canada/osm_paths.json; else
+          git add data/raw/canada data/canada_parks.json data/canada_boundaries.geojson data/canada_photos.json 2>/dev/null || git add data/raw/canada; fi
+          if git diff --cached --quiet; then echo "No changes"; else
+            git commit -m "Canada parks data"
+            for i in 1 2 3; do git pull --rebase --autostash && git push && break; sleep 10; done
+          fi

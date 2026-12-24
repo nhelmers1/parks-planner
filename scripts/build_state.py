@@ -11,6 +11,7 @@ catches Enchanted Rock or the Adirondacks without thousands of boat ramps.
 import collections
 import json
 import math
+import os
 import re
 import sys
 from pathlib import Path
@@ -43,6 +44,19 @@ STATE_NAMES = {"AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas
                "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas",
                "UT": "Utah", "VT": "Vermont", "VA": "Virginia", "WA": "Washington", "WV": "West Virginia",
                "WI": "Wisconsin", "WY": "Wyoming", "PR": "Puerto Rico", "VI": "Virgin Islands", "GU": "Guam"}
+PROVINCE_NAMES = {"AB": "Alberta", "BC": "British Columbia", "MB": "Manitoba", "NB": "New Brunswick",
+                  "NL": "Newfoundland and Labrador", "NT": "Northwest Territories", "NS": "Nova Scotia", "NU": "Nunavut",
+                  "ON": "Ontario", "PE": "Prince Edward Island", "QC": "Quebec", "SK": "Saskatchewan", "YT": "Yukon"}
+# Same steps for Canada (DATASET=canada): national and provincial parks from CPCAD, see fetch_canada.py.
+DATASET = os.environ.get("DATASET", "state")
+CANADA = DATASET == "canada"
+if CANADA:
+    RAW = ROOT / "data" / "raw" / "canada"
+    UNITS = RAW / "units.json"
+    OUT = ROOT / "data" / "canada_parks.json"
+    OUT_BOUNDS = ROOT / "data" / "canada_boundaries.geojson"
+    OUT_PHOTOS = ROOT / "data" / "canada_photos.json"
+    STATE_NAMES = PROVINCE_NAMES
 OSM_KINDS = {"trailhead": ("Trailhead", 60), "visitor": ("Visitor center", 95), "camp": ("Campground", 45),
              "view": ("Viewpoint", 50), "falls": ("Highlight", 55), "beach": ("Highlight", 35), "peak": ("Highlight", 30),
              "cave": ("Highlight", 45), "arch": ("Highlight", 50), "spring": ("Highlight", 40)}
@@ -112,8 +126,104 @@ def make_units():
     return units
 
 
+CA_LOC = {1: "AB", 2: "BC", 3: "MB", 4: "NB", 5: "NL", 6: "NT", 7: "NS", 8: "NU", 9: "ON", 10: "PE", 11: "QC",
+          12: "SK", 13: "YT"}
+CA_DESIG = {"A - Park": "Provincial Park", "B - Park": "Provincial Park", "C - Park": "Provincial Park",
+            "Quebec's national park": "Québec National Park", "Quebec's national park reserve": "Québec National Park",
+            "Territorial Park - Historic Park": "Territorial Park", "Recreation Park": "Provincial Park",
+            "Natural Environment Park": "Provincial Park", "Historic Park": "Provincial Park",
+            "Wilderness Park": "Provincial Park", "Ecological Reserve / Provincial Park": "Provincial Park",
+            "Marine Park": "National Marine Park", "Muskwa-Kechika Special Wildland Areas": "Special Wildland Area",
+            "Protected Area - Far North": "Protected Area"}
+CA_FEDERAL_PARKS = {"National Park", "National Marine Park", "National Urban Park", "National Marine Conservation Area"}
+
+
+def tidy_ca(name, typ):
+    n = re.sub(r"\s+", " ", (name or "").strip())
+    n = re.sub(r"\s*\((?:[^)]*Class|Québec|Quebec)\)\s*$", "", n)  # Ontario park classes, "(Québec)"
+    n = re.sub(r" Of Canada\b.*$", "", n)  # "Banff National Park Of Canada"
+    n = re.sub(r" And ", " and ", n).replace(" Of ", " of ")
+    # BC Parks' official names say "Provincial Park" (Mount Robson Park -> Mount Robson Provincial Park).
+    if typ in ("A - Park", "B - Park", "C - Park") and n.endswith(" Park") and "Provincial" not in n:
+        n = n[:-5] + " Provincial Park"
+    return tidy_name(n)
+
+
+def make_units_canada():
+    raw = json.loads((RAW / "cpcad.json").read_text())["features"]
+    groups = collections.OrderedDict()
+    for f in raw:
+        p = f["properties"]
+        st = CA_LOC.get(p.get("LOC"))
+        typ = p.get("TYPE_E") or ""
+        name = tidy_ca(p.get("NAME_E"), typ)
+        if not st or not name or len(name) < 4:
+            continue
+        try:
+            g = shape(f["geometry"])
+            g = g if g.is_valid else g.buffer(0)
+        except Exception:  # noqa: BLE001
+            continue
+        if g.is_empty:
+            continue
+        fed = typ in CA_FEDERAL_PARKS
+        u = groups.setdefault((norm(name), "CA" if fed else st), {
+            "name": name, "states": collections.Counter(), "parts": [], "ha": 0, "fed": fed,
+            "sp": typ in PARK_TYPES_CA, "designation": CA_DESIG.get(typ, typ), "manager": p.get("MGMT_E") or ""})
+        u["parts"].append(g)
+        u["states"][st] += g.area
+        u["ha"] += p.get("O_AREA_HA") or 0
+    units = []
+    for (n, _), u in groups.items():
+        g = unary_union(u["parts"])
+        c = g.representative_point()
+        st = u["states"].most_common(1)[0][0]
+        desig = u["designation"]
+        if u["fed"] and "Reserve" in u["name"]:
+            desig = "National Park Reserve" if desig == "National Park" else desig
+        kind = "np" if desig in ("National Park", "National Park Reserve") else "pc" if u["fed"] else "prov"
+        units.append({"id": f"ca-{slug(u['name'])}-{st.lower()}", "name": u["name"], "state": st,
+                      "states": [s for s, _ in u["states"].most_common()], "sp": u["sp"], "kind": kind,
+                      "designation": desig, "manager": u["manager"],
+                      # From the outline: zone records can each repeat the whole park's area.
+                      "acres": round(g.area * 111.32 ** 2 * math.cos(math.radians(c.y)) * 247.1),
+                      "lat": round(c.y, 5), "lon": round(c.x, 5), "bbox": [round(x, 4) for x in g.bounds],
+                      "geom": mapping(g)})
+    # National historic sites run by Parks Canada: a point each (no outline in the data).
+    prov = {v: k for k, v in PROVINCE_NAMES.items()}
+    prov.update({"Québec": "QC", "Yukon Territory": "YT"})
+    seen = {u["id"] for u in units}
+    for s in json.loads((RAW / "nhs.json").read_text()):
+        st = prov.get((s.get("PROV") or "").strip())
+        lat, lon = s.get("LATITUDE__"), s.get("LONGITUDE")
+        name = tidy_name(re.sub(r" National Historic Site( of Canada)?$", "", (s.get("NAME") or "").strip()))
+        if not st or not lat or not lon or not name:
+            continue
+        uid = f"ca-{slug(name)}-nhs-{st.lower()}"
+        if uid in seen:
+            continue
+        seen.add(uid)
+        admin = s.get("ADMINISTRA") or ""
+        d = 0.004
+        units.append({"id": uid, "name": name, "state": st, "states": [st], "kind": "nhs", "point": True,
+                      # Sites Parks Canada runs with visitors are kept; ones with no visitor program need an article.
+                      "sp": "no interpretation" not in admin.lower() and "third party" not in admin.lower(),
+                      "designation": "National Historic Site", "acres": 0, "manager": "Parks Canada",
+                      "lat": round(lat, 5), "lon": round(lon, 5), "bbox": [round(x, 4) for x in (lon - d, lat - d, lon + d, lat + d)],
+                      "geom": mapping(Point(lon, lat).buffer(d))})
+    return units
+
+
+PARK_TYPES_CA = {"National Park", "National Marine Park", "National Urban Park", "National Marine Conservation Area",
+                 "Provincial Park", "A - Park", "B - Park", "C - Park", "Quebec's national park",
+                 "Quebec's national park reserve", "Wildland Provincial Park", "Territorial Park",
+                 "Territorial Park - Historic Park", "Provincial Recreation Area", "Recreation Park",
+                 "Natural Environment Park", "Historic Park", "Wilderness Park", "Marine Park", "Recreation Area",
+                 "Park Reserve", "Conservation Park", "Wildlife Park", "Ecological Reserve / Provincial Park"}
+
+
 def main_units():
-    units = make_units()
+    units = make_units_canada() if CANADA else make_units()
     UNITS.write_text(json.dumps(units, separators=(",", ":")))
     print(f"{len(units)} areas ({sum(u['sp'] for u in units)} state parks) -> {UNITS} {UNITS.stat().st_size // 1024} KB")
 
@@ -164,7 +274,8 @@ def main():
         u["_wiki"] = wk if wk.get("text") and wiki_fits(u["name"], wk.get("title", "")) else {}
     # Not a state park: keep only if notable enough to have its own article.
     units = [u for u in units if u["sp"] or u["_wiki"]]
-    units = nps_overlap(units)
+    if not CANADA:
+        units = nps_overlap(units)
     print(f"{len(units)} areas to build")
 
     # OpenStreetMap places into areas (a little slack at the edge: trailheads sit on the boundary).
@@ -198,7 +309,8 @@ def main():
                     path_names[i].add(pt["n"].lower())
 
     from lands_relief import relief_for
-    relief = relief_for([{"properties": {"id": u["id"]}, "geometry": mapping(u["_g"].simplify(0.005))} for u in units])
+    relief = relief_for([{"properties": {"id": u["id"]}, "geometry": mapping(u["_g"].simplify(0.005))}
+                        for u in units if not u.get("point")])
 
     out, feats, photos = [], [], {}
     for i, u in enumerate(units):
@@ -263,7 +375,8 @@ def main():
         desert_before = tags.get("Desert", 0)
         subs, tags = score_subs(fake, places, tags, main_is_fixed=False)
         # "Sandstone" or a town called Red Rock (an eastern gorge) shouldn't make a park a desert.
-        west = u["state"] in {"AZ", "NV", "UT", "NM", "CA", "TX", "CO", "WY", "ID", "OR", "WA", "MT"}
+        west = u["state"] in {"AZ", "NV", "UT", "NM", "CA", "TX", "CO", "WY", "ID", "OR", "WA", "MT"} or \
+            (CANADA and u["state"] in {"BC", "AB", "SK"})
         if (desert_before < 3 or not west) and not re.search(r"desert|\barid\b|cactus|saguaro|joshua|dunes?\b|badlands|slickrock", hay, re.I):
             tags["Desert"] = 0
         lo_hi = relief.get(u["id"])
@@ -287,24 +400,34 @@ def main():
         if sm.is_empty:
             sm = g
         gj = mapping(sm)
+        dsg = u["designation"] if u["designation"].startswith("Québec") else u["designation"].lower()
+        size = f" of about {u['acres']:,} acres" if u["acres"] else ""
         summary = short_summary(desc) if desc else (
-            f"A {u['designation'].lower()} of about {u['acres']:,} acres in {STATE_NAMES.get(u['state'], u['state'])}"
+            f"A {dsg}{size} in {STATE_NAMES.get(u['state'], u['state'])}"
             + (f", run by {u['manager']}." if u["manager"] and u["manager"].lower() != "unknown" else "."))
+        kind = u.get("kind")
+        typ, agency = ("State Park", "STATE") if not CANADA else {
+            "np": ("National Park", "PC"), "nhs": ("Historic Site or Park", "PC"), "pc": ("Other", "PC")}.get(
+            kind, ("Provincial Park", "STATE"))
+        states = u.get("states") or [u["state"]]
         out.append({
-            "id": u["id"], "name": u["name"], "designation": u["designation"], "type": "State Park",
-            "agency": "STATE", "states": [u["state"]], "regions": regions_for([u["state"]]),
-            "lat": u["lat"], "lon": u["lon"], "bbox": u["bbox"], "hasBoundary": True,
+            "id": u["id"], "name": u["name"], "designation": u["designation"], "type": typ,
+            "agency": agency, "states": states, "regions": regions_for(states),
+            **({"country": "CA"} if CANADA else {}),
+            "lat": u["lat"], "lon": u["lon"], "bbox": u["bbox"], "hasBoundary": not u.get("point"),
             "url": wk.get("url"), "summary": summary, "summarySource": "Wikipedia" if desc else None,
             "tags": {slug_tag(t): v for t, v in tags.items() if v},
             "basis": {slug_tag(t): [lab, v] for t, (lab, v) in basis.items() if tags.get(t) and v},
             "subs": {sub_slug(k): v for k, v in subs.items() if v},
             "trailheads": kinds["trailhead"], "locations": chosen, "acres": u["acres"],
         })
-        feats.append({"type": "Feature", "properties": {"id": u["id"]},
-                      "geometry": {"type": gj["type"], "coordinates": round_coords(gj["coordinates"])}})
+        if not u.get("point"):
+            feats.append({"type": "Feature", "properties": {"id": u["id"]},
+                          "geometry": {"type": gj["type"], "coordinates": round_coords(gj["coordinates"])}})
         if (wk.get("img") or "").startswith("https://"):
             photos[u["id"]] = [{"u": wk["img"], "t": u["name"], "c": "Wikipedia"}]
-    OUT.write_text(json.dumps({"source": "PAD-US 4.1 (USGS), Wikipedia, OpenStreetMap", "parks": out},
+    source = "CPCAD (Environment and Climate Change Canada), Parks Canada" if CANADA else "PAD-US 4.1 (USGS)"
+    OUT.write_text(json.dumps({"source": source + ", Wikipedia, OpenStreetMap", "parks": out},
                               separators=(",", ":"), ensure_ascii=False))
     OUT_BOUNDS.write_text(json.dumps({"type": "FeatureCollection", "features": feats}, separators=(",", ":")))
     OUT_PHOTOS.write_text(json.dumps(photos, separators=(",", ":")))

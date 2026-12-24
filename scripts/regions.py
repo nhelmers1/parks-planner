@@ -13,7 +13,14 @@ REGIONS = {
     "Alaska": ["AK"],
     "Pacific": ["HI", "AS", "GU", "MP"],
     "Caribbean": ["PR", "VI"],
+    # Canada (province codes don't clash with US state codes)
+    "West Coast": ["BC"],
+    "Prairies": ["AB", "SK", "MB"],
+    "Central": ["ON", "QC"],
+    "Atlantic": ["NB", "NS", "PE", "NL"],
+    "The North": ["YT", "NT", "NU"],
 }
+CANADA_REGIONS = ["West Coast", "Prairies", "Central", "Atlantic", "The North"]
 
 STATE_TO_REGION = {s: r for r, states in REGIONS.items() for s in states}
 
