@@ -141,9 +141,27 @@ def osm(start, budget, query_parts=None, file="osm_points.json"):
     path = RAW / file
     done = json.loads(path.read_text()) if path.exists() else {}
     done = {k: v for k, v in done.items() if "," in k}  # old whole-state results
-    cells = {}
-    for u in json.loads((RAW / "units.json").read_text()):
-        key = f"{int(u['lat'] // 1)},{int(u['lon'] // 1)}"
+    # Which areas each map square has been searched for: an area added later (a better download)
+    # gets its own extra search instead of being skipped because its square was done.
+    ids_path = RAW / file.replace(".json", "_ids.json")
+    units = json.loads((RAW / "units.json").read_text())
+    unit_cell = {u["id"]: f"{int(u['lat'] // 1)},{int(u['lon'] // 1)}" for u in units}
+    covered = set(json.loads(ids_path.read_text())) if ids_path.exists() else \
+        {i for i, k in unit_cell.items() if k in done}
+    import hashlib
+    fresh = {}  # map square -> areas added since it was searched
+    for u in units:
+        if unit_cell[u["id"]] in done and u["id"] not in covered:
+            fresh.setdefault(unit_cell[u["id"]], []).append(u["id"])
+    extra = {k: k + "+" + hashlib.sha1(",".join(sorted(v)).encode()).hexdigest()[:6] for k, v in fresh.items()}
+    cells, owners, unit_keys = {}, {}, {}
+    for u in units:
+        key = unit_cell[u["id"]]
+        if u["id"] in covered:
+            continue
+        key = extra.get(key, key)  # a separate search just for the new areas
+        unit_keys[u["id"]] = {key}
+        owners.setdefault(key, set()).add(u["id"])
         x0, y0, x1, y1 = u["bbox"]
         if u.get("kind") == "np" and (x1 - x0 > 0.6 or y1 - y0 > 0.6):
             # Big national parks (Banff, Jasper): search the whole park, in half-degree boxes.
@@ -151,8 +169,11 @@ def osm(start, budget, query_parts=None, file="osm_points.json"):
             g = shape(u["geom"]).simplify(0.01)
             tiles = [(y, x) for y in frange(y0, y1, 0.5) for x in frange(x0, x1, 0.5)
                      if g.intersects(box(x, y, x + 0.5, y + 0.5))][:60]
+            unit_keys[u["id"]] = {key + f"@{int(y // 1)},{int(x // 1)}" for y, x in tiles}
+            for k in unit_keys[u["id"]]:
+                owners.setdefault(k, set()).add(u["id"])
             for y, x in tiles:
-                cells.setdefault(f"{int(y // 1)},{int(x // 1)}", []).append(
+                cells.setdefault(key + f"@{int(y // 1)},{int(x // 1)}", []).append(
                     (round(y, 3), round(x, 3), round(min(y + 0.5, y1), 3), round(min(x + 0.5, x1), 3)))
             continue
         # Huge areas (big state forests): cap the box around the center so one request stays small.
@@ -196,12 +217,15 @@ def osm(start, budget, query_parts=None, file="osm_points.json"):
         subs = [f"{key}#{j}" for j in range(len(parts))]
         if all(x in done for x in subs):
             done[key] = [pt for x in subs for pt in done.pop(x)]
+            covered |= {i for i in owners.get(key, set()) if all(k in done for k in unit_keys[i])}
         else:
             bad += 1
         if i % 10 == 0:
             path.write_text(json.dumps(done, ensure_ascii=False, separators=(",", ":")))
+            ids_path.write_text(json.dumps(sorted(covered)))
             print(f"  {i}/{len(todo)} squares, {bad} failed", flush=True)
     path.write_text(json.dumps(done, ensure_ascii=False, separators=(",", ":")))
+    ids_path.write_text(json.dumps(sorted(covered)))
     print(f"openstreetmap: {sum(1 for k in done if '#' not in k)} of {len(cells)} squares done, {bad} failed this run",
           flush=True)
 

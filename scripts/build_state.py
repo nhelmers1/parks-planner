@@ -104,7 +104,7 @@ def make_units():
                                   "manager": p.get("Loc_Mang") or ""})
         u["parts"].append(g)
         u["acres"] += p.get("GIS_Acres") or 0
-        u["sp"] |= p.get("Des_Tp") == "SP"
+        u["sp"] |= p.get("Des_Tp") == "SP" or bool(re.search(r"\bState Park\b", name))
         u["desig"][p.get("Loc_Ds") or ("State Park" if p.get("Des_Tp") == "SP" else "State land")] += 1
     units = []
     for (n, st), u in groups.items():

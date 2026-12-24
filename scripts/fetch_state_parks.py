@@ -14,7 +14,14 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "data" / "raw" / "state" / "padus_state.json"
 BASE = "https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/Fee_Managers_PADUS/FeatureServer/0/query"
 OTHER = "('SREC','SOTH','SCA','SHCA','SRMA','SW','SHRA')"
-WHERE = (f"Mang_Type='STAT' AND Pub_Access<>'XA' AND (Des_Tp='SP' OR (Des_Tp IN {OTHER} AND GIS_Acres>=1000))")
+# Many states' parks aren't tagged as state-managed: Missouri, North Carolina, New Hampshire and
+# Vermont say "unknown", and most of Oregon's are labeled city parks. So a park designation or a
+# "State Park" name counts too, and anything the state parks agency (SPR) runs is looked at.
+WHERE = (f"Pub_Access<>'XA' AND ("
+         f"(Mang_Type='STAT' AND (Des_Tp='SP' OR (Des_Tp IN {OTHER} AND GIS_Acres>=1000) OR Mang_Name='SPR'))"
+         f" OR (Des_Tp='SP' AND Mang_Type IN ('UNK','STAT','NGO'))"
+         f" OR ((Unit_Nm LIKE '% State Park' OR Unit_Nm LIKE '% State Park %' OR Unit_Nm LIKE '% State Natural Area%'"
+         f" OR Unit_Nm LIKE '% State Scenic%' OR Unit_Nm LIKE '% State Recreation Site%') AND Mang_Type IN ('UNK','LOC','STAT')))")
 FIELDS = "Unit_Nm,Loc_Nm,Des_Tp,Loc_Ds,State_Nm,GIS_Acres,Pub_Access,Loc_Mang,Mang_Name,Date_Est"
 
 
