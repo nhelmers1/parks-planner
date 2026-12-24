@@ -612,3 +612,11 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 .route-kind input { accent-color: var(--green); width: 16px; height: 16px; }
 
 .offers-note { margin: -4px 0 8px; }
+
+/* Region and State menus with both countries: a US / Canada switch above the mini map */
+.multi-pop.has-map .mini-sticky { position: sticky; top: 0; z-index: 2; background: var(--card); padding-top: 8px; text-align: center; }
+.multi-pop.has-map .mini-sticky .mini-wrap { position: static; }
+.mini-switch { display: inline-flex; margin: 0 auto 2px; }
+.mini-switch button { font-size: 13px; padding: 3px 12px; }
+.multi-group { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; opacity: .65; padding: 8px 10px 2px; }
+.multi[hidden] { display: none !important; }

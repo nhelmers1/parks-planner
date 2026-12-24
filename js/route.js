@@ -183,7 +183,7 @@
       (p.locations || []).forEach(l => consider(l.lat, l.lon));
       // Forests, BLM land and wilderness are huge: their nearest edge can be a roadless corner,
       // so measure to the nearest way in (trailhead, campground, visitor center) when we know one.
-      const accessOnly = p.agency && p.agency !== 'NPS' && p.agency !== 'STATE' && (p.locations || []).length > 0;
+      const accessOnly = p.agency && p.agency !== 'NPS' && p.agency !== 'STATE' && p.agency !== 'PC' && (p.locations || []).length > 0;
       const polys = accessOnly ? [] : polygonsOf(shapes.get(p.id));
       polys.forEach(poly => poly[0].forEach(([lon, lat]) => consider(lat, lon)));
       if (!polys.length && !(p.locations || []).length && p.lat != null) consider(p.lat, p.lon);

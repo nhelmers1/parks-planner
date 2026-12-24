@@ -56,5 +56,29 @@ out['AK'] = path(fit([ak], albers(-154, 50, 55, 65), (2, 120, 62, 168))[0])
 out['HI'] = path(fit([hi], albers(-157, 3, 8, 18), (64, 150, 104, 172))[0])
 # Territories: dots along the bottom, labeled.
 dots = {'PR': (230, 178), 'VI': (246, 178), 'GU': (130, 178), 'MP': (146, 178), 'AS': (162, 178)}
-json.dump({'w': W, 'h': H, 'paths': out, 'dots': dots, 'region': STATE_TO_REGION}, open(ROOT / 'data/us_minimap.json', 'w'), separators=(',', ':'))
+us_region = {s: r for s, r in STATE_TO_REGION.items() if s in out or s in dots}
+json.dump({'w': W, 'h': H, 'paths': out, 'dots': dots, 'region': us_region}, open(ROOT / 'data/us_minimap.json', 'w'), separators=(',', ':'))
 print({k: len(v) for k, v in out.items() if len(v) < 30}, sum(len(v) for v in out.values()))
+
+# Canada: provinces and territories (Natural Earth, public domain), cut off at 72N so the Arctic
+# islands don't squash the south, where nearly all the parks are.
+CW, CH = 300, 190
+feats = json.load(open(ROOT / 'scripts/data/ca_provinces.geojson'))['features']
+clip = shape({'type': 'Polygon', 'coordinates': [[[-141.1, 41.5], [-52, 41.5], [-52, 72], [-141.1, 72], [-141.1, 41.5]]]})
+ca = {f['properties']['s']: shape(f['geometry']).buffer(0).intersection(clip) for f in feats}
+codes = list(ca)
+proj = fit([ca[c] for c in codes], albers(-96, 60, 49, 70), (2, 2, CW - 2, CH - 2))
+
+def path_keep(g):
+    # Like path(), but always keep each province's biggest piece (Prince Edward Island is tiny).
+    p = path(g)
+    if p:
+        return p
+    big = max(getattr(g, 'geoms', [g]), key=lambda x: x.area)
+    c = list(big.exterior.coords)[:-1]
+    return 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in c) + 'Z'
+
+ca_out = {c: path_keep(g) for c, g in zip(codes, proj)}
+ca_region = {s: r for s, r in STATE_TO_REGION.items() if s in ca_out}
+json.dump({'w': CW, 'h': CH, 'paths': ca_out, 'dots': {}, 'region': ca_region}, open(ROOT / 'data/ca_minimap.json', 'w'), separators=(',', ':'))
+print('canada', {k: len(v) for k, v in ca_out.items()})
