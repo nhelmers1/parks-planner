@@ -260,7 +260,12 @@ def main():
             tags["Water sports"] = max(tags.get("Water sports", 0), 5)
         if re.search(r"\briver\b|creek", u["name"], re.I):
             tags["Rivers"] = max(tags.get("Rivers", 0), 6)
+        desert_before = tags.get("Desert", 0)
         subs, tags = score_subs(fake, places, tags, main_is_fixed=False)
+        # "Sandstone" or a town called Red Rock (an eastern gorge) shouldn't make a park a desert.
+        west = u["state"] in {"AZ", "NV", "UT", "NM", "CA", "TX", "CO", "WY", "ID", "OR", "WA", "MT"}
+        if (desert_before < 3 or not west) and not re.search(r"desert|\barid\b|cactus|saguaro|joshua|dunes?\b|badlands|slickrock", hay, re.I):
+            tags["Desert"] = 0
         lo_hi = relief.get(u["id"])
         if lo_hi:
             rise = lo_hi[1] - lo_hi[0]
