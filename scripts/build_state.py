@@ -79,6 +79,10 @@ def tidy(name):
     name = re.sub(r"\s+", " ", (name or "").strip())
     name = re.sub(r"\bSt\.? Pk\b|\bSP\b$", "State Park", name)
     name = re.sub(r"\s*-\s*Iansr\b.*$", "", name, flags=re.I)  # Ice Age Reserve pieces of Devils Lake
+    name = re.sub(r"\bSp$", "State Park", name)  # Maryland's "Calvert Cliffs Sp"
+    # Pieces of a park listed separately ("Pilot Mountain State Park Registered Heritage Area"): fold into the park.
+    name = re.sub(r"\b(State Park)\b\s*[-–(]?\s*(?!Trail\b)[^()]*?\b(Heritage Area|Wetlands|Natural Area|Hardwoods|"
+                  r"Scenic Reserve|Expansion|Addition|Annex|Unit|Tract|Parcel)\b.*$", r"\1", name)
     for bad, good in NAME_FIXES.items():
         name = name.replace(bad, good)
     return tidy_name(name.title() if name.isupper() else name)
@@ -114,6 +118,11 @@ def make_units():
         m = re.search(r"state (beach|recreation area|natural area|historic \w+|forest|preserve)", u["name"], re.I)
         if m and not u["sp"]:
             desig = m.group(0).title()
+        # Fishing spots and boat ramps that some states file as parks.
+        if re.search(r"fishing|fishermans?|\baccess\b|\bpier\b|boat (ramp|launch)|replacement", u["name"], re.I) or (
+                "State Park" not in u["name"] and re.search(
+                    r"\bstreets?\b|plaza|community garden|corridor [iv]+$|\(.*addition\)|addition$|expansion$", u["name"], re.I)):
+            continue
         # Hunting, fishing and timber land isn't what people mean by a park.
         if not u["sp"] and re.search(r"wildlife|game|hunting|fishing|trust|land board|habitat|access|mitigation|"
                                      r"timber|school|^\d+$|^[A-Z]{2,4}$|state land$|prison|correctional|department of|commission|"
