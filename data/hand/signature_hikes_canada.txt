@@ -1,0 +1,103 @@
+# Signature hikes for Canada's national parks and best-known provincial parks, hand-picked.
+# park id | hike | miles | elevation gain (ft) | rt = round trip, loop, ow = one way
+# Figures are the commonly published ones (Parks Canada, BC Parks and trail guides); check
+# conditions, closures and reservations (Lake O'Hara, Berg Lake, Joffre Lakes) before going.
+ca-banff-national-park-ab|Plain of Six Glaciers (Lake Louise)|8.7|1200|rt
+ca-banff-national-park-ab|Lake Agnes Tea House|4.5|1300|rt
+ca-banff-national-park-ab|Sentinel Pass via Larch Valley|7.2|2380|rt
+ca-banff-national-park-ab|Johnston Canyon to the Ink Pots|7.3|1000|rt
+ca-banff-national-park-ab|Cory Pass Loop|8.1|3000|loop
+ca-jasper-national-park-ab|Skyline Trail|27.0|4600|ow
+ca-jasper-national-park-ab|Wilcox Pass|5.0|1100|rt
+ca-jasper-national-park-ab|Cavell Meadows|5.0|1300|loop
+ca-jasper-national-park-ab|Maligne Canyon|4.3|300|rt
+ca-jasper-national-park-ab|Bald Hills|6.5|1950|loop
+ca-yoho-national-park-bc|Lake O'Hara Alpine Circuit (bus permit)|7.4|1600|loop
+ca-yoho-national-park-bc|Iceline Trail|12.4|2300|loop
+ca-yoho-national-park-bc|Emerald Lake Loop|3.2|50|loop
+ca-yoho-national-park-bc|Burgess Shale (guided only)|13.0|2600|rt
+ca-kootenay-national-park-bc|Stanley Glacier|5.9|1200|rt
+ca-kootenay-national-park-bc|Rockwall Trail|34.0|7500|ow
+ca-kootenay-national-park-bc|Marble Canyon|1.0|100|rt
+ca-glacier-national-park-bc|Abbott Ridge|8.7|3400|rt
+ca-glacier-national-park-bc|Asulkan Valley|8.7|3000|rt
+ca-glacier-national-park-bc|Hermit Trail|3.5|2500|rt
+ca-mount-revelstoke-national-park-bc|Eva and Miller Lakes|7.5|900|rt
+ca-mount-revelstoke-national-park-bc|Giant Cedars Boardwalk|0.3|30|loop
+ca-waterton-lakes-national-park-ab|Crypt Lake|10.6|2300|rt
+ca-waterton-lakes-national-park-ab|Carthew-Alderson Trail|12.0|2100|ow
+ca-waterton-lakes-national-park-ab|Bear's Hump|1.7|700|rt
+ca-kluane-national-park-reserve-yt|King's Throne|6.2|4600|rt
+ca-kluane-national-park-reserve-yt|Sheep Creek|6.2|1400|rt
+ca-kluane-national-park-reserve-yt|Auriol Trail|9.2|1400|loop
+ca-pacific-rim-national-park-reserve-bc|West Coast Trail (permit)|46.0|6000|ow
+ca-pacific-rim-national-park-reserve-bc|Rainforest Trail A and B|1.2|200|loop
+ca-pacific-rim-national-park-reserve-bc|Wild Pacific Trail (Ucluelet)|5.9|300|ow
+ca-gros-morne-national-park-nl|Gros Morne Mountain|10.0|2600|loop
+ca-gros-morne-national-park-nl|Western Brook Pond (boat tour)|3.7|100|rt
+ca-gros-morne-national-park-nl|Tablelands|2.5|200|rt
+ca-gros-morne-national-park-nl|Green Gardens|5.9|1000|rt
+ca-cape-breton-highlands-national-park-ns|Skyline Trail|5.7|400|loop
+ca-cape-breton-highlands-national-park-ns|Franey Trail|4.6|1400|loop
+ca-cape-breton-highlands-national-park-ns|Acadian Trail|5.2|1200|loop
+ca-fundy-national-park-nb|Fundy Footpath (from Fundy)|30.0|7000|ow
+ca-fundy-national-park-nb|Dickson Falls|0.9|200|loop
+ca-fundy-national-park-nb|Third Vault Falls|4.6|700|rt
+ca-forillon-national-park-qc|Les Graves to Land's End|9.3|600|rt
+ca-forillon-national-park-qc|Mont-Saint-Alban|4.8|930|loop
+ca-la-mauricie-national-park-qc|Waber Falls|8.7|500|rt
+ca-la-mauricie-national-park-qc|Le Sentier Laurentien|47.0|5000|ow
+ca-bruce-peninsula-national-park-on|The Grotto and Indian Head Cove|2.4|200|rt
+ca-bruce-peninsula-national-park-on|Bruce Trail: Halfway Log Dump to Cyprus Lake|7.0|700|ow
+ca-pukaskwa-national-park-on|Coastal Hiking Trail|37.0|5000|ow
+ca-pukaskwa-national-park-on|White River Suspension Bridge|11.2|1000|rt
+ca-riding-mountain-national-park-mb|Gorge Creek Trail|3.9|1000|ow
+ca-riding-mountain-national-park-mb|Bald Hill Trail|6.4|500|rt
+ca-prince-albert-national-park-sk|Grey Owl's Cabin|12.4|400|rt
+ca-grasslands-national-park-sk|70 Mile Butte|3.1|400|loop
+ca-terra-nova-national-park-nl|Malady Head|3.1|500|loop
+ca-kejimkujik-national-park-and-national-historic-site-ns|Harbour Rocks (Seaside)|3.7|100|rt
+ca-auyuittuq-national-park-nu|Akshayuk Pass|60.0|3000|ow
+ca-nahanni-national-park-reserve-nt|Sunblood Mountain|7.5|3600|rt
+ca-thousand-islands-national-park-on|Jones Creek Trails|5.0|300|loop
+ca-mount-assiniboine-provincial-park-bc|Mount Assiniboine via Wonder Pass (from Sunshine)|17.0|3000|ow
+ca-mount-assiniboine-provincial-park-bc|Nub Peak|5.5|1900|rt
+ca-mount-robson-provincial-park-bc|Berg Lake Trail (permit)|26.0|2600|rt
+ca-mount-robson-provincial-park-bc|Kinney Lake|8.4|500|rt
+ca-garibaldi-provincial-park-bc|Garibaldi Lake and Panorama Ridge|18.6|5000|rt
+ca-garibaldi-provincial-park-bc|Elfin Lakes|13.7|2600|rt
+ca-joffre-lakes-provincial-park-bc|Joffre Lakes (day pass)|6.2|1300|rt
+ca-strathcona-provincial-park-bc|Forbidden Plateau to Mount Albert Edward|23.0|3600|rt
+ca-strathcona-provincial-park-bc|Della Falls|20.0|1600|rt
+ca-wells-gray-provincial-park-bc|Helmcken Falls Rim|5.0|200|rt
+ca-wells-gray-provincial-park-bc|Trophy Meadows|5.5|1100|rt
+ca-e-c-manning-provincial-park-bc|Frosty Mountain|17.0|3800|loop
+ca-e-c-manning-provincial-park-bc|Heather Trail to Three Brothers|13.0|1800|rt
+ca-cape-scott-provincial-park-bc|Cape Scott Trail to Nels Bight|15.0|500|rt
+ca-golden-ears-provincial-park-bc|Golden Ears Summit|15.0|4900|rt
+ca-golden-ears-provincial-park-bc|Lower Falls|3.4|150|rt
+ca-juan-de-fuca-provincial-park-bc|Juan de Fuca Marine Trail|29.0|5000|ow
+ca-peter-lougheed-provincial-park-ab|Rawson Lake|4.9|1000|rt
+ca-peter-lougheed-provincial-park-ab|Pocaterra Ridge|6.5|2300|ow
+ca-spray-valley-provincial-park-ab|Chester Lake|5.6|1000|rt
+ca-killarney-provincial-park-on|The Crack|3.7|1000|rt
+ca-killarney-provincial-park-on|La Cloche Silhouette Trail|49.0|6000|loop
+ca-algonquin-provincial-park-on|Centennial Ridges|6.2|800|loop
+ca-algonquin-provincial-park-on|Lookout Trail|1.2|300|loop
+ca-algonquin-provincial-park-on|Highland Backpacking Trail|21.7|1500|loop
+ca-lake-superior-provincial-park-on|Coastal Trail|40.0|5000|ow
+ca-lake-superior-provincial-park-on|Orphan Lake|5.0|600|loop
+ca-sleeping-giant-provincial-park-on|Top of the Giant|13.7|1300|rt
+ca-gasp-sie-national-park-qc|Mont Albert|10.6|2800|loop
+ca-gasp-sie-national-park-qc|Mont Jacques-Cartier|5.2|1500|rt
+ca-hautes-gorges-de-la-rivi-re-malbaie-national-park-qc|L'Acropole des Draveurs|6.5|2600|rt
+ca-jacques-cartier-national-park-qc|Les Loups|6.5|1500|rt
+ca-mont-tremblant-national-park-qc|La Roche|3.4|650|loop
+ca-mont-tremblant-national-park-qc|La Corniche|2.1|500|rt
+ca-fjord-du-saguenay-national-park-qc|Statue de la Vierge (Notre-Dame-du-Saguenay)|9.0|1800|rt
+ca-tombstone-yt|Grizzly Lake|12.0|2500|rt
+ca-mount-carleton-provincial-park-nb|Mount Carleton|6.0|1800|rt
+ca-cape-chignecto-provincial-park-ns|Cape Chignecto Coastal Trail|32.0|6500|loop
+ca-dinosaur-provincial-park-ab|Badlands and Coulee Viewpoint|2.0|200|loop
+ca-writing-on-stone-provincial-park-ab|Hoodoo Interpretive Trail|2.7|200|rt
+ca-cypress-hills-provincial-park-ab|Spruce Coulee|5.0|700|rt

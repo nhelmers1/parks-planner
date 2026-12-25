@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.26.0';
+  const APP_VERSION = '0.26.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -1039,8 +1039,10 @@
   let extrasReady = null;
   async function loadExtras() {
     try {
+      const caP = fetch('data/canada_extras.json').then(r => (r.ok ? r.json() : {})).catch(() => ({}));
       const res = await fetch('data/extras.json');
       if (res.ok) extras = (await res.json()).parks || {};
+      Object.assign(extras, (await caP).parks || {}); // Canada's parks (Environment Canada weather)
     } catch (err) { console.warn('No extras', err); }
   }
 
