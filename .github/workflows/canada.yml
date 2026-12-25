@@ -43,7 +43,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "${{ inputs.part }}" = "osm" ] || [ "${{ inputs.part }}" = "paths" ]; then git checkout -- data/raw/canada/units.json 2>/dev/null || true; git add data/raw/canada/osm_points.json; [ -f data/raw/canada/osm_paths.json ] && git add data/raw/canada/osm_paths.json; else
+          if [ "${{ inputs.part }}" = "osm" ] || [ "${{ inputs.part }}" = "paths" ]; then git checkout -- data/raw/canada/units.json 2>/dev/null || true; git add data/raw/canada/osm_points.json data/raw/canada/osm_*_ids.json; [ -f data/raw/canada/osm_paths.json ] && git add data/raw/canada/osm_paths.json; else
           git add data/raw/canada data/canada_parks.json data/canada_boundaries.geojson data/canada_photos.json 2>/dev/null || git add data/raw/canada; fi
           if git diff --cached --quiet; then echo "No changes"; else
             git commit -m "Canada parks data"

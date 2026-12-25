@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "${{ inputs.part }}" = "osm" ] || [ "${{ inputs.part }}" = "paths" ]; then git checkout -- data/raw/state/units.json 2>/dev/null || true; git add data/raw/state/osm_points.json; [ -f data/raw/state/osm_paths.json ] && git add data/raw/state/osm_paths.json; else
+          if [ "${{ inputs.part }}" = "osm" ] || [ "${{ inputs.part }}" = "paths" ]; then git checkout -- data/raw/state/units.json 2>/dev/null || true; git add data/raw/state/osm_points.json data/raw/state/osm_*_ids.json; [ -f data/raw/state/osm_paths.json ] && git add data/raw/state/osm_paths.json; else
           git add data/raw/state data/state_parks.json data/state_boundaries.geojson data/state_photos.json 2>/dev/null || git add data/raw/state; fi
           if git diff --cached --quiet; then echo "No changes"; else
             git commit -m "State parks data"
