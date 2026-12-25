@@ -29,6 +29,7 @@ SIGNATURE = ROOT / "data" / "hand" / "signature_hikes_canada.txt"
 API = "https://api.weather.gc.ca/collections"
 # Normal ids: 5 mean daily max, 8 mean daily min (deg C), 56 total precipitation (mm), 54 snowfall (cm).
 NORMALS = {5: "hi", 8: "lo", 56: "prcp", 54: "snow"}
+PAGE = 1000  # the service times out on big pages
 
 
 def load_airports():
@@ -49,7 +50,7 @@ def items(collection, params):
     """Every item of an api.weather.gc.ca collection matching params, page by page."""
     out, offset = [], 0
     while True:
-        q = dict(params, f="json", limit=10000, offset=offset)
+        q = dict(params, f="json", limit=PAGE, offset=offset)
         for attempt in range(4):
             try:
                 d = json.loads(bx.get(f"{API}/{collection}/items?" + urllib.parse.urlencode(q), timeout=300))
@@ -61,14 +62,14 @@ def items(collection, params):
                 time.sleep(20 * (attempt + 1))
         feats = d.get("features", [])
         out += feats
-        if len(feats) < 10000:
+        if len(feats) < PAGE:
             return out
         offset += len(feats)
 
 
 def load_stations():
     elev = {}
-    for f in items("climate-stations", {"HAS_NORMALS_DATA": "Y"}):
+    for f in items("climate-stations", {"HAS_NORMALS_DATA": "Y", "properties": "CLIMATE_IDENTIFIER,ELEVATION"}):
         p = f["properties"]
         try:
             elev[p["CLIMATE_IDENTIFIER"]] = float(p.get("ELEVATION") or "nan")
@@ -76,7 +77,8 @@ def load_stations():
             pass
     st = {}
     for nid, key in NORMALS.items():
-        rows = items("climate-normals", {"NORMAL_ID": nid, "CURRENT_FLAG": "Y"})
+        rows = items("climate-normals", {"NORMAL_ID": nid, "CURRENT_FLAG": "Y",
+                                         "properties": "CLIMATE_IDENTIFIER,STATION_NAME,MONTH,VALUE"})
         print(f"  normal {nid}: {len(rows)} values", flush=True)
         for f in rows:
             p = f["properties"]
