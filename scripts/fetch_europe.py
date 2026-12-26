@@ -1,0 +1,228 @@
+"""Europe's national parks (runs on GitHub Actions).
+
+The list comes from Wikidata: every national park in a European country, with its
+English Wikipedia article. Outlines come from OpenStreetMap (the park's own outline,
+linked by its Wikidata id), or from the World Database on Protected Areas (UNEP-WCMC)
+where OpenStreetMap has none, or a circle of the park's size as a last resort.
+Saved to data/raw/europe/parks.json.
+"""
+import json
+import math
+import re
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+from shapely.geometry import shape, mapping, LineString, Point
+from shapely.ops import unary_union, linemerge, polygonize
+
+RAW = Path(__file__).resolve().parent.parent / "data" / "raw" / "europe"
+UA = {"User-Agent": "parks-planner/1.0 (personal trip planner)"}
+OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
+WDPA = ("https://data-gis.unep-wcmc.org/server/rest/services/ProtectedSites/"
+        "The_World_Database_of_Protected_Areas/MapServer/1/query")
+SIMPLIFY = 0.0008
+
+# ISO3 -> (ISO2, name). Russia, Turkey and the Caucasus are left out.
+COUNTRIES = {
+    "ALB": ("AL", "Albania"), "AND": ("AD", "Andorra"), "AUT": ("AT", "Austria"), "BEL": ("BE", "Belgium"),
+    "BIH": ("BA", "Bosnia and Herzegovina"), "BGR": ("BG", "Bulgaria"), "BLR": ("BY", "Belarus"),
+    "CHE": ("CH", "Switzerland"), "CYP": ("CY", "Cyprus"), "CZE": ("CZ", "Czechia"), "DEU": ("DE", "Germany"),
+    "DNK": ("DK", "Denmark"), "ESP": ("ES", "Spain"), "EST": ("EE", "Estonia"), "FIN": ("FI", "Finland"),
+    "FRA": ("FR", "France"), "GBR": ("GB", "United Kingdom"), "GRC": ("GR", "Greece"), "HRV": ("HR", "Croatia"),
+    "HUN": ("HU", "Hungary"), "IRL": ("IE", "Ireland"), "ISL": ("IS", "Iceland"), "ITA": ("IT", "Italy"),
+    "XKX": ("XK", "Kosovo"), "LIE": ("LI", "Liechtenstein"), "LTU": ("LT", "Lithuania"), "LUX": ("LU", "Luxembourg"),
+    "LVA": ("LV", "Latvia"), "MDA": ("MD", "Moldova"), "MKD": ("MK", "North Macedonia"), "MLT": ("MT", "Malta"),
+    "MNE": ("ME", "Montenegro"), "NLD": ("NL", "Netherlands"), "NOR": ("NO", "Norway"), "POL": ("PL", "Poland"),
+    "PRT": ("PT", "Portugal"), "ROU": ("RO", "Romania"), "SRB": ("RS", "Serbia"), "SVK": ("SK", "Slovakia"),
+    "SVN": ("SI", "Slovenia"), "SWE": ("SE", "Sweden"), "UKR": ("UA", "Ukraine"), "IMN": ("IM", "Isle of Man"),
+    "JEY": ("JE", "Jersey"), "FRO": ("FO", "Faroe Islands"),
+}
+ALIAS = {"XKS": "XKX"}
+# Mainland Europe and its islands (leaves out French Guiana, Réunion, the Caribbean...).
+BOX = (-32.0, 34.0, 45.0, 82.0)
+
+
+def get(url, params=None, data=None, timeout=300, tries=4):
+    if params:
+        url += "?" + urllib.parse.urlencode(params)
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, data=data, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read())
+        except Exception as err:  # noqa: BLE001
+            if i == tries - 1:
+                raise
+            print("  retry", i + 1, str(err)[:120], flush=True)
+            time.sleep(20 * (i + 1))
+
+
+def sparql(q):
+    return get("https://query.wikidata.org/sparql", {"query": q, "format": "json"})["results"]["bindings"]
+
+
+def park_list():
+    codes = " ".join(f'"{c}"' for c in list(COUNTRIES) + list(ALIAS))
+    head = f"""SELECT ?p ?pLabel ?iso ?coord ?area ?article ?dissolved ?clsLabel WHERE {{
+  VALUES ?iso {{ {codes} }}
+  ?c wdt:P298 ?iso . ?p wdt:P17 ?c ."""
+    tail = """
+  OPTIONAL { ?p wdt:P625 ?coord }
+  OPTIONAL { ?p wdt:P2046 ?area }
+  OPTIONAL { ?p wdt:P576 ?dissolved }
+  OPTIONAL { ?article schema:about ?p ; schema:isPartOf <https://en.wikipedia.org/> }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul,de,fr,it,es,nl,da,sv,nb,fi,pl,cs" }
+}"""
+    rows = sparql(head + "\n  ?p wdt:P31/wdt:P279* wd:Q46169 ." + tail)
+    # Some countries' parks are typed with a local class that isn't linked to "national park"
+    # (the Netherlands' "national park of the Netherlands"): catch those by the class's name.
+    rows += sparql(head + """
+  ?p wdt:P31 ?cls . ?cls rdfs:label ?cl . FILTER(LANG(?cl) = "en" && CONTAINS(LCASE(?cl), "national park"))""" + tail)
+    parks = {}
+    for r in rows:
+        qid = r["p"]["value"].rsplit("/", 1)[1]
+        iso = ALIAS.get(r["iso"]["value"], r["iso"]["value"])
+        name = r["pLabel"]["value"]
+        cls = (r.get("clsLabel") or {}).get("value", "").lower()
+        if "dissolved" in r or re.fullmatch(r"Q\d+", name) or "regional" in name.lower() or "regional" in cls \
+                or "zone" in cls or "former" in cls:
+            continue
+        lat = lon = None
+        m = re.match(r"Point\(([-\d.eE]+) ([-\d.eE]+)\)", (r.get("coord") or {}).get("value", ""))
+        if m:
+            lon, lat = float(m.group(1)), float(m.group(2))
+            if not (BOX[0] <= lon <= BOX[2] and BOX[1] <= lat <= BOX[3]):
+                continue
+        p = parks.setdefault(qid, {"qid": qid, "name": name, "iso3": iso, "lat": lat, "lon": lon, "area_km2": None,
+                                   "enwiki": None})
+        if r.get("article"):
+            p["enwiki"] = urllib.parse.unquote(r["article"]["value"].rsplit("/", 1)[1]).replace("_", " ")
+        if r.get("area"):
+            try:
+                p["area_km2"] = max(p["area_km2"] or 0, float(r["area"]["value"]))
+            except ValueError:
+                pass
+        if p["lat"] is None and lat is not None:
+            p["lat"], p["lon"] = lat, lon
+    return list(parks.values())
+
+
+def assemble(el):
+    """An OSM way or relation (out geom) as a shapely polygon."""
+    if el["type"] == "way":
+        pts = [(n["lon"], n["lat"]) for n in el.get("geometry", [])]
+        return shape({"type": "Polygon", "coordinates": [pts]}).buffer(0) if len(pts) >= 4 and pts[0] == pts[-1] else None
+    outer, inner = [], []
+    for m in el.get("members", []):
+        if m.get("type") != "way" or not m.get("geometry"):
+            continue
+        line = LineString([(n["lon"], n["lat"]) for n in m["geometry"]])
+        (inner if m.get("role") == "inner" else outer).append(line)
+    if not outer:
+        return None
+    polys = list(polygonize(linemerge(outer)))
+    if not polys:
+        return None
+    g = unary_union([p.buffer(0) for p in polys])
+    holes = list(polygonize(linemerge(inner))) if inner else []
+    if holes:
+        g = g.difference(unary_union(holes))
+    return g if not g.is_empty else None
+
+
+def osm_outlines(parks):
+    want = [p for p in parks if not p.get("geom")]
+    for i in range(0, len(want), 20):
+        part = {p["qid"]: p for p in want[i:i + 20]}
+        q = "[out:json][timeout:600];(" + "".join(
+            f'relation["wikidata"="{x}"];way["wikidata"="{x}"];' for x in part) + ");out geom;"
+        d = None
+        for host in OVERPASS * 2:
+            try:
+                d = get(host, data=urllib.parse.urlencode({"data": q}).encode(), timeout=700, tries=1)
+                break
+            except Exception as err:  # noqa: BLE001
+                print("  overpass:", str(err)[:120], flush=True)
+                time.sleep(30)
+        if not d:
+            continue
+        got = {}
+        for el in d.get("elements", []):
+            t = el.get("tags", {})
+            if not (t.get("boundary") in ("national_park", "protected_area") or t.get("leisure") == "nature_reserve"):
+                continue
+            try:
+                g = assemble(el)
+            except Exception as err:  # noqa: BLE001
+                print("  shape failed", t.get("name"), err)
+                continue
+            if g is not None and g.area > 1e-6:
+                got.setdefault(t["wikidata"], []).append(g)
+        for qid, gs in got.items():
+            g = unary_union(gs).simplify(SIMPLIFY, preserve_topology=True)
+            part[qid]["geom"], part[qid]["src"] = mapping(g), "OpenStreetMap"
+        print(f"  osm {i + len(part)}/{len(want)}: outlines so far {sum(1 for p in parks if p.get('geom'))}", flush=True)
+        time.sleep(5)
+
+
+NP_DESIG = re.compile(r"national.*park|nacional park|parque nacional|nationalpark|parco nazionale|parc national", re.I)
+
+
+def plain(s):
+    import unicodedata
+    return re.sub(r"[^a-z0-9 ]", "", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower())
+
+
+def wdpa_outlines(parks):
+    for p in parks:
+        if p.get("geom") or p["lat"] is None:
+            continue
+        try:
+            d = get(WDPA, {"geometry": f"{p['lon']},{p['lat']}", "geometryType": "esriGeometryPoint", "inSR": 4326,
+                           "spatialRel": "esriSpatialRelIntersects", "where": f"iso3 = '{p['iso3']}'",
+                           "outFields": "name,name_eng,desig_eng,gis_area", "returnGeometry": "true", "outSR": 4326,
+                           "maxAllowableOffset": SIMPLIFY, "geometryPrecision": 5, "f": "geojson"}, timeout=180)
+        except Exception as err:  # noqa: BLE001
+            print("  wdpa failed", p["name"], err)
+            continue
+        cands = [f for f in d.get("features", []) if f.get("geometry") and NP_DESIG.search(f["properties"].get("desig_eng") or "")]
+        if not cands:
+            continue
+        words = set(plain(p["name"]).split()) - {"national", "park", "nature", "the", "of", "and"}
+        best = max(cands, key=lambda f: (len(words & set(plain((f["properties"].get("name") or "") + " " +
+                                                                (f["properties"].get("name_eng") or "")).split())),
+                                         f["properties"].get("gis_area") or 0))
+        try:
+            g = shape(best["geometry"]).buffer(0)
+        except Exception:  # noqa: BLE001
+            continue
+        if not g.is_empty:
+            p["geom"], p["src"] = mapping(g), "WDPA"
+        time.sleep(0.5)
+    print(f"  after WDPA: {sum(1 for p in parks if p.get('geom'))} outlines of {len(parks)}", flush=True)
+
+
+def main():
+    RAW.mkdir(parents=True, exist_ok=True)
+    parks = park_list()
+    print(f"{len(parks)} national parks from Wikidata", flush=True)
+    osm_outlines(parks)
+    wdpa_outlines(parks)
+    for p in parks:  # no outline anywhere: a circle of the park's size, drawn as a point
+        if not p.get("geom") and p["lat"] is not None:
+            r = math.sqrt((p["area_km2"] or 10) / math.pi) / 111.0
+            p["geom"], p["src"], p["point"] = mapping(Point(p["lon"], p["lat"]).buffer(min(max(r, 0.01), 0.3))), "point", True
+    parks = [p for p in parks if p.get("geom")]
+    (RAW / "parks.json").write_text(json.dumps({"fetchedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                                "parks": parks}, separators=(",", ":"), ensure_ascii=False))
+    src = {}
+    for p in parks:
+        src[p["src"]] = src.get(p["src"], 0) + 1
+    print(f"Saved {len(parks)} parks {src}, {(RAW / 'parks.json').stat().st_size // 1024} KB")
+
+
+if __name__ == "__main__":
+    main()

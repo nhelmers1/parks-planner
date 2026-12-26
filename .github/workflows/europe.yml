@@ -1,0 +1,53 @@
+name: Europe parks
+
+# Lists Europe's national parks (Wikidata) with outlines (OpenStreetMap, WDPA), looks up
+# descriptions and key places, then rebuilds the app's Europe data.
+# Monthly; lookups pick up where they left off.
+on:
+  workflow_dispatch:
+    inputs:
+      part:
+        description: "fetch, both, wiki, osm or paths (fetch only downloads the list; osm/paths only save their lookups)"
+        default: both
+  schedule:
+    - cron: "0 15 7 * *"
+
+permissions:
+  contents: write
+
+env:
+  DATASET: europe
+
+jobs:
+  europe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Outlines
+        run: |
+          pip install shapely pillow
+          [ -f data/raw/europe/parks.json ] && [ "${{ github.event_name }}" != "schedule" ] && [ "${{ inputs.part }}" != "fetch" ] || python scripts/fetch_europe.py
+          [ "${{ inputs.part }}" = "fetch" ] && exit 0
+          python scripts/build_state.py --units
+      - name: Wikipedia and OpenStreetMap
+        if: ${{ inputs.part != 'fetch' }}
+        run: python scripts/fetch_state_extra.py 12600 ${{ inputs.part || 'both' }}
+      - name: Build
+        if: ${{ (inputs.part || 'both') != 'osm' && inputs.part != 'paths' && inputs.part != 'fetch' }}
+        run: python scripts/build_state.py
+      - name: Save
+        # Save the lookups even if the build broke, so hours of work aren't lost.
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "${{ inputs.part }}" = "osm" ] || [ "${{ inputs.part }}" = "paths" ]; then git checkout -- data/raw/europe/units.json 2>/dev/null || true; git add data/raw/europe/osm_points.json data/raw/europe/osm_*_ids.json; [ -f data/raw/europe/osm_paths.json ] && git add data/raw/europe/osm_paths.json; else
+          git add data/raw/europe data/europe_parks.json data/europe_boundaries.geojson data/europe_photos.json 2>/dev/null || git add data/raw/europe; fi
+          if git diff --cached --quiet; then echo "No changes"; else
+            git commit -m "Europe parks data"
+            for i in 1 2 3; do git pull --rebase --autostash -X theirs && git push && break; sleep 10; done
+          fi
