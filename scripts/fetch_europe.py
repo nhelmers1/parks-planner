@@ -64,31 +64,43 @@ def sparql(q):
     return get("https://query.wikidata.org/sparql", {"query": q, "format": "json"})["results"]["bindings"]
 
 
+def overpass(q, timeout=700):
+    for host in OVERPASS * 2:
+        try:
+            return get(host, data=urllib.parse.urlencode({"data": q}).encode(), timeout=timeout, tries=1)
+        except Exception as err:  # noqa: BLE001
+            print("  overpass:", str(err)[:120], flush=True)
+            time.sleep(30)
+    return None
+
+
+SELECT = """SELECT ?p ?pLabel ?iso ?coord ?area ?article ?dissolved WHERE {{
+  {where}
+  ?p wdt:P17 ?c . ?c wdt:P298 ?iso .
+  OPTIONAL {{ ?p wdt:P625 ?coord }}
+  OPTIONAL {{ ?p wdt:P2046 ?area }}
+  OPTIONAL {{ ?p wdt:P576 ?dissolved }}
+  OPTIONAL {{ ?article schema:about ?p ; schema:isPartOf <https://en.wikipedia.org/> }}
+  SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en,mul" }}
+}}"""
+
+
 def park_list():
-    codes = " ".join(f'"{c}"' for c in list(COUNTRIES) + list(ALIAS))
-    head = f"""SELECT ?p ?pLabel ?iso ?coord ?area ?article ?dissolved ?clsLabel WHERE {{
-  VALUES ?iso {{ {codes} }}
-  ?c wdt:P298 ?iso . ?p wdt:P17 ?c ."""
-    tail = """
-  OPTIONAL { ?p wdt:P625 ?coord }
-  OPTIONAL { ?p wdt:P2046 ?area }
-  OPTIONAL { ?p wdt:P576 ?dissolved }
-  OPTIONAL { ?article schema:about ?p ; schema:isPartOf <https://en.wikipedia.org/> }
-  SERVICE wikibase:label { bd:serviceParam wikibase:language "en,mul,de,fr,it,es,nl,da,sv,nb,fi,pl,cs" }
-}"""
-    rows = sparql(head + "\n  ?p wdt:P31/wdt:P279* wd:Q46169 ." + tail)
-    # Some countries' parks are typed with a local class that isn't linked to "national park"
-    # (the Netherlands' "national park of the Netherlands"): catch those by the class's name.
-    rows += sparql(head + """
-  ?p wdt:P31 ?cls . ?cls rdfs:label ?cl . FILTER(LANG(?cl) = "en" && CONTAINS(LCASE(?cl), "national park"))""" + tail)
+    rows = sparql(SELECT.format(where="?p wdt:P31/wdt:P279* wd:Q46169 . ?p wdt:P17 ?cc . ?cc wdt:P30 wd:Q46 ."))
+    # The Netherlands' parks are typed with a local class that isn't linked to "national park":
+    # take them from OpenStreetMap's national park outlines there, by their Wikidata ids.
+    d = overpass('[out:json][timeout:300];area["ISO3166-1"="NL"][admin_level=2]->.a;'
+                 'relation["boundary"="national_park"]["wikidata"](area.a);out tags;', timeout=400)
+    nl = sorted({e["tags"]["wikidata"] for e in (d or {}).get("elements", []) if re.fullmatch(r"Q\d+", e["tags"].get("wikidata", ""))})
+    print(f"  {len(rows)} rows from Wikidata, {len(nl)} Dutch parks from OpenStreetMap", flush=True)
+    if nl:
+        rows += sparql(SELECT.format(where="VALUES ?p { " + " ".join("wd:" + q for q in nl) + " }"))
     parks = {}
     for r in rows:
         qid = r["p"]["value"].rsplit("/", 1)[1]
         iso = ALIAS.get(r["iso"]["value"], r["iso"]["value"])
         name = r["pLabel"]["value"]
-        cls = (r.get("clsLabel") or {}).get("value", "").lower()
-        if "dissolved" in r or re.fullmatch(r"Q\d+", name) or "regional" in name.lower() or "regional" in cls \
-                or "zone" in cls or "former" in cls:
+        if iso not in COUNTRIES or "dissolved" in r or re.fullmatch(r"Q\d+", name) or "regional" in name.lower():
             continue
         lat = lon = None
         m = re.match(r"Point\(([-\d.eE]+) ([-\d.eE]+)\)", (r.get("coord") or {}).get("value", ""))
@@ -139,14 +151,7 @@ def osm_outlines(parks):
         part = {p["qid"]: p for p in want[i:i + 20]}
         q = "[out:json][timeout:600];(" + "".join(
             f'relation["wikidata"="{x}"];way["wikidata"="{x}"];' for x in part) + ");out geom;"
-        d = None
-        for host in OVERPASS * 2:
-            try:
-                d = get(host, data=urllib.parse.urlencode({"data": q}).encode(), timeout=700, tries=1)
-                break
-            except Exception as err:  # noqa: BLE001
-                print("  overpass:", str(err)[:120], flush=True)
-                time.sleep(30)
+        d = overpass(q)
         if not d:
             continue
         got = {}

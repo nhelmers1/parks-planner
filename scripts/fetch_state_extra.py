@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_lands import wiki_fits  # noqa: E402
-from build_state import STATE_NAMES, RAW, CANADA  # noqa: E402  (DATASET=canada switches both)
+from build_state import STATE_NAMES, RAW, CANADA, EUROPE  # noqa: E402  (DATASET=canada switches both)
 import unicodedata  # noqa: E402
 BUDGET = float(sys.argv[1]) if len(sys.argv) > 1 else 3.5 * 3600
 OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
@@ -61,9 +61,11 @@ def wiki(start, reserve=0):
         found, failed = None, False
         # One request per area: search, and get the top results' intros and pictures in the same call.
         try:
+            # Europe's parks come with their article's title from Wikidata: fetch it directly.
+            look = {"titles": u["wiki_title"]} if u.get("wiki_title") else {
+                "generator": "search", "gsrsearch": f"{u['name']} {state}", "gsrlimit": 4}
             d = get("https://en.wikipedia.org/w/api.php", {
-                "action": "query", "format": "json", "formatversion": 2, "redirects": 1, "maxlag": 5,
-                "generator": "search", "gsrsearch": f"{u['name']} {state}", "gsrlimit": 4,
+                "action": "query", "format": "json", "formatversion": 2, "redirects": 1, "maxlag": 5, **look,
                 "prop": "extracts|pageimages|pageprops|info|description", "exintro": 1, "explaintext": 1,
                 "exlimit": 4, "piprop": "thumbnail", "pithumbsize": 960, "ppprop": "disambiguation",
                 "inprop": "url"})
@@ -77,12 +79,13 @@ def wiki(start, reserve=0):
             time.sleep(pause * 5)
         for pg in pages:
             ex = pg.get("extract") or ""
-            if "disambiguation" in (pg.get("pageprops") or {}) or not wiki_fits(u["name"], pg.get("title", "")):
+            known = bool(u.get("wiki_title"))
+            if "disambiguation" in (pg.get("pageprops") or {}) or (not known and not wiki_fits(u["name"], pg.get("title", ""))):
                 continue
             # The article has to be about this place, in this state.
             plain = lambda t: unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
             where = plain(ex + " " + (pg.get("description") or ""))
-            if len(ex) > 80 and (state in where or (CANADA and u.get("kind") in ("np", "pc", "nhs") and "Canada" in where)):
+            if len(ex) > 80 and (known or state in where or (CANADA and u.get("kind") in ("np", "pc", "nhs") and "Canada" in where)):
                 found = {"title": pg["title"], "text": ex, "img": (pg.get("thumbnail") or {}).get("source") or "",
                          "url": pg.get("fullurl")}
                 break

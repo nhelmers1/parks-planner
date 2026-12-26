@@ -82,3 +82,21 @@ ca_out = {c: path_keep(g) for c, g in zip(codes, proj)}
 ca_region = {s: r for s, r in STATE_TO_REGION.items() if s in ca_out}
 json.dump({'w': CW, 'h': CH, 'paths': ca_out, 'dots': {}, 'region': ca_region}, open(ROOT / 'data/ca_minimap.json', 'w'), separators=(',', ':'))
 print('canada', {k: len(v) for k, v in ca_out.items()})
+
+# Europe: countries (Natural Earth, public domain); in Europe a park's "state" is its country.
+EW, EH = 300, 230
+feats = json.load(open(ROOT / 'scripts/data/eu_countries.geojson'))['features']
+clip = shape({'type': 'Polygon', 'coordinates': [[[-25, 34.5], [41, 34.5], [41, 71.5], [-25, 71.5], [-25, 34.5]]]})
+eu = {f['properties']['s']: shape(f['geometry']).buffer(0).intersection(clip) for f in feats}
+eu = {c: g for c, g in eu.items() if not g.is_empty}
+codes = list(eu)
+proj = fit([eu[c] for c in codes], albers(10, 52, 43, 62), (2, 2, EW - 2, EH - 2))
+eu_out = {c: path_keep(g) for c, g in zip(codes, proj)}
+# Countries too small to see get a dot: Andorra, Liechtenstein, Malta, Jersey...
+tiny = {c: g for c, g in zip(codes, proj) if g.area < 6}
+eu_dots = {c: (round(g.centroid.x, 1), round(g.centroid.y, 1)) for c, g in tiny.items()}
+for c in tiny:
+    eu_out.pop(c)
+eu_region = {s: r for s, r in STATE_TO_REGION.items() if s in eu_out or s in eu_dots}
+json.dump({'w': EW, 'h': EH, 'paths': eu_out, 'dots': eu_dots, 'region': eu_region}, open(ROOT / 'data/eu_minimap.json', 'w'), separators=(',', ':'))
+print('europe', len(eu_out), 'dots', list(eu_dots), sum(len(v) for v in eu_out.values()))

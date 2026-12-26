@@ -57,6 +57,17 @@ if CANADA:
     OUT_BOUNDS = ROOT / "data" / "canada_boundaries.geojson"
     OUT_PHOTOS = ROOT / "data" / "canada_photos.json"
     STATE_NAMES = PROVINCE_NAMES
+# And Europe (DATASET=europe): national parks from Wikidata with OSM/WDPA outlines, see fetch_europe.py.
+# A European park's "state" is its country's 3-letter code (2-letter ones would clash with US states).
+EUROPE = DATASET == "europe"
+if EUROPE:
+    from fetch_europe import COUNTRIES as EU_COUNTRIES
+    RAW = ROOT / "data" / "raw" / "europe"
+    UNITS = RAW / "units.json"
+    OUT = ROOT / "data" / "europe_parks.json"
+    OUT_BOUNDS = ROOT / "data" / "europe_boundaries.geojson"
+    OUT_PHOTOS = ROOT / "data" / "europe_photos.json"
+    STATE_NAMES = {k: v[1] for k, v in EU_COUNTRIES.items()}
 OSM_KINDS = {"trailhead": ("Trailhead", 60), "visitor": ("Visitor center", 95), "camp": ("Campground", 45),
              "view": ("Viewpoint", 50), "falls": ("Highlight", 55), "beach": ("Highlight", 35), "peak": ("Highlight", 30),
              "cave": ("Highlight", 45), "arch": ("Highlight", 50), "spring": ("Highlight", 40)}
@@ -232,8 +243,46 @@ PARK_TYPES_CA = {"National Park", "National Marine Park", "National Urban Park",
                  "Park Reserve", "Conservation Park", "Wildlife Park", "Ecological Reserve / Provincial Park"}
 
 
+def make_units_europe():
+    raw = json.loads((RAW / "parks.json").read_text())["parks"]
+    units = []
+    for p in raw:
+        try:
+            g = shape(p["geom"])
+            g = g if g.is_valid else g.buffer(0)
+        except Exception:  # noqa: BLE001
+            continue
+        if g.is_empty or p["iso3"] not in EU_COUNTRIES:
+            continue
+        iso2 = EU_COUNTRIES[p["iso3"]][0]
+        name = tidy_name(re.sub(r"\s+", " ", p["name"]).strip())
+        name = name[0].upper() + name[1:]
+        c = g.representative_point()
+        area = g.area * 111.32 ** 2 * math.cos(math.radians(c.y)) * 247.1
+        if p.get("point"):
+            c, area = Point(p["lon"], p["lat"]), (p.get("area_km2") or 0) * 247.1
+        units.append({"id": f"eu-{slug(name)}-{iso2.lower()}", "name": name, "state": p["iso3"], "states": [p["iso3"]],
+                      "country": iso2, "sp": True, "kind": "np", "point": bool(p.get("point")),
+                      "designation": "Marine National Park" if "marine" in name.lower() else "National Park",
+                      "manager": "", "wiki_title": p.get("enwiki"), "qid": p["qid"], "acres": round(area),
+                      "lat": round(c.y, 5), "lon": round(c.x, 5), "bbox": [round(x, 4) for x in g.bounds],
+                      "geom": mapping(g), "_g": g})
+    # The same park listed twice (an old and a new Wikidata entry): keep the one with an article, or the bigger.
+    units.sort(key=lambda u: (not u["wiki_title"], u["point"], -u["acres"]))
+    kept, tree_geoms = [], []
+    for u in units:
+        g = u["_g"]
+        if any(k["id"] == u["id"] or (not u["point"] and not k["point"] and
+               g.intersection(k["_g"]).area > 0.6 * min(g.area, k["_g"].area)) for k in kept):
+            continue
+        kept.append(u)
+    for u in kept:
+        del u["_g"]
+    return kept
+
+
 def main_units():
-    units = make_units_canada() if CANADA else make_units()
+    units = make_units_europe() if EUROPE else make_units_canada() if CANADA else make_units()
     UNITS.write_text(json.dumps(units, separators=(",", ":")))
     print(f"{len(units)} areas ({sum(u['sp'] for u in units)} state parks) -> {UNITS} {UNITS.stat().st_size // 1024} KB")
 
@@ -273,7 +322,8 @@ def nps_overlap(units):
 
 
 # Hand scores for the best-known parks ("Name" or "Name (ST)"), like tag_overrides.json for NPS parks.
-_HAND = ROOT / "data" / "hand" / ("canada_np_scores.json" if CANADA else "state_scores.json")
+_HAND = ROOT / "data" / "hand" / ("canada_np_scores.json" if CANADA else "europe_np_scores.json" if EUROPE
+                                   else "state_scores.json")
 HAND_SCORES = json.loads(_HAND.read_text())["parks"] if _HAND.exists() else {}
 
 
@@ -286,10 +336,10 @@ def main():
         g = shape(u["geom"])
         u["_g"] = g if g.is_valid else g.buffer(0)
         wk = wiki.get(u["id"]) or {}
-        u["_wiki"] = wk if wk.get("text") and wiki_fits(u["name"], wk.get("title", "")) else {}
+        u["_wiki"] = wk if wk.get("text") and (u.get("wiki_title") or wiki_fits(u["name"], wk.get("title", ""))) else {}
     # Not a state park: keep only if notable enough to have its own article.
     units = [u for u in units if u["sp"] or u["_wiki"]]
-    if not CANADA:
+    if not CANADA and not EUROPE:
         units = nps_overlap(units)
     print(f"{len(units)} areas to build")
 
@@ -399,7 +449,7 @@ def main():
             rise = lo_hi[1] - lo_hi[0]
             tags["Mountains"] = 10 if rise > 2000 else 9 if rise > 1500 else 8 if rise > 1100 else 6 if rise > 800 \
                 else 4 if rise > 500 else 2 if rise > 250 else 0
-            if CANADA:
+            if CANADA or EUROPE:
                 # The coarse terrain tiles miss the highest peaks, so a high top counts too.
                 hi = lo_hi[1]
                 tags["Mountains"] = max(tags["Mountains"], 9 if hi > 2800 and rise > 1000 else 8 if hi > 2300 and rise > 800 else 0)
@@ -414,6 +464,9 @@ def main():
             # Every Canadian national park has a trail network and campgrounds, mapped or not.
             tags["Hiking"] = max(tags.get("Hiking", 0), 7)
             tags["Camping"] = max(tags.get("Camping", 0), 6)
+        if EUROPE:
+            # Europe's national parks are walking country: marked trails everywhere, mapped or not.
+            tags["Hiking"] = max(tags.get("Hiking", 0), 6)
         hand = HAND_SCORES.get(f"{u['name']} ({u['state']})") or HAND_SCORES.get(u["name"])
         if hand:  # hand scores for national parks always win
             tags = dict(hand)
@@ -434,14 +487,14 @@ def main():
             f"A {dsg}{size} in {STATE_NAMES.get(u['state'], u['state'])}"
             + (f", run by {u['manager']}." if u["manager"] and u["manager"].lower() != "unknown" else "."))
         kind = u.get("kind")
-        typ, agency = ("State Park", "STATE") if not CANADA else {
+        typ, agency = ("State Park", "STATE") if not CANADA and not EUROPE else ("National Park", "EUNP") if EUROPE else {
             "np": ("National Park", "PC"), "nhs": ("Historic Site or Park", "PC"), "pc": ("Other", "PC")}.get(
             kind, ("Provincial Park", "STATE"))
         states = u.get("states") or [u["state"]]
         out.append({
             "id": u["id"], "name": u["name"], "designation": u["designation"], "type": typ,
             "agency": agency, "states": states, "regions": regions_for(states),
-            **({"country": "CA"} if CANADA else {}),
+            **({"country": "CA"} if CANADA else {"country": u["country"]} if EUROPE else {}),
             "lat": u["lat"], "lon": u["lon"], "bbox": u["bbox"], "hasBoundary": not u.get("point"),
             "url": wk.get("url"), "summary": summary, "summarySource": "Wikipedia" if desc else None,
             "tags": {slug_tag(t): v for t, v in tags.items() if v},
@@ -454,7 +507,8 @@ def main():
                           "geometry": {"type": gj["type"], "coordinates": round_coords(gj["coordinates"])}})
         if (wk.get("img") or "").startswith("https://"):
             photos[u["id"]] = [{"u": wk["img"], "t": u["name"], "c": "Wikipedia"}]
-    source = "CPCAD (Environment and Climate Change Canada), Parks Canada" if CANADA else "PAD-US 4.1 (USGS)"
+    source = "CPCAD (Environment and Climate Change Canada), Parks Canada" if CANADA else \
+        "Wikidata, World Database on Protected Areas (UNEP-WCMC)" if EUROPE else "PAD-US 4.1 (USGS)"
     OUT.write_text(json.dumps({"source": source + ", Wikipedia, OpenStreetMap", "parks": out},
                               separators=(",", ":"), ensure_ascii=False))
     OUT_BOUNDS.write_text(json.dumps({"type": "FeatureCollection", "features": feats}, separators=(",", ":")))
