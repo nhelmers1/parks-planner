@@ -243,6 +243,25 @@ PARK_TYPES_CA = {"National Park", "National Marine Park", "National Urban Park",
                  "Park Reserve", "Conservation Park", "Wildlife Park", "Ecological Reserve / Provincial Park"}
 
 
+EU_NAMES = {"Mljet Nacionalni Park": "Mljet National Park", "Aggteleki Nemzeti Park": "Aggtelek National Park",
+            "Paklenica": "Paklenica National Park", "Biogradska Gora": "Biogradska Gora National Park",
+            "České Švýcarsko National Park": "Bohemian Switzerland National Park",
+            "Olympos National Park": "Mount Olympus National Park", "National Park Munții Măcinului": "Măcin Mountains National Park"}
+EU_SKIP = {"Mount Olympus"}  # a second entry for Olympos National Park
+
+
+def tidy_eu(name):
+    n = re.sub(r"\s+", " ", name).strip()
+    if n in EU_SKIP or "Lesse et Lomme" in n:
+        return None
+    n = EU_NAMES.get(n, n)
+    n = re.sub(r"\bnational park\b", "National Park", n, flags=re.I)
+    # "National Park Brijuni" -> "Brijuni National Park"
+    n = re.sub(r"^National (Nature |Marine )?Park (.+)$", lambda m: f"{m.group(2)} National {m.group(1) or ''}Park", n)
+    n = tidy_name(n)
+    return n[0].upper() + n[1:]
+
+
 def make_units_europe():
     raw = json.loads((RAW / "parks.json").read_text())["parks"]
     units = []
@@ -255,8 +274,9 @@ def make_units_europe():
         if g.is_empty or p["iso3"] not in EU_COUNTRIES:
             continue
         iso2 = EU_COUNTRIES[p["iso3"]][0]
-        name = tidy_name(re.sub(r"\s+", " ", p["name"]).strip())
-        name = name[0].upper() + name[1:]
+        name = tidy_eu(p["name"])
+        if not name:
+            continue
         c = g.representative_point()
         area = g.area * 111.32 ** 2 * math.cos(math.radians(c.y)) * 247.1
         if p.get("point"):
