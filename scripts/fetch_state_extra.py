@@ -189,7 +189,8 @@ def osm(start, budget, query_parts=None, file="osm_points.json"):
             print("time budget reached", flush=True)
             break
         boxes = sorted(set(cells[key]))
-        parts = [boxes[j:j + CHUNK] for j in range(0, len(boxes), CHUNK)]
+        n = CHUNK if not query_parts else 4  # footpath searches are heavy: fewer parks per request
+        parts = [boxes[j:j + n] for j in range(0, len(boxes), n)]
         for j, part in enumerate(parts):
             sub = f"{key}#{j}"
             if sub in done:
