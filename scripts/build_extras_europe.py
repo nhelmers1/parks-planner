@@ -4,7 +4,7 @@ and hand-picked signature hikes for Europe's national parks.
 Sources (free, no key):
   - Airports: OurAirports (public domain), European airports with scheduled flights.
   - Weather: 1991-2020 station normals from Meteostat (CC BY-NC 4.0), nearest station within
-    60 km that has them; otherwise NASA POWER's 2001-2020 averages for the park's spot.
+    80 km that has them; otherwise NASA POWER's 2001-2020 averages for the park's spot.
   - Signature hikes: data/hand/signature_hikes_europe.txt.
 Best months come from the weather (no monthly visitor counts). Runs on GitHub Actions.
 """
@@ -29,7 +29,7 @@ SIGNATURE = ROOT / "data" / "hand" / "signature_hikes_europe.txt"
 EU2 = {v[0] for v in COUNTRIES.values()}
 STATIONS = "https://bulk.meteostat.net/v2/stations/full.json.gz"
 NORMALS = "https://bulk.meteostat.net/v2/normals/{id}.csv.gz"
-POWER = ("https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M_MAX,T2M_MIN,PRECTOTCORR"
+POWER = ("https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M,T2M_RANGE,PRECTOTCORR"
          "&community=RE&longitude={lon:.3f}&latitude={lat:.3f}&format=JSON&start=2001&end=2020")
 MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 f_ = lambda c: c * 9 / 5 + 32  # noqa: E731
@@ -89,8 +89,8 @@ def station_normals(s):
 def station_climate(pts, stations):
     near = sorted(((bx.min_dist(pts, s["lat"], s["lon"]), s) for s in bx.candidates(pts, stations, 0.8)),
                   key=lambda x: x[0])
-    for d, s in near[:4]:
-        if d > 60:
+    for d, s in near[:10]:  # many listed stations have no normals file
+        if d > 80:
             break
         n = station_normals(s)
         if n:
@@ -111,8 +111,10 @@ def power_climate(p):
             elev = (d.get("geometry", {}).get("coordinates") or [0, 0, 0])
             out = {"station": "NASA POWER weather model", "model": True,
                    "elevFt": round((elev[2] if len(elev) > 2 and elev[2] is not None else 0) * 3.28084),
-                   "hi": [round(f_(par["T2M_MAX"][m])) for m in MONTHS],
-                   "lo": [round(f_(par["T2M_MIN"][m])) for m in MONTHS],
+                   # Its monthly T2M_MAX is the hottest day, not the average high: use the mean
+                   # temperature and the average day-night range instead.
+                   "hi": [round(f_(par["T2M"][m] + par["T2M_RANGE"][m] / 2)) for m in MONTHS],
+                   "lo": [round(f_(par["T2M"][m] - par["T2M_RANGE"][m] / 2)) for m in MONTHS],
                    # mm per day -> inches per month
                    "rain": [round(par["PRECTOTCORR"][m] * d_ / 25.4, 1) for m, d_ in
                             zip(MONTHS, [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31])]}
