@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.26.1';
+  const APP_VERSION = '0.27.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -24,11 +24,34 @@
     NS: 'Nova Scotia', NT: 'Northwest Territories', NU: 'Nunavut', ON: 'Ontario', PE: 'Prince Edward Island',
     QC: 'Quebec', SK: 'Saskatchewan', YT: 'Yukon',
   };
-  const COUNTRY_NAMES = { US: 'United States', CA: 'Canada' };
-  const COUNTRY_ORDER = ['US', 'CA'];
+  // Europe: a park's "state" is its country, by 3-letter code (2-letter ones would clash with US states).
+  const EUROPE = {
+    ALB: ['AL', 'Albania'], AND: ['AD', 'Andorra'], AUT: ['AT', 'Austria'], BEL: ['BE', 'Belgium'],
+    BIH: ['BA', 'Bosnia and Herzegovina'], BGR: ['BG', 'Bulgaria'], BLR: ['BY', 'Belarus'], CHE: ['CH', 'Switzerland'],
+    CYP: ['CY', 'Cyprus'], CZE: ['CZ', 'Czechia'], DEU: ['DE', 'Germany'], DNK: ['DK', 'Denmark'], ESP: ['ES', 'Spain'],
+    EST: ['EE', 'Estonia'], FIN: ['FI', 'Finland'], FRA: ['FR', 'France'], GBR: ['GB', 'United Kingdom'],
+    GRC: ['GR', 'Greece'], HRV: ['HR', 'Croatia'], HUN: ['HU', 'Hungary'], IRL: ['IE', 'Ireland'], ISL: ['IS', 'Iceland'],
+    ITA: ['IT', 'Italy'], XKX: ['XK', 'Kosovo'], LIE: ['LI', 'Liechtenstein'], LTU: ['LT', 'Lithuania'],
+    LUX: ['LU', 'Luxembourg'], LVA: ['LV', 'Latvia'], MDA: ['MD', 'Moldova'], MKD: ['MK', 'North Macedonia'],
+    MLT: ['MT', 'Malta'], MNE: ['ME', 'Montenegro'], NLD: ['NL', 'Netherlands'], NOR: ['NO', 'Norway'],
+    POL: ['PL', 'Poland'], PRT: ['PT', 'Portugal'], ROU: ['RO', 'Romania'], SRB: ['RS', 'Serbia'], SVK: ['SK', 'Slovakia'],
+    SVN: ['SI', 'Slovenia'], SWE: ['SE', 'Sweden'], UKR: ['UA', 'Ukraine'], IMN: ['IM', 'Isle of Man'],
+    JEY: ['JE', 'Jersey'], FRO: ['FO', 'Faroe Islands'],
+  };
+  Object.entries(EUROPE).forEach(([k, [, name]]) => { STATE_NAMES[k] = name; });
+  const COUNTRY_NAMES = { US: 'United States', CA: 'Canada', EU: 'Europe' };
+  Object.values(EUROPE).forEach(([c, name]) => { COUNTRY_NAMES[c] = name; });
+  const EU_CODES = new Set(Object.values(EUROPE).map(([c]) => c));
+  const COUNTRY_ORDER = ['US', 'CA', ...[...EU_CODES].sort((a, b) => COUNTRY_NAMES[a].localeCompare(COUNTRY_NAMES[b]))];
   const countryOf = p => p.country || 'US';
+  const continentOf = p => (EU_CODES.has(countryOf(p)) ? 'EU' : 'NA');
+  const CONTINENT_NAMES = { NA: 'North America', EU: 'Europe' };
+  // European countries share one mini map; the US and Canada have their own.
+  const miniKey = c => (EU_CODES.has(c) ? 'EU' : c);
   // Whole-country views: the lower 48, and southern Canada (where nearly all its parks are).
+  // European countries' views are worked out from their parks when the data loads.
   const COUNTRY_VIEW = { US: [[24.4, -124.8], [49.4, -66.9]], CA: [[41.7, -139], [62, -52.6]] };
+  const CONTINENT_VIEW = { NA: [[24.4, -139], [62, -52.6]], EU: [[35.5, -11], [71, 32]] };
 
   let parks = [];
   let parkById = new Map();
@@ -56,8 +79,10 @@
   }
 
   function metaLine(p) {
-    const agency = p.agency && p.agency !== 'NPS' && p.agency !== 'STATE' ? { USFS: 'Forest Service', BLM: 'BLM', FWS: 'Fish & Wildlife Service', PC: 'Parks Canada' }[p.agency] || p.agency : null;
-    return [p.designation, agency, (p.states || []).join(', '), (p.regions || []).join(', ')].filter(Boolean).join(' · ');
+    const agency = p.agency && p.agency !== 'NPS' && p.agency !== 'STATE' && p.agency !== 'EUNP' ? { USFS: 'Forest Service', BLM: 'BLM', FWS: 'Fish & Wildlife Service', PC: 'Parks Canada' }[p.agency] || p.agency : null;
+    // European parks show their country's name (their "state" is the country).
+    const states = (p.states || []).map(s => (EUROPE[s] ? EUROPE[s][1] : s)).join(', ');
+    return [p.designation, agency, states, (p.regions || []).join(', ')].filter(Boolean).join(' · ');
   }
 
   // ----- Tabs -----
@@ -78,7 +103,7 @@
   // the map since, it stays where you put it.
   let placeKeyAtList = null;
   const placeKey = () => {
-    try { return [...f.region.chosen].sort().join(',') + '|' + [...f.state.chosen].sort().join(',') + '|' + [...f.country.chosen].sort().join(','); } catch (e) { return ''; }
+    try { return [...f.region.chosen].sort().join(',') + '|' + [...f.state.chosen].sort().join(',') + '|' + [...f.country.chosen].sort().join(',') + [...f.continent.chosen].sort().join(','); } catch (e) { return ''; }
   };
   function zoomToPlaceFilter() {
     const key = placeKey(), was = placeKeyAtList;
@@ -88,7 +113,7 @@
     if (!f.region.chosen.size && !f.state.chosen.size) { showWholeCountry(); return; } // just a country picked
     const pts = [];
     // Guam and the other far-Pacific islands sit across the date line: count them west of Hawaii.
-    const lon = x => (x > 0 ? x - 360 : x);
+    const lon = x => (x > 100 ? x - 360 : x);
     // Only places entirely inside the picked area: a long trail through Tennessee
     // has its middle somewhere else and would pull the map out to the whole country.
     const regionOf = Object.assign({}, ...Object.values(miniMapData).map(d => d.region || {}));
@@ -114,10 +139,12 @@
   // With Canada picked (alone or with the US), the view covers it too.
   function showWholeCountry() {
     const snap = map.options.zoomSnap;
-    let picked = [];
-    try { picked = [...f.country.chosen]; } catch (e) { /* filters not set up yet */ }
-    const box = picked.length === 1 ? COUNTRY_VIEW[picked[0]]
-      : picked.length > 1 ? [[24.4, -139], [62, -52.6]] : COUNTRY_VIEW.US;
+    let picked = [], conts = [];
+    try { picked = [...f.country.chosen]; conts = [...f.continent.chosen]; } catch (e) { /* filters not set up yet */ }
+    // The picked countries, or else the picked continents, or else the lower 48.
+    const boxes = picked.length ? picked.map(c => COUNTRY_VIEW[c]).filter(Boolean)
+      : conts.length ? conts.map(c => CONTINENT_VIEW[c]) : [COUNTRY_VIEW.US];
+    const box = L.latLngBounds(boxes.length ? boxes.flat() : COUNTRY_VIEW.US);
     map.options.zoomSnap = 0.25;
     map.fitBounds(box, { padding: [6, 6], animate: false });
     map.options.zoomSnap = snap;
@@ -333,7 +360,7 @@
   const saveSettings = () => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
   // In the app at all (list, map, searches): long trails and rivers can be switched off.
   const isState = p => p.agency === 'STATE'; // state parks
-  const isLand = p => p.agency && p.agency !== 'NPS' && p.agency !== 'PC' && !isState(p); // forests, BLM, wilderness
+  const isLand = p => p.agency && p.agency !== 'NPS' && p.agency !== 'PC' && p.agency !== 'EUNP' && !isState(p); // forests, BLM, wilderness
   const isListed = p => (settings.showTrails || p.type !== 'Trail') && (settings.showRivers || p.type !== 'River')
     && (settings.showParkways || p.type !== 'Parkway') && (settings.showLands || !isLand(p)) && (settings.showState || !isState(p));
   // On the map and in searches: also hide weak matches when that setting is on.
@@ -645,6 +672,8 @@
         .then(r => (r.ok ? r.json() : null)).catch(() => null);
       const canadaP = fetch('data/canada_boundaries.geojson', { cache: 'no-cache' })
         .then(r => (r.ok ? r.json() : null)).catch(() => null);
+      const europeP = fetch('data/europe_boundaries.geojson', { cache: 'no-cache' })
+        .then(r => (r.ok ? r.json() : null)).catch(() => null);
       const res = await fetch('data/boundaries.geojson', { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const geo = await res.json();
@@ -655,6 +684,8 @@
       if (state && state.features) geo.features = [...geo.features, ...state.features];
       const canada = await canadaP;
       if (canada && canada.features) geo.features = [...geo.features, ...canada.features];
+      const europe = await europeP;
+      if (europe && europe.features) geo.features = [...geo.features, ...europe.features];
       outlineGroup = L.geoJSON(geo, {
         style: feature => {
           const p = parkById.get(feature.properties.id);
@@ -966,7 +997,7 @@
           ? el('button', { type: 'button', class: 'button', text: 'Remove from trip',
             onclick: () => removeStop(routeResults.points.findIndex(pt => pt.parkId === p.id)) })
           : el('button', { type: 'button', class: 'button', text: '+ Add to trip', onclick: () => addParkToTrip(p.id) })) : null,
-        safeLink(p.url, p.agency === 'STATE' || p.agency === 'PC' ? 'Wikipedia' : 'Official website'),
+        safeLink(p.url, p.agency === 'STATE' || p.agency === 'PC' || p.agency === 'EUNP' ? 'Wikipedia' : 'Official website'),
         safeLink(p.recUrl, 'Recreation.gov'),
       ].filter(Boolean)),
       visitSection(p),
@@ -989,8 +1020,8 @@
   // ----- Park photos (from the park service) -----
   let photos = null;
   const getJson = url => fetch(url).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
-  const photosReady = Promise.all([getJson('data/photos.json'), getJson('data/lands_photos.json'), getJson('data/state_photos.json'), getJson('data/canada_photos.json')])
-    .then(([a, b, c, d]) => { photos = { ...d, ...c, ...b, ...a }; });
+  const photosReady = Promise.all([getJson('data/photos.json'), getJson('data/lands_photos.json'), getJson('data/state_photos.json'), getJson('data/canada_photos.json'), getJson('data/europe_photos.json')])
+    .then(([a, b, c, d, e]) => { photos = { ...e, ...d, ...c, ...b, ...a }; });
 
   // Photos sit in a strip you swipe through (phone) or step with arrows (computer).
   function photoBlock(p) {
@@ -1040,9 +1071,11 @@
   async function loadExtras() {
     try {
       const caP = fetch('data/canada_extras.json').then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+      const euP = fetch('data/europe_extras.json').then(r => (r.ok ? r.json() : {})).catch(() => ({}));
       const res = await fetch('data/extras.json');
       if (res.ok) extras = (await res.json()).parks || {};
       Object.assign(extras, (await caP).parks || {}); // Canada's parks (Environment Canada weather)
+      Object.assign(extras, (await euP).parks || {}); // Europe's national parks
     } catch (err) { console.warn('No extras', err); }
   }
 
@@ -1159,7 +1192,8 @@
     // On a computer, just pointing at a month shows its numbers.
     if (window.matchMedia('(hover: hover)').matches) table.addEventListener('mouseover', pick);
     const notes = [];
-    if (c) notes.push(`Weather: 30-year averages from the ${c.station} station (${c.elevFt.toLocaleString()} ft)${c.miles ? `, ${c.miles} mi from the park` : ''}. Higher parts of the park can be much colder. Precip is rain plus melted snow.`);
+    if (c && c.model) notes.push(`Weather: 2001-2020 averages from NASA's POWER weather model for the middle of the park (about ${c.elevFt.toLocaleString()} ft). No weather station close by, so treat these as rough. Higher parts of the park can be much colder.`);
+    else if (c) notes.push(`Weather: 30-year averages from the ${c.station} station${EU_CODES.has(countryOf(p)) ? ' (via Meteostat)' : ''} (${c.elevFt.toLocaleString()} ft)${c.miles ? `, ${c.miles} mi from the park` : ''}. Higher parts of the park can be much colder. Precip is rain plus melted snow.`);
     if (v) notes.push('Crowds: average visitors per month over the last 3 years.');
     const air = x.airports || [];
     return el('section', { class: 'visit' }, [
@@ -1187,15 +1221,19 @@
   // A dropdown where you can tick several options. Nothing ticked = no filter.
   // ----- Mini US map in the Regions and States filter menus: hover (or tap) to see, tap to pick -----
   const miniMapData = {}; // country -> its mini map
-  [['US', 'data/us_minimap.json'], ['CA', 'data/ca_minimap.json']].forEach(([c, url]) =>
+  [['US', 'data/us_minimap.json'], ['CA', 'data/ca_minimap.json'], ['EU', 'data/eu_minimap.json']].forEach(([c, url]) =>
     fetch(url).then(r => r.json()).then(d => {
       miniMapData[c] = d;
       try { f.region.refresh(); f.state.refresh(); } catch (e) { /* filters not set up yet */ }
     }).catch(() => {}));
   // The countries the Region and State menus are about: the ones picked, or all of them.
   const placeCountries = () => {
-    try { if (f.country.chosen.size) return COUNTRY_ORDER.filter(c => f.country.chosen.has(c)); } catch (e) { /* not set up yet */ }
-    return COUNTRY_ORDER.filter(c => parks.some(p => countryOf(p) === c));
+    const have = COUNTRY_ORDER.filter(c => parks.some(p => countryOf(p) === c));
+    try {
+      if (f.country.chosen.size) return have.filter(c => f.country.chosen.has(c));
+      if (f.continent.chosen.size) return have.filter(c => f.continent.chosen.has(EU_CODES.has(c) ? 'EU' : 'NA'));
+    } catch (e) { /* not set up yet */ }
+    return have;
   };
   const SVGNS = 'http://www.w3.org/2000/svg';
   function buildMiniMap(kind, chosen, changed, country) {
@@ -1274,7 +1312,9 @@
       box.classList.toggle('active', chosen.size > 0);
       let switcher = null;
       if (mapKind) {
-        const cs = placeCountries().filter(c => miniMapData[c]);
+        const cs = [...new Set(placeCountries().map(miniKey))].filter(c => miniMapData[c] &&
+          // Europe's map has no states to pick: its countries are in the Country menu.
+          !(mapKind === 'state' && c === 'EU'));
         if (!cs.includes(miniCountry)) miniCountry = cs[0];
         mini = miniCountry ? (minis[miniCountry] = minis[miniCountry] ||
           buildMiniMap(mapKind, chosen, () => { render(); onChange(); }, miniCountry)) : null;
@@ -1337,6 +1377,7 @@
   const f = {
     search: document.getElementById('f-search'),
     type: makeMulti(document.getElementById('f-type'), () => filtersChanged()),
+    continent: makeMulti(document.getElementById('f-continent'), () => { setCountryOptions(); setPlaceOptions(); filtersChanged(); }),
     country: makeMulti(document.getElementById('f-country'), () => { setPlaceOptions(); filtersChanged(); }),
     region: makeMulti(document.getElementById('f-region'), () => filtersChanged(), 'region'),
     state: makeMulti(document.getElementById('f-state'), () => filtersChanged(), 'state'),
@@ -1365,7 +1406,7 @@
   document.getElementById('f-clear').addEventListener('click', () => {
     const zoomOut = placeKey() !== '||' && document.getElementById('view-map').classList.contains('active');
     f.search.value = '';
-    [f.type, f.country, f.region, f.state, f.status, f.month].forEach(m => m.reset());
+    [f.type, f.continent, f.country, f.region, f.state, f.status, f.month].forEach(m => m.reset());
     setPlaceOptions();
     if (zoomOut) showWholeCountry();
     f.sort.value = defaultSort();
@@ -1381,7 +1422,7 @@
     fToggle.setAttribute('aria-expanded', String(open));
   });
   function updateFilterButton() {
-    const n = [f.type, f.country, f.region, f.state, f.status, f.month].filter(m => m.chosen.size).length;
+    const n = [f.type, f.continent, f.country, f.region, f.state, f.status, f.month].filter(m => m.chosen.size).length;
     fToggle.textContent = n ? `Filters (${n})` : 'Filters';
     fToggle.classList.toggle('active', n > 0);
   }
@@ -1403,25 +1444,47 @@
     const uniq = arr => [...new Set(arr)].sort((a, b) => a.localeCompare(b));
     const opts = (vals, labelFor) => vals.map(v => ({ value: v, label: labelFor ? labelFor(v) : v }));
     f.type.setOptions(opts(uniq(parks.map(p => p.type))));
-    const countries = COUNTRY_ORDER.filter(c => parks.some(p => countryOf(p) === c));
-    f.country.setOptions(countries.map(c => ({ value: c, label: COUNTRY_NAMES[c] })));
-    { const fc = document.getElementById('f-country'); if (fc) fc.hidden = countries.length < 2; }
+    // Each European country's whole view: the box around its parks.
+    parks.forEach(p => {
+      const c = countryOf(p);
+      if (!EU_CODES.has(c) || !p.bbox || p.lat == null) return;
+      // Far-off islands (Svalbard, the Canaries, the Azores) would shrink the whole country to a dot.
+      if (p.lat > 72 || p.lat < 34 || p.lon < -12) return;
+      const v = COUNTRY_VIEW[c] = COUNTRY_VIEW[c] || [[90, 180], [-90, -180]];
+      v[0] = [Math.min(v[0][0], p.bbox[1]), Math.min(v[0][1], p.bbox[0])];
+      v[1] = [Math.max(v[1][0], p.bbox[3]), Math.max(v[1][1], p.bbox[2])];
+    });
+    const conts = ['NA', 'EU'].filter(k => parks.some(p => continentOf(p) === k));
+    f.continent.setOptions(conts.map(k => ({ value: k, label: CONTINENT_NAMES[k] })));
+    { const fc = document.getElementById('f-continent'); if (fc) fc.hidden = conts.length < 2; }
+    setCountryOptions();
     setPlaceOptions();
+  }
+  // Countries of the continents picked (or all of them).
+  function setCountryOptions() {
+    const countries = COUNTRY_ORDER.filter(c => parks.some(p => countryOf(p) === c) &&
+      f.continent.has(EU_CODES.has(c) ? 'EU' : 'NA'));
+    f.country.setOptions(countries.map(c => ({ value: c, label: COUNTRY_NAMES[c],
+      group: EU_CODES.has(c) ? 'Europe' : 'North America' })));
+    { const fc = document.getElementById('f-country'); if (fc) fc.hidden = countries.length < 2; }
   }
   // Regions and states (or provinces) of the countries picked: the US ones first, then Canada's.
   function setPlaceOptions() {
     const cs = placeCountries();
     const uniq = arr => [...new Set(arr)].sort((a, b) => a.localeCompare(b));
     const regions = [], states = [];
-    cs.forEach(c => {
-      const ps = parks.filter(p => countryOf(p) === c);
-      const group = COUNTRY_NAMES[c];
+    // One group for the US, one for Canada, one for all of Europe.
+    [...new Set(cs.map(miniKey))].forEach(k => {
+      const ps = parks.filter(p => cs.includes(countryOf(p)) && miniKey(countryOf(p)) === k);
+      const group = COUNTRY_NAMES[k];
       regions.push(...uniq(ps.flatMap(p => p.regions || [])).map(v => ({ value: v, label: v, group })));
+      if (k === 'EU') return; // a European park's "state" is its country: that's the Country menu
       states.push(...[...new Set(ps.flatMap(p => p.states || []))].sort((a, b) =>
         (STATE_NAMES[a] || a).localeCompare(STATE_NAMES[b] || b)).map(v => ({ value: v, label: STATE_NAMES[v] || v, group })));
     });
     f.region.setOptions(regions);
     f.state.setOptions(states);
+    { const fs = document.getElementById('f-state'); if (fs) fs.hidden = !states.length; }
     const words = cs.length === 1 && cs[0] === 'CA' ? ['All provinces', 'provinces']
       : cs.includes('CA') ? ['All states and provinces', 'states and provinces'] : ['All states', 'states'];
     f.state.setLabels(...words);
@@ -1431,13 +1494,14 @@
     return isListed(p) && passesMust(p) && passesFilters(p);
   }
   function filtersOn() {
-    return !!f.search.value.trim() || [f.type, f.country, f.region, f.state, f.status, f.month].some(m => m.chosen.size);
+    return !!f.search.value.trim() || [f.type, f.continent, f.country, f.region, f.state, f.status, f.month].some(m => m.chosen.size);
   }
   function passesFilters(p) {
     const q = f.search.value.trim().toLowerCase();
     if (q && !(`${p.name} ${p.designation} ${(p.states || []).map(s => STATE_NAMES[s] || s).join(' ')}`
       .toLowerCase().includes(q))) return false;
     if (!f.type.has(p.type)) return false;
+    if (!f.continent.has(continentOf(p))) return false;
     if (!f.country.has(countryOf(p))) return false;
     if (!f.region.any(p.regions || [])) return false;
     if (!f.state.any(p.states || [])) return false;
@@ -2497,10 +2561,11 @@
       const landsP = fetch('data/lands.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : { parks: [] })).catch(() => ({ parks: [] }));
       const stateP = fetch('data/state_parks.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : { parks: [] })).catch(() => ({ parks: [] }));
       const canadaP = fetch('data/canada_parks.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : { parks: [] })).catch(() => ({ parks: [] }));
+      const europeP = fetch('data/europe_parks.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : { parks: [] })).catch(() => ({ parks: [] }));
       const res = await fetch('data/parks.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const payload = await res.json();
-      parks = [...(payload.parks || []), ...((await landsP).parks || []), ...((await stateP).parks || []), ...((await canadaP).parks || [])];
+      parks = [...(payload.parks || []), ...((await landsP).parks || []), ...((await stateP).parks || []), ...((await canadaP).parks || []), ...((await europeP).parks || [])];
       groups = payload.categories || [];
       parkById = new Map(parks.map(p => [p.id, p]));
     } catch (err) {

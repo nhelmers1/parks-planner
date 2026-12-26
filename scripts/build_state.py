@@ -504,7 +504,7 @@ def main():
         dsg = u["designation"] if u["designation"].startswith("Québec") else u["designation"].lower()
         size = f" of about {u['acres']:,} acres" if u["acres"] else ""
         summary = short_summary(desc) if desc else (
-            f"A {dsg}{size} in {STATE_NAMES.get(u['state'], u['state'])}"
+            f"A {dsg}{size} in {'the ' if u['state'] in ('GBR', 'NLD', 'IMN', 'FRO') else ''}{STATE_NAMES.get(u['state'], u['state'])}"
             + (f", run by {u['manager']}." if u["manager"] and u["manager"].lower() != "unknown" else "."))
         kind = u.get("kind")
         typ, agency = ("State Park", "STATE") if not CANADA and not EUROPE else ("National Park", "EUNP") if EUROPE else {
