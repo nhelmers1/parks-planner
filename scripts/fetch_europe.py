@@ -43,6 +43,14 @@ COUNTRIES = {
 ALIAS = {"XKS": "XKX"}
 # Mainland Europe and its islands (leaves out French Guiana, Réunion, the Caribbean...).
 BOX = (-32.0, 34.0, 45.0, 82.0)
+CANARIES = (-18.5, 27.5, -13.0, 29.5)  # Teide, Timanfaya, Garajonay...
+# Countries Wikidata gives without a 3-letter code (the Kingdom of the Netherlands).
+COUNTRY_ITEMS = {"Q29999": "NLD", "Q55": "NLD"}
+# Listed as national parks on Wikidata but not ones: proposed, an arboretum, nature reserves,
+# a former park that is now a biosphere reserve.
+NOT_PARKS = {"Glyndŵr National Park", "Lestra", "Tynwald National Park and Arboretum", "Špakovska parks",
+             'Réserve naturelle domaniale "Lesse et Lomme"', "Skiritida forest", "Brú na Bóinne national park",
+             "Salzburger Lungau and Kärntner Nockberge"}
 
 
 def get(url, params=None, data=None, timeout=300, tries=4):
@@ -74,11 +82,11 @@ def overpass(q, timeout=700):
     return None
 
 
-SELECT = """SELECT ?p ?pLabel ?iso ?coord ?area ?article ?dissolved WHERE {{
+SELECT = """SELECT ?p ?pLabel ?c ?iso ?coord ?area ?article ?dissolved WHERE {{
   {where}
-  ?p wdt:P17 ?c . ?c wdt:P298 ?iso .
+  ?p wdt:P17 ?c . OPTIONAL {{ ?c wdt:P298 ?iso }}
   OPTIONAL {{ ?p wdt:P625 ?coord }}
-  OPTIONAL {{ ?p wdt:P2046 ?area }}
+  OPTIONAL {{ ?p p:P2046/psn:P2046/wikibase:quantityAmount ?area }}
   OPTIONAL {{ ?p wdt:P576 ?dissolved }}
   OPTIONAL {{ ?article schema:about ?p ; schema:isPartOf <https://en.wikipedia.org/> }}
   SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en,mul" }}
@@ -98,15 +106,18 @@ def park_list():
     parks = {}
     for r in rows:
         qid = r["p"]["value"].rsplit("/", 1)[1]
-        iso = ALIAS.get(r["iso"]["value"], r["iso"]["value"])
+        iso = (r.get("iso") or {}).get("value") or COUNTRY_ITEMS.get(r["c"]["value"].rsplit("/", 1)[1], "")
+        iso = ALIAS.get(iso, iso)
         name = r["pLabel"]["value"]
-        if iso not in COUNTRIES or "dissolved" in r or re.fullmatch(r"Q\d+", name) or "regional" in name.lower():
+        if iso not in COUNTRIES or "dissolved" in r or re.fullmatch(r"Q\d+", name) or "regional" in name.lower() \
+                or "urban park" in name.lower() or name in NOT_PARKS:
             continue
         lat = lon = None
         m = re.match(r"Point\(([-\d.eE]+) ([-\d.eE]+)\)", (r.get("coord") or {}).get("value", ""))
         if m:
             lon, lat = float(m.group(1)), float(m.group(2))
-            if not (BOX[0] <= lon <= BOX[2] and BOX[1] <= lat <= BOX[3]):
+            if not (BOX[0] <= lon <= BOX[2] and BOX[1] <= lat <= BOX[3]) and not \
+                    (CANARIES[0] <= lon <= CANARIES[2] and CANARIES[1] <= lat <= CANARIES[3]):
                 continue
         p = parks.setdefault(qid, {"qid": qid, "name": name, "iso3": iso, "lat": lat, "lon": lon, "area_km2": None,
                                    "enwiki": None})
@@ -114,7 +125,7 @@ def park_list():
             p["enwiki"] = urllib.parse.unquote(r["article"]["value"].rsplit("/", 1)[1]).replace("_", " ")
         if r.get("area"):
             try:
-                p["area_km2"] = max(p["area_km2"] or 0, float(r["area"]["value"]))
+                p["area_km2"] = max(p["area_km2"] or 0, float(r["area"]["value"]) / 1e6)  # normalized to m2
             except ValueError:
                 pass
         if p["lat"] is None and lat is not None:
