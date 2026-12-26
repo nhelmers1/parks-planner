@@ -46,6 +46,7 @@ BOX = (-32.0, 34.0, 45.0, 82.0)
 CANARIES = (-18.5, 27.5, -13.0, 29.5)  # Teide, Timanfaya, Garajonay...
 # Countries Wikidata gives without a 3-letter code (the Kingdom of the Netherlands).
 COUNTRY_ITEMS = {"Q29999": "NLD", "Q55": "NLD"}
+OSM_LISTED = ["NL", "EE", "LU", "PT", "CY"]
 # Listed as national parks on Wikidata but not ones: proposed, an arboretum, nature reserves,
 # a former park that is now a biosphere reserve.
 NOT_PARKS = {"Glyndŵr National Park", "Lestra", "Tynwald National Park and Arboretum", "Špakovska parks",
@@ -95,12 +96,15 @@ SELECT = """SELECT ?p ?pLabel ?c ?iso ?coord ?area ?article ?dissolved WHERE {{
 
 def park_list():
     rows = sparql(SELECT.format(where="?p wdt:P31/wdt:P279* wd:Q46169 . ?p wdt:P17 ?cc . ?cc wdt:P30 wd:Q46 ."))
-    # The Netherlands' parks are typed with a local class that isn't linked to "national park":
-    # take them from OpenStreetMap's national park outlines there, by their Wikidata ids.
-    d = overpass('[out:json][timeout:300];area["ISO3166-1"="NL"][admin_level=2]->.a;'
-                 'relation["boundary"="national_park"]["wikidata"](area.a);out tags;', timeout=400)
-    nl = sorted({e["tags"]["wikidata"] for e in (d or {}).get("elements", []) if re.fullmatch(r"Q\d+", e["tags"].get("wikidata", ""))})
-    print(f"  {len(rows)} rows from Wikidata, {len(nl)} Dutch parks from OpenStreetMap", flush=True)
+    # The Netherlands' and Estonia's parks are typed with local classes that aren't linked to
+    # "national park": take them from OpenStreetMap's national park outlines there, by Wikidata id.
+    nl = []
+    for cc in OSM_LISTED:
+        d = overpass(f'[out:json][timeout:300];area["ISO3166-1"="{cc}"][admin_level=2]->.a;'
+                     'relation["boundary"="national_park"]["wikidata"](area.a);out tags;', timeout=400)
+        nl += sorted({e["tags"]["wikidata"] for e in (d or {}).get("elements", []) if re.fullmatch(r"Q\d+", e["tags"].get("wikidata", ""))})
+        time.sleep(5)
+    print(f"  {len(rows)} rows from Wikidata, {len(nl)} more parks from OpenStreetMap", flush=True)
     if nl:
         rows += sparql(SELECT.format(where="VALUES ?p { " + " ".join("wd:" + q for q in nl) + " }"))
     parks = {}

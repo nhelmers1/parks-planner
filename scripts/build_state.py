@@ -257,7 +257,7 @@ def tidy_eu(name):
     n = EU_NAMES.get(n, n)
     n = re.sub(r"\bnational park\b", "National Park", n, flags=re.I)
     # "National Park Brijuni" -> "Brijuni National Park"
-    n = re.sub(r"^National (Nature |Marine )?Park (.+)$", lambda m: f"{m.group(2)} National {m.group(1) or ''}Park", n)
+    n = re.sub(r"^National (Nature |Marine )?Park (?!of )(.+)$", lambda m: f"{m.group(2)} National {m.group(1) or ''}Park", n)
     n = tidy_name(n)
     return n[0].upper() + n[1:]
 
