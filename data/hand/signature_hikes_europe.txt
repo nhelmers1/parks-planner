@@ -1,0 +1,59 @@
+# Signature hikes for Europe's national parks: park id|hike|miles|gain (ft)|rt, loop or ow
+eu-swiss-national-park-ch|Zernez to Macun Lakes and Lavin|13|4900|ow
+eu-hohe-tauern-national-park-at|Krimml Waterfalls Trail|5.3|1400|rt
+eu-hohe-tauern-national-park-at|Gamsgrube Trail above the Pasterze Glacier|5.5|500|rt
+eu-berchtesgaden-national-park-de|Königssee boat, Salet to Obersee and Röthbach Falls|4|300|rt
+eu-gran-paradiso-national-park-it|Pont to Rifugio Vittorio Emanuele II|5.6|2500|rt
+eu-crins-national-park-fr|Pré de Madame Carle to Refuge du Glacier Blanc|7|2600|rt
+eu-vanoise-national-park-fr|Pralognan to Col de la Vanoise|8.7|3000|rt
+eu-mercantour-national-park-fr|Vallée des Merveilles|8|2600|rt
+eu-pyr-n-es-national-park-fr|Cirque de Gavarnie|5.6|1000|rt
+eu-ordesa-y-monte-perdido-national-park-es|Ordesa Valley to Cola de Caballo|10.9|1900|rt
+eu-picos-de-europa-national-park-es|Cares Gorge (Poncebos to Caín)|7.5|1000|ow
+eu-teide-national-park-es|Mount Teide via Montaña Blanca|10.5|4500|rt
+eu-caldera-de-taburiente-national-park-es|Los Brecitos to Playa de Taburiente|7.5|2400|ow
+eu-garajonay-national-park-es|Alto de Garajonay|3|700|rt
+eu-sierra-nevada-national-and-natural-park-es|Mulhacén from Hoya del Portillo|13|3700|rt
+eu-triglav-national-park-si|Savica Waterfall|1|500|rt
+eu-triglav-national-park-si|Seven Triglav Lakes Valley|12|4000|rt
+eu-tatra-national-park-pl|Morskie Oko and Czarny Staw|10.5|1300|rt
+eu-tatra-national-park-sk|Rysy from Štrbské Pleso|9.5|4600|rt
+eu-slovak-paradise-national-park-sk|Suchá Belá Gorge|5.6|1500|loop
+eu-plitvice-lakes-national-park-hr|Upper and Lower Lakes (Route C)|5|500|loop
+eu-krka-national-park-hr|Skradinski Buk Loop|1.2|100|loop
+eu-paklenica-national-park-hr|Velika Paklenica Canyon to Manita Peć|6|2000|rt
+eu-durmitor-national-park-me|Black Lake Loop|2.2|100|loop
+eu-durmitor-national-park-me|Bobotov Kuk from Sedlo|6|2500|rt
+eu-lake-district-national-park-gb|Scafell Pike from Wasdale Head|5.5|3000|rt
+eu-lake-district-national-park-gb|Helvellyn via Striding Edge|8|3000|loop
+eu-eryri-national-park-gb|Snowdon via the Pyg Track|7|2400|rt
+eu-cairngorms-national-park-gb|Cairn Gorm and Ben Macdui|11|3300|loop
+eu-peak-district-national-park-gb|Kinder Scout from Edale|9|1600|loop
+eu-yorkshire-dales-national-park-gb|Malham Cove and Gordale Scar|7|900|loop
+eu-pembrokeshire-coast-national-park-gb|St Davids Head|4|500|loop
+eu-bannau-brycheiniog-national-park-gb|Pen y Fan from Pont ar Daf|4.5|1500|rt
+eu-bannau-brycheiniog-national-park-gb|Four Falls Trail|4.5|700|loop
+eu-loch-lomond-and-the-trossachs-national-park-gb|Ben Lomond|7.5|3100|rt
+eu-killarney-national-park-ie|Torc Waterfall and Torc Mountain|5|1500|rt
+eu-wicklow-mountains-national-park-ie|Glendalough Spinc Loop|6|1300|loop
+eu-vatnaj-kull-national-park-is|Svartifoss Waterfall|3.4|400|rt
+eu-jotunheimen-national-park-no|Besseggen Ridge|8.7|3600|ow
+eu-lofotodden-national-park-no|Ryten and Kvalvika Beach|5|1500|rt
+eu-jostedalsbreen-national-park-no|Briksdal Glacier|3.5|600|rt
+eu-abisko-national-park-se|Abisko Canyon Trail|2|100|loop
+eu-oulanka-national-park-fi|Little Bear's Ring (Pieni Karhunkierros)|7.5|1000|loop
+eu-pallas-yll-stunturi-national-park-fi|Hetta-Pallas Trail|34|3600|ow
+eu-koli-national-park-fi|Ukko-Koli Summit Loop|2|500|loop
+eu-saxon-switzerland-national-park-de|Bastei and Schwedenlöcher|4|900|loop
+eu-bohemian-switzerland-national-park-cz|Pravčická Brána and Edmund's Gorge|9|1300|ow
+eu-cinque-terre-national-park-it|Sentiero Azzurro (Monterosso to Riomaggiore)|7.5|2300|ow
+eu-gran-sasso-e-monti-della-laga-national-park-it|Corno Grande from Campo Imperatore|6|3000|rt
+eu-calanques-national-park-fr|Calanque d'En-Vau from Col de la Gardiole|4.5|1300|rt
+eu-pindus-national-park-gr|Vikos Gorge (Monodendri to Vikos)|8.4|2300|ow
+eu-samaria-national-park-gr|Samaria Gorge|10|300|ow
+eu-mount-olympus-national-park-gr|Prionia to Refuge A (Spilios Agapitos)|6|3400|rt
+eu-thethi-national-park-al|Valbona Pass (Theth to Valbona)|11|3300|ow
+eu-rila-national-park-bg|Seven Rila Lakes|5.5|1300|loop
+eu-pirin-national-park-bg|Vihren from Vihren Hut|6|3300|rt
+eu-tara-national-park-rs|Banjska Stena Viewpoint|5|600|rt
+eu-curonian-spit-national-park-lt|Parnidis Dune|1.5|150|loop
