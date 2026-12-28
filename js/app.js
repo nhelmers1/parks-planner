@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.27.0';
+  const APP_VERSION = '0.28.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -333,7 +333,7 @@
     el('div', {}, [el('span', { class: 'lg-shape', text: '◆' }), 'History site']),
     el('div', {}, [el('span', { class: 'lg-shape', text: '■' }), 'State or provincial park']),
     el('div', {}, [el('span', { class: 'lg-shape', text: '▲' }), 'Forest, BLM or wilderness']),
-    el('div', { class: 'lg-note', text: 'Faded = weaker match for you. Zoom in to see forests, wilderness and smaller sites, then visitor centers and campgrounds.' }),
+    el('div', { class: 'lg-note', text: 'Faded = weaker match for you. Zoomed far out, only your best matches show. Zoom in to see every national park, then forests, wilderness and smaller sites, then visitor centers and campgrounds.' }),
     ]));
     L.DomEvent.disableClickPropagation(box);
     return box;
@@ -551,7 +551,26 @@
   // they're open, marked or in your route results.
   const LAND_ZOOM = 7;
   const keepLand = p => p.id === selectedId || statusOf(p) !== 'none' || !!(routeIds && routeIds.has(p.id));
-  const onMapNow = p => isShown(p) && (map.getZoom() > FAR_ZOOM || keepWhenFar(p))
+  // Further out than FAR_ZOOM, national parks need a good match too, or places packed with them
+  // (Europe) turn into one blob: 90% for a continent or wider, 80% for a few countries.
+  // If that leaves too few parks (low sliders, or a List filter), the bar drops in steps of 5.
+  const CONTINENT_ZOOM = 4;
+  const FAR_MIN_PARKS = 40;
+  let farCutoff = 0; // worked out in updateDots
+  function findFarCutoff() {
+    const z = map.getZoom();
+    if (z > FAR_ZOOM) return 0;
+    const pcts = parks.filter(p => p.type === 'National Park' && isShown(p)).map(matchPct);
+    let cut = z < CONTINENT_ZOOM ? 90 : 80;
+    while (cut > 0 && pcts.filter(x => x == null || x >= cut).length < FAR_MIN_PARKS) cut -= 5;
+    return cut;
+  }
+  const passesFar = p => {
+    if (!farCutoff || keepLand(p)) return true; // open, marked and route parks always show
+    const pct = matchPct(p);
+    return pct == null || pct >= farCutoff;
+  };
+  const onMapNow = p => isShown(p) && (map.getZoom() > FAR_ZOOM || (keepWhenFar(p) && passesFar(p)))
     && (!(isLand(p) || isState(p)) || map.getZoom() >= LAND_ZOOM || keepLand(p));
   // Areas (outlines) wait until you zoom in; far out, parks are just their markers.
   const boundsCache = new Map();
@@ -572,6 +591,7 @@
 
   // A park gets a dot only when its outline is too small to see or click.
   function updateDots() {
+    farCutoff = findFarCutoff();
     markerById.forEach((m, id) => {
       const p = parkById.get(id);
       const show = onMapNow(p); // every park keeps its marker so you can tell its kind at a glance
@@ -2524,6 +2544,7 @@
       markerById.forEach((m, id) => m.setStyle(dotStyle(parkById.get(id))));
       outlineLayers.forEach((layer, id) => layer.setStyle(outlineStyle(parkById.get(id))));
       if (settings.minMatch || mustList().length || hadMust) { updateDots(); applyTrailSetting(); showMinMatch(); }
+      else if (map.getZoom() <= FAR_ZOOM) updateDots(); // the zoomed-out view goes by match
       hadMust = mustList().length > 0;
     }, 300);
   });
