@@ -20,7 +20,7 @@ computer.
 
 ## Your personal data
 
-Visited, want to visit, notes and preferences are saved in your browser on
+Visited, visit dates, want to visit, notes and preferences are saved in your browser on
 each device, never in this repository. Use the **Backup** tab to download a
 backup file now and then, especially after a trip.
 

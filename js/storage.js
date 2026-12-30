@@ -9,7 +9,15 @@
     return { version: 1, parks: {}, prefs: {}, trips: {}, updatedAt: null };
   }
 
+  // The saved text is only read again after it changes: checking thousands of parks asks for it each time.
+  let cache = null;
+  window.addEventListener('storage', () => { cache = null; }); // changed in another tab
   function load() {
+    if (!cache) cache = read();
+    return cache;
+  }
+
+  function read() {
     try {
       const raw = localStorage.getItem(KEY);
       if (!raw) return empty();
@@ -27,12 +35,14 @@
   // A change made on this device: save it and tell sync.
   function save(data) {
     data.updatedAt = new Date().toISOString();
+    cache = null;
     localStorage.setItem(KEY, JSON.stringify(data));
     listeners.forEach(fn => { try { fn(data); } catch (err) { console.error(err); } });
   }
 
   // Data that came from another device: save it without sending it back out.
   function replace(data) {
+    cache = null;
     localStorage.setItem(KEY, JSON.stringify({ ...empty(), ...data }));
   }
 
