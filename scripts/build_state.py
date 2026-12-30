@@ -523,6 +523,8 @@ def main():
             "basis": {slug_tag(t): [lab, v] for t, (lab, v) in basis.items() if tags.get(t) and v},
             "subs": {sub_slug(k): v for k, v in subs.items() if v},
             "trailheads": kinds["trailhead"], "locations": chosen, "acres": u["acres"],
+            # Lowest and highest ground in meters (Europe's weather picks a station near where visitors stay).
+            **({"elev": [round(lo_hi[0]), round(lo_hi[1])]} if EUROPE and lo_hi else {}),
         })
         if not u.get("point"):
             feats.append({"type": "Feature", "properties": {"id": u["id"]},

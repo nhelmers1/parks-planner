@@ -86,12 +86,18 @@ def station_normals(s):
     return got
 
 
-def station_climate(pts, stations):
+def station_climate(pts, stations, elev=None):
+    """Nearest station with normals, but weighing height too: a summit hut 4 miles from a valley
+    village (Triglav's Kredarica, 8,200 ft) is less like where people stay than a valley station
+    20 miles off. The target is a quarter of the way up from the park's lowest ground."""
+    target = elev[0] + 0.25 * (elev[1] - elev[0]) if elev else None
+    def cost(d, s):
+        return d + (abs((s["elevM"] or 0) - target) / 25 if target is not None else 0)  # 1,000 m ~ 40 km
     near = sorted(((bx.min_dist(pts, s["lat"], s["lon"]), s) for s in bx.candidates(pts, stations, 0.8)),
-                  key=lambda x: x[0])
-    for d, s in near[:10]:  # many listed stations have no normals file
+                  key=lambda x: cost(*x))
+    for d, s in near[:12]:  # many listed stations have no normals file
         if d > 80:
-            break
+            continue
         n = station_normals(s)
         if n:
             out = {"station": bx.nice_station_name(s["name"]), "miles": round(d * bx.MI_PER_KM),
@@ -149,7 +155,7 @@ def main():
     out, n_station, n_model = {}, 0, 0
     for i, p in enumerate(parks):
         pts, prev = bx.park_points(p, shapes.get(p["id"])), old.get(p["id"], {})
-        clim = station_climate(pts, stations) if stations else None
+        clim = station_climate(pts, stations, p.get("elev")) if stations else None
         if clim:
             n_station += 1
         else:

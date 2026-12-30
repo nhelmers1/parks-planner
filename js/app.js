@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.29.1';
+  const APP_VERSION = '0.29.2';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -787,16 +787,62 @@
     applyTrailSetting();
   });
 
+  // Park outlines come in sets. The US ones load with the app; Canada's and Europe's (and any
+  // later ones) load the first time the map, a route or an open park reaches them, so the app
+  // doesn't download outlines for places you aren't looking at.
+  const OUTLINE_SETS = [
+    { url: 'data/canada_boundaries.geojson', box: [[41, -141.5], [84, -52]] },
+    { url: 'data/europe_boundaries.geojson', box: [[27, -32], [82, 45]] },
+  ];
+  const outlineOpts = {
+    style: feature => {
+      const p = parkById.get(feature.properties.id);
+      return p ? outlineStyle(p) : {};
+    },
+    onEachFeature: (feature, layer) => {
+      const p = parkById.get(feature.properties.id);
+      if (!p) return;
+      outlineLayers.set(p.id, layer);
+      shapes.set(p.id, feature.geometry);
+      layer.bindTooltip(p.name, { sticky: true });
+      layer.on('click', () => { lastParkTap = Date.now(); openDetail(p.id); });
+    },
+  };
+  function loadOutlineSet(set) {
+    if (!set.loading) {
+      set.loading = fetch(set.url, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null)
+        .then(geo => {
+          if (!geo || !geo.features || !outlineGroup) { set.loading = null; return; }
+          outlineGroup.addData(geo);
+          parkById.forEach(p => updateAgainDash(p));
+          applyTrailSetting();
+          updateDots();
+        });
+    }
+    return set.loading;
+  }
+  // Every set that overlaps these bounds (a Leaflet LatLngBounds), loaded.
+  function outlinesFor(bounds) {
+    if (!outlineGroup || !bounds) return Promise.resolve();
+    return Promise.all(OUTLINE_SETS.filter(st => bounds.intersects(L.latLngBounds(st.box))).map(loadOutlineSet));
+  }
+  // From the map: only once you're zoomed in that far, or looking at the place itself
+  // (the whole-US view touches southern Canada but shouldn't load all of it).
+  function outlinesForMap() {
+    const b = map.getBounds(), c = map.getCenter();
+    if (!outlineGroup) return;
+    OUTLINE_SETS.filter(st => b.intersects(L.latLngBounds(st.box)) &&
+      (map.getZoom() >= 6 || L.latLngBounds(st.box).contains(c))).forEach(loadOutlineSet);
+  }
+  const outlinesForCoords = coords => (coords && coords.length ? outlinesFor(L.latLngBounds(coords)).catch(() => {}) : Promise.resolve());
+  map.on('moveend', outlinesForMap);
+
   async function loadOutlines() {
     try {
       if (outlineGroup) return; // already loaded
       const landsP = fetch('data/lands_boundaries.geojson', { cache: 'no-cache' })
         .then(r => (r.ok ? r.json() : null)).catch(() => null);
       const stateP = fetch('data/state_boundaries.geojson', { cache: 'no-cache' })
-        .then(r => (r.ok ? r.json() : null)).catch(() => null);
-      const canadaP = fetch('data/canada_boundaries.geojson', { cache: 'no-cache' })
-        .then(r => (r.ok ? r.json() : null)).catch(() => null);
-      const europeP = fetch('data/europe_boundaries.geojson', { cache: 'no-cache' })
         .then(r => (r.ok ? r.json() : null)).catch(() => null);
       const res = await fetch('data/boundaries.geojson', { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -806,28 +852,12 @@
       // Forests and other lands first, so park areas sit on top of them.
       if (lands && lands.features) geo.features = [...lands.features, ...geo.features];
       if (state && state.features) geo.features = [...geo.features, ...state.features];
-      const canada = await canadaP;
-      if (canada && canada.features) geo.features = [...geo.features, ...canada.features];
-      const europe = await europeP;
-      if (europe && europe.features) geo.features = [...geo.features, ...europe.features];
-      outlineGroup = L.geoJSON(geo, {
-        style: feature => {
-          const p = parkById.get(feature.properties.id);
-          return p ? outlineStyle(p) : {};
-        },
-        onEachFeature: (feature, layer) => {
-          const p = parkById.get(feature.properties.id);
-          if (!p) return;
-          outlineLayers.set(p.id, layer);
-          shapes.set(p.id, feature.geometry);
-          layer.bindTooltip(p.name, { sticky: true });
-          layer.on('click', () => { lastParkTap = Date.now(); openDetail(p.id); });
-        },
-      }).addTo(outlines);
+      outlineGroup = L.geoJSON(geo, outlineOpts).addTo(outlines);
       parkById.forEach(p => updateAgainDash(p));
       applyTrailSetting();
       addStripePattern();
       updateDots();
+      outlinesForMap();
     } catch (err) {
       console.error('Could not load park outlines', err);
       // Say so on the map (instead of failing quietly) and offer a retry.
@@ -865,6 +895,8 @@
     const outline = outlineLayers.get(p.id);
     setTimeout(() => {
       if (outline) map.fitBounds(outline.getBounds(), { ...fitPad(30), maxZoom: 11 });
+      // Outline not loaded yet (Canada, Europe): fit its box; moving there loads it.
+      else if (p.bbox && p.hasBoundary !== false) map.fitBounds([[p.bbox[1], p.bbox[0]], [p.bbox[3], p.bbox[2]]], { ...fitPad(30), maxZoom: 11 });
       else if (p.lat != null) map.setView([p.lat, p.lon], 10);
     }, 50);
   }
@@ -2212,6 +2244,7 @@
       }
       const maxMiles = Number(milesInput.value);
       const stopIds = new Set(points.map(pt => pt.parkId).filter(Boolean));
+      await outlinesForCoords(r.coords);
       const list = RouteSearch.parksNear(r.coords, parks.filter(p => isShown(p) && !isPlacePark(p, points)), shapes, maxMiles);
       localStorage.setItem(ROUTE_KEY, JSON.stringify({ mode: 'route', points, maxMiles, tripId: currentTrip }));
       drawRoute(r, points, list, stopIds);
@@ -2586,6 +2619,7 @@
       routeStatus.textContent = 'Finding the place…';
       const pt = await resolvePlace(input);
       const maxMiles = Number(milesInput.value);
+      await outlinesForCoords([[pt.lat - 2, pt.lon - 3], [pt.lat + 2, pt.lon + 3]]);
       const list = RouteSearch.parksNear([[pt.lat, pt.lon], [pt.lat, pt.lon]], parks.filter(p => isShown(p) && !isPlacePark(p, [pt])), shapes, maxMiles);
       localStorage.setItem(ROUTE_KEY, JSON.stringify({ mode: 'near', points: [pt], maxMiles }));
       drawCircle(pt, maxMiles, list);
