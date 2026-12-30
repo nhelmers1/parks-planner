@@ -11,7 +11,7 @@
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=0.28.0">
+  <link rel="stylesheet" href="css/style.css?v=0.29.0">
 </head>
 <body>
   <header class="topbar">
@@ -64,7 +64,7 @@
       <div class="panel">
         <div class="list-controls">
           <div class="search-line">
-            <input id="f-search" type="search" placeholder="Search parks" aria-label="Search parks">
+            <input id="f-search" type="search" placeholder="Search parks, trails, landmarks" aria-label="Search parks, trails and landmarks">
             <button id="f-toggle" class="button filters-btn" type="button" aria-expanded="false">Filters</button>
           </div>
           <div id="f-type" class="multi" data-all="All types" data-noun="types"></div>
@@ -83,6 +83,7 @@
           </select>
           <button id="f-clear" class="link-button" type="button">Clear</button>
         </div>
+        <div id="list-top"></div>
         <p id="list-status" class="muted small">Loading parks…</p>
         <ul id="park-list" class="park-list"></ul>
       </div>
@@ -202,11 +203,11 @@
   </aside>
 
   <script src="vendor/leaflet/leaflet.js"></script>
-  <script src="js/storage.js?v=0.28.0"></script>
-  <script src="js/sync-config.js?v=0.28.0"></script>
-  <script src="js/sync.js?v=0.28.0"></script>
-  <script src="js/match.js?v=0.28.0"></script>
-  <script src="js/route.js?v=0.28.0"></script>
-  <script src="js/app.js?v=0.28.0"></script>
+  <script src="js/storage.js?v=0.29.0"></script>
+  <script src="js/sync-config.js?v=0.29.0"></script>
+  <script src="js/sync.js?v=0.29.0"></script>
+  <script src="js/match.js?v=0.29.0"></script>
+  <script src="js/route.js?v=0.29.0"></script>
+  <script src="js/app.js?v=0.29.0"></script>
 </body>
 </html>

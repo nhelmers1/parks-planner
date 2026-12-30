@@ -620,3 +620,38 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 24px 0 12px; }
 .mini-switch button { font-size: 13px; padding: 3px 12px; }
 .multi-group { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; opacity: .65; padding: 8px 10px 2px; }
 .multi[hidden] { display: none !important; }
+
+/* Top of the List: Place of the Day and progress */
+.day-card { display: flex; gap: 12px; align-items: flex-start; width: 100%; padding: 10px; margin: 2px 0 10px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--card); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.day-card .row-thumb { width: 88px; height: 88px; }
+.day-label { font-size: 12px; font-weight: 700; color: var(--green); }
+:root[data-theme=dark] .day-label { color: #8fd0a0; }
+.day-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.35; }
+.progress-box { border: 1px solid var(--line); border-radius: 12px; background: var(--card); padding: 10px 12px; margin: 0 0 10px; }
+.progress-box summary { cursor: pointer; }
+.progress-box summary .muted { margin-left: 8px; }
+.progress-row { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; margin-top: 10px; font-size: 14px; }
+.progress-row .bar { grid-column: 1 / -1; }
+.progress-box p { margin: 10px 0 0; }
+.row-found { color: var(--green); font-weight: 600; }
+:root[data-theme=dark] .row-found { color: #8fd0a0; }
+.list-end { height: 1px; }
+
+/* Visit dates */
+.visit-dates { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 8px; }
+.visit-dates[hidden] { display: none; }
+.date-chip { display: inline-flex; align-items: center; background: #dbe8f7; color: #1f4f86; border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 13px; font-weight: 600; }
+.date-chip button { border: 0; background: none; color: inherit; font: inherit; padding: 4px 7px; cursor: pointer; }
+:root[data-theme=dark] .date-chip { background: #1f3550; color: #a9c8ee; }
+.date-add { display: inline-flex; align-items: center; gap: 6px; }
+.date-add input { font: inherit; padding: 4px 8px; min-width: 130px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+
+/* Trips split into days */
+.trip-day { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 2px; padding-top: 8px; border-top: 1px solid var(--line); }
+.trip-day:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.trip-nights { margin: 0 0 0 20px; }
+.trip-nights select { font: inherit; font-size: 13px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--muted); }
+.trip-nights.on select { color: var(--ink); font-weight: 600; border-color: #5b3a8c; }
+@media (max-width: 640px) { .trip-nights select, .date-add input { font-size: 16px; } }
+.trip-days { margin: 4px 0; }

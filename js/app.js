@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.28.0';
+  const APP_VERSION = '0.29.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -366,15 +366,20 @@
   // On the map and in searches: also hide weak matches when that setting is on.
   // Parks you marked (want to visit, visited) and the open park always show.
   let matchCache = null;
-  // Match % for a park, or null when no preferences are set. Cached until anything changes.
-  function matchPct(p) {
+  // The full score (matchOf) or just the % (matchPct) for a park, or null when no preferences are set. Cached until anything changes.
+  function matchOf(p) {
     if (!matchCache) {
       matchCache = new Map();
-      matchCache.on = Match.hasAny(UserData.getPrefs(), groups);
+      matchCache.prefs = UserData.getPrefs();
+      matchCache.on = Match.hasAny(matchCache.prefs, groups);
     }
     if (!matchCache.on) return null;
-    if (!matchCache.has(p.id)) matchCache.set(p.id, Match.score(p, UserData.getPrefs(), groups).pct);
+    if (!matchCache.has(p.id)) matchCache.set(p.id, Match.score(p, matchCache.prefs, groups));
     return matchCache.get(p.id);
+  }
+  function matchPct(p) {
+    const m = matchOf(p);
+    return m && m.pct;
   }
   function passesMatch(p) {
     if (!settings.minMatch || p.id === selectedId) return true;
@@ -635,6 +640,70 @@
   const queueLabels = () => { clearTimeout(labelTimer); labelTimer = setTimeout(updateLabels, 120); };
   map.on('moveend zoomend', queueLabels);
 
+  // ----- Searching for trails and landmarks: "Half Dome" finds Yosemite -----
+  // "Haleakalā" and "haleakala", "Angel's" and "angels" read the same.
+  const plainCache = new Map();
+  function plainText(t) {
+    if (!plainCache.has(t)) {
+      if (plainCache.size > 60000) plainCache.clear();
+      plainCache.set(t, (t || '').normalize('NFD').replace(/[\u0300-\u036f'’ʻ.]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim());
+    }
+    return plainCache.get(t);
+  }
+  let featureNames = null; // parkId -> [{ name, kind, plain }], built on the first search
+  let trailNames = {};
+  function loadFeatureNames() {
+    if (loadFeatureNames.started) return;
+    loadFeatureNames.started = true;
+    Promise.all([getJson('data/trail_names.json'), extrasReady]).then(([names]) => {
+      trailNames = names;
+      featureNames = null; featureSearch = { q: null, hits: new Map() };
+      loadFeatureNames.then.forEach(fn => fn());
+    });
+  }
+  loadFeatureNames.then = []; // what to redo once the names are in
+  function buildFeatureNames() {
+    featureNames = new Map();
+    parks.forEach(p => {
+      const x = extras[p.id] || {}, seen = new Set(), list = [];
+      const add = (name, kind) => {
+        const plain = plainText(name);
+        if (!plain || seen.has(plain)) return;
+        seen.add(plain); list.push({ name, kind, plain });
+      };
+      (x.signature || []).forEach(h => add(h.name, 'hike'));
+      (p.locations || []).forEach(l => add(l.name, (l.kind || '').toLowerCase()));
+      (x.hikes || []).forEach(h => add(h.name, 'hike'));
+      ((x.trails || {}).list || []).forEach(t => add(t.name, 'trail'));
+      (trailNames[p.id] || []).forEach(t => add(t, 'trail'));
+      if (list.length) featureNames.set(p.id, list);
+    });
+  }
+  // Parks with a trail or landmark matching the search: id -> { name, kind, rank }.
+  // Everyday words ("lake", "trail") match hundreds of parks, so those searches stay names-only.
+  const MAX_FEATURE_PARKS = 250;
+  let featureSearch = { q: null, hits: new Map() };
+  function featureHits(q) {
+    if (q.length < 4) return new Map();
+    loadFeatureNames();
+    if (featureSearch.q === q) return featureSearch.hits;
+    if (!featureNames) buildFeatureNames();
+    const hits = new Map();
+    featureNames.forEach((list, id) => {
+      let best = null;
+      list.forEach(x => {
+        const at = ` ${x.plain}`.indexOf(` ${q}`); // from the start of a word
+        if (at < 0) return;
+        const rank = x.plain === q ? 3 : at === 0 ? 2 : 1;
+        if (!best || rank > best.rank) best = { name: x.name, kind: x.kind, rank };
+      });
+      if (best) hits.set(id, best);
+    });
+    featureSearch = { q, hits: hits.size > MAX_FEATURE_PARKS ? new Map() : hits };
+    return featureSearch.hits;
+  }
+  const nameHit = (p, q) => plainText(`${p.name} ${p.designation} ${(p.states || []).map(s => STATE_NAMES[s] || s).join(' ')}`).includes(q);
+
   // ----- Find a park by name, from the map -----
   const finder = L.control({ position: 'topleft' });
   finder.onAdd = () => {
@@ -651,14 +720,25 @@
       if (open) setTimeout(() => input.focus(), 0); else { input.value = ''; list.replaceChildren(); }
     } });
     input.addEventListener('input', () => {
-      const q = input.value.trim().toLowerCase();
-      if (q.length < 2) { list.replaceChildren(); return; }
-      const hits = parks.filter(p => isListed(p) && p.name.toLowerCase().includes(q))
-        .sort((a, b) => (b.name.toLowerCase().startsWith(q) - a.name.toLowerCase().startsWith(q)) || (b.type === 'National Park') - (a.type === 'National Park') || a.name.localeCompare(b.name))
-        .slice(0, 8);
-      list.replaceChildren(...(hits.length ? hits.map(p => el('li', { role: 'option', onclick: () => go(p) },
-        [p.name, el('small', { text: (p.states || []).join(', ') })])) : [el('li', { class: 'muted', text: 'No parks found' })]));
+      showHits();
     });
+    const showHits = () => {
+      const q = plainText(input.value);
+      if (q.length < 2) { list.replaceChildren(); return; }
+      const starts = p => plainText(p.name).startsWith(q);
+      const byName = parks.filter(p => isListed(p) && plainText(p.name).includes(q))
+        .sort((a, b) => (starts(b) - starts(a)) || (b.type === 'National Park') - (a.type === 'National Park') || a.name.localeCompare(b.name))
+        .slice(0, 8);
+      // Then parks with a trail or landmark by that name.
+      const features = featureHits(q);
+      const byFeature = parks.filter(p => features.has(p.id) && isListed(p) && !byName.includes(p))
+        .sort((a, b) => features.get(b.id).rank - features.get(a.id).rank || (b.type === 'National Park') - (a.type === 'National Park'))
+        .slice(0, 8 - byName.length);
+      const hits = [...byName, ...byFeature];
+      list.replaceChildren(...(hits.length ? hits.map(p => el('li', { role: 'option', onclick: () => go(p) },
+        [p.name, el('small', { text: byName.includes(p) ? (p.states || []).join(', ') : features.get(p.id).name })])) : [el('li', { class: 'muted', text: 'No parks found' })]));
+    };
+    loadFeatureNames.then.push(() => { if (box.classList.contains('open') && input.value) showHits(); });
     input.addEventListener('keydown', e => {
       if (e.key === 'Enter') { const first = list.querySelector('li[role=option]'); if (first) first.click(); }
       if (e.key === 'Escape') btn.click();
@@ -959,7 +1039,25 @@
       clearTimeout(savedTimer);
       savedTimer = setTimeout(() => { saved.textContent = ''; }, 1500);
     };
-    visited.addEventListener('change', () => save({ visited: visited.checked }));
+    const dates = el('div', { class: 'visit-dates' });
+    const showDates = () => {
+      const list = UserData.getPark(p.id).visitDates || [];
+      dates.hidden = !visited.checked;
+      const set = next => { save({ visitDates: [...new Set(next.filter(Boolean))].sort() }); showDates(); };
+      const add = el('input', { type: 'date', max: localDay(), 'aria-label': 'Date you visited' });
+      // "change" fires on every wheel turn on a phone: take the date once the picker closes.
+      const take = () => { if (add.value && add.value <= localDay()) set([...list, add.value]); };
+      add.addEventListener('blur', take);
+      add.addEventListener('keydown', e => { if (e.key === 'Enter') add.blur(); });
+      dates.replaceChildren(
+        ...list.map(d => el('span', { class: 'date-chip' }, [
+          new Date(`${d}T12:00`).toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' }),
+          el('button', { type: 'button', 'aria-label': 'Remove this date', text: '✕', onclick: () => set(list.filter(x => x !== d)) }),
+        ])),
+        el('label', { class: 'small date-add' }, [list.length ? 'Another visit:' : 'When? (optional)', add]));
+    };
+    visited.addEventListener('change', () => { save({ visited: visited.checked }); showDates(); });
+    showDates();
     want.addEventListener('change', () => save({ want: want.checked }));
     let typing;
     notes.addEventListener('input', () => {
@@ -974,6 +1072,7 @@
         el('label', { class: 'toggle' }, [want, ' Want to visit']),
         saved,
       ]),
+      dates,
       notes,
     ]);
   }
@@ -1088,14 +1187,33 @@
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
   let extrasReady = null;
+  // Airports and weather stations are stored once, with parks pointing at them (see build_extras_us.py).
+  function unpackExtras(d) {
+    const out = {};
+    Object.entries(d.parks || {}).forEach(([id, e]) => {
+      const x = out[id] = { airports: (e.a || []).map(([code, miles]) => {
+        const [name, city, size] = d.airports[code];
+        return { code, name, city, size, miles };
+      }) };
+      if (!e.c) return;
+      const st = d.stations[e.c[0]];
+      x.climate = { ...st, miles: e.c[1] };
+      if (e.t) Object.assign(x.climate, { hi: st.hi.map(v => v + e.t), lo: st.lo.map(v => v + e.t), shiftedFt: e.e });
+      x.monthScores = e.s || st.monthScores;
+      x.bestMonths = e.b || st.bestMonths;
+    });
+    return out;
+  }
   async function loadExtras() {
     try {
       const caP = fetch('data/canada_extras.json').then(r => (r.ok ? r.json() : {})).catch(() => ({}));
       const euP = fetch('data/europe_extras.json').then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+      const usP = getJson('data/us_extras.json');
       const res = await fetch('data/extras.json');
       if (res.ok) extras = (await res.json()).parks || {};
       Object.assign(extras, (await caP).parks || {}); // Canada's parks (Environment Canada weather)
       Object.assign(extras, (await euP).parks || {}); // Europe's national parks
+      Object.assign(extras, unpackExtras(await usP)); // US state parks, forests and wilderness
     } catch (err) { console.warn('No extras', err); }
   }
 
@@ -1153,7 +1271,7 @@
     // Only show hikes when the park service gives distances for at least two of them.
     const hikes = (x.hikes || []).filter(h => h.miles);
     if (hikes.length < 2) {
-      if (x.signature) return [];
+      if (x.signature || p.agency !== 'NPS') return []; // only the park service lists hikes
       return (p.tags || {}).hiking >= 3 || (x.hikes || []).length
         ? [el('h3', { text: 'Hikes' }), el('p', { class: 'muted small', text: 'Limited trail info: the park service doesn\'t list hike distances for this park. Check the official website for trails.' })]
         : [];
@@ -1213,7 +1331,7 @@
     if (window.matchMedia('(hover: hover)').matches) table.addEventListener('mouseover', pick);
     const notes = [];
     if (c && c.model) notes.push(`Weather: 2001-2020 averages from NASA's POWER weather model for the middle of the park (about ${c.elevFt.toLocaleString()} ft). No weather station close by, so treat these as rough. Higher parts of the park can be much colder.`);
-    else if (c) notes.push(`Weather: 30-year averages from the ${c.station} station${EU_CODES.has(countryOf(p)) ? ' (via Meteostat)' : ''} (${c.elevFt.toLocaleString()} ft)${c.miles ? `, ${c.miles} mi from the park` : ''}. Higher parts of the park can be much colder. Precip is rain plus melted snow.`);
+    else if (c) notes.push(`Weather: 30-year averages from the ${c.station} station${EU_CODES.has(countryOf(p)) ? ' (via Meteostat)' : ''} (${c.elevFt.toLocaleString()} ft)${c.miles ? `, ${c.miles} mi from the park` : ''}. ${c.shiftedFt != null ? `Temperatures are adjusted to the middle of the park's height range, about ${c.shiftedFt.toLocaleString()} ft.` : 'Higher parts of the park can be much colder.'} Precip is rain plus melted snow.`);
     if (v) notes.push('Crowds: average visitors per month over the last 3 years.');
     const air = x.airports || [];
     return el('section', { class: 'visit' }, [
@@ -1421,7 +1539,9 @@
     clearTimeout(filterTimer);
     filterTimer = setTimeout(() => { renderMarkers(); applyTrailSetting(); updateFilterNote(); }, 200);
   }
-  f.search.addEventListener('input', filtersChanged);
+  let searchTimer = null;
+  f.search.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(filtersChanged, 120); });
+  loadFeatureNames.then.push(() => { if (f.search.value.trim()) filtersChanged(); });
   f.sort.addEventListener('input', renderList);
   document.getElementById('f-clear').addEventListener('click', () => {
     const zoomOut = placeKey() !== '||' && document.getElementById('view-map').classList.contains('active');
@@ -1517,9 +1637,8 @@
     return !!f.search.value.trim() || [f.type, f.continent, f.country, f.region, f.state, f.status, f.month].some(m => m.chosen.size);
   }
   function passesFilters(p) {
-    const q = f.search.value.trim().toLowerCase();
-    if (q && !(`${p.name} ${p.designation} ${(p.states || []).map(s => STATE_NAMES[s] || s).join(' ')}`
-      .toLowerCase().includes(q))) return false;
+    const q = plainText(f.search.value);
+    if (q && !nameHit(p, q) && !featureHits(q).has(p.id)) return false;
     if (!f.type.has(p.type)) return false;
     if (!f.continent.has(continentOf(p))) return false;
     if (!f.country.has(countryOf(p))) return false;
@@ -1548,25 +1667,147 @@
     }
   }
 
+  // Only the rows near the screen are drawn; more are added as you scroll down.
+  const LIST_CHUNK = 60;
+  let listShown = [], listDrawn = 0, listKey = '';
+  const listEnd = el('li', { class: 'list-end', 'aria-hidden': 'true' });
+  const drawMore = () => {
+    const q = plainText(f.search.value);
+    const next = listShown.slice(listDrawn, listDrawn + LIST_CHUNK);
+    listDrawn += next.length;
+    const list = document.getElementById('park-list');
+    listEnd.remove();
+    list.append(...next.map(p => listRow(p, matchOf(p), q && !nameHit(p, q) ? featureHits(q).get(p.id) : null)));
+    if (listDrawn < listShown.length) list.append(listEnd);
+  };
+  const listWatch = new IntersectionObserver(seen => {
+    if (!seen.some(x => x.isIntersecting)) return;
+    drawMore();
+    // Still in view (a fast scroll)? Watching it afresh reports again.
+    listWatch.unobserve(listEnd);
+    if (listDrawn < listShown.length) listWatch.observe(listEnd);
+  }, { root: document.getElementById('view-list'), rootMargin: '1200px' });
+
   function renderList() {
     const list = document.getElementById('park-list');
-    const prefs = UserData.getPrefs();
-    const scores = new Map();
-    if (Match.hasAny(prefs, groups)) parks.forEach(p => scores.set(p.id, Match.score(p, prefs, groups)));
+    const hasPrefs = Match.hasAny(UserData.getPrefs(), groups);
     const shown = parks.filter(matches);
-    if (f.sort.value === 'match' && scores.size) {
-      shown.sort((a, b) => scores.get(b.id).pct - scores.get(a.id).pct || scores.get(b.id).size - scores.get(a.id).size || a.name.localeCompare(b.name));
+    const q = plainText(f.search.value);
+    // Searching: parks by that name come before parks that only have a trail or landmark by it.
+    const order = new Map(q ? shown.map(p => [p.id, nameHit(p, q) ? 9 : featureHits(q).get(p.id).rank]) : []);
+    const byHit = q ? (a, b) => order.get(b.id) - order.get(a.id) : () => 0;
+    if (f.sort.value === 'match' && hasPrefs) {
+      shown.sort((a, b) => byHit(a, b) || matchOf(b).pct - matchOf(a).pct || matchOf(b).size - matchOf(a).size || a.name.localeCompare(b.name));
     } else {
-      shown.sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
+      const keys = new Map(shown.map(p => [p.id, sortKey(p)]));
+      shown.sort((a, b) => byHit(a, b) || keys.get(a.id).localeCompare(keys.get(b.id)));
     }
     const total = parks.filter(isListed).length;
     let status = `Showing ${shown.length} of ${total} parks`;
     if (mustList().length) status += ' (Must have is on in Preferences)';
-    if (f.sort.value === 'match' && !scores.size) status += '. Set your Preferences to sort by best match.';
+    if (f.sort.value === 'match' && !hasPrefs) status += '. Set your Preferences to sort by best match.';
     document.getElementById('list-status').textContent = status;
-    list.replaceChildren(...shown.map(p => listRow(p, scores.get(p.id))));
-    if (!photos && !listWaiting) { listWaiting = true; Promise.all([photosReady, extrasReady]).then(renderList); }
+    // Same filters as before (back from another tab): keep as many rows as you had scrolled to.
+    const key = JSON.stringify([q, f.sort.value, ...[f.type, f.continent, f.country, f.region, f.state, f.status, f.month].map(m => [...m.chosen])]);
+    const want = key === listKey ? Math.max(LIST_CHUNK, listDrawn) : LIST_CHUNK;
+    listKey = key;
+    listShown = shown; listDrawn = 0;
+    list.replaceChildren();
+    listWatch.unobserve(listEnd);
+    do drawMore(); while (listDrawn < Math.min(want, shown.length));
+    if (listDrawn < shown.length) listWatch.observe(listEnd);
+    renderListTop();
+    if (!listWaiting) { listWaiting = true; Promise.all([photosReady, extrasReady]).then(renderList); }
   }
+
+  // ----- Top of the List: Place of the Day and your progress (hidden while you search or filter) -----
+  const localDay = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  // A steady "random" number for some text, so the same day picks the same park on every device.
+  function hashOf(text) {
+    let h = 2166136261;
+    for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
+    h = Math.imul(h ^ (h >>> 15), 2246822507);
+    return (h ^ (h >>> 13)) >>> 0;
+  }
+  // Somewhere you haven't been, with a photo and a real description. Two days in three it comes
+  // from your best matches; the third day it's from a much wider mix.
+  const DAY_KEY = 'parksPlanner.placeOfDay';
+  const DAY_BEST = 300, DAY_WIDE = 2000;
+  function placeOfDay() {
+    if (!photos || !parks.length) return null;
+    const day = localDay();
+    try {
+      const saved = JSON.parse(localStorage.getItem(DAY_KEY) || 'null');
+      if (saved && saved.day === day && parkById.has(saved.id)) return parkById.get(saved.id); // stays put all day
+    } catch (err) { /* pick again */ }
+    let pool = parks.filter(p => isListed(p) && p.summary && (photos[p.id] || []).length
+      && (p.agency === 'NPS' || p.summarySource || isLand(p)) && !UserData.getPark(p.id).visited);
+    if (!pool.length) return null;
+    if (matchOf(pool[0])) {
+      pool = pool.sort((a, b) => matchOf(b).pct - matchOf(a).pct || matchOf(b).size - matchOf(a).size || (a.id < b.id ? -1 : 1)).slice(0, hashOf(day) % 3 ? DAY_BEST : DAY_WIDE);
+    }
+    const pick = pool.map(p => [hashOf(`${day}|${p.id}`), p]).reduce((a, b) => (b[0] < a[0] ? b : a))[1];
+    localStorage.setItem(DAY_KEY, JSON.stringify({ day, id: pick.id }));
+    return pick;
+  }
+
+  function progressBox() {
+    const isNP = p => p.type === 'National Park';
+    const visited = parks.filter(p => UserData.getPark(p.id).visited);
+    if (!visited.length) return null;
+    const groupsOf = [
+      ['US national parks', p => p.agency === 'NPS' && isNP(p)],
+      ['All National Park Service sites', p => p.agency === 'NPS' && p.type !== 'Wilderness'],
+      ['Forests, BLM land and wilderness', isLand],
+      ['US state parks', p => isState(p) && countryOf(p) === 'US'],
+      ['Canadian national parks', p => p.agency === 'PC' && isNP(p)],
+      ['Canadian provincial parks', p => isState(p) && countryOf(p) === 'CA'],
+      ['European national parks', p => p.agency === 'EUNP'],
+    ];
+    const rows = groupsOf.map(([label, test]) => ({ label, n: visited.filter(test).length, of: parks.filter(test).length }))
+      .filter((x, i) => x.n || i === 0);
+    const states = new Set(visited.filter(p => countryOf(p) === 'US' && (p.states || []).length === 1).map(p => p.states[0])).size;
+    const year = String(new Date().getFullYear());
+    const thisYear = visited.filter(p => (UserData.getPark(p.id).visitDates || []).some(d => d.startsWith(year))).length;
+    const np = rows[0];
+    const box = el('details', { class: 'progress-box' }, [
+      el('summary', {}, [el('strong', { text: 'Your progress' }), el('span', { class: 'muted small', text: `${np.n} of ${np.of} US national parks` })]),
+      ...rows.map(x => el('div', { class: 'progress-row' }, [
+        el('span', { text: x.label }),
+        el('span', { class: 'muted small', text: `${x.n} of ${x.of.toLocaleString()}` }),
+        el('span', { class: 'bar' }, el('span', { class: 'bar-fill', style: `width:${Math.max(x.n ? 1.5 : 0, 100 * x.n / Math.max(1, x.of))}%` })),
+      ])),
+      el('p', { class: 'muted small', text: [`${visited.length} ${visited.length === 1 ? 'place' : 'places'} visited in all`,
+        states ? `in at least ${states} US ${states === 1 ? 'state' : 'states'}` : null,
+        thisYear ? `${thisYear} with a date in ${year}` : null].filter(Boolean).join(', ') + '.' }),
+    ]);
+    box.open = progressOpen;
+    box.addEventListener('toggle', () => { progressOpen = box.open; });
+    return box;
+  }
+  let progressOpen = false;
+
+  function renderListTop() {
+    const box = document.getElementById('list-top');
+    if (!box) return; // a page saved from an older version
+    if (filtersOn()) { box.replaceChildren(); return; }
+    const p = placeOfDay();
+    const m = p && matchOf(p);
+    box.replaceChildren(...[
+      p ? el('button', { type: 'button', class: 'day-card', onclick: () => openDetail(p.id) }, [
+        thumb(p),
+        el('span', { class: 'row-text' }, [
+          el('span', { class: 'day-label', text: 'Place of the Day' }),
+          el('span', { class: 'park-name', text: p.name }),
+          el('span', { class: 'muted small', text: metaLine(p) }),
+          el('span', { class: 'small day-summary', text: p.summary }),
+          m ? el('span', { class: 'badges' }, el('span', { class: `badge match ${matchClass(m.pct)}`, text: `${m.pct}% match` })) : null,
+        ]),
+      ]) : null,
+      progressBox(),
+    ].filter(Boolean));
+  }
+
   let listWaiting = false;
   let previewId = null;
 
@@ -1578,12 +1819,12 @@
     return img;
   }
 
-  function listRow(p, m) {
+  function listRow(p, m, found) {
     const mine = UserData.getPark(p.id);
     const x = extras[p.id];
     const badges = el('span', { class: 'badges' }, [
       m ? el('span', { class: `badge match ${matchClass(m.pct)}`, text: `${m.pct}% match` }) : null,
-      mine.visited ? el('span', { class: 'badge visited', text: 'Visited' }) : null,
+      mine.visited ? el('span', { class: 'badge visited', text: (mine.visitDates || []).length ? `Visited ${mine.visitDates[mine.visitDates.length - 1].slice(0, 4)}` : 'Visited' }) : null,
       mine.want ? el('span', { class: 'badge want', text: 'Want to visit' }) : null,
       mine.notes && mine.notes.trim() ? el('span', { class: 'badge', text: 'Notes' }) : null,
     ]);
@@ -1605,6 +1846,7 @@
       el('span', { class: 'row-text' }, [
         el('span', { class: 'park-name', text: p.name }),
         el('span', { class: 'muted small', text: metaLine(p) }),
+        found ? el('span', { class: 'small row-found', text: `Has ${found.name}${found.kind && !found.name.includes('(') && !plainText(found.name).includes(found.kind) ? ` (${found.kind})` : ''}` }) : null,
         x && x.bestMonths && x.bestMonths.length ? el('span', { class: 'muted small', text: `Best: ${monthRanges(x.bestMonths)}` }) : null,
         badges,
       ]),
@@ -1792,7 +2034,7 @@
     let timer = null, seq = 0;
     const hide = () => { box.replaceChildren(); box.classList.remove('open'); };
     input.addEventListener('input', () => {
-      delete input.dataset.lat; delete input.dataset.lon; delete input.dataset.park;
+      delete input.dataset.lat; delete input.dataset.lon; delete input.dataset.park; delete input.dataset.nights;
       clearTimeout(timer);
       const q = input.value.trim();
       if (q.length < 3) return hide();
@@ -1891,6 +2133,7 @@
   function setPlace(input, pt) {
     input.value = pt.label; input.dataset.lat = pt.lat; input.dataset.lon = pt.lon;
     if (pt.parkId) input.dataset.park = pt.parkId; else delete input.dataset.park;
+    if (pt.nights) input.dataset.nights = pt.nights; else delete input.dataset.nights;
   }
 
   function placeInputs() {
@@ -1901,6 +2144,7 @@
     if (input.dataset.lat) {
       const pt = { label: input.value, lat: Number(input.dataset.lat), lon: Number(input.dataset.lon) };
       if (input.dataset.park) pt.parkId = input.dataset.park;
+      if (input.dataset.nights) pt.nights = Number(input.dataset.nights);
       return pt;
     }
     const found = await RouteSearch.geocode(input.value, 1);
@@ -2077,13 +2321,42 @@
     runRoute(pts, { keepTrip: true });
   }
 
+  // ----- Splitting a trip into days: each stop can be somewhere you spend the night -----
+  const MAX_NIGHTS = 7;
+  const DAY_HOURS = 6; // "Suggest days" keeps each day's driving under this where the stops allow
+  function setNights(nights) { // nights: one number per place in the trip
+    routeResults.points = routeResults.points.map((pt, i) => {
+      const { nights: was, ...rest } = pt;
+      return nights[i] ? { ...rest, nights: nights[i] } : rest;
+    });
+    const { points, maxMiles } = routeResults;
+    fillRouteForm(points);
+    localStorage.setItem(ROUTE_KEY, JSON.stringify({ mode: 'route', points, maxMiles, tripId: currentTrip }));
+    const t = currentTrip && UserData.getTrips().find(x => x.id === currentTrip);
+    if (t) { const { id, ...trip } = t; UserData.saveTrip(id, { ...trip, points }); }
+    const top = detailBody.scrollTop, size = ['peek', 'min'].find(c => detail.classList.contains(c));
+    showRouteResults();
+    setSheet(size); // stay where you were
+    detailBody.scrollTop = top;
+  }
+  function suggestDays() {
+    const pts = routeResults.points, legs = routeResults.legs || [];
+    const nights = pts.map(() => 0);
+    let today = 0;
+    legs.forEach((leg, i) => {
+      if (i > 0 && today + leg.hours > DAY_HOURS) { nights[i] = pts[i].nights || 1; today = 0; }
+      today += leg.hours;
+    });
+    return nights;
+  }
+
   // The trip box at the top of the route results: each place, the drive between them, and Save.
   // ----- Sharing a trip: the whole trip rides in the link, nothing is uploaded -----
   const b64url = str => btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const unb64url = str => decodeURIComponent(escape(atob(str.replace(/-/g, '+').replace(/_/g, '/'))));
   function shareLink() {
     const data = { n: tripName() || routeResults.label, m: routeResults.maxMiles,
-      p: routeResults.points.map(pt => [pt.label, +(+pt.lat).toFixed(4), +(+pt.lon).toFixed(4), pt.parkId || 0]) };
+      p: routeResults.points.map(pt => [pt.label, +(+pt.lat).toFixed(4), +(+pt.lon).toFixed(4), pt.parkId || 0, ...(pt.nights ? [pt.nights] : [])]) };
     return `${location.origin}${location.pathname}#trip=${b64url(JSON.stringify(data))}`;
   }
   async function shareTrip(btn) {
@@ -2106,7 +2379,8 @@
     history.replaceState(null, '', location.pathname + location.search);
     try {
       const d = JSON.parse(unb64url(m[1]));
-      const points = (d.p || []).map(([label, lat, lon, parkId]) => ({ label, lat, lon, ...(parkId ? { parkId } : {}) }));
+      const points = (d.p || []).map(([label, lat, lon, parkId, nights]) => ({ label, lat, lon, ...(parkId ? { parkId } : {}),
+        ...(nights > 0 ? { nights: Math.min(MAX_NIGHTS, Math.round(nights)) } : {}) }));
       if (points.length < 2) return;
       currentTrip = null;
       sharedName = String(d.n || '').slice(0, 80);
@@ -2123,6 +2397,16 @@
     const pts = routeResults.points || [];
     const legs = routeResults.legs || [];
     const rows = [];
+    const split = pts.some(pt => pt.nights);
+    let day = 1;
+    // The heading for a day of driving: from place i to the next night (or the end).
+    const dayRow = i => {
+      let hours = 0, miles = 0, j = i;
+      do { hours += (legs[j] || {}).hours || 0; miles += (legs[j] || {}).miles || 0; j++; } while (j < pts.length - 1 && !pts[j].nights);
+      return el('li', { class: 'trip-day' }, [el('strong', { text: `Day ${day}` }),
+        el('span', { class: 'muted small', text: `${formatHours(hours)} driving · ${Math.round(miles)} mi` })]);
+    };
+    if (split) rows.push(dayRow(0));
     pts.forEach((pt, i) => {
       const end = i === 0 || i === pts.length - 1;
       rows.push(el('li', { class: 'trip-stop' + (end ? ' end' : '') }, [
@@ -2136,6 +2420,20 @@
           el('button', { type: 'button', class: 'icon-button small', 'aria-label': 'Remove stop', text: '✕', onclick: () => removeStop(i) }),
         ].filter(Boolean)),
       ].filter(Boolean)));
+      if (!end) {
+        const sel = el('select', { 'aria-label': `Nights at ${shortLabel(pt)}` }, Array.from({ length: MAX_NIGHTS + 1 }, (_, n) =>
+          el('option', { value: n, text: n === 0 ? 'Just stopping' : n === 1 ? 'Stay 1 night' : `Stay ${n} nights` })));
+        sel.value = String(pt.nights || 0);
+        sel.addEventListener('change', () => setNights(pts.map((x, k) => (k === i ? Number(sel.value) : x.nights || 0))));
+        rows.push(el('li', { class: `trip-nights${pt.nights ? ' on' : ''}` }, sel));
+      }
+      if (pt.nights && !end) {
+        const free = pt.nights - 1; // whole days there before driving on
+        if (free) rows.push(el('li', { class: 'trip-day' }, [el('strong', { text: free === 1 ? `Day ${day + 1}` : `Days ${day + 1} to ${day + free}` }),
+          el('span', { class: 'muted small', text: `at ${shortLabel(pt)}` })]));
+        day += pt.nights;
+        rows.push(dayRow(i));
+      }
       const leg = legs[i];
       if (leg && i < pts.length - 1) rows.push(el('li', { class: 'trip-leg muted small', text: `${formatHours(leg.hours)} · ${Math.round(leg.miles)} mi` }));
     });
@@ -2169,8 +2467,9 @@
     return el('section', { class: 'trip-box' }, [
       el('h3', { text: tripName() || (sharedName ? `Shared trip: ${sharedName}` : 'Your trip') }),
       el('ol', { class: 'trip-stops' }, rows),
-      el('p', { class: 'muted small', text: `Total: ${Math.round(routeResults.miles)} mi, about ${formatHours(routeResults.hours)} of driving.`
+      el('p', { class: 'muted small', text: `Total: ${Math.round(routeResults.miles)} mi, about ${formatHours(routeResults.hours)} of driving${split ? ` over ${day} days` : ''}.`
         + (routeResults.offline ? ' (Saved copy, you are offline.)' : '') }),
+      daysRow(pts, legs, split),
       (() => { const l = mapsLinks(pts); return el('div', { class: 'trip-open' }, [
         el('button', { type: 'button', class: 'link-button small trip-clear', text: 'Clear route',
           onclick: () => document.getElementById('route-clear').click() }),
@@ -2181,6 +2480,15 @@
       ]); })(),
       saveRow,
     ]);
+  }
+
+  function daysRow(pts, legs, split) {
+    if (split) return el('button', { type: 'button', class: 'link-button small trip-days', text: 'Undo days', onclick: () => setNights(pts.map(() => 0)) });
+    if (legs.reduce((t, l) => t + l.hours, 0) <= DAY_HOURS) return null;
+    if (pts.length < 3 || !suggestDays().some(Boolean)) {
+      return el('p', { class: 'muted small', text: 'To split this drive into days, add a stop along the way, then pick how many nights you stay there.' });
+    }
+    return el('button', { type: 'button', class: 'button small trip-days', text: 'Split into days', onclick: () => setNights(suggestDays()) });
   }
 
   // Save trip button by the search box (and in the folded search bar on phones).
