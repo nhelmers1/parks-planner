@@ -60,14 +60,16 @@ if CANADA:
     STATE_NAMES = PROVINCE_NAMES
 # And Europe (DATASET=europe): national parks from Wikidata with OSM/WDPA outlines, see fetch_europe.py.
 # A European park's "state" is its country's 3-letter code (2-letter ones would clash with US states).
-EUROPE = DATASET == "europe"
+# DATASET=world is the same for the rest of the world's national parks (fetch_europe.py with DATASET=world).
+EUROPE = DATASET in ("europe", "world")
+WORLDNP = DATASET == "world"
 if EUROPE:
     from fetch_europe import COUNTRIES as EU_COUNTRIES
-    RAW = ROOT / "data" / "raw" / "europe"
+    RAW = ROOT / "data" / "raw" / DATASET
     UNITS = RAW / "units.json"
-    OUT = ROOT / "data" / "europe_parks.json"
-    OUT_BOUNDS = ROOT / "data" / "europe_boundaries.geojson"
-    OUT_PHOTOS = ROOT / "data" / "europe_photos.json"
+    OUT = ROOT / "data" / f"{DATASET}_parks.json"
+    OUT_BOUNDS = ROOT / "data" / f"{DATASET}_boundaries.geojson"
+    OUT_PHOTOS = ROOT / "data" / f"{DATASET}_photos.json"
     STATE_NAMES = {k: v[1] for k, v in EU_COUNTRIES.items()}
 # And UNESCO World Heritage sites, worldwide (DATASET=heritage), see fetch_heritage.py. Outside the
 # US and Canada a site's "state" is its country's 3-letter code, as in Europe.
@@ -293,7 +295,7 @@ def make_units_europe():
         area = g.area * 111.32 ** 2 * math.cos(math.radians(c.y)) * 247.1
         if p.get("point"):
             c, area = Point(p["lon"], p["lat"]), (p.get("area_km2") or 0) * 247.1
-        units.append({"id": f"eu-{slug(name)}-{iso2.lower()}", "name": name, "state": p["iso3"], "states": [p["iso3"]],
+        units.append({"id": f"{'np' if WORLDNP else 'eu'}-{slug(name)}-{iso2.lower()}", "name": name, "state": p["iso3"], "states": [p["iso3"]],
                       "country": iso2, "sp": True, "kind": "np", "point": bool(p.get("point")),
                       "designation": "Marine National Park" if "marine" in name.lower() else "National Park",
                       "manager": "", "wiki_title": p.get("enwiki"), "qid": p["qid"], "acres": round(area),
@@ -316,7 +318,7 @@ def make_units_europe():
 def _existing_parks():
     """Parks already in the app (US, Canada, Europe), to spot World Heritage sites that are one of them."""
     out = []
-    for f in ["parks.json", "lands.json", "state_parks.json", "canada_parks.json", "europe_parks.json"]:
+    for f in ["parks.json", "lands.json", "state_parks.json", "canada_parks.json", "europe_parks.json", "world_parks.json"]:
         path = ROOT / "data" / f
         if path.exists():
             out += [p for p in json.loads(path.read_text())["parks"] if p.get("bbox") and p.get("lat") is not None]
@@ -471,7 +473,7 @@ def nps_overlap(units):
 
 
 # Hand scores for the best-known parks ("Name" or "Name (ST)"), like tag_overrides.json for NPS parks.
-_HAND = ROOT / "data" / "hand" / ("canada_np_scores.json" if CANADA else "europe_np_scores.json" if EUROPE
+_HAND = ROOT / "data" / "hand" / ("canada_np_scores.json" if CANADA else "world_np_scores.json" if WORLDNP else "europe_np_scores.json" if EUROPE
                                    else "heritage_scores.json" if HERITAGE else "state_scores.json")
 HAND_SCORES = json.loads(_HAND.read_text())["parks"] if _HAND.exists() else {}
 
@@ -616,7 +618,7 @@ def main():
             # Every Canadian national park has a trail network and campgrounds, mapped or not.
             tags["Hiking"] = max(tags.get("Hiking", 0), 7)
             tags["Camping"] = max(tags.get("Camping", 0), 6)
-        if EUROPE:
+        if EUROPE and not WORLDNP:
             # Europe's national parks are walking country: marked trails everywhere, mapped or not.
             tags["Hiking"] = max(tags.get("Hiking", 0), 6)
         if HERITAGE:
@@ -653,7 +655,7 @@ def main():
         kind = u.get("kind")
         typ, agency = ("Famous Place", "FAME") if u.get("kind") == "landmark" else \
             ("World Heritage Site", "WHS") if HERITAGE else \
-            ("State Park", "STATE") if not CANADA and not EUROPE else ("National Park", "EUNP") if EUROPE else {
+            ("State Park", "STATE") if not CANADA and not EUROPE else ("National Park", "WNP" if WORLDNP else "EUNP") if EUROPE else {
             "np": ("National Park", "PC"), "nhs": ("Historic Site or Park", "PC"), "pc": ("Other", "PC")}.get(
             kind, ("Provincial Park", "STATE"))
         states = u.get("states") or [u["state"]]

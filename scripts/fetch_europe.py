@@ -7,6 +7,7 @@ where OpenStreetMap has none, or a circle of the park's size as a last resort.
 Saved to data/raw/europe/parks.json.
 """
 import json
+import os
 import math
 import re
 import time
@@ -41,6 +42,18 @@ COUNTRIES = {
     "JEY": ("JE", "Jersey"), "FRO": ("FO", "Faroe Islands"),
 }
 ALIAS = {"XKS": "XKX"}
+# DATASET=world: the same, for every country outside the US, Canada and the countries above.
+WORLD_MODE = os.environ.get("DATASET") == "world"
+if WORLD_MODE:
+    _w = json.loads((Path(__file__).resolve().parent / "data" / "world_countries.json").read_text())
+    # European countries too, for their parks overseas (Réunion, Guadeloupe, French Guiana); their
+    # parks in Europe itself are skipped below.
+    EUROPE_TABLE = set(COUNTRIES)
+    COUNTRIES = {**{v["a3"]: (k, v["n"]) for k, v in _w.items() if k not in ("US", "CA")}, **COUNTRIES}
+    RAW = Path(__file__).resolve().parent.parent / "data" / "raw" / "world"
+# Wikidata continents: North America (for Mexico, Central America and the Caribbean), South America,
+# Africa, Asia (and Europe for Russia, Turkey and the Caucasus), Oceania and Australia.
+WORLD_CONTINENTS = ["Q49", "Q18", "Q15", "Q48", "Q46", "Q55643", "Q538", "Q3960"]
 # Mainland Europe and its islands (leaves out French Guiana, Réunion, the Caribbean...).
 BOX = (-32.0, 34.0, 45.0, 82.0)
 CANARIES = (-18.5, 27.5, -13.0, 29.5)  # Teide, Timanfaya, Garajonay...
@@ -95,11 +108,19 @@ SELECT = """SELECT ?p ?pLabel ?c ?iso ?coord ?area ?article ?dissolved WHERE {{
 
 
 def park_list():
-    rows = sparql(SELECT.format(where="?p wdt:P31/wdt:P279* wd:Q46169 . ?p wdt:P17 ?cc . ?cc wdt:P30 wd:Q46 ."))
+    if WORLD_MODE:
+        rows = []
+        for cont in WORLD_CONTINENTS:
+            got = sparql(SELECT.format(where=f"?p wdt:P31/wdt:P279* wd:Q46169 . ?p wdt:P17 ?cc . ?cc wdt:P30 wd:{cont} ."))
+            print(f"  {cont}: {len(got)} rows", flush=True)
+            rows += got
+            time.sleep(5)
+    else:
+        rows = sparql(SELECT.format(where="?p wdt:P31/wdt:P279* wd:Q46169 . ?p wdt:P17 ?cc . ?cc wdt:P30 wd:Q46 ."))
     # The Netherlands' and Estonia's parks are typed with local classes that aren't linked to
     # "national park": take them from OpenStreetMap's national park outlines there, by Wikidata id.
     nl = []
-    for cc in OSM_LISTED:
+    for cc in ([] if WORLD_MODE else OSM_LISTED):
         d = overpass(f'[out:json][timeout:300];area["ISO3166-1"="{cc}"][admin_level=2]->.a;'
                      'relation["boundary"="national_park"]["wikidata"](area.a);out tags;', timeout=400)
         nl += sorted({e["tags"]["wikidata"] for e in (d or {}).get("elements", []) if re.fullmatch(r"Q\d+", e["tags"].get("wikidata", ""))})
@@ -120,8 +141,9 @@ def park_list():
         m = re.match(r"Point\(([-\d.eE]+) ([-\d.eE]+)\)", (r.get("coord") or {}).get("value", ""))
         if m:
             lon, lat = float(m.group(1)), float(m.group(2))
-            if not (BOX[0] <= lon <= BOX[2] and BOX[1] <= lat <= BOX[3]) and not \
-                    (CANARIES[0] <= lon <= CANARIES[2] and CANARIES[1] <= lat <= CANARIES[3]):
+            in_europe = (BOX[0] <= lon <= BOX[2] and BOX[1] <= lat <= BOX[3]) or \
+                (CANARIES[0] <= lon <= CANARIES[2] and CANARIES[1] <= lat <= CANARIES[3])
+            if in_europe == WORLD_MODE and (not WORLD_MODE or iso in EUROPE_TABLE):
                 continue
         p = parks.setdefault(qid, {"qid": qid, "name": name, "iso3": iso, "lat": lat, "lon": lon, "area_km2": None,
                                    "enwiki": None})
@@ -134,6 +156,8 @@ def park_list():
                 pass
         if p["lat"] is None and lat is not None:
             p["lat"], p["lon"] = lat, lon
+    if WORLD_MODE:
+        return [p for p in parks.values() if not (p["iso3"] in EUROPE_TABLE and p["lat"] is None)]
     return list(parks.values())
 
 
