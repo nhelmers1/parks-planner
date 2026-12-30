@@ -363,6 +363,9 @@ def make_units_heritage():
         if s["lat"] is None or not s["name"] or HERITAGE_SKIP.search(s["name"]):
             continue
         name = re.sub(r"\s+", " ", s["name"]).strip()
+        # UNESCO underlines some letters of Indigenous names; the feed's markup leaves gaps.
+        name = {"Ulu r u-Kata Tju t a National Park": "Uluru-Kata Tjuta National Park",
+                "S G ang Gwaay": "SGang Gwaay"}.get(name, name)
         words = set(plain_words(name)) - HERITAGE_STOP
         pts = [(x, y) for x, y, _ in s["pois"]] or [(s["lon"], s["lat"])]
         # Already in the app (Yellowstone, Banff, Plitvice): flag that park instead of adding a copy.
