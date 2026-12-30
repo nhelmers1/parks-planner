@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.29.0';
+  const APP_VERSION = '0.29.1';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -552,9 +552,32 @@
   const FAR_ZOOM = 5;
   const keepWhenFar = p => p.type === 'National Park' || p.id === selectedId || statusOf(p) !== 'none'
     || !!(routeIds && routeIds.has(p.id));
-  // Forests, BLM land and wilderness are many: their markers wait until zoom 7, unless
+  // Forests, BLM land, wilderness and state parks are many: all of them wait until zoom 7, unless
   // they're open, marked or in your route results.
   const LAND_ZOOM = 7;
+  // One step further out (areas are already drawn there) the best matches of them show, a couple
+  // per patch of map: all of them would bury the East, where 1,000 can fit on a phone screen.
+  const LAND_BEST_ZOOM = 6;
+  const PATCH_DEG = 1.5, PER_PATCH = 2, PATCH_MIN_MATCH = 50;
+  let landBest = new Set(); // worked out in updateDots
+  function findLandBest() {
+    const z = map.getZoom(), best = new Set();
+    if (z < LAND_BEST_ZOOM || z >= LAND_ZOOM) return best;
+    const patches = new Map();
+    parks.forEach(p => {
+      if (!(isLand(p) || isState(p)) || p.lat == null || !isShown(p)) return;
+      const pct = matchPct(p);
+      if (pct != null && pct < PATCH_MIN_MATCH) return;
+      // Patches are square on the map: the map stretches north-south away from the equator.
+      const y = Math.log(Math.tan(Math.PI / 4 + p.lat * Math.PI / 360)) * 180 / Math.PI;
+      const key = `${Math.floor(p.lon / PATCH_DEG)},${Math.floor(y / PATCH_DEG)}`;
+      if (!patches.has(key)) patches.set(key, []);
+      patches.get(key).push(p);
+    });
+    patches.forEach(list => list.sort((a, b) => (matchPct(b) || 0) - (matchPct(a) || 0) || (b.acres || 0) - (a.acres || 0))
+      .slice(0, PER_PATCH).forEach(p => best.add(p.id)));
+    return best;
+  }
   const keepLand = p => p.id === selectedId || statusOf(p) !== 'none' || !!(routeIds && routeIds.has(p.id));
   // Further out than FAR_ZOOM, national parks need a good match too, or places packed with them
   // (Europe) turn into one blob: 90% for a continent or wider, 80% for a few countries.
@@ -576,7 +599,7 @@
     return pct == null || pct >= farCutoff;
   };
   const onMapNow = p => isShown(p) && (map.getZoom() > FAR_ZOOM || (keepWhenFar(p) && passesFar(p)))
-    && (!(isLand(p) || isState(p)) || map.getZoom() >= LAND_ZOOM || keepLand(p));
+    && (!(isLand(p) || isState(p)) || map.getZoom() >= LAND_ZOOM || landBest.has(p.id) || keepLand(p));
   // Areas (outlines) wait until you zoom in; far out, parks are just their markers.
   const boundsCache = new Map();
   function screenSize(id) {
@@ -597,6 +620,7 @@
   // A park gets a dot only when its outline is too small to see or click.
   function updateDots() {
     farCutoff = findFarCutoff();
+    landBest = findLandBest();
     markerById.forEach((m, id) => {
       const p = parkById.get(id);
       const show = onMapNow(p); // every park keeps its marker so you can tell its kind at a glance
