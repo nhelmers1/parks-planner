@@ -33,7 +33,7 @@ OUTDOOR = re.compile(
     r"cave|megalith|stone circle|necropol|pyramid|burial mound|tumul|cultural landscape|landscape|terraces?\b|"
     r"sacred (mountain|site|forest|grove)|\bmounts?\b|mountain|valley|island|archipelago|oasis|desert|"
     r"earthworks?|geoglyph|lines and geoglyphs|great wall|frontiers? of|limes|hadrian|fortress|citadel|"
-    r"temple (complex|zone)|temples of|sanctuary|stelae|rock[- ]hewn|rock[- ]cut|"
+    r"temple (complex|zone|compounds)|temples of|sanctuary|stelae|rock[- ]hewn|rock[- ]cut|\bbay\b|"
     r"vineyard|tea plantation|rice terraces|agave|coffee|cliff dwelling|pueblo|mesa|"
     r"\bsite of\b|\bsites of\b|kingdom|capital of the|lost city|abandoned", re.I)
 URBAN = re.compile(

@@ -69,6 +69,17 @@ if EUROPE:
     OUT_BOUNDS = ROOT / "data" / "europe_boundaries.geojson"
     OUT_PHOTOS = ROOT / "data" / "europe_photos.json"
     STATE_NAMES = {k: v[1] for k, v in EU_COUNTRIES.items()}
+# And UNESCO World Heritage sites, worldwide (DATASET=heritage), see fetch_heritage.py. Outside the
+# US and Canada a site's "state" is its country's 3-letter code, as in Europe.
+HERITAGE = DATASET == "heritage"
+WORLD = json.loads((ROOT / "scripts" / "data" / "world_countries.json").read_text())
+if HERITAGE:
+    RAW = ROOT / "data" / "raw" / "heritage"
+    UNITS = RAW / "units.json"
+    OUT = ROOT / "data" / "heritage_parks.json"
+    OUT_BOUNDS = ROOT / "data" / "heritage_boundaries.geojson"
+    OUT_PHOTOS = ROOT / "data" / "heritage_photos.json"
+    STATE_NAMES = {**{v["a3"]: v["n"] for v in WORLD.values()}, **STATE_NAMES, **PROVINCE_NAMES}
 OSM_KINDS = {"trailhead": ("Trailhead", 60), "visitor": ("Visitor center", 95), "camp": ("Campground", 45),
              "view": ("Viewpoint", 50), "falls": ("Highlight", 55), "beach": ("Highlight", 35), "peak": ("Highlight", 30),
              "cave": ("Highlight", 45), "arch": ("Highlight", 50), "spring": ("Highlight", 40)}
@@ -302,8 +313,107 @@ def make_units_europe():
     return kept
 
 
+def _existing_parks():
+    """Parks already in the app (US, Canada, Europe), to spot World Heritage sites that are one of them."""
+    out = []
+    for f in ["parks.json", "lands.json", "state_parks.json", "canada_parks.json", "europe_parks.json"]:
+        path = ROOT / "data" / f
+        if path.exists():
+            out += [p for p in json.loads(path.read_text())["parks"] if p.get("bbox") and p.get("lat") is not None]
+    return out
+
+
+HERITAGE_STOP = {"national", "park", "parks", "the", "of", "and", "reserve", "area", "areas", "site", "sites", "world",
+                 "heritage", "natural", "protected", "complex", "historic", "historical", "monument", "monuments",
+                 "state", "de", "la", "del", "des", "du", "le", "les", "y", "et", "mount", "lake", "island", "islands"}
+
+
+# World Heritage sites that span several parks already in the app: badge each one.
+HERITAGE_MULTI = {
+    "Canadian Rocky Mountain Parks": ["ca-banff-national-park-ab", "ca-jasper-national-park-ab", "ca-yoho-national-park-bc",
+                                      "ca-kootenay-national-park-bc", "ca-mount-robson-provincial-park-bc",
+                                      "ca-mount-assiniboine-provincial-park-bc", "ca-hamber-provincial-park-bc"],
+    "Kluane / Wrangell-St. Elias / Glacier Bay / Tatshenshini-Alsek": ["ca-kluane-national-park-reserve-yt", "glba", "wrst"],
+}
+# Kept by the outdoor test but really a town, a single building or a city park.
+HERITAGE_SKIP = re.compile(
+    r"^(Tower of London|Historic Site of Lyon|Genoa: Le Strade Nuove|La Chaux-de-Fonds|Paseo del Prado|"
+    r"Historical Complex of Split|Old Rauma|Bryggen|San Cristóbal de La Laguna|Ancient City of Nessebar|"
+    r"ShUM Sites|Carolingian Westwork|Early Christian Necropolis of Pécs|Brâncuși|Jelling Mounds|"
+    r"The Maison Carrée|Tower of Hercules|Roman Walls of Lugo|Fortifications of Vauban|"
+    r"Palaces and Parks of Potsdam|Monuments of Oviedo|Funerary and memory sites)", re.I)
+
+
+def make_units_heritage():
+    from shapely.geometry import shape as _shape
+    sites = json.loads((RAW / "sites.json").read_text())["sites"]
+    us = [(f["properties"]["s"], _shape(f["geometry"]).buffer(0))
+          for f in json.loads((ROOT / "scripts/data/us_states.geojson").read_text())["features"]]
+    ca = [(f["properties"]["s"], _shape(f["geometry"]).buffer(0))
+          for f in json.loads((ROOT / "scripts/data/ca_provinces.geojson").read_text())["features"]]
+    existing = _existing_parks()
+    ex_words = [(p, set(plain_words(p["name"])) - HERITAGE_STOP) for p in existing]
+    units, same = [], {}
+    for s in sites:
+        if s["name"] in HERITAGE_MULTI:
+            for pid in HERITAGE_MULTI[s["name"]]:
+                same.setdefault(pid, {"name": s["name"], "url": s["url"], "kind": s["kind"]})
+            continue
+        if s["lat"] is None or not s["name"] or HERITAGE_SKIP.search(s["name"]):
+            continue
+        name = re.sub(r"\s+", " ", s["name"]).strip()
+        words = set(plain_words(name)) - HERITAGE_STOP
+        pts = [(x, y) for x, y, _ in s["pois"]] or [(s["lon"], s["lat"])]
+        # Already in the app (Yellowstone, Banff, Plitvice): flag that park instead of adding a copy.
+        match = None
+        for p, w in ex_words:
+            x0, y0, x1, y1 = p["bbox"]
+            inside = any(x0 - 0.02 <= x <= x1 + 0.02 and y0 - 0.02 <= y <= y1 + 0.02 for x, y in pts)
+            if inside and words & w and (match is None or len(words & w) > match[0]):
+                match = (len(words & w), p)
+        if match and match[1].get("type") not in ("Trail",):
+            same.setdefault(match[1]["id"], {"name": name, "url": s["url"], "kind": s["kind"]})
+            continue
+        countries = [c for c in s["iso2"] if c in WORLD or c in ("US", "CA")]
+        main = (s["pois"][0][2] if s["pois"] and s["pois"][0][2] else (countries or ["??"])[0])
+        P = Point(s["lon"], s["lat"])
+        if main == "US":
+            states = [k for k, g in us if g.distance(P) < 0.05][:1] or ["US"]
+        elif main == "CA":
+            states = [k for k, g in ca if g.distance(P) < 0.05][:1] or ["CA"]
+        else:
+            states = [WORLD[c]["a3"] for c in ([main] + [c for c in countries if c != main]) if c in WORLD][:6]
+        if not states:
+            continue
+        geom, point = s.get("geom"), False
+        if geom:
+            g = shape(geom).buffer(0)
+        else:
+            point, d = True, 0.004
+            g = P.buffer(d)
+        if g.is_empty:
+            continue
+        c = g.representative_point() if not point else P
+        area = 0 if point else g.area * 111.32 ** 2 * math.cos(math.radians(c.y)) * 247.1
+        units.append({"id": f"whs-{s['whs']}-{slug(name)[:50]}", "name": name, "state": states[0], "states": states,
+                      "country": main, "sp": True, "kind": s["kind"], "point": point, "whs": s["whs"],
+                      "designation": "World Heritage Site", "manager": "", "wiki_title": s.get("enwiki"),
+                      "unesco_desc": s["desc"], "unesco_url": s["url"], "unesco_img": s.get("img"),
+                      "danger": s.get("danger"), "year": s.get("year"),
+                      "acres": round(area), "lat": round(c.y, 5), "lon": round(c.x, 5),
+                      "bbox": [round(x, 4) for x in g.bounds], "geom": mapping(g)})
+    (RAW / "same_as_parks.json").write_text(json.dumps(same, ensure_ascii=False, separators=(",", ":")))
+    print(f"  {len(same)} World Heritage sites are parks already in the app; {len(units)} new")
+    return units
+
+
+def plain_words(s):
+    import unicodedata
+    return re.sub(r"[^a-z0-9 ]", " ", unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()).split()
+
+
 def main_units():
-    units = make_units_europe() if EUROPE else make_units_canada() if CANADA else make_units()
+    units = make_units_heritage() if HERITAGE else make_units_europe() if EUROPE else make_units_canada() if CANADA else make_units()
     UNITS.write_text(json.dumps(units, separators=(",", ":")))
     print(f"{len(units)} areas ({sum(u['sp'] for u in units)} state parks) -> {UNITS} {UNITS.stat().st_size // 1024} KB")
 
@@ -344,7 +454,7 @@ def nps_overlap(units):
 
 # Hand scores for the best-known parks ("Name" or "Name (ST)"), like tag_overrides.json for NPS parks.
 _HAND = ROOT / "data" / "hand" / ("canada_np_scores.json" if CANADA else "europe_np_scores.json" if EUROPE
-                                   else "state_scores.json")
+                                   else "heritage_scores.json" if HERITAGE else "state_scores.json")
 HAND_SCORES = json.loads(_HAND.read_text())["parks"] if _HAND.exists() else {}
 
 
@@ -360,7 +470,7 @@ def main():
         u["_wiki"] = wk if wk.get("text") and (u.get("wiki_title") or wiki_fits(u["name"], wk.get("title", ""))) else {}
     # Not a state park: keep only if notable enough to have its own article.
     units = [u for u in units if u["sp"] or u["_wiki"]]
-    if not CANADA and not EUROPE:
+    if not CANADA and not EUROPE and not HERITAGE:
         units = nps_overlap(units)
     print(f"{len(units)} areas to build")
 
@@ -402,6 +512,9 @@ def main():
     for i, u in enumerate(units):
         g, wk = u["_g"], u["_wiki"]
         desc = clean_text(wk.get("text", ""))
+        src = "Wikipedia" if desc else None
+        if not desc and u.get("unesco_desc"):  # no article: UNESCO's own short description
+            desc, src = clean_text(u["unesco_desc"]), "UNESCO"
         pl = places_by.get(i, [])
         named = sorted([x for x in pl if x["name"]], key=lambda x: (-x["_w"], x["name"]))
         chosen = []
@@ -462,7 +575,7 @@ def main():
         subs, tags = score_subs(fake, places, tags, main_is_fixed=False)
         # "Sandstone" or a town called Red Rock (an eastern gorge) shouldn't make a park a desert.
         west = u["state"] in {"AZ", "NV", "UT", "NM", "CA", "TX", "CO", "WY", "ID", "OR", "WA", "MT"} or \
-            (CANADA and u["state"] in {"BC", "AB", "SK"})
+            (CANADA and u["state"] in {"BC", "AB", "SK"}) or HERITAGE
         if (desert_before < 3 or not west) and not re.search(r"desert|\barid\b|cactus|saguaro|joshua|dunes?\b|badlands|slickrock", hay, re.I):
             tags["Desert"] = 0
         lo_hi = relief.get(u["id"])
@@ -470,7 +583,7 @@ def main():
             rise = lo_hi[1] - lo_hi[0]
             tags["Mountains"] = 10 if rise > 2000 else 9 if rise > 1500 else 8 if rise > 1100 else 6 if rise > 800 \
                 else 4 if rise > 500 else 2 if rise > 250 else 0
-            if CANADA or EUROPE:
+            if CANADA or EUROPE or HERITAGE:
                 # The coarse terrain tiles miss the highest peaks, so a high top counts too.
                 hi = lo_hi[1]
                 tags["Mountains"] = max(tags["Mountains"], 9 if hi > 2800 and rise > 1000 else 8 if hi > 2300 and rise > 800 else 0)
@@ -488,6 +601,17 @@ def main():
         if EUROPE:
             # Europe's national parks are walking country: marked trails everywhere, mapped or not.
             tags["Hiking"] = max(tags.get("Hiking", 0), 6)
+        if HERITAGE:
+            # A World Heritage site is there for its history, its nature, or both.
+            if u.get("kind") in ("outdoor", "mixed"):
+                tags["History"] = max(tags.get("History", 0), 8)
+                if re.search(r"indigenous|aboriginal|first nations|native american|pre-hispanic|pre-columbian|"
+                             r"\b(maya|mayan|inca|aztec|olmec|zapotec|pueblo|ancestral|san people|maori|ainu)\b|"
+                             r"rock art|petroglyph|tribal|traditional owners", hay, re.I):
+                    tags["Indigenous history and culture"] = max(tags.get("Indigenous history and culture", 0), 7)
+            if u.get("kind") in ("natural", "mixed"):
+                tags["Hiking"] = max(tags.get("Hiking", 0), 5)
+                tags["Wildlife"] = max(tags.get("Wildlife", 0), 6)
         hand = HAND_SCORES.get(f"{u['name']} ({u['state']})") or HAND_SCORES.get(u["name"])
         if hand:  # hand scores for national parks always win
             tags = dict(hand)
@@ -502,38 +626,50 @@ def main():
         if sm.is_empty:
             sm = g
         gj = mapping(sm)
-        label = u["designation"] if CANADA or EUROPE else plain_designation(u["name"], u["designation"])
+        label = u["designation"] if CANADA or EUROPE or HERITAGE else plain_designation(u["name"], u["designation"])
         dsg = label if label.startswith("Québec") else label.lower()
         size = f" of about {u['acres']:,} acres" if u["acres"] else ""
         summary = short_summary(desc) if desc else (
             f"A {dsg}{size} in {'the ' if u['state'] in ('GBR', 'NLD', 'IMN', 'FRO') else ''}{STATE_NAMES.get(u['state'], u['state'])}"
             + (f", run by {u['manager']}." if u["manager"] and u["manager"].lower() != "unknown" else "."))
         kind = u.get("kind")
-        typ, agency = ("State Park", "STATE") if not CANADA and not EUROPE else ("National Park", "EUNP") if EUROPE else {
+        typ, agency = ("World Heritage Site", "WHS") if HERITAGE else \
+            ("State Park", "STATE") if not CANADA and not EUROPE else ("National Park", "EUNP") if EUROPE else {
             "np": ("National Park", "PC"), "nhs": ("Historic Site or Park", "PC"), "pc": ("Other", "PC")}.get(
             kind, ("Provincial Park", "STATE"))
         states = u.get("states") or [u["state"]]
         out.append({
             "id": u["id"], "name": u["name"], "designation": label, "type": typ,
-            "agency": agency, "states": states, "regions": regions_for(states),
-            **({"country": "CA"} if CANADA else {"country": u["country"]} if EUROPE else {}),
+            "agency": agency, "states": states,
+            # Outside the US, Canada and Europe: the world region the country is in (South America, Eastern Asia...).
+            "regions": regions_for(states) or ([WORLD[u["country"]]["r"]] if u.get("country") in WORLD else []),
+            **({"country": "CA"} if CANADA else {"country": u["country"]} if EUROPE or HERITAGE else {}),
             "lat": u["lat"], "lon": u["lon"], "bbox": u["bbox"], "hasBoundary": not u.get("point"),
-            "url": wk.get("url"), "summary": summary, "summarySource": "Wikipedia" if desc else None,
+            "url": wk.get("url") or u.get("unesco_url"), "summary": summary, "summarySource": src,
             "tags": {slug_tag(t): v for t, v in tags.items() if v},
             "basis": {slug_tag(t): [lab, v] for t, (lab, v) in basis.items() if tags.get(t) and v},
             "subs": {sub_slug(k): v for k, v in subs.items() if v},
             "trailheads": kinds["trailhead"], "locations": chosen, "acres": u["acres"],
             # Lowest and highest ground in meters (Europe's weather picks a station near where visitors stay).
-            **({"elev": [round(lo_hi[0]), round(lo_hi[1])]} if EUROPE and lo_hi else {}),
+            **({"elev": [round(lo_hi[0]), round(lo_hi[1])]} if (EUROPE or HERITAGE) and lo_hi else {}),
+            **({"whs": u["unesco_url"], "whsKind": u["kind"], **({"danger": True} if u.get("danger") else {})}
+               if HERITAGE else {}),
         })
         if not u.get("point"):
             feats.append({"type": "Feature", "properties": {"id": u["id"]},
                           "geometry": {"type": gj["type"], "coordinates": round_coords(gj["coordinates"])}})
         if (wk.get("img") or "").startswith("https://"):
             photos[u["id"]] = [{"u": wk["img"], "t": u["name"], "c": "Wikipedia"}]
+        elif HERITAGE and (u.get("unesco_img") or "").startswith("https://"):
+            photos[u["id"]] = [{"u": u["unesco_img"], "t": u["name"], "c": "UNESCO"}]
     source = "CPCAD (Environment and Climate Change Canada), Parks Canada" if CANADA else \
-        "Wikidata, World Database on Protected Areas (UNEP-WCMC)" if EUROPE else "PAD-US 4.1 (USGS)"
-    OUT.write_text(json.dumps({"source": source + ", Wikipedia, OpenStreetMap", "parks": out},
+        "Wikidata, World Database on Protected Areas (UNEP-WCMC)" if EUROPE else \
+        "UNESCO World Heritage Centre, Wikidata, WDPA (UNEP-WCMC)" if HERITAGE else "PAD-US 4.1 (USGS)"
+    extra = {}
+    if HERITAGE and (RAW / "same_as_parks.json").exists():
+        # Parks already in the app that are World Heritage sites (Yellowstone, Banff...): the app marks them.
+        extra["existing"] = json.loads((RAW / "same_as_parks.json").read_text())
+    OUT.write_text(json.dumps({"source": source + ", Wikipedia, OpenStreetMap", "parks": out, **extra},
                               separators=(",", ":"), ensure_ascii=False))
     OUT_BOUNDS.write_text(json.dumps({"type": "FeatureCollection", "features": feats}, separators=(",", ":")))
     OUT_PHOTOS.write_text(json.dumps(photos, separators=(",", ":")))
