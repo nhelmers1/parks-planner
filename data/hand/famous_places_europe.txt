@@ -1,0 +1,34 @@
+# Famous European places that aren't national parks or World Heritage sites (or only a small part of one).
+# name | lat | lon | country (ISO2) | Wikipedia article | radius km (the area searched for trails and viewpoints)
+Matterhorn and Zermatt|45.9764|7.6586|CH|Matterhorn|8
+Lauterbrunnen Valley|46.5935|7.9091|CH|Lauterbrunnen|5
+Mont Blanc and Chamonix|45.8326|6.8652|FR|Mont Blanc massif|10
+Verdon Gorge|43.7489|6.3285|FR|Verdon Gorge|10
+Étretat Cliffs|49.7070|0.1960|FR|Étretat|3
+Lake Como|46.0160|9.2572|IT|Lake Como|12
+Lake Garda|45.6500|10.6667|IT|Lake Garda|15
+Tre Cime di Lavaredo|46.6187|12.3029|IT|Tre Cime di Lavaredo|4
+Seceda and Val Gardena|46.6000|11.7240|IT|Val Gardena|6
+Lake Bled|46.3636|14.0938|SI|Lake Bled|3
+Königssee|47.5500|12.9800|DE|Königssee|5
+Neuschwanstein and the Alpsee|47.5576|10.7498|DE|Alpsee (Schwangau)|3
+Saxon Switzerland|50.9200|14.0700|DE|Saxon Switzerland|12
+Preikestolen (Pulpit Rock)|58.9864|6.1904|NO|Preikestolen|4
+Trolltunga|60.1242|6.7400|NO|Trolltunga|6
+Lofoten Islands|68.2000|13.9000|NO|Lofoten|25
+Gullfoss|64.3271|-20.1199|IS|Gullfoss|2
+Skógafoss|63.5321|-19.5114|IS|Skógafoss|2
+Seljalandsfoss|63.6156|-19.9886|IS|Seljalandsfoss|2
+Reynisfjara and Vík|63.4044|-19.0450|IS|Reynisfjara|3
+Glencoe|56.6826|-5.1023|GB|Glen Coe|8
+Isle of Skye: Old Man of Storr and the Quiraing|57.5500|-6.2000|GB|Trotternish|10
+Ben Nevis|56.7969|-5.0036|GB|Ben Nevis|5
+Snowdon (Yr Wyddfa)|53.0685|-4.0763|GB|Snowdon|5
+Cliffs of Moher|52.9715|-9.4309|IE|Cliffs of Moher|3
+Ring of Kerry|51.9500|-9.9000|IE|Ring of Kerry|25
+Caminito del Rey|36.9150|-4.7860|ES|Caminito del Rey|3
+Montserrat|41.5933|1.8375|ES|Montserrat (mountain)|5
+Benagil Cave and the Algarve Coast|37.0874|-8.4256|PT|Benagil|6
+Navagio Beach|37.8594|20.6248|GR|Navagio|2
+Santorini Caldera|36.4040|25.3960|GR|Santorini caldera|8
+Dune of Pilat|44.5894|-1.2133|FR|Dune of Pilat|3

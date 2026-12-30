@@ -102,7 +102,7 @@ def unesco_list():
                 else (pois[0][0], pois[0][1])
         area = 0
         sites.append({
-            "whs": text(row, "id_number"), "name": clean_html(text(row, "site")),
+            "whs": text(row, "id_number"), "name": clean_html(re.sub(r"</?(u|i|b|em|sup|sub)>", "", text(row, "site"))),
             "category": text(row, "category"), "desc": clean_html(text(row, "short_description")),
             "lat": lat, "lon": lon, "pois": pois[:60], "area_ha": area,
             "iso2": [c.strip().upper() for c in text(row, "iso_code").split(",") if c.strip()],

@@ -345,6 +345,7 @@ HERITAGE_SKIP = re.compile(
 
 
 def make_units_heritage():
+    from shapely.affinity import scale as shapely_scale
     from shapely.geometry import shape as _shape
     sites = json.loads((RAW / "sites.json").read_text())["sites"]
     us = [(f["properties"]["s"], _shape(f["geometry"]).buffer(0))
@@ -402,6 +403,20 @@ def make_units_heritage():
                       "danger": s.get("danger"), "year": s.get("year"),
                       "acres": round(area), "lat": round(c.y, 5), "lon": round(c.x, 5),
                       "bbox": [round(x, 4) for x in g.bounds], "geom": mapping(g)})
+    # Famous places that aren't parks or World Heritage sites (the Matterhorn, Lake Como, Gullfoss).
+    fame = ROOT / "data" / "hand" / "famous_places_europe.txt"
+    for line in (fame.read_text().splitlines() if fame.exists() else []):
+        if not line.strip() or line.startswith("#"):
+            continue
+        name, lat, lon, c2, title, km = [x.strip() for x in line.split("|")]
+        lat, lon, km = float(lat), float(lon), float(km)
+        P = Point(lon, lat)
+        g = P.buffer(km / 111.0)
+        g = shapely_scale(g, 1 / math.cos(math.radians(lat)), 1, origin=P)
+        units.append({"id": f"fame-{slug(name)[:50]}-{c2.lower()}", "name": name, "state": WORLD[c2]["a3"],
+                      "states": [WORLD[c2]["a3"]], "country": c2, "sp": True, "kind": "landmark", "point": True,
+                      "designation": "Famous place", "manager": "", "wiki_title": title,
+                      "acres": 0, "lat": lat, "lon": lon, "bbox": [round(x, 4) for x in g.bounds], "geom": mapping(g)})
     (RAW / "same_as_parks.json").write_text(json.dumps(same, ensure_ascii=False, separators=(",", ":")))
     print(f"  {len(same)} World Heritage sites are parks already in the app; {len(units)} new")
     return units
@@ -633,7 +648,8 @@ def main():
             f"A {dsg}{size} in {'the ' if u['state'] in ('GBR', 'NLD', 'IMN', 'FRO') else ''}{STATE_NAMES.get(u['state'], u['state'])}"
             + (f", run by {u['manager']}." if u["manager"] and u["manager"].lower() != "unknown" else "."))
         kind = u.get("kind")
-        typ, agency = ("World Heritage Site", "WHS") if HERITAGE else \
+        typ, agency = ("Famous Place", "FAME") if u.get("kind") == "landmark" else \
+            ("World Heritage Site", "WHS") if HERITAGE else \
             ("State Park", "STATE") if not CANADA and not EUROPE else ("National Park", "EUNP") if EUROPE else {
             "np": ("National Park", "PC"), "nhs": ("Historic Site or Park", "PC"), "pc": ("Other", "PC")}.get(
             kind, ("Provincial Park", "STATE"))
@@ -653,7 +669,7 @@ def main():
             # Lowest and highest ground in meters (Europe's weather picks a station near where visitors stay).
             **({"elev": [round(lo_hi[0]), round(lo_hi[1])]} if (EUROPE or HERITAGE) and lo_hi else {}),
             **({"whs": u["unesco_url"], "whsKind": u["kind"], **({"danger": True} if u.get("danger") else {})}
-               if HERITAGE else {}),
+               if HERITAGE and u.get("unesco_url") else {}),
         })
         if not u.get("point"):
             feats.append({"type": "Feature", "properties": {"id": u["id"]},
