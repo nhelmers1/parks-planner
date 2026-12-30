@@ -94,7 +94,7 @@
   }
 
   function metaLine(p) {
-    const agency = p.agency && p.agency !== 'NPS' && p.agency !== 'STATE' && p.agency !== 'EUNP' && p.agency !== 'WHS' && p.agency !== 'FAME' ? { USFS: 'Forest Service', BLM: 'BLM', FWS: 'Fish & Wildlife Service', PC: 'Parks Canada' }[p.agency] || p.agency : null;
+    const agency = p.agency && p.agency !== 'NPS' && p.agency !== 'STATE' && p.agency !== 'EUNP' && p.agency !== 'WNP' && p.agency !== 'WHS' && p.agency !== 'FAME' ? { USFS: 'Forest Service', BLM: 'BLM', FWS: 'Fish & Wildlife Service', PC: 'Parks Canada' }[p.agency] || p.agency : null;
     // Parks outside the US and Canada show their country's name (their "state" is the country).
     const states = (p.states || []).map(s => A3_NAMES[s] || s).join(', ');
     return [p.designation, agency, states, (p.regions || []).join(', ')].filter(Boolean).join(' · ');
@@ -375,7 +375,7 @@
   const saveSettings = () => localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
   // In the app at all (list, map, searches): long trails and rivers can be switched off.
   const isState = p => p.agency === 'STATE'; // state parks
-  const isLand = p => p.agency && p.agency !== 'NPS' && p.agency !== 'PC' && p.agency !== 'EUNP' && p.agency !== 'WHS' && p.agency !== 'FAME' && !isState(p); // forests, BLM, wilderness
+  const isLand = p => p.agency && p.agency !== 'NPS' && p.agency !== 'PC' && p.agency !== 'EUNP' && p.agency !== 'WNP' && p.agency !== 'WHS' && p.agency !== 'FAME' && !isState(p); // forests, BLM, wilderness
   const isListed = p => (settings.showTrails || p.type !== 'Trail') && (settings.showRivers || p.type !== 'River')
     && (settings.showParkways || p.type !== 'Parkway') && (settings.showLands || !isLand(p)) && (settings.showState || !isState(p));
   // On the map and in searches: also hide weak matches when that setting is on.
@@ -810,6 +810,7 @@
     { url: 'data/europe_boundaries.geojson', box: [[27, -32], [82, 45]] },
     // World Heritage sites are all over the world: only once you've zoomed in to a region.
     { url: 'data/heritage_boundaries.geojson', box: [[-85, -180], [85, 180]], minZoom: 5 },
+    { url: 'data/world_boundaries.geojson', box: [[-85, -180], [85, 180]], minZoom: 5 },
   ];
   const outlineOpts = {
     style: feature => {
@@ -1191,7 +1192,7 @@
             onclick: () => removeStop(routeResults.points.findIndex(pt => pt.parkId === p.id)) })
           : el('button', { type: 'button', class: 'button', text: '+ Add to trip', onclick: () => addParkToTrip(p.id) })) : null,
         safeLink(p.url, p.agency === 'WHS' ? (p.url === p.whs ? 'UNESCO page' : 'Wikipedia')
-          : p.agency === 'STATE' || p.agency === 'PC' || p.agency === 'EUNP' || p.agency === 'FAME' ? 'Wikipedia' : 'Official website'),
+          : p.agency === 'STATE' || p.agency === 'PC' || p.agency === 'EUNP' || p.agency === 'WNP' || p.agency === 'FAME' ? 'Wikipedia' : 'Official website'),
         p.agency === 'WHS' && p.whs !== p.url ? safeLink(p.whs, 'UNESCO page') : null,
         safeLink(p.recUrl, 'Recreation.gov'),
       ].filter(Boolean)),
@@ -1228,8 +1229,8 @@
   // ----- Park photos (from the park service) -----
   let photos = null;
   const getJson = url => fetch(url).then(r => (r.ok ? r.json() : {})).catch(() => ({}));
-  const photosReady = Promise.all([getJson('data/photos.json'), getJson('data/lands_photos.json'), getJson('data/state_photos.json'), getJson('data/canada_photos.json'), getJson('data/europe_photos.json'), getJson('data/heritage_photos.json')])
-    .then(([a, b, c, d, e, h]) => { photos = { ...h, ...e, ...d, ...c, ...b, ...a }; });
+  const photosReady = Promise.all([getJson('data/photos.json'), getJson('data/lands_photos.json'), getJson('data/state_photos.json'), getJson('data/canada_photos.json'), getJson('data/europe_photos.json'), getJson('data/heritage_photos.json'), getJson('data/world_photos.json')])
+    .then(([a, b, c, d, e, h, w]) => { photos = { ...w, ...h, ...e, ...d, ...c, ...b, ...a }; });
 
   // Photos sit in a strip you swipe through (phone) or step with arrows (computer).
   function photoBlock(p) {
@@ -1297,11 +1298,15 @@
     try {
       const caP = fetch('data/canada_extras.json').then(r => (r.ok ? r.json() : {})).catch(() => ({}));
       const euP = fetch('data/europe_extras.json').then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+      const worldP = fetch('data/world_extras.json').then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+      const whsP = fetch('data/heritage_extras.json').then(r => (r.ok ? r.json() : {})).catch(() => ({}));
       const usP = getJson('data/us_extras.json');
       const res = await fetch('data/extras.json');
       if (res.ok) extras = (await res.json()).parks || {};
       Object.assign(extras, (await caP).parks || {}); // Canada's parks (Environment Canada weather)
       Object.assign(extras, (await euP).parks || {}); // Europe's national parks
+      Object.assign(extras, (await whsP).parks || {});
+      Object.assign(extras, (await worldP).parks || {}); // the rest of the world's parks and World Heritage sites
       Object.assign(extras, unpackExtras(await usP)); // US state parks, forests and wilderness
     } catch (err) { console.warn('No extras', err); }
   }
@@ -1855,6 +1860,7 @@
       ['Canadian national parks', p => p.agency === 'PC' && isNP(p)],
       ['Canadian provincial parks', p => isState(p) && countryOf(p) === 'CA'],
       ['European national parks', p => p.agency === 'EUNP'],
+      ['National parks elsewhere in the world', p => p.agency === 'WNP'],
       ['UNESCO World Heritage Sites', p => p.agency === 'WHS' || !!heritageOf[p.id]],
     ];
     const rows = groupsOf.map(([label, test]) => ({ label, n: visited.filter(test).length, of: parks.filter(test).length }))
@@ -2986,11 +2992,13 @@
       const stateP = fetch('data/state_parks.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : { parks: [] })).catch(() => ({ parks: [] }));
       const canadaP = fetch('data/canada_parks.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : { parks: [] })).catch(() => ({ parks: [] }));
       const europeP = fetch('data/europe_parks.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : { parks: [] })).catch(() => ({ parks: [] }));
+      const worldParksP = fetch('data/world_parks.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : { parks: [] })).catch(() => ({ parks: [] }));
       const heritageP = fetch('data/heritage_parks.json', { cache: 'no-cache' }).then(r => (r.ok ? r.json() : { parks: [] })).catch(() => ({ parks: [] }));
       const res = await fetch('data/parks.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const payload = await res.json();
       parks = [...(payload.parks || []), ...((await landsP).parks || []), ...((await stateP).parks || []), ...((await canadaP).parks || []), ...((await europeP).parks || [])];
+      parks.push(...((await worldParksP).parks || []));
       const heritage = await heritageP;
       heritageOf = heritage.existing || {};
       parks.push(...(heritage.parks || []));

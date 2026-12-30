@@ -1,0 +1,31 @@
+name: World extras (weather, airports)
+
+# Airports, monthly weather (Meteostat station normals or NASA POWER) and best months for the
+# World Heritage sites and the rest of the world's national parks -> data/heritage_extras.json, data/world_extras.json.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 18 12 * *"
+
+permissions:
+  contents: write
+
+jobs:
+  extras:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install shapely && EXTRAS=heritage python scripts/build_extras_europe.py && ( [ -f data/world_parks.json ] && EXTRAS=world python scripts/build_extras_europe.py || true )
+      - name: Save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/heritage_extras.json; [ -f data/world_extras.json ] && git add data/world_extras.json
+          if git diff --cached --quiet; then echo "No changes"; else
+            git commit -m "World extras"
+            for i in 1 2 3; do git pull --rebase --autostash -X theirs && git push && break; sleep 10; done
+          fi

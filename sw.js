@@ -46,6 +46,9 @@ const SHELL = [
   'data/europe_extras.json',
   'data/heritage_parks.json',
   'data/heritage_photos.json',
+  'data/world_parks.json',
+  'data/world_photos.json',
+  'data/heritage_extras.json',
   'data/us_extras.json',
   'data/trail_names.json',
 ];

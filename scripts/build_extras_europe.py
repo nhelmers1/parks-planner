@@ -12,6 +12,7 @@ import csv
 import gzip
 import io
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -22,11 +23,14 @@ import build_extras_canada as bxc  # noqa: E402
 from fetch_europe import COUNTRIES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-PARKS = ROOT / "data" / "europe_parks.json"
-BOUNDS = ROOT / "data" / "europe_boundaries.geojson"
-OUT = ROOT / "data" / "europe_extras.json"
-SIGNATURE = ROOT / "data" / "hand" / "signature_hikes_europe.txt"
-EU2 = {v[0] for v in COUNTRIES.values()}
+# EXTRAS=world or heritage: the same for the world's national parks or the World Heritage sites.
+DS = os.environ.get("EXTRAS", "europe")
+PARKS = ROOT / "data" / f"{DS}_parks.json"
+BOUNDS = ROOT / "data" / f"{DS}_boundaries.geojson"
+OUT = ROOT / "data" / f"{DS}_extras.json"
+SIGNATURE = ROOT / "data" / "hand" / f"signature_hikes_{DS}.txt"
+EU2 = {v[0] for v in COUNTRIES.values()} if DS == "europe" else \
+    set(json.loads((ROOT / "scripts" / "data" / "world_countries.json").read_text())) | {"US", "CA"}
 STATIONS = "https://bulk.meteostat.net/v2/stations/full.json.gz"
 NORMALS = "https://bulk.meteostat.net/v2/normals/{id}.csv.gz"
 POWER = ("https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M,T2M_RANGE,PRECTOTCORR"
