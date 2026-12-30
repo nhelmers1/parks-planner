@@ -1,543 +1,515 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+18th-Century Royal Palace at Caserta with the Park, the Aqueduct of Vanvitelli, and the San Leucio Complex
+Aachen Cathedral
+Aalto Works
+Aapravasi Ghat
+Abbey Church of Saint-Savin sur Gartempe
+Abbey and Altenmünster of Lorsch
+Abbey of St Gall
+Agra Fort
+Aksum
+Alamūt Castle and Related Fortifications
+Alhambra, Generalife and Albayzín, Granada
+Alto Douro Wine Region
+Amazonia Theaters
+Amiens Cathedral
+Amphitheatre of El Jem
+Anjar
+Aqueduct of Padre Tembleque Hydraulic System
+Arab-Norman Palermo and the Cathedral Churches of Cefalú and Monreale
+Architectural Ensemble of the Trinity Sergius Lavra in Sergiev Posad
+Architectural, Residential and Cultural Complex of the Radziwill Family at Nesvizh
+Armenian Monastic Ensembles of Iran
+Asante Traditional Buildings
+Asmara: A Modernist African City
+Assisi, the Basilica of San Francesco and Other Franciscan Sites
+Assumption Cathedral and Monastery of the town-island of Sviyazhsk
+Astronomical Observatories of Kazan Federal University
+At-Turaif District in ad-Dir'iyah
+Auschwitz Birkenau German Nazi Concentration and Extermination Camp (1940-1945)
+Baekje Historic Areas
+Bahla Fort
+Bahá’i Holy Places in Haifa and the Western Galilee
+Bardejov Town Conservation Reserve
+Baroque Churches of the Philippines
+Bauhaus and its Sites in Weimar, Dessau and Bernau
+Beijing Central Axis: A Building Ensemble Exhibiting the Ideal Order of the Chinese Capital
+Belfries of Belgium and France
+Benedictine Convent of St John at Müstair
+Berlin Modernism Housing Estates
+Birthplace of Jesus: Church of the Nativity and the Pilgrimage Route, Bethlehem
+Blaenavon Industrial Landscape
+Blenheim Palace
+Bordeaux, Port of the Moon
+Borobudur Temple Compounds
+Botanical Garden (Orto Botanico), Padua
+Bourges Cathedral
+Boyana Church
+Brasilia
+Budapest, including the Banks of the Danube, the Buda Castle Quarter and Andrássy Avenue
+Buddhist Monuments at Sanchi
+Buddhist Monuments in the Horyu-ji Area
+Burgos Cathedral
+Bursa and Cumalıkızık: the Birth of the Ottoman Empire
+Camino Real de Tierra Adentro
+Canal du Midi
+Canterbury Cathedral, St Augustine's Abbey, and St Martin's Church
+Castel del Monte
+Castle of the Teutonic Order in Malbork
+Castles and Town Walls of King Edward in Gwynedd
+Castles of Augustusburg and Falkenlust at Brühl
+Catalan Romanesque Churches of the Vall de Boí
+Cathedral of Notre-Dame, Former Abbey of Saint-Rémi and Palace of Tau, Reims
+Cathedral, Alcázar and Archivo de Indias in Seville
+Cathedral, Torre Civica and Piazza Grande, Modena
+Centennial Hall in Wrocław
+Central University City Campus of the Universidad Nacional Autónoma de México (UNAM)
+Central Zone of the Town of Angra do Heroismo in the Azores
+Champagne Hillsides, Houses and Cellars
+Changdeokgung Palace Complex
+Chartres Cathedral
+Chhatrapati Shivaji Terminus (formerly Victoria Terminus)
+Church Town of Gammelstad, Luleå
+Church and Dominican Convent of Santa Maria delle Grazie with “The Last Supper” by Leonardo da Vinci
+Church of the Ascension, Kolomenskoye
+Churches and Convents of Goa
+Churches of Chiloé
+Churches of Moldavia
+Churches of Peace in Jawor and Świdnica
+Churches of the Pskov School of Architecture
+Cidade Velha, Historic Centre of Ribeira Grande
+Cistercian Abbey of Fontenay
+City of Bath
+City of Cuzco
+City of Graz – Historic Centre and Schloss Eggenberg
+City of Luxembourg: its Old Quarters and Fortifications
+City of Potosí
+City of Quito
+City of Safranbolu
+City of Valletta
+City of Verona
+City of Vicenza and the Palladian Villas of the Veneto
+Ciudad Universitaria de Caracas
+Classical Gardens of Suzhou
+Classical Weimar
+Collegiate Church, Castle and Old Town of Quedlinburg
+Cologne Cathedral
+Colonial City of Santo Domingo
+Complex of Hué Monuments
+Convent of Christ in Tomar
+Cordouan Lighthouse
+Coro and its Port
+Crac des Chevaliers and Qal’at Salah El-Din
+Crespi d'Adda
+Decorated Farmhouses of Hälsingland
+Derwent Valley Mills
+Droogmakerij de Beemster (Beemster Polder)
+Durham Castle and Cathedral
+ESMA Museum and Site of Memory – Former Clandestine Centre of Detention, Torture and Extermination
+Earliest 16th-Century Monasteries on the Slopes of Popocatepetl
+Early Christian Monuments of Ravenna
+Eisinga Planetarium in Franeker
+Engelsberg Ironworks
+Ensemble of the Ferapontov Monastery
+Ensemble of the Novodevichy Convent
+Episcopal City of Albi
+Episcopal Complex of the Euphrasian Basilica in the Historic Centre of Poreč
+Erzgebirge/Krušnohoří Mining Region
+Fagus Factory in Alfeld
+Fasil Ghebbi, Gondar Region
+Fatehpur Sikri
+Ferrara, City of the Renaissance, and its Po Delta
+Flemish Béguinages
+Forest Research Institute Malaysia Forest Park Selangor
+Fort and Shalamar Gardens in Lahore
+Forts and Castles, Volta, Greater Accra, Central and Western Regions
+Franciscan Missions in the Sierra Gorda of Querétaro
+From the Great Saltworks of Salins-les-Bains to the Royal Saltworks of Arc-et-Senans, the Production of Open-pan Salt
+Fujian Tulou
+Funerary Tradition in the Prehistory of Sardinia – The domus de janas
+Gamzigrad-Romuliana, Palace of Galerius
+Gardens and Castle at Kroměříž
+Garrison Border Town of Elvas and its Fortifications
+Gdynia Modernist City Centre
+Gelati Monastery
+Gochang, Hwasun and Ganghwa Dolmen Sites
+Golestan Palace
+Gonbad-e Qābus
+Great Mosque and Hospital of Divriği
+Grimeton Radio Station, Varberg
+Haeinsa Temple Janggyeong Panjeon, the Depositories for the Tripitaka Koreana Woodblocks
+Hanseatic City of Lübeck
+Hanseatic Town of Visby
+Harar Jugol, the Fortified Historic Town
+Hebron/Al-Khalil Old Town
+Heritage of Mercury. Almadén and Idrija
+Hidden Christian Sites in the Nagasaki Region
+Himeji-jo
+Hiroshima Peace Memorial (Genbaku Dome)
+Historic Area of Willemstad, Inner City and Harbour, Curaçao
+Historic Areas of Istanbul
+Historic Bridgetown and its Garrison
+Historic Cairo
+Historic Centre (Old Town) of Tallinn
+Historic Centre of Agadez
+Historic Centre of Avignon: Papal Palace, Episcopal Ensemble and Avignon Bridge
+Historic Centre of Brugge
+Historic Centre of Bukhara
+Historic Centre of Camagüey
+Historic Centre of Cordoba
+Historic Centre of Florence
+Historic Centre of Guimarães and Couros Zone
+Historic Centre of Kraków
+Historic Centre of Lima
+Historic Centre of Macao
+Historic Centre of Mexico City and Xochimilco
+Historic Centre of Morelia
+Historic Centre of Naples
+Historic Centre of Oporto, Luiz I Bridge and Monastery of Serra do Pilar
+Historic Centre of Prague
+Historic Centre of Puebla
+Historic Centre of Riga
+Historic Centre of Rome, the Properties of the Holy See in that City Enjoying Extraterritorial Rights and San Paolo Fuori le Mura
+Historic Centre of Saint Petersburg and Related Groups of Monuments
+Historic Centre of Salvador de Bahia
+Historic Centre of San Gimignano
+Historic Centre of Santa Ana de los Ríos de Cuenca
+Historic Centre of Santa Cruz de Mompox
+Historic Centre of Shakhrisyabz
+Historic Centre of Sheki with the Khan’s Palace
+Historic Centre of Siena
+Historic Centre of Sighişoara
+Historic Centre of São Luís
+Historic Centre of Telč
+Historic Centre of Urbino
+Historic Centre of Vienna
+Historic Centre of Warsaw
+Historic Centre of Zacatecas
+Historic Centre of the City of Pienza
+Historic Centre of the City of Salzburg
+Historic Centre of the Town of Diamantina
+Historic Centre of the Town of Goiás
+Historic Centre of the Town of Olinda
+Historic Centre of Évora
+Historic Centre of Český Krumlov
+Historic Centres of Berat and Gjirokastra
+Historic Centres of Stralsund and Wismar
+Historic City of Ahmadabad
+Historic City of Ayutthaya
+Historic City of Meknes
+Historic City of Sucre
+Historic City of Toledo
+Historic City of Trogir
+Historic City of Vigan
+Historic City of Yazd
+Historic District of Old Québec
+Historic Ensemble of the Potala Palace, Lhasa
+Historic Fortified City of Carcassonne
+Historic Fortified Town of Campeche
+Historic Inner City of Paramaribo
+Historic Jeddah, the Gate to Makkah
+Historic Monuments Zone of Querétaro
+Historic Monuments Zone of Tlacotalpan
+Historic Monuments and Sites in Kaesong
+Historic Monuments of Dengfeng in “The Centre of Heaven and Earth”
+Historic Monuments of Novgorod and Surroundings
+Historic Mosque City of Bagerhat
+Historic Quarter of the City of Colonia del Sacramento
+Historic Quarter of the Seaport City of Valparaíso
+Historic Town of Banská Štiavnica and the Technical Monuments in its Vicinity
+Historic Town of Grand-Bassam
+Historic Town of Guanajuato and Adjacent Mines
+Historic Town of Ouro Preto
+Historic Town of St George and Related Fortifications, Bermuda
+Historic Town of Sukhothai and Associated Historic Towns
+Historic Town of Zabid
+Historic Villages of Shirakawa-go and Gokayama
+Historic Walled Town of Cuenca
+Historic and Architectural Complex of the Kazan Kremlin
+Historical Centre of the City of Arequipa
+Historical Centre of the City of Yaroslavl
+Historical Monuments of Mtskheta
+Holašovice Historic Village
+Holy Trinity Column in Olomouc
+Hopewell Ceremonial Earthworks
+Hospicio Cabañas, Guadalajara
+Human Rights, Liberation and Reconciliation: Nelson Mandela Legacy Sites
+Humayun's Tomb, Delhi
+Humberstone and Santa Laura Saltpeter Works
+Hurezi Monastery
+Imperial Palaces of the Ming and Qing Dynasties in Beijing and Shenyang
+Imperial Tombs of the Ming and Qing Dynasties
+Ir.D.F. Woudagemaal (D.F. Wouda Steam Pumping Station)
+Ironbridge Gorge
+Itsukushima Shinto Shrine
+Ivrea, industrial city of the 20th century
+Jaipur City, Rajasthan
+Jesuit Block and Estancias of Córdoba
+Jesuit Missions of La Santísima Trinidad de Paraná and Jesús de Tavarangue
+Jesuit Missions of the Chiquitos
+Jewish Quarter and St Procopius' Basilica in Třebíč
+Jewish-Medieval Heritage of Erfurt
+Jingdezhen Handicraft Porcelain Industry Sites
+Jodrell Bank Observatory
+Jongmyo Shrine
+Kaiping Diaolou and Villages
+Kairouan
+Kalwaria Zebrzydowska: the Mannerist Architectural and Park Landscape Complex and Pilgrimage Park
+Kasbah of Algiers
+Khajuraho Group of Monuments
+Kizhi Pogost
+Kremlin and Red Square, Moscow
+Kronborg Castle
+Ksar of Ait-Ben-Haddou
+Kutná Hora: Historical Town Centre with the Church of St Barbara and the Cathedral of Our Lady at Sedlec
+Kyiv: Saint-Sophia Cathedral and Related Monastic Buildings, Kyiv-Pechersk Lavra
+L'viv – the Ensemble of the Historic Centre
+La Fortaleza and San Juan National Historic Site in Puerto Rico
+La Grand-Place, Brussels
+La Lonja de la Seda de Valencia
+Lamu Old Town
+Late Baroque Towns of the Val di Noto (South-Eastern Sicily)
+Le Havre, the City Rebuilt by Auguste Perret
+Levoča, Spišský Hrad and the Associated Cultural Monuments
+Levuka Historical Port Town
+León Cathedral
+Litomyšl Castle
+Longmen Grottoes
+Longobards in Italy. Places of the Power (568-774 A.D.)
+Luis Barragán House and Studio
+Lumbini, the Birthplace of the Lord Buddha
+Luther Memorials in Eisleben and Wittenberg
+Madara Rider
+Major Mining Sites of Wallonia
+Major Town Houses of the Architect Victor Horta (Brussels)
+Mantua and Sabbioneta
+Margravial Opera House Bayreuth
+Maritime Greenwich
+Masjed-e Jāmé of Isfahan
+Mathildenhöhe Darmstadt
+Maulbronn Monastery Complex
+Mausoleum of Khoja Ahmed Yasawi
+Medici Villas and Gardens in Tuscany
+Medieval City of Rhodes
+Medieval Monuments in Kosovo
+Medieval Town of Toruń
+Medina of Essaouira (formerly Mogador)
+Medina of Fez
+Medina of Marrakesh
+Medina of Sousse
+Medina of Tunis
+Medina of Tétouan (formerly known as Titawin)
+Mehmed Paša Sokolović Bridge in Višegrad
+Meidan Emam, Esfahan
+Melaka and George Town, Historic Cities of the Straits of Malacca
+Mill Network at Kinderdijk-Elshout
+Millenary Benedictine Abbey of Pannonhalma and its Natural Environment
+Mines of Rammelsberg, Historic Town of Goslar and Upper Harz Water Management System
+Mining Area of the Great Copper Mountain in Falun
+Mir Castle Complex
+Modernist Kaunas: Architecture of Optimism, 1919-1939
+Monasteries of Daphni, Hosios Loukas and Nea Moni of Chios
+Monasteries of Haghpat and Sanahin
+Monastery and Site of the Escurial, Madrid
+Monastery of Alcobaça
+Monastery of Batalha
+Monastery of Geghard and the Upper Azat Valley
+Monastery of the Hieronymites and Tower of Belém in Lisbon
+Mont-Saint-Michel and its Bay
+Monticello and the University of Virginia in Charlottesville
+Moravian Church Settlements
+Mount Amel Castles
+Mountain Railways of India
+Mudejar Architecture of Aragon
+Museumsinsel (Museum Island), Berlin
+Naumburg Cathedral
+Naval Port of Karlskrona
+Neolithic Flint Mines at Spiennes (Mons)
+New Lanark
+Nice, Winter Resort Town of the Riviera
+Nord-Pas de Calais Mining Basin
+Notre-Dame Cathedral in Tournai
+Old Bridge Area of the Old City of Mostar
+Old City of Acre
+Old City of Berne
+Old City of Dubrovnik
+Old City of Salamanca
+Old City of Sana'a
+Old City of Zamość
+Old Havana and its Fortification System
+Old Town Lunenburg
+Old Town of Corfu
+Old Town of Cáceres
+Old Town of Galle and its Fortifications
+Old Town of Ghadamès
+Old Town of Lijiang
+Old Town of Segovia and its Aqueduct
+Old Town of Ávila with its Extra-Muros Churches
+Old Towns of Djenné
+Old Village of Hollókő and its Surroundings
+Old Walled City of Shibam
+Old and New Towns of Edinburgh
+Old town of Kuldīga
+Old town of Regensburg with Stadtamhof
+Ombilin Coal Mining Heritage of Sawahlunto
+Padua’s fourteenth-century fresco cycles
+Painted Churches in the Troodos Region
+Palace and Gardens of Schönbrunn
+Palace and Park of Fontainebleau
+Palace and Park of Versailles
+Palace of Westminster and Westminster Abbey including Saint Margaret’s Church
+Palau de la Música Catalana and Hospital de Sant Pau, Barcelona
+Paleochristian and Byzantine Monuments of Thessalonika
+Palmeral of Elche
+Pampulha Modern Ensemble
+Paris, Banks of the Seine
+Petäjävesi Old Church
+Piazza del Duomo, Pisa
+Pilgrimage Church of St John of Nepomuk at Zelená Hora
+Pilgrimage Church of Wies
+Place Stanislas, Place de la Carrière and Place d'Alliance in Nancy
+Plantin-Moretus House-Workshops-Museum Complex
+Poblet Monastery
+Pontcysyllte Aqueduct and Canal
+Port, Fortresses and Group of Monuments, Cartagena
+Prambanan Temple Compounds
+Protective town of San Miguel and the Sanctuary of Jesús Nazareno de Atotonilco
+Provins, Town of Medieval Fairs
+Quseir Amra
+Rabat, Modern Capital and Historic City: a Shared Heritage
+Rachid Karami International Fair-Tripoli
+Rani-ki-Vav (the Queen’s Stepwell) at Patan, Gujarat
+Red Fort Complex
+Renaissance Monumental Ensembles of Úbeda and Baeza
+Residence of Bukovinian and Dalmatian Metropolitans
+Residences of the Royal House of Savoy
+Rhaetian Railway in the Albula / Bernina Landscapes
+Rideau Canal
+Rietveld Schröderhuis (Rietveld Schröder House)
+Rila Monastery
+Rjukan-Notodden Industrial Heritage Site
+Rock Mosques and Associated Sacred Sites of Mangystau
+Rock-Hewn Churches of Ivanovo
+Rock-Hewn Churches, Lalibela
+Rohtas Fort
+Roman Monuments, Cathedral of St Peter and Church of Our Lady in Trier
+Roman Theatre and its Surroundings and the "Triumphal Arch" of Orange
+Roskilde Cathedral
+Routes of Santiago de Compostela in France
+Routes of Santiago de Compostela: Camino Francés and Routes of Northern Spain
+Royal Botanic Gardens, Kew
+Royal Building of Mafra – Palace, Basilica, Convent, Cerco Garden and Hunting Park ( Tapada )
+Royal Court of Tiébélé
+Royal Domain of Drottningholm
+Royal Exhibition Building and Carlton Gardens
+Royal Monastery of Santa María de Guadalupe
+Royal Palaces of Abomey
+Royal Tombs of the Joseon Dynasty
+Røros Mining Town and the Circumference
+Sacred City of Kandy
+Sacri Monti of Piedmont and Lombardy
+Sado Island Gold Mines
+Saint Catherine Area
+Saint Hilarion Monastery/ Tell Umm Amer
+Saltaire
+San Marino Historic Centre and Mount Titano
+San Millán Yuso and Suso Monasteries
+San Pedro de la Roca Castle, Santiago de Cuba
+Sansa, Buddhist Mountain Monasteries in Korea
+Santiago de Compostela (Old Town)
+Santiniketan
+Schwerin Residence Ensemble
+Sebastia
+Selimiye Mosque and its Social Complex
+Semmering Railway
+Settlement and Artificial Mummification of the Chinchorro Culture in the Arica and Parinacota Region
+Seventeenth-Century Canal Ring Area of Amsterdam inside the Singelgracht
+Sewell Mining Town
+Sheikh Safi al-din Khānegāh and Shrine Ensemble in Ardabil
+Shushtar Historical Hydraulic System
+Silk Roads: the Routes Network of Chang'an-Tianshan Corridor
+Singapore Botanic Gardens
+Sites of Japan’s Meiji Industrial Revolution: Iron and Steel, Shipbuilding and Coal Mining
+Skogskyrkogården
+Soltaniyeh
+Speicherstadt and Kontorhaus District with Chilehaus
+Speyer Cathedral
+St Mary's Cathedral and St Michael's Church at Hildesheim
+Stoclet House
+Stone Town of Zanzibar
+Strasbourg, Grande-Île and Neustadt
+Struve Geodetic Arc
+Studenica Monastery
+Sudanese style mosques in northern Côte d’Ivoire
+Summer Palace, an Imperial Garden in Beijing
+Sydney Opera House
+São Francisco Square in the Town of São Cristóvão
+Sítio Roberto Burle Marx
+Taj Mahal
+Tarnowskie Góry Lead-Silver-Zinc Mine and its Underground Water Management System
+Tashkent Modernist Architecture. Modernity and Tradition in Central Asia
+Temple and Cemetery of Confucius and the Kong Family Mansion in Qufu
+Temple of Heaven: an Imperial Sacrificial Altar in Beijing
+The 20th-Century Architecture of Frank Lloyd Wright
+The Architectural Work of Le Corbusier, an Outstanding Contribution to the Modern Movement
+The Cathedral of St James in Šibenik
+The Climats, terroirs of Burgundy
+The Colonial Transisthmian Route of Panamá
+The Forth Bridge
+The Four Lifts on the Canal du Centre and their Environs, La Louvière and Le Roeulx (Hainaut)
+The Grand Canal
+The Great Spa Towns of Europe
+The Historic Centre (Chorá) with the Monastery of Saint-John the Theologian and the Cave of the Apocalypse on the Island of Pátmos
+The Historic Centre of Odesa
+The Jantar Mantar, Jaipur
+The Medinas of the Historic Sultanates of the Comoros
+The Palaces of King Ludwig II of Bavaria: Neuschwanstein, Linderhof, Schachen and Herrenchiemsee
+The Persian Garden
+The Porticoes of Bologna
+The Roças of Sao Tome and Principe: Colonial Agricultural System and Forced Migration
+The Trulli of Alberobello
+The system of Italian-style condominio theatres of the 18th and 19th centuries in Central Italy
+The work of engineer Eladio Dieste: Church of Atlántida
+The works of Jože Plečnik in Ljubljana – Human Centred Urban Design
+Thracian Tomb of Kazanlak
+Thracian Tomb of Sveshtari
+Timbuktu
+Tombs of Buganda Kings at Kasubi
+Tomioka Silk Mill and Related Sites
+Town Hall and Roland on the Marketplace of Bremen
+Town of Bamberg
+Town of Luang Prabang
+Trans-Iranian Railway
+Tugendhat Villa in Brno
+University and Historic Precinct of Alcalá de Henares
+University of Coimbra – Alta and Sofia
+Upper Svaneti
+Urban Historic Centre of Cienfuegos
+Urnes Stave Church
+Van Nellefabriek
+Vatican City
+Venetian Works of Defence between the 16th and 17th Centuries: Stato da Terra – Western Stato da Mar
+Venice and its Lagoon
+Verla Groundwood and Board Mill
+Villa d'Este, Tivoli
+Village of Sidi Bou Saïd
+Villages with Fortified Churches in Transylvania
+Vilnius Historic Centre
+Vizcaya Bridge
+Vlkolínec
+Vézelay, Church and Hill
+Völklingen Ironworks
+Walled City of Baku with the Shirvanshah's Palace and Maiden Tower
+Wartburg Castle
+Wat Phra Mahathat Woramahawihan, Nakhon Si Thammarat
+Water Management System of Augsburg
+White City of Tel-Aviv – the Modern Movement
+White Monuments of Vladimir and Suzdal
+Wieliczka and Bochnia Royal Salt Mines
+Wooden Churches of Maramureş
+Wooden Churches of Southern Małopolska
+Wooden Churches of the Slovak part of the Carpathian Mountain Area
+Wooden Hypostyle Mosques of Medieval Anatolia
+Wooden Tserkvas of the Carpathian Region in Poland and Ukraine
+Works of Antoni Gaudí
+Würzburg Residence with the Court Gardens and Residence Square
+Zollverein Coal Mine Industrial Complex in Essen
