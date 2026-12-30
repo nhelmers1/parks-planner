@@ -23,6 +23,7 @@ from shapely.strtree import STRtree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tags import score_park, score_subs  # noqa: E402
 from regions import regions_for  # noqa: E402
+from designations import plain_designation  # noqa: E402
 from build_lands import (LAND_HINTS, short_summary, clean_text, wiki_fits, round_coords, slug_tag, sub_slug,  # noqa: E402
                          tidy_name)
 
@@ -501,7 +502,8 @@ def main():
         if sm.is_empty:
             sm = g
         gj = mapping(sm)
-        dsg = u["designation"] if u["designation"].startswith("Québec") else u["designation"].lower()
+        label = u["designation"] if CANADA or EUROPE else plain_designation(u["name"], u["designation"])
+        dsg = label if label.startswith("Québec") else label.lower()
         size = f" of about {u['acres']:,} acres" if u["acres"] else ""
         summary = short_summary(desc) if desc else (
             f"A {dsg}{size} in {'the ' if u['state'] in ('GBR', 'NLD', 'IMN', 'FRO') else ''}{STATE_NAMES.get(u['state'], u['state'])}"
@@ -512,7 +514,7 @@ def main():
             kind, ("Provincial Park", "STATE"))
         states = u.get("states") or [u["state"]]
         out.append({
-            "id": u["id"], "name": u["name"], "designation": u["designation"], "type": typ,
+            "id": u["id"], "name": u["name"], "designation": label, "type": typ,
             "agency": agency, "states": states, "regions": regions_for(states),
             **({"country": "CA"} if CANADA else {"country": u["country"]} if EUROPE else {}),
             "lat": u["lat"], "lon": u["lon"], "bbox": u["bbox"], "hasBoundary": not u.get("point"),
