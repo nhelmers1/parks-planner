@@ -95,22 +95,18 @@ def unesco_list():
                              (poi.findtext("iso2") or "").upper()))
             except (TypeError, ValueError):
                 pass
-        try:
-            lat, lon = float(text(row, "latitude")), float(text(row, "longitude"))
-        except ValueError:
-            lat = lon = None
-        if lat is None and pois:
-            lon, lat = pois[0][0], pois[0][1]
-        try:
-            area = float(text(row, "area_hectares") or 0)
-        except ValueError:
-            area = 0
+        lat = lon = None
+        if pois:  # the first point, or the middle of them when they're all close together
+            xs, ys = [p[0] for p in pois], [p[1] for p in pois]
+            lon, lat = (sum(xs) / len(xs), sum(ys) / len(ys)) if max(xs) - min(xs) < 1 and max(ys) - min(ys) < 1 \
+                else (pois[0][0], pois[0][1])
+        area = 0
         sites.append({
-            "whs": text(row, "id_number"), "name": clean_html(text(row, "name_en")),
-            "category": text(row, "category"), "desc": clean_html(text(row, "short_description_en")),
+            "whs": text(row, "id_number"), "name": clean_html(text(row, "site")),
+            "category": text(row, "category"), "desc": clean_html(text(row, "short_description")),
             "lat": lat, "lon": lon, "pois": pois[:60], "area_ha": area,
             "iso2": [c.strip().upper() for c in text(row, "iso_code").split(",") if c.strip()],
-            "states": text(row, "states_name_en"), "danger": text(row, "danger") in ("1", "Y", "true"),
+            "states": text(row, "states"), "danger": text(row, "danger") == "1", "region": text(row, "regions"),
             "year": text(row, "date_inscribed"), "url": text(row, "http_url"), "img": text(row, "image_url"),
         })
     return sites
@@ -127,16 +123,20 @@ def wikidata(sites):
     by = {}
     for r in rows:
         whs = re.sub(r"\D.*$", "", r["whs"]["value"])  # "1133bis" -> "1133"
-        e = by.setdefault(whs, {"types": set(), "enwiki": None, "qid": None})
-        e["types"] |= set((r.get("types") or {}).get("value", "").split("|")) - {""}
         art = (r.get("article") or {}).get("value")
-        # The main item for the site (not one of its parts) usually has the article named like the site.
-        if art and not e["enwiki"]:
-            e["enwiki"] = urllib.parse.unquote(art.rsplit("/", 1)[1]).replace("_", " ")
-            e["qid"] = r["item"]["value"].rsplit("/", 1)[1]
+        by.setdefault(whs, []).append({
+            "types": sorted(set((r.get("types") or {}).get("value", "").split("|")) - {""}),
+            "enwiki": urllib.parse.unquote(art.rsplit("/", 1)[1]).replace("_", " ") if art else None,
+            "qid": r["item"]["value"].rsplit("/", 1)[1]})
     for s in sites:
-        e = by.get(s["whs"], {})
-        s["enwiki"], s["qid"], s["types"] = e.get("enwiki"), e.get("qid"), sorted(e.get("types", ()))
+        items = by.get(s["whs"], [])
+        # Several items can share the id (a site and its parts): the site itself is the one whose
+        # article is named most like it, or else the one with "World Heritage Site" as a type.
+        words = set(plain(s["name"]).split())
+        def fit(e):
+            return (bool(e["enwiki"]), len(words & set(plain(e["enwiki"] or "").split())), "World Heritage Site" in e["types"])
+        e = max(items, key=fit) if items else {}
+        s["enwiki"], s["qid"], s["types"] = e.get("enwiki"), e.get("qid"), e.get("types", [])
     print(f"  Wikidata: {sum(1 for s in sites if s['enwiki'])} of {len(sites)} with an English article", flush=True)
 
 
