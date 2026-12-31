@@ -11,7 +11,7 @@ Tre Cime di Lavaredo|46.6187|12.3029|IT|Tre Cime di Lavaredo|4
 Seceda and Val Gardena|46.6000|11.7240|IT|Val Gardena|6
 Lake Bled|46.3636|14.0938|SI|Lake Bled|3
 Königssee|47.5500|12.9800|DE|Königssee|5
-Neuschwanstein and the Alpsee|47.5576|10.7498|DE|Alpsee (Schwangau)|3
+Neuschwanstein and the Alpsee|47.5576|10.7498|DE|Neuschwanstein Castle|3
 Saxon Switzerland|50.9200|14.0700|DE|Saxon Switzerland|12
 Preikestolen (Pulpit Rock)|58.9864|6.1904|NO|Preikestolen|4
 Trolltunga|60.1242|6.7400|NO|Trolltunga|6

@@ -63,7 +63,7 @@ Kuang Si Falls|19.7490|101.9930|LA|Kuang Si Falls|2
 Vang Vieng|18.9230|102.4480|LA|Vang Vieng|8
 Railay Beach|8.0110|98.8380|TH|Railay Beach|2
 Golden Rock (Kyaiktiyo)|17.4817|97.0981|MM|Kyaiktiyo Pagoda|2
-Wadi Shab|22.8380|59.2400|OM|Wadi Shab|3
+Wadi Shab|22.8380|59.2400|OM|Tiwi, Oman|3
 Jebel Shams|23.2370|57.2630|OM|Jebel Shams|8
 AlUla|26.6100|37.9200|SA|AlUla|15
 Waitomo Glowworm Caves|-38.2610|175.1040|NZ|Waitomo Glowworm Caves|3
@@ -76,4 +76,4 @@ Fairy Pools (Isle of Skye)|57.2490|-6.2730|GB|Fairy Pools|2
 Zugspitze and the Eibsee|47.4211|10.9853|DE|Zugspitze|5
 Lago di Braies|46.6944|12.0853|IT|Lago di Braies|2
 Oeschinen Lake|46.4986|7.7272|CH|Oeschinen Lake|3
-Múlafossur Waterfall|62.1060|-7.4300|FO|Múlafossur|2
+Múlafossur Waterfall|62.1060|-7.4300|FO|Gásadalur|2
