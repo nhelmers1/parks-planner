@@ -10,12 +10,13 @@ import urllib.parse
 from pathlib import Path
 
 FOUND = Path(__file__).resolve().parent.parent / "data" / "found_photos.json"
+REJECTS = FOUND.parent / "hand" / "photo_rejects.txt"
 _L = r"(?<![a-zà-ž])"   # not in the middle of a word
 _R = r"(?![a-zà-ž])"
 BAD_NAME = re.compile(
     r"\.(svg|gif|pdf|djvu)(\.|$)|"
     + _L + r"(maps?|mapa|karte|karta|carte|térkép|locator|location|flag|bandera|logo|shield|coat of arms|emblem|"
-    r"seal of|topo|watershed|basin map|portrait|diagram|satellite|landsat|sentinel-?2|dam-id-us|lake-id-us)" + _R
+    r"seal of|topo|watershed|basin map|portrait|diagram|satellite|landsat|world wind|from space|sentinel-?2|dam-id-us|lake-id-us)" + _R
     + r"|(river|sea|park|valley|bay|lake)maps?\d?(?![a-z])|^flmap|^mapa[a-z]|_topo\.|roman empire trajan", re.I)
 # "Map" can also be what a photo of a trailhead board shows, and a "location" can be in a photo's caption.
 OK_NAME = re.compile(r"map sign|locatie|on location", re.I)
@@ -37,7 +38,9 @@ def looks_real(url, bad=()):
 
 def load_found():
     d = json.loads(FOUND.read_text()) if FOUND.exists() else {}
-    return {"photos": d.get("photos", {}), "bad": d.get("bad", []), "tried": d.get("tried", {})}
+    no = [x.strip().replace("_", " ") for x in REJECTS.read_text().splitlines() if x.strip() and x[0] != "#"]
+    photos = {k: v for k, v in d.get("photos", {}).items() if file_name(v["u"]) not in no}
+    return {"photos": photos, "bad": sorted({*d.get("bad", []), *no}), "tried": d.get("tried", {})}
 
 
 _cache = None

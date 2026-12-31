@@ -1,0 +1,15 @@
+# Pictures not to use for any park, one Wikimedia Commons file name per line (spaces or underscores).
+# Looked over by hand: the wrong place, a building, an animal, or a view from space.
+Cadillac Sales and Service Building - Detroit Michigan.jpg
+GoldenGateBridge BakerBeach MC.jpg
+Mount Rushmore detail view (100MP).jpg
+Michipicoten Island World Wind.png
+Belize Barrier Reef from space.png
+Grand Meadows Golf.jpg
+Flooding in Grand Lake, New Brunswick (40782848933).jpg
+Ogasawara-islands-building.jpg
+Welterbeinformationszentrum Niedergermanischer Limes, Kastell Deutz - 3930.jpg
+Abreuvoir à la réserve de Guembeul.jpg
+Lynx 1.jpg
+Hossa visitor center.jpg
+2021 — Drittte Juli-Reise Mateus2019 — Batch (73).jpg
