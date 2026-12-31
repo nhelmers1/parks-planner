@@ -33,7 +33,7 @@ RETRY_DAYS = 90
 BAD_CATS = re.compile(r"\b(maps?|locator|flags?|logos?|coats? of arms|seals|diagrams?|portraits?|satellite|landsat|"
                       r"sentinel-2|topographic|floor plans?|documents|postage stamps)\b", re.I)
 WEAK = re.compile(r"\b(signs?|signage|plaque|parking|toilets?|restroom|highway|road|bus|car|train|bridge|museum|building|"
-                  r"interior|office|statue|people|group|team|ceremony|visit|president|minister|meeting|poster|"
+                  r"interior|office|visitor cent(?:er|re)|information cent(?:er|re)|statue|people|group|team|ceremony|visit|president|minister|meeting|poster|"
                   r"fossil|skeleton|bird|butterfly|moth|beetle|spider|insect|snake|frog|lizard|mushroom|fungus|"
                   r"flower|orchid|leaf|leaves|seedling|squirrel|skull|egg|nest|closeup|close-up|macro|detail|"
                   r"drawing|painting|engraving|lithograph|stamp|postcard|model|aerial|iss|nasa|collage|screenshot)\b", re.I)
@@ -62,7 +62,7 @@ def get(url, **params):
             if "error" not in d:
                 time.sleep(1)
                 return d
-            if d["error"].get("code") not in ("maxlag", "ratelimited"):
+            if d["error"].get("code") not in ("maxlag", "ratelimited") and "too busy" not in (d["error"].get("info") or ""):
                 raise RuntimeError(d["error"].get("info"))
             why = d["error"].get("info")
         except urllib.error.HTTPError as err:
@@ -149,6 +149,7 @@ def score(f, park):
     s += 2 if GOOD.search(name) else 0
     s -= 5 if WEAK.search(name) else 0
     s -= 5 if WILD_CATS.search(c) else 0
+    s -= 8 if re.search(r"\bsigns?\b|information boards", c + " " + meta(f, "ImageDescription"), re.I) else 0
     s += 4 if re.search(r"featured pictures|quality images|valued images", c, re.I) else 0
     year = re.search(r"\b(1[89]\d\d|20\d\d)\b", meta(f, "DateTimeOriginal"))
     s -= 6 if year and int(year.group(1)) < 1980 else 0
@@ -245,7 +246,8 @@ def article_info(parks):
 
 def main_pictures(parks, bad):
     """Wikidata's main picture was chosen by hand for this very place, so it only has to be a real photo.
-    Asked 50 at a time, which settles most parks with few requests."""
+    Asked 50 at a time, which settles most parks with few requests. A sign or a visitor center is kept
+    in mind (p["spare"]) for when nothing better turns up."""
     want = {}
     for p in parks:
         for x in (p.get("p18") or [])[:3]:
@@ -256,6 +258,9 @@ def main_pictures(parks, bad):
             for p in want.get(f["title"], []):
                 if real(f, bad) and (p["id"] not in hits or score(f, p) > hits[p["id"]][0]):
                     hits[p["id"]] = (score(f, p), entry(f, p))
+    for p in parks:
+        if p["id"] in hits and hits[p["id"]][0] < 2:
+            p["spare"] = hits.pop(p["id"])[1]
     return {k: v[1] for k, v in hits.items()}
 
 
@@ -294,7 +299,7 @@ def look(p, bad):
             return hit
     q = re.sub(r'["()]', " ", p["name"])
     fs = files(generator="search", gsrsearch=f'"{q}" filetype:bitmap', gsrnamespace=6, gsrlimit=40)
-    return best(fs, p, bad, strict=True)
+    return best(fs, p, bad, strict=True) or p.get("spare")
 
 
 def apply():
