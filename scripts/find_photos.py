@@ -5,7 +5,7 @@
 
 Looks in order at the park's main picture on Wikidata, its Wikimedia Commons category (Wikidata's, or
 one with the park's name), the pictures in its Wikipedia article, and a Commons search for its name. A photo from a category or a search must
-name the park, and be in the right state or country. Picks up where it left off; parks with nothing
+name the park, and be in the right state or country. It picks up where it left off; parks with nothing
 found are tried again after 90 days.
 """
 import collections

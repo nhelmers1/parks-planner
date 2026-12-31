@@ -258,7 +258,8 @@ PARK_TYPES_CA = {"National Park", "National Marine Park", "National Urban Park",
                  "Park Reserve", "Conservation Park", "Wildlife Park", "Ecological Reserve / Provincial Park"}
 
 
-EU_NAMES = {"Mljet Nacionalni Park": "Mljet National Park", "Aggteleki Nemzeti Park": "Aggtelek National Park",
+EU_NAMES = {"Greater Kruger National Park": "Kruger National Park", "Taman Nasional Komodo": "Komodo National Park",
+            "Mljet Nacionalni Park": "Mljet National Park", "Aggteleki Nemzeti Park": "Aggtelek National Park",
             "Paklenica": "Paklenica National Park", "Biogradska Gora": "Biogradska Gora National Park",
             "České Švýcarsko National Park": "Bohemian Switzerland National Park",
             "Olympos National Park": "Mount Olympus National Park", "National Park Munții Măcinului": "Măcin Mountains National Park"}
