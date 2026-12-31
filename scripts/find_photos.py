@@ -3,11 +3,12 @@
   python scripts/find_photos.py [seconds] [dataset ...]   # look up, save data/found_photos.json, apply
   python scripts/find_photos.py --apply                   # only put the found photos in the app's files
 
-Looks in order at the park's main picture on Wikidata, its Wikimedia Commons category, the pictures
-in its Wikipedia article, and a Commons search for its name. A photo from a category or a search must
+Looks in order at the park's main picture on Wikidata, its Wikimedia Commons category (Wikidata's, or
+one with the park's name), the pictures in its Wikipedia article, and a Commons search for its name. A photo from a category or a search must
 name the park, and be in the right state or country. Picks up where it left off; parks with nothing
 found are tried again after 90 days.
 """
+import collections
 import datetime
 import html
 import json
@@ -40,6 +41,8 @@ WEAK = re.compile(r"\b(signs?|signage|plaque|parking|toilets?|restroom|highway|r
 GOOD = re.compile(r"\b(view|panorama|landscape|lakes?|mountains?|mount|peaks?|valley|canyon|gorge|falls|waterfall|beach|"
                   r"coast|cliffs?|forest|river|creek|trail|dunes?|glacier|island|bay|sunset|sunrise|overlook|summit|ridge|"
                   r"wilderness|meadow|marsh|shore|ruins|temple|castle|fort)\b", re.I)
+DESIGNATION = re.compile(r"\b(park|forest|grassland|wilderness|monument|preserve|reserve|refuge|recreation|historic|"
+                         r"natural area|state beach|conservation area|sanctuary)\b", re.I)
 WILD_CATS = re.compile(r"inaturalist|flora of|fauna of|\b(plants|animals|birds|insects|fungi|mammals|reptiles) of\b|"
                        r"taken with|species|herbarium|people of|people in", re.I)
 
@@ -65,6 +68,8 @@ def get(url, **params):
             if d["error"].get("code") not in ("maxlag", "ratelimited") and "too busy" not in (d["error"].get("info") or ""):
                 raise RuntimeError(d["error"].get("info"))
             why = d["error"].get("info")
+            if "too busy" in (why or "") and turn >= 2:
+                raise Busy(why)
         except urllib.error.HTTPError as err:
             if err.code not in (429, 500, 502, 503, 504):
                 raise
@@ -130,13 +135,13 @@ def about(f, park, strict):
     text = " ".join([title, plain(meta(f, "ImageDescription")), plain(cats(f))])
     if not any(re.search(rf"\b{re.escape(k)}\b", text) for k in park["keys"]):
         return False
-    if not strict:
-        return True
     for c in f.get("coordinates") or []:
         w, s, e, n = park["bbox"]
         if w - .1 <= c["lon"] <= e + .1 and s - .1 <= c["lat"] <= n + .1:
             return True
         return False  # it says where it was taken, and that's somewhere else
+    if not strict:
+        return True
     return any(re.search(rf"\b{re.escape(plain(x))}\b", text) for x in park["where"])
 
 
@@ -264,6 +269,24 @@ def main_pictures(parks, bad):
     return {k: v[1] for k, v in hits.items()}
 
 
+def named_categories(parks):
+    """Commons categories named after the parks, 50 names per request (a search per park is slow and often refused)."""
+    want = {}
+    for p in parks:
+        if p.get("p373"):
+            continue
+        n = re.sub(r"[\[\]{}|#<>]", " ", p["name"]).strip()
+        for t in [n] + [f"{n}{x}" for w in p["where"][:1] for x in (f", {w}", f" ({w})")]:
+            want.setdefault("Category:" + t[0].upper() + t[1:], []).append(p)
+    for part in chunks(want):
+        d = get(CO, action="query", titles="|".join(part), prop="categoryinfo")["query"]
+        back = {x["to"]: x["from"] for x in d.get("normalized", [])}
+        for pg in d.get("pages", []):
+            if (pg.get("categoryinfo") or {}).get("files"):
+                for p in want.get(pg["title"]) or want.get(back.get(pg["title"]), []):
+                    p.setdefault("named", []).append(pg["title"])
+
+
 def article_pictures(parks, bad):
     """The pictures in each park's Wikipedia article, 20 articles at a time."""
     by_title = {}
@@ -287,16 +310,28 @@ def article_pictures(parks, bad):
                 break
 
 
-def look(p, bad):
+class Busy(RuntimeError):
+    pass
+
+
+def look(p, bad, search=True):
     if p.get("p373"):
         fs = files(generator="categorymembers", gcmtitle="Category:" + p["p373"][0], gcmtype="file", gcmlimit=50)
         ok = sorted((f for f in fs if real(f, bad)), key=lambda f: (-score(f, p), f["title"]))
         if ok and score(ok[0], p) >= 2:
             return entry(ok[0], p)
+    for title in p.get("named", []):
+        # The same name can exist in two states: then the photo has to say which one, or where it was taken.
+        fs = files(generator="categorymembers", gcmtitle=title, gcmtype="file", gcmlimit=50)
+        hit = best(fs, p, bad, strict=not p["unique"] and title == "Category:" + p["name"])
+        if hit:
+            return hit
     if p.get("images"):
         hit = best(files(titles="|".join(p["images"][:50])), p, bad, strict=False)
         if hit:
             return hit
+    if not search:
+        raise Busy("search")
     q = re.sub(r'["()]', " ", p["name"])
     fs = files(generator="search", gsrsearch=f'"{q}" filetype:bitmap', gsrnamespace=6, gsrlimit=40)
     return best(fs, p, bad, strict=True) or p.get("spare")
@@ -340,6 +375,8 @@ def main():
         FOUND.write_text(json.dumps({"photos": state["photos"], "bad": sorted(set(state["bad"])), "tried": state["tried"],
                                      "checked": sorted(state["checked"])}, ensure_ascii=False, indent=0))
 
+    count = collections.Counter(plain(p["name"]) for f in SETS.values() if (DATA / f"{f}.json").exists()
+                                for p in json.loads((DATA / f"{f}.json").read_text())["parks"])
     for key in args or SETS:
         src = DATA / f"{SETS[key]}.json"
         ph = DATA / ("photos.json" if key == "nps" else f"{key}_photos.json")
@@ -362,6 +399,7 @@ def main():
                 continue
             todo.append({"id": pid, "name": p["name"], "url": p.get("url"), "bbox": p.get("bbox") or
                          [p["lon"] - .1, p["lat"] - .1, p["lon"] + .1, p["lat"] + .1], "qid": qids.get(pid),
+                         "unique": count[plain(p["name"])] == 1 and bool(DESIGNATION.search(p["name"])),
                          "where": [names[s] for s in p.get("states") or [] if s in names]})
         print(f"{len(todo)} without a real photo", flush=True)
         todo.sort(key=lambda p: "national park" not in p["name"].lower())
@@ -376,13 +414,25 @@ def main():
         print(f"{len(easy)} from Wikidata's main picture", flush=True)
         todo = [p for p in todo if p["id"] not in easy]
         article_pictures(todo, bad)
+        named_categories(todo)
+        print(f"{sum(1 for p in todo if p.get('named') or p.get('p373'))} have a Commons category", flush=True)
+        busy = 0
+        todo.sort(key=lambda p: not (p.get("named") or p.get("p373") or p.get("images")))
         hits = 0
         for i, p in enumerate(todo):
             if time.time() - start > budget:
                 print("time budget reached", flush=True)
                 break
             try:
-                hit = look(p, bad)
+                hit = look(p, bad, search=busy < 3)
+                busy = 0 if busy < 3 else busy
+            except Busy:  # the search is overloaded: after three in a row, leave it for the next run
+                busy += 1
+                if busy == 3:
+                    print("  search is overloaded, going on without it", flush=True)
+                hit = p.get("spare")
+                if not hit:
+                    continue
             except Exception as err:  # noqa: BLE001  (try this one again next time)
                 print("  failed:", p["name"], err, flush=True)
                 continue
