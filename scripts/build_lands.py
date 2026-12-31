@@ -28,6 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tags import score_park, score_subs  # noqa: E402
 from categories import CATEGORIES as TAGS  # noqa: E402
 from regions import regions_for  # noqa: E402
+from photo_check import pick as pick_photos  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw" / "lands"
@@ -590,6 +591,7 @@ def main():
         pics = [m for m in (rec or {}).get("media", []) if (m.get("u") or "").startswith("https://")]
         if not pics and (u.get("wildImg") or "").startswith("https://") and "NoPicture" not in u["wildImg"]:
             pics = [{"u": u["wildImg"], "t": u["name"], "c": "wilderness.net"}]
+        pics = pick_photos(u["id"], pics)
         if pics:
             photos[u["id"]] = pics[:5]
 
