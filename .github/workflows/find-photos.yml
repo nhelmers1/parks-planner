@@ -1,0 +1,47 @@
+name: Find park photos
+
+# Finds real photos on Wikimedia Commons for parks that have none, or only a map, flag, logo or
+# portrait -> data/found_photos.json, and puts them in the app's photo files.
+# Monthly, after the park data jobs; picks up where it left off.
+on:
+  workflow_dispatch:
+    inputs:
+      sets:
+        description: "park sets, e.g. 'europe canada' (empty: all of them)"
+        default: ""
+  schedule:
+    - cron: "0 9 15 * *"
+  push: # first run, from the pull request's branch
+    branches: ["claude/project-thread-xxxgl6"]
+    paths: ["scripts/find_photos.py"]
+
+permissions:
+  contents: write
+
+concurrency: find-photos
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install shapely pillow
+      - name: Find photos
+        env:
+          SETS: ${{ github.event_name == 'push' && 'europe heritage' || inputs.sets }}
+        run: python scripts/find_photos.py 17000 $SETS
+      - name: Save
+        # Save what was found even if the run broke off.
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/found_photos.json data/*photos.json
+          if git diff --cached --quiet; then echo "No changes"; else
+            git commit -m "Park photos"
+            for i in 1 2 3; do git pull --rebase --autostash -X theirs && git push && break; sleep 10; done
+          fi

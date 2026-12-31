@@ -24,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tags import score_park, score_subs  # noqa: E402
 from regions import regions_for  # noqa: E402
 from designations import plain_designation  # noqa: E402
+from photo_check import pick as pick_photos  # noqa: E402
 from build_lands import (LAND_HINTS, short_summary, clean_text, wiki_fits, round_coords, slug_tag, sub_slug,  # noqa: E402
                          tidy_name)
 
@@ -679,10 +680,13 @@ def main():
         if not u.get("point"):
             feats.append({"type": "Feature", "properties": {"id": u["id"]},
                           "geometry": {"type": gj["type"], "coordinates": round_coords(gj["coordinates"])}})
-        if (wk.get("img") or "").startswith("https://"):
-            photos[u["id"]] = [{"u": wk["img"], "t": u["name"], "c": "Wikipedia"}]
-        elif HERITAGE and (u.get("unesco_img") or "").startswith("https://"):
-            photos[u["id"]] = [{"u": u["unesco_img"], "t": u["name"], "c": "UNESCO"}]
+        # Wikipedia's lead image, unless it's a map or a flag; then a photo from find_photos.py, or UNESCO's own.
+        wiki_img = [{"u": wk["img"], "t": u["name"], "c": "Wikipedia"}] if (wk.get("img") or "").startswith("https://") else []
+        pics = pick_photos(u["id"], wiki_img)
+        if not pics and HERITAGE and (u.get("unesco_img") or "").startswith("https://"):
+            pics = [{"u": u["unesco_img"], "t": u["name"], "c": "UNESCO"}]
+        if pics:
+            photos[u["id"]] = pics
     source = "CPCAD (Environment and Climate Change Canada), Parks Canada" if CANADA else \
         "Wikidata, World Database on Protected Areas (UNEP-WCMC)" if EUROPE else \
         "UNESCO World Heritage Centre, Wikidata, WDPA (UNEP-WCMC)" if HERITAGE else "PAD-US 4.1 (USGS)"
