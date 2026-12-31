@@ -16,7 +16,7 @@ _R = r"(?![a-zà-ž])"
 BAD_NAME = re.compile(
     r"\.(svg|gif|pdf|djvu)(\.|$)|"
     + _L + r"(maps?|mapa|karte|karta|carte|térkép|locator|location|flag|bandera|logo|shield|coat of arms|emblem|"
-    r"seal of|topo|watershed|basin map|portrait|diagram|satellite|landsat|world wind|from space|sentinel-?2|dam-id-us|lake-id-us)" + _R
+    r"seal of|topo|watershed|basin map|portrait|diagram|satellite|landsat|iss0\d\d-e-\d+|world wind|from space|sentinel-?2|dam-id-us|lake-id-us)" + _R
     + r"|(river|sea|park|valley|bay|lake)maps?\d?(?![a-z])|^flmap|^mapa[a-z]|_topo\.|roman empire trajan", re.I)
 # "Map" can also be what a photo of a trailhead board shows, and a "location" can be in a photo's caption.
 OK_NAME = re.compile(r"map sign|locatie|on location", re.I)
@@ -24,7 +24,10 @@ OK_NAME = re.compile(r"map sign|locatie|on location", re.I)
 
 def file_name(url):
     """The file's own name from a picture address: no size prefix, no underscores."""
-    name = urllib.parse.unquote(url.split("?")[0].rsplit("/", 1)[-1]).replace("_", " ")
+    parts = url.split("?")[0].split("/")
+    # A small copy sits in a folder named after the file (its own name can be just "960px-thumbnail.jpg").
+    last = parts[-2] if "/thumb/" in url and len(parts) > 1 else parts[-1]
+    name = urllib.parse.unquote(last).replace("_", " ")
     return re.sub(r"^(lossless-|lossy-)?(page\d+-)?\d+px-", "", name)
 
 

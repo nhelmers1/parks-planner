@@ -11,9 +11,6 @@ on:
         default: ""
   schedule:
     - cron: "0 9 15 * *"
-  push: # first run, from the pull request's branch
-    branches: ["claude/project-thread-xxxgl6"]
-    paths: ["scripts/find_photos.py"]
 
 permissions:
   contents: write
@@ -32,15 +29,15 @@ jobs:
       - run: pip install shapely pillow
       - name: Find photos
         env:
-          SETS: ${{ github.event_name == 'push' && 'world heritage' || inputs.sets }}
-        run: python scripts/find_photos.py ${{ github.event_name == 'push' && 2400 || 17000 }} $SETS && ( [ ! -f scripts/photo_sheet.py ] || python scripts/photo_sheet.py )
+          SETS: ${{ inputs.sets }}
+        run: python scripts/find_photos.py 17000 $SETS
       - name: Save
         # Save what was found even if the run broke off.
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/*photos.json; [ ! -d review ] || git add review
+          git add data/*photos.json
           if git diff --cached --quiet; then echo "No changes"; else
             git commit -m "Park photos"
             for i in 1 2 3; do git pull --rebase --autostash -X theirs && git push && break; sleep 10; done
