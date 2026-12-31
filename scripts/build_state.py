@@ -411,8 +411,8 @@ def make_units_heritage():
                       "acres": round(area), "lat": round(c.y, 5), "lon": round(c.x, 5),
                       "bbox": [round(x, 4) for x in g.bounds], "geom": mapping(g)})
     # Famous places that aren't parks or World Heritage sites (the Matterhorn, Lake Como, Gullfoss).
-    fame = ROOT / "data" / "hand" / "famous_places_europe.txt"
-    for line in (fame.read_text().splitlines() if fame.exists() else []):
+    lines = [ln for f in sorted((ROOT / "data" / "hand").glob("famous_places_*.txt")) for ln in f.read_text().splitlines()]
+    for line in lines:
         if not line.strip() or line.startswith("#"):
             continue
         name, lat, lon, c2, title, km = [x.strip() for x in line.split("|")]
@@ -420,8 +420,12 @@ def make_units_heritage():
         P = Point(lon, lat)
         g = P.buffer(km / 111.0)
         g = shapely_scale(g, 1 / math.cos(math.radians(lat)), 1, origin=P)
-        units.append({"id": f"fame-{slug(name)[:50]}-{c2.lower()}", "name": name, "state": WORLD[c2]["a3"],
-                      "states": [WORLD[c2]["a3"]], "country": c2, "sp": True, "kind": "landmark", "point": True,
+        if c2 in ("US", "CA"):  # a state or province, as for every other park there
+            st = [k for k, sg in (us if c2 == "US" else ca) if sg.distance(P) < 0.05][:1] or [c2]
+        else:
+            st = [WORLD[c2]["a3"]]
+        units.append({"id": f"fame-{slug(name)[:50]}-{c2.lower()}", "name": name, "state": st[0],
+                      "states": st, "country": c2, "sp": True, "kind": "landmark", "point": True,
                       "designation": "Famous place", "manager": "", "wiki_title": title,
                       "acres": 0, "lat": lat, "lon": lon, "bbox": [round(x, 4) for x in g.bounds], "geom": mapping(g)})
     (RAW / "same_as_parks.json").write_text(json.dumps(same, ensure_ascii=False, separators=(",", ":")))

@@ -1,0 +1,79 @@
+# Famous places around the world that aren't national parks or World Heritage sites (or only part of one).
+# name | lat | lon | country (ISO2) | Wikipedia article | radius km (the area searched for trails and viewpoints)
+Salar de Uyuni|-20.1338|-67.4891|BO|Salar de Uyuni|40
+Rainbow Mountain (Vinicunca)|-13.8694|-71.3030|PE|Vinicunca|4
+Lake Titicaca|-15.9254|-69.3354|PE|Lake Titicaca|40
+Colca Canyon|-15.6090|-71.9040|PE|Colca Canyon|15
+Huacachina Oasis|-14.0875|-75.7626|PE|Huacachina|3
+Quilotoa Crater Lake|-0.8590|-78.9070|EC|Quilotoa|4
+Cocora Valley|4.6380|-75.4870|CO|Cocora valley|5
+Caño Cristales|2.2640|-73.7920|CO|Caño Cristales|5
+Valle de la Luna (Atacama)|-22.9200|-68.2800|CL|Valle de la Luna (Chile)|8
+Marble Caves|-46.6480|-72.6170|CL|Marble Caves|3
+Monument Valley|36.9980|-110.0985|US|Monument Valley|12
+Antelope Canyon|36.8619|-111.3743|US|Antelope Canyon|3
+Horseshoe Bend (Arizona)|36.8791|-111.5104|US|Horseshoe Bend (Arizona)|2
+The Wave (Coyote Buttes)|36.9959|-112.0063|US|The Wave (Arizona)|3
+Multnomah Falls|45.5762|-122.1158|US|Multnomah Falls|2
+Havasu Falls|36.2552|-112.6979|US|Havasu Falls|3
+Bonneville Salt Flats|40.7600|-113.8900|US|Bonneville Salt Flats|15
+Waipiʻo Valley|20.1186|-155.5930|US|Waipiʻo Valley|4
+Abraham Lake|52.2300|-116.4000|CA|Abraham Lake|10
+Great Blue Hole|17.3156|-87.5347|BZ|Great Blue Hole|3
+Yucatán Cenotes (Ik Kil)|20.6610|-88.5510|MX|Ik Kil|5
+Hierve el Agua|16.8656|-96.2760|MX|Hierve el Agua|2
+Copper Canyon|27.5000|-107.7500|MX|Copper Canyon|30
+Monteverde Cloud Forest|10.3000|-84.7900|CR|Monteverde Cloud Forest Reserve|6
+Pico Duarte|19.0230|-70.9980|DO|Pico Duarte|5
+Fish River Canyon|-27.6000|17.6000|NA|Fish River Canyon|20
+Erg Chebbi (Merzouga dunes)|31.1500|-3.9700|MA|Erg Chebbi|10
+Todgha Gorge|31.5900|-5.5900|MA|Todgha Gorge|4
+Ouzoud Falls|32.0150|-6.7190|MA|Ouzoud Falls|2
+Dead Sea|31.5590|35.4732|IL|Dead Sea|20
+Mount Sinai|28.5394|33.9750|EG|Mount Sinai|5
+White Desert|27.3500|28.1500|EG|White Desert National Park|20
+Danakil Depression (Dallol and Erta Ale)|14.2400|40.3000|ET|Danakil Depression|30
+Lake Natron|-2.4170|36.0000|TZ|Lake Natron|15
+Lake Retba (Pink Lake)|14.8389|-17.2342|SN|Lake Retba|3
+Avenue of the Baobabs|-20.2509|44.4186|MG|Avenue of the Baobabs|2
+Blyde River Canyon|-24.5800|30.8000|ZA|Blyde River Canyon|15
+Anse Source d'Argent|-4.3700|55.8290|SC|Anse Source d'Argent|2
+Pokhara and Phewa Lake|28.2096|83.9592|NP|Phewa Lake|6
+Annapurna Conservation Area|28.5300|83.8780|NP|Annapurna Conservation Area|30
+Hunza Valley|36.3167|74.6500|PK|Hunza Valley|20
+Pangong Lake|33.7500|78.6667|IN|Pangong Tso|15
+Spiti Valley|32.2460|78.0340|IN|Spiti Valley|25
+Adam's Peak (Sri Pada)|6.8096|80.4994|LK|Adam's Peak|4
+Ella and the Nine Arch Bridge|6.8667|81.0466|LK|Ella, Sri Lanka|5
+Guilin and the Li River|24.7800|110.4900|CN|Li River|20
+Zhangye Rainbow Mountains|38.9100|100.0800|CN|Zhangye National Geopark|8
+Tiger Leaping Gorge|27.1900|100.1100|CN|Tiger Leaping Gorge|8
+Mount Hua (Huashan)|34.4800|110.0800|CN|Mount Hua|5
+Mount Kailash|31.0670|81.3120|CN|Mount Kailash|10
+Arashiyama Bamboo Grove|35.0170|135.6710|JP|Arashiyama|3
+Raja Ampat Islands|-0.5000|130.5000|ID|Raja Ampat Islands|40
+Mount Ijen|-8.0580|114.2420|ID|Ijen|5
+Mount Batur|-8.2420|115.3750|ID|Mount Batur|5
+Tegallalang Rice Terraces|-8.4320|115.2790|ID|Tegallalang|2
+Lake Toba|2.6200|98.8000|ID|Lake Toba|25
+El Nido and the Bacuit Archipelago|11.1800|119.3900|PH|El Nido, Palawan|12
+Chocolate Hills|9.8300|124.1400|PH|Chocolate Hills|8
+Hà Giang Loop|23.0800|105.3200|VN|Hà Giang province|25
+Kuang Si Falls|19.7490|101.9930|LA|Kuang Si Falls|2
+Vang Vieng|18.9230|102.4480|LA|Vang Vieng|8
+Railay Beach|8.0110|98.8380|TH|Railay Beach|2
+Golden Rock (Kyaiktiyo)|17.4817|97.0981|MM|Kyaiktiyo Pagoda|2
+Wadi Shab|22.8380|59.2400|OM|Wadi Shab|3
+Jebel Shams|23.2370|57.2630|OM|Jebel Shams|8
+AlUla|26.6100|37.9200|SA|AlUla|15
+Waitomo Glowworm Caves|-38.2610|175.1040|NZ|Waitomo Glowworm Caves|3
+Wave Rock|-32.4440|118.8970|AU|Wave Rock|2
+Bora Bora|-16.5000|-151.7400|PF|Bora Bora|8
+Moorea|-17.5388|-149.8295|PF|Moorea|8
+Kjeragbolten|59.0337|6.5927|NO|Kjeragbolten|4
+Kirkjufell|64.9417|-23.3069|IS|Kirkjufell|3
+Fairy Pools (Isle of Skye)|57.2490|-6.2730|GB|Fairy Pools|2
+Zugspitze and the Eibsee|47.4211|10.9853|DE|Zugspitze|5
+Lago di Braies|46.6944|12.0853|IT|Lago di Braies|2
+Oeschinen Lake|46.4986|7.7272|CH|Oeschinen Lake|3
+Múlafossur Waterfall|62.1060|-7.4300|FO|Múlafossur|2
