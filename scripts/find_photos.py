@@ -27,7 +27,7 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 SETS = {"europe": "europe_parks", "world": "world_parks", "canada": "canada_parks", "nps": "parks",
         "heritage": "heritage_parks", "lands": "lands", "state": "state_parks"}
 UA = {"User-Agent": "parks-planner/1.0 (personal trip planner; python-urllib)"}
-WP, WD, CO = ("https://en.wikipedia.org/w/api.php", "https://www.wikidata.org/w/api.php",
+WP, WD, CO = ("https://en.wikipedia.org/w/api.php", "https://query.wikidata.org/sparql",
               "https://commons.wikimedia.org/w/api.php")
 RETRY_DAYS = 90
 BAD_CATS = re.compile(r"\b(maps?|locator|flags?|logos?|coats? of arms|seals|diagrams?|portraits?|satellite|landsat|"
@@ -51,7 +51,8 @@ def plain(s):
 
 def get(url, **params):
     """One polite request at a time, waiting when the server asks for it."""
-    params = {"format": "json", "formatversion": 2, "maxlag": 5, **params}
+    params = {"format": "json", **({} if url == WD else {"formatversion": 2, "maxlag": 5}), **params}
+    why = ""
     req = urllib.request.Request(url + "?" + urllib.parse.urlencode(params), headers=UA)
     for turn in range(6):
         wait = 5 * 2 ** turn
@@ -63,14 +64,17 @@ def get(url, **params):
                 return d
             if d["error"].get("code") not in ("maxlag", "ratelimited"):
                 raise RuntimeError(d["error"].get("info"))
+            why = d["error"].get("info")
         except urllib.error.HTTPError as err:
             if err.code not in (429, 500, 502, 503, 504):
                 raise
+            why = f"HTTP {err.code}"
             wait = max(wait, int(err.headers.get("Retry-After") or 0) + 1)
-        except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError):
-            pass
+        except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError) as err:
+            why = str(err)
+        print(f"  waiting {min(wait, 600)}s for {urllib.parse.urlparse(url).netloc}: {why}", flush=True)
         time.sleep(min(wait, 600))
-    raise RuntimeError("no answer from " + url)
+    raise RuntimeError(f"no answer from {url}: {why}")
 
 
 def chunks(seq, n=50):
@@ -223,13 +227,20 @@ def article_info(parks):
     for p in parks:
         if p.get("qid"):
             by_q.setdefault(p["qid"], []).append(p)
-    for part in chunks(by_q):
-        for q, e in get(WD, action="wbgetentities", ids="|".join(part), props="claims").get("entities", {}).items():
-            def val(prop):
-                return [c["mainsnak"]["datavalue"]["value"] for c in (e.get("claims") or {}).get(prop, [])
-                        if c["mainsnak"].get("datavalue")]
-            for p in by_q.get(q, []):
-                p["p18"], p["p373"] = val("P18"), val("P373")
+    # One query for many places at once, as the park lists already do, instead of a request per handful.
+    for part in chunks([q for q in by_q if re.fullmatch(r"Q\d+", q)], 150):
+        q = ("SELECT ?i ?p18 ?p373 WHERE { VALUES ?i { " + " ".join("wd:" + x for x in part) + " } "
+             "OPTIONAL { ?i wdt:P18 ?p18 } OPTIONAL { ?i wdt:P373 ?p373 } }")
+        try:
+            rows = get(WD, query=q)["results"]["bindings"]
+        except RuntimeError as err:  # the other places to look still work without it
+            print("  Wikidata skipped:", err, flush=True)
+            continue
+        for row in rows:
+            for p in by_q[row["i"]["value"].rsplit("/", 1)[-1]]:
+                for prop, val in (("p18", lambda v: urllib.parse.unquote(v.rsplit("/", 1)[-1])), ("p373", str)):
+                    if prop in row and val(row[prop]["value"]) not in p.setdefault(prop, []):
+                        p[prop].append(val(row[prop]["value"]))
 
 
 def main_pictures(parks, bad):
