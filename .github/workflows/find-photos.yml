@@ -32,15 +32,15 @@ jobs:
       - run: pip install shapely pillow
       - name: Find photos
         env:
-          SETS: ${{ github.event_name == 'push' && 'europe heritage' || inputs.sets }}
-        run: python scripts/find_photos.py 17000 $SETS
+          SETS: ${{ github.event_name == 'push' && 'europe heritage world canada lands state' || inputs.sets }}
+        run: python scripts/find_photos.py ${{ github.event_name == 'push' && 2700 || 17000 }} $SETS && ( [ -f scripts/photo_sheet.py ] && python scripts/photo_sheet.py || true )
       - name: Save
         # Save what was found even if the run broke off.
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/*photos.json
+          git add data/*photos.json; [ -d review ] && git add review
           if git diff --cached --quiet; then echo "No changes"; else
             git commit -m "Park photos"
             for i in 1 2 3; do git pull --rebase --autostash -X theirs && git push && break; sleep 10; done
