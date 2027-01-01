@@ -40,4 +40,7 @@ the code.
 
 The "Fetch NPS data" job runs all three on the 1st of each month, or on demand from the Actions tab.
 
+`scripts/stamp_data.py` writes `data/versions.json`, a fingerprint of each data file, so the app only
+downloads files that changed. The "Stamp data versions" job runs it whenever data changes on `main`.
+
 Tag scores in `data/tag_overrides.json` are set by hand and always win over the automatic scores.

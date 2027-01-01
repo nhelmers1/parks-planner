@@ -1,0 +1,56 @@
+name: Stamp data versions
+
+# Keeps data/versions.json (a fingerprint of each data file) up to date, so the app
+# downloads only the files that changed. Runs when data is pushed by hand or by a pull
+# request, and after each job that saves data (their own pushes don't start other jobs).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["data/*.json", "data/*.geojson", "!data/versions.json"]
+  workflow_run:
+    workflows:
+      - Canada extras
+      - Canada parks
+      - Europe extras
+      - Europe parks
+      - Fetch other public lands
+      - Fetch NPS data
+      - Find park photos
+      - World Heritage sites
+      - Research public lands (nightly)
+      - State parks
+      - Fetch trails
+      - State park and forest extras
+      - World extras (weather, airports)
+      - World national parks
+    types: [completed]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stamp-data
+
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Stamp and save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/stamp_data.py
+            git add data/versions.json
+            if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+            git commit -q -m "Stamp data versions"
+            git push && exit 0
+            sleep 10
+          done
+          exit 1
