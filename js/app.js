@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.30.2';
+  const APP_VERSION = '0.31.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -176,21 +176,27 @@
   const lineSets = [];
   map.createPane('lines').style.zIndex = 250; // above the background, below parks
   map.getPane('lines').style.pointerEvents = 'none';
+  // Drawn on one canvas: thousands of separate road shapes made every zoom slow.
+  // The tolerance makes thin highways easy to point at.
+  const lineCanvas = L.canvas({ pane: 'lines', tolerance: 5.6, padding: 0.3 });
   function addLines(url, style, showAt, filter, named) {
     fetch(url).then(r => (r.ok ? r.json() : null)).then(geo => {
       if (!geo) return;
-      // Named lines (highways) show their name when you point at them; a wide invisible
-      // copy underneath makes the thin line easy to hit.
-      const layer = L.geoJSON(geo, { pane: 'lines', interactive: false, filter, style: () => style() });
-      let hit = null;
-      if (named) {
-        hit = L.geoJSON(geo, { pane: 'lines', filter: f => (!filter || filter(f)) && !!f.properties.n,
-          style: () => ({ weight: 12, opacity: 0, color: '#000' }),
-          onEachFeature: (f, l) => l.bindTooltip(f.properties.n, { sticky: true, className: 'road-tip', direction: 'top', offset: [0, -6] })
-            .on('mouseover', () => layer.eachLayer(x => { if (x.feature.properties.n === f.properties.n) x.setStyle({ opacity: 0.9, weight: 2 }); }))
-            .on('mouseout', () => layer.setStyle(style())) });
-      }
-      const set = { layer: hit ? L.layerGroup([layer, hit]) : layer, lines: layer, style, showAt };
+      // Named lines (highways) show their name when you point at them.
+      const byName = new Map();
+      const layer = L.geoJSON(geo, { renderer: lineCanvas, pane: 'lines', filter, style: () => style(),
+        interactive: !!named,
+        onEachFeature: (f, l) => {
+          const n = f.properties.n;
+          if (!named) return;
+          if (!n) { l.options.interactive = false; return; }
+          if (!byName.has(n)) byName.set(n, []);
+          byName.get(n).push(l);
+          l.bindTooltip(n, { sticky: true, className: 'road-tip', direction: 'top', offset: [0, -6] })
+            .on('mouseover', () => byName.get(n).forEach(x => x.setStyle({ opacity: 0.9, weight: 2 })))
+            .on('mouseout', () => byName.get(n).forEach(x => x.setStyle(style())));
+        } });
+      const set = { layer, style, showAt };
       lineSets.push(set);
       syncLines();
     }).catch(() => {});
@@ -198,8 +204,9 @@
   function syncLines() {
     const z = map.getZoom();
     lineSets.forEach(set => { if (set.showAt(z)) set.layer.addTo(map); else set.layer.remove(); });
+    if (lineCanvas._container) lineCanvas._container.style.pointerEvents = 'auto'; // so highways can be pointed at
   }
-  function restyleLines() { lineSets.forEach(set => set.lines.setStyle(set.style())); }
+  function restyleLines() { lineSets.forEach(set => set.layer.setStyle(set.style())); }
   const isDark = () => document.documentElement.dataset.theme === 'dark';
   addLines('data/country_borders.geojson', () => ({ color: isDark() ? '#9aa7a0' : '#6f7c75', weight: 1.3, opacity: 0.85 }), z => z <= 8);
   addLines('data/state_borders.geojson', () => ({ color: isDark() ? '#a3aea8' : '#76817b', weight: 1.3, opacity: 0.85, dashArray: '5 4' }), z => z >= 3);
@@ -359,7 +366,10 @@
   const markers = L.layerGroup().addTo(map);
   const markerById = new Map();
   const outlineLayers = new Map();
-  const keyPointLayers = new Map(); // "parkId|index" -> layer
+  const keyPointLayers = new Map(); // "parkId|index" -> layer, made the first time it's needed
+  // Only what's on screen (and a bit around it, for dragging) is on the map: there are
+  // 11,000 parks, 10,000 areas and 19,000 visitor centers and campgrounds in all.
+  const drawArea = () => map.getBounds().pad(0.4);
   // Every park always has its marker. Its area is drawn too once it is at least
   // AREA_FROM_PX across on screen (smaller than that it just looks like a smudge).
   const AREA_FROM_PX = 14;
@@ -500,31 +510,42 @@
     return { radius, opacity: 1, color: '#fff', weight: thin ? 1 : 1.5, fillColor: STATUS_COLORS[st], fillOpacity: big || !thin ? 0.95 : 0.85 };
   }
 
-  function renderMarkers() {
-    markers.clearLayers();
-    keyPointLayers.forEach(layer => layer.remove());
-    markerById.clear();
-    keyPointLayers.clear();
-    parks.forEach(p => {
-      if (p.lat == null || p.lon == null) return;
-      const m = new ShapeMarker([p.lat, p.lon], dotStyle(p))
+  function markerFor(p) {
+    let m = markerById.get(p.id);
+    if (!m) {
+      m = new ShapeMarker([p.lat, p.lon], dotStyle(p))
         .bindTooltip(p.name)
         .on('click', () => { lastParkTap = Date.now(); openDetail(p.id); });
+      m.parkId = p.id;
       markerById.set(p.id, m);
-      if (!isShown(p)) return;
-      (p.locations || []).forEach((loc, i) => {
-        const layer = L.circleMarker([loc.lat, loc.lon], {
-          radius: 6, color: '#fff', weight: 1.5, fillColor: KIND_COLORS[loc.kind] || '#555', fillOpacity: 0.95,
-        })
-          .bindTooltip(`${loc.name} (${loc.kind}) · ${p.name}`)
-          .on('click', () => { lastParkTap = Date.now(); openDetail(p.id, loc); })
-        keyPointLayers.set(`${p.id}|${i}`, layer);
-      });
-    });
-    outlineLayers.forEach((layer, id) => layer.setStyle(outlineStyle(parkById.get(id))));
-    updateDots();
+    }
+    return m;
+  }
+  function keyPointFor(p, i) {
+    const key = `${p.id}|${i}`;
+    let layer = keyPointLayers.get(key);
+    if (!layer) {
+      const loc = p.locations[i];
+      layer = L.circleMarker([loc.lat, loc.lon], {
+        radius: 6, color: '#fff', weight: 1.5, fillColor: KIND_COLORS[loc.kind] || '#555', fillOpacity: 0.95,
+      })
+        .bindTooltip(`${loc.name} (${loc.kind}) · ${p.name}`)
+        .on('click', () => { lastParkTap = Date.now(); openDetail(p.id, loc); });
+      keyPointLayers.set(key, layer);
+    }
+    return layer;
+  }
+  // Marks, filters or settings changed: redo what's on the map.
+  function renderMarkers() {
+    restyleOutlines();
+    updateDots(true);
     updateKeyPoints();
     queueLabels();
+  }
+  // Only what's on the map needs new colors: the rest gets them when it's added.
+  function restyleDots() { markers.eachLayer(m => m.setStyle(dotStyle(parkById.get(m.parkId)))); }
+  function restyleOutlines() {
+    if (outlineGroup) outlineGroup.eachLayer(o => o.setStyle(outlineStyle(parkById.get(o.feature.properties.id))));
   }
 
   function refreshMarker(id) {
@@ -617,11 +638,13 @@
     && (!(isLand(p) || isState(p)) || map.getZoom() >= LAND_ZOOM || landBest.has(p.id) || keepLand(p));
   // Areas (outlines) wait until you zoom in; far out, parks are just their markers.
   const boundsCache = new Map();
+  function boundsOf(id) {
+    if (!boundsCache.has(id)) boundsCache.set(id, outlineLayers.get(id).getBounds());
+    return boundsCache.get(id);
+  }
   function screenSize(id) {
-    const o = outlineLayers.get(id);
-    if (!o) return 0;
-    if (!boundsCache.has(id)) boundsCache.set(id, o.getBounds());
-    const b = boundsCache.get(id);
+    if (!outlineLayers.has(id)) return 0;
+    const b = boundsOf(id);
     const ne = map.latLngToLayerPoint(b.getNorthEast()), sw = map.latLngToLayerPoint(b.getSouthWest());
     return Math.max(Math.abs(ne.x - sw.x), Math.abs(ne.y - sw.y));
   }
@@ -632,18 +655,24 @@
     || (map.getZoom() >= AREA_ZOOM && screenSize(p.id) >= AREA_FROM_PX
       && (p.type === 'National Park' || settings.allAreas || map.getZoom() >= CLOSE_ZOOM)));
 
-  // A park gets a dot only when its outline is too small to see or click.
-  function updateDots() {
-    farCutoff = findFarCutoff();
-    landBest = findLandBest();
-    markerById.forEach((m, id) => {
-      const p = parkById.get(id);
-      const show = onMapNow(p); // every park keeps its marker so you can tell its kind at a glance
-      if (show) markers.addLayer(m);
-      else markers.removeLayer(m);
+  // Every park in view keeps its marker so you can tell its kind at a glance.
+  // restyle: also redo the looks of markers already on the map.
+  // moved: the map only moved, so which parks qualify is the same as before.
+  function updateDots(restyle, moved) {
+    if (!moved) { farCutoff = findFarCutoff(); landBest = findLandBest(); }
+    const area = drawArea();
+    parks.forEach(p => {
+      if (p.lat == null || p.lon == null) return;
+      if (area.contains([p.lat, p.lon]) && onMapNow(p)) {
+        const m = markerFor(p), on = markers.hasLayer(m);
+        if (!on || restyle) m.setStyle(dotStyle(p));
+        if (!on) markers.addLayer(m);
+      } else {
+        const m = markerById.get(p.id);
+        if (m) markers.removeLayer(m);
+      }
     });
   }
-
 
   // ----- Park names on the map once zoomed in (national parks first, the rest closer in) -----
   map.createPane('labels').style.zIndex = 450; // above areas, below markers
@@ -741,7 +770,11 @@
     featureSearch = { q, hits: hits.size > MAX_FEATURE_PARKS ? new Map() : hits };
     return featureSearch.hits;
   }
-  const nameHit = (p, q) => plainText(`${p.name} ${p.designation} ${(p.states || []).map(s => STATE_NAMES[s] || s).join(' ')}`).includes(q);
+  const nameText = new Map(); // park -> its name, kind and states, ready to search
+  const nameHit = (p, q) => {
+    if (!nameText.has(p)) nameText.set(p, plainText(`${p.name} ${p.designation} ${(p.states || []).map(s => STATE_NAMES[s] || s).join(' ')}`));
+    return nameText.get(p).includes(q);
+  };
 
   // ----- Find a park by name, from the map -----
   const finder = L.control({ position: 'topleft' });
@@ -790,15 +823,26 @@
   finder.addTo(map);
 
   function updateKeyPoints() {
-    const z = map.getZoom();
-    keyPointLayers.forEach((layer, key) => {
-      const show = z >= KEY_POINT_ZOOM || (z >= KEY_POINT_SELECTED_ZOOM && key.split('|')[0] === selectedId);
-      if (show && !layer._map) layer.addTo(map); else if (!show && layer._map) layer.remove();
+    const z = map.getZoom(), want = new Set();
+    if (z >= KEY_POINT_SELECTED_ZOOM) {
+      const area = drawArea();
+      (z >= KEY_POINT_ZOOM ? parks : [parkById.get(selectedId)]).forEach(p => {
+        if (!p || !p.locations || !p.locations.length || !isShown(p)) return;
+        p.locations.forEach((loc, i) => {
+          if (loc.lat != null && loc.lon != null && area.contains([loc.lat, loc.lon])) want.add(keyPointFor(p, i));
+        });
+      });
+    }
+    keyPointLayers.forEach(layer => {
+      if (want.has(layer)) { if (!layer._map) layer.addTo(map); } else if (layer._map) layer.remove();
     });
   }
-  map.on('zoomend', () => {
-    markerById.forEach((m, id) => m.setStyle(dotStyle(parkById.get(id))));
-    updateDots(); updateKeyPoints();
+  let drawnZoom = null;
+  map.on('moveend', () => {
+    const moved = drawnZoom === map.getZoom();
+    drawnZoom = map.getZoom();
+    updateDots(!moved, moved);
+    updateKeyPoints();
     applyTrailSetting();
   });
 
@@ -826,15 +870,18 @@
       layer.on('click', () => { lastParkTap = Date.now(); openDetail(p.id); });
     },
   };
+  // Makes the areas; applyTrailSetting puts the ones in view on the map.
+  function addOutlines(geo) {
+    L.geoJSON(geo, outlineOpts);
+    if (!outlineGroup) outlineGroup = L.featureGroup().addTo(outlines);
+    applyTrailSetting();
+  }
   function loadOutlineSet(set) {
     if (!set.loading) {
       set.loading = fetch(set.url, { cache: 'no-cache' }).then(r => (r.ok ? r.json() : null)).catch(() => null)
         .then(geo => {
           if (!geo || !geo.features || !outlineGroup) { set.loading = null; return; }
-          outlineGroup.addData(geo);
-          parkById.forEach(p => updateAgainDash(p));
-          applyTrailSetting();
-          updateDots();
+          addOutlines(geo);
         });
     }
     return set.loading;
@@ -870,11 +917,8 @@
       // Forests and other lands first, so park areas sit on top of them.
       if (lands && lands.features) geo.features = [...lands.features, ...geo.features];
       if (state && state.features) geo.features = [...geo.features, ...state.features];
-      outlineGroup = L.geoJSON(geo, outlineOpts).addTo(outlines);
-      parkById.forEach(p => updateAgainDash(p));
-      applyTrailSetting();
+      addOutlines(geo);
       addStripePattern();
-      updateDots();
       outlinesForMap();
     } catch (err) {
       console.error('Could not load park outlines', err);
@@ -891,20 +935,26 @@
   }
   let outlineTries = 0;
 
-  // Hide or show long-distance trail outlines to match the setting.
+  // Put the areas in view on the map and take the others off.
   function applyTrailSetting() {
-    if (outlineGroup) {
-      outlineLayers.forEach((layer, id) => {
-        const p = parkById.get(id);
-        if (areaNow(p)) outlineGroup.addLayer(layer);
-        else {
-          outlineGroup.removeLayer(layer);
-          const dash = dashById.get(id);
-          if (dash) { againDashes.removeLayer(dash); dashById.delete(id); }
-        }
-      });
-      parkById.forEach(p => { if (areaNow(p)) updateAgainDash(p); });
-    }
+    if (!outlineGroup) return;
+    const area = drawArea();
+    let added = false;
+    outlineLayers.forEach((layer, id) => {
+      const p = parkById.get(id), on = outlineGroup.hasLayer(layer);
+      if (area.intersects(boundsOf(id)) && areaNow(p)) {
+        if (!on) { layer.setStyle(outlineStyle(p)); outlineGroup.addLayer(layer); added = true; }
+        if (!on || dashById.has(id) !== (statusOf(p) === 'again')) updateAgainDash(p);
+      } else if (on) {
+        outlineGroup.removeLayer(layer);
+        const dash = dashById.get(id);
+        if (dash) { againDashes.removeLayer(dash); dashById.delete(id); }
+      }
+    });
+    if (!added) return;
+    // Same stacking wherever you've been on the map: forests at the bottom, then parks, then markers.
+    dashById.forEach(dash => dash.bringToBack());
+    [...outlineLayers.values()].reverse().forEach(layer => { if (outlineGroup.hasLayer(layer)) layer.bringToBack(); });
   }
 
   function showParkOnMap(p) {
@@ -924,8 +974,8 @@
     showView('map');
     setTimeout(() => {
       map.setView([loc.lat, loc.lon], 13);
-      const layer = keyPointLayers.get(`${p.id}|${i}`);
-      if (layer) setTimeout(() => layer.openTooltip(), 300);
+      const layer = keyPointFor(p, i);
+      setTimeout(() => { if (!layer._map) layer.addTo(map); layer.openTooltip(); }, 300);
     }, 50);
   }
 
@@ -1460,7 +1510,8 @@
     }).catch(() => {}));
   // The countries the Region and State menus are about: the ones picked, or all of them.
   const placeCountries = () => {
-    const have = COUNTRY_ORDER.filter(c => parks.some(p => countryOf(p) === c));
+    const used = new Set(parks.map(countryOf));
+    const have = COUNTRY_ORDER.filter(c => used.has(c));
     try {
       if (f.country.chosen.size) return have.filter(c => f.country.chosen.has(c));
       if (f.continent.chosen.size) return have.filter(c => f.continent.chosen.has(continentOfCountry(c)));
@@ -1696,7 +1747,8 @@
   }
   // Countries of the continents picked (or all of them).
   function setCountryOptions() {
-    const countries = COUNTRY_ORDER.filter(c => parks.some(p => countryOf(p) === c) &&
+    const used = new Set(parks.map(countryOf));
+    const countries = COUNTRY_ORDER.filter(c => used.has(c) &&
       f.continent.has(continentOfCountry(c)));
     const byCont = k => CONTINENT_ORDER.indexOf(continentOfCountry(k));
     countries.sort((a, b) => byCont(a) - byCont(b) || (inNorthAmerica(b) - inNorthAmerica(a)) ||
@@ -1785,6 +1837,7 @@
     if (listDrawn < listShown.length) listWatch.observe(listEnd);
   }, { root: document.getElementById('view-list'), rootMargin: '1200px' });
 
+  const byText = new Intl.Collator().compare; // like localeCompare, but much quicker on long lists
   function renderList() {
     const list = document.getElementById('park-list');
     const hasPrefs = Match.hasAny(UserData.getPrefs(), groups);
@@ -1794,10 +1847,10 @@
     const order = new Map(q ? shown.map(p => [p.id, nameHit(p, q) ? 9 : featureHits(q).get(p.id).rank]) : []);
     const byHit = q ? (a, b) => order.get(b.id) - order.get(a.id) : () => 0;
     if (f.sort.value === 'match' && hasPrefs) {
-      shown.sort((a, b) => byHit(a, b) || matchOf(b).pct - matchOf(a).pct || matchOf(b).size - matchOf(a).size || a.name.localeCompare(b.name));
+      shown.sort((a, b) => byHit(a, b) || matchOf(b).pct - matchOf(a).pct || matchOf(b).size - matchOf(a).size || byText(a.name, b.name));
     } else {
       const keys = new Map(shown.map(p => [p.id, sortKey(p)]));
-      shown.sort((a, b) => byHit(a, b) || keys.get(a.id).localeCompare(keys.get(b.id)));
+      shown.sort((a, b) => byHit(a, b) || byText(keys.get(a.id), keys.get(b.id)));
     }
     const total = parks.filter(isListed).length;
     let status = `Showing ${shown.length} of ${total} parks`;
@@ -2937,21 +2990,23 @@
     showFade();
     clearTimeout(fadeTimer);
     fadeTimer = setTimeout(() => {
-      markerById.forEach((m, id) => m.setStyle(dotStyle(parkById.get(id))));
-      outlineLayers.forEach((layer, id) => layer.setStyle(outlineStyle(parkById.get(id))));
+      restyleDots();
+      restyleOutlines();
     }, 100);
   });
 
   // Preferences or marks changed: weak-match hiding needs a fresh look.
   let prefTimer = null;
   let hadMust = false;
+  let lastPrefs = '';
   UserData.onChange(() => {
-    matchCache = null; mustCache = null;
+    // Scores only change with the preferences, not when a park is marked or a note is typed.
+    const now = JSON.stringify(UserData.getPrefs());
+    if (now !== lastPrefs) { matchCache = null; mustCache = null; lastPrefs = now; }
     clearTimeout(prefTimer);
     prefTimer = setTimeout(() => {
-      matchCache = null; mustCache = null;
-      markerById.forEach((m, id) => m.setStyle(dotStyle(parkById.get(id))));
-      outlineLayers.forEach((layer, id) => layer.setStyle(outlineStyle(parkById.get(id))));
+      restyleDots();
+      restyleOutlines();
       if (settings.minMatch || mustList().length || hadMust) { updateDots(); applyTrailSetting(); showMinMatch(); }
       else if (map.getZoom() <= FAR_ZOOM) updateDots(); // the zoomed-out view goes by match
       hadMust = mustList().length > 0;
@@ -2966,7 +3021,7 @@
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     if (themeMeta) themeMeta.content = dark ? '#16241b' : '#2f5d3a';
     document.querySelectorAll('#set-theme button').forEach(b => b.classList.toggle('on', b.dataset.theme === settings.theme));
-    outlineLayers.forEach((layer, id) => layer.setStyle(outlineStyle(parkById.get(id))));
+    restyleOutlines();
     setBasemap();
   }
   const detailBox = document.getElementById('set-detailed');
