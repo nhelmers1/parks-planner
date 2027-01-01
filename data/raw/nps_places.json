@@ -1,6 +1,6 @@
 {
- "fetchedAt": "2026-12-21T23:22:47+00:00",
- "total": 17631,
+ "fetchedAt": "2027-01-01T09:41:27+00:00",
+ "total": 17637,
  "data": [
   {
    "id": "869014EF-C785-42B5-9F7E-891AACBE7ED4",
@@ -50761,6 +50761,23 @@
    "listingDescription": "",
    "url": "https://www.nps.gov/places/care-west-entrance.htm",
    "isManagedByNps": "1",
+   "isOpenToPublic": "1"
+  },
+  {
+   "id": "BC59564D-2D82-4A7B-8B3D-AC55B6642C70",
+   "title": "Caples Lake",
+   "parkCodes": [
+    "cali"
+   ],
+   "latitude": "",
+   "longitude": "",
+   "tags": [
+    "California",
+    "California National Historic Trail"
+   ],
+   "listingDescription": "After crossing Carson Pass, most wagon trains camped in a valley they called Lake Valley or Meadow Lake. In the valley nestled 2 small lakes, seldom noted in emigrant journals but later called Twin Lakes. A dam built in 1920 flooded these, creating today’s Caples Lake reservoir and submerging a section of the wagon trail. At the fishing access off CA-88 are 2 interpretive wayside exhibits that tell about the Carson Route and the first homesteaders in this area.",
+   "url": "https://www.nps.gov/places/caples-lake.htm",
+   "isManagedByNps": "0",
    "isOpenToPublic": "1"
   },
   {
@@ -151647,6 +151664,23 @@
    "isOpenToPublic": "1"
   },
   {
+   "id": "813ACAC9-D243-467E-8FFD-103EEF57E17F",
+   "title": "Johnson’s Ranch",
+   "parkCodes": [
+    "cali"
+   ],
+   "latitude": "",
+   "longitude": "",
+   "tags": [
+    "California",
+    "California National Historic Trail"
+   ],
+   "listingDescription": "Johnson’s Ranch was the first California settlement reached by westbound travelers on the Truckee Route. It served as a staging point for rescue parties sent to aid the Donner-Reed Party and as a refuge for survivors before they continued to Sacramento. Two miles of wagon swale and other historic remnants survive on the property, where occasional tours are offered. A public monument commemorating the ranch stands along Spenceville Rd, near Wheatland.",
+   "url": "https://www.nps.gov/places/johnsons-ranch.htm",
+   "isManagedByNps": "0",
+   "isOpenToPublic": "1"
+  },
+  {
    "id": "9894970A-BE36-44FA-AF18-DD8F6CBAEE79",
    "title": "Jonas and Anne Catharine Green House",
    "parkCodes": [
@@ -179603,6 +179637,23 @@
    "listingDescription": "The Marshall Beach Trailhead is located at the north end of the unpaved L Ranch Road, which branches off of Pierce Point Road. The Marshall Beach Trail traverses 1.2 miles (1.9 km) as it descends ~350 feet (~105 meters) in elevation to Marshall Beach on the shore of Tomales Bay. This trailhead is approximately 25 minutes by car from the Bear Valley Visitor Center.",
    "url": "https://www.nps.gov/places/point-reyes-marshall-beach-trailhead.htm",
    "isManagedByNps": "1",
+   "isOpenToPublic": "1"
+  },
+  {
+   "id": "F1A62ADC-4AF8-4E43-BE6F-A41EDA4E6655",
+   "title": "Marshall Gold Discovery State Historic Park",
+   "parkCodes": [
+    "cali"
+   ],
+   "latitude": "",
+   "longitude": "",
+   "tags": [
+    "California",
+    "California National Historic Trail"
+   ],
+   "listingDescription": "Marshall Gold Discovery State Historic Park in Coloma preserves the site where James Marshall found gold in Sutter’s Mill tailrace on January 24, 1848, sparking the California Gold Rush. Walk interpretive trails, take a guided tour, pan for gold, visit a Nisenan Indian dwelling, and explore the Gold Discovery Museum, which displays the Tragedy Spring tree-trunk inscription. Hours vary seasonally; check the park website for information.",
+   "url": "https://www.nps.gov/places/marshall-gold-discovery-state-historic-park.htm",
+   "isManagedByNps": "0",
    "isOpenToPublic": "1"
   },
   {
@@ -229587,6 +229638,23 @@
    "isOpenToPublic": "1"
   },
   {
+   "id": "8006789F-446D-40CA-9164-8EC8FC38529A",
+   "title": "Pit River to Hanging Rock Trailhead",
+   "parkCodes": [
+    "cali"
+   ],
+   "latitude": "",
+   "longitude": "",
+   "tags": [
+    "California",
+    "California National Historic Trail"
+   ],
+   "listingDescription": "About 7 miles southwest of Canby, California, the Lassen Trail enters Pit River Canyon in the Modoc National Forest where the river bends sharply south. From the trailhead, accessed from County Rd 84/Bushey Rd, hikers follow the west bank while the historic wagon route traces the opposite bank. A pleasant 3-mile hike leads to Hanging Rock, where a cliff projecting over the river forced emigrant wagons to ford the Pit. The hike ends there at private property.",
+   "url": "https://www.nps.gov/places/pit-river-to-hanging-rock-trailhead.htm",
+   "isManagedByNps": "0",
+   "isOpenToPublic": "1"
+  },
+  {
    "id": "433DD917-9633-479C-9D48-7731CFA27F75",
    "title": "Pit Toilet (Anacapa Island Campground)",
    "parkCodes": [
@@ -260383,7 +260451,7 @@
    "listingDescription": "Chartered by Congress in 1816 and designed by noted architect William Strickland, the Second Bank of the United States is a marvel of Greek Revival architecture. Today it houses a permanent collection of over 150 portraits of the founders by such noted artists as Charles Willson Peale and Thomas Sully.",
    "url": "https://www.nps.gov/places/000/second-bank-of-the-united-states.htm",
    "isManagedByNps": "1",
-   "isOpenToPublic": "1"
+   "isOpenToPublic": "0"
   },
   {
    "id": "341A644C-1EE1-4608-AA54-D7B1C2BBBFDB",
@@ -288714,6 +288782,23 @@
    "listingDescription": "After his work in the silver mines, Adolph Sutro moved back to San Francisco where he invested heavily in coastal real estate. In 1881, he purchased 22 acres of undeveloped land, including a high vista overlooking Ocean Beach, the Cliff House and Seal Rocks. Sutro's land boasted some of the best views of the Pacific Ocean, Mount Tamalpais and the Golden Gate.",
    "url": "https://www.nps.gov/places/000/sutro-in-san-francisco.htm",
    "isManagedByNps": "1",
+   "isOpenToPublic": "1"
+  },
+  {
+   "id": "EE10E915-12B2-4939-9559-C101DF72926B",
+   "title": "Sutter’s Fort State Historic Site",
+   "parkCodes": [
+    "cali"
+   ],
+   "latitude": "",
+   "longitude": "",
+   "tags": [
+    "California",
+    "California National Historic Trail"
+   ],
+   "listingDescription": "Built in 1840 on a Mexican land grant using coerced Native labor, John Sutter’s fort welcomed many emigrants reaching California. It played a role in the 1846 Bear Flag Revolt and rescue of the Donner-Reed Party. Overrun by gold-seekers in 1848, Sutter was forced to give up the post, which soon deteriorated. Restored on its original footprint from 1881 to 1893, Sutter’s Fort is now a state historic park in Sacramento.",
+   "url": "https://www.nps.gov/places/sutters-fort-state-historic-site.htm",
+   "isManagedByNps": "0",
    "isOpenToPublic": "1"
   },
   {
@@ -328781,6 +328866,23 @@
    "listingDescription": "",
    "url": "https://www.nps.gov/places/west-overlook-at-pea-ridge-stop-six.htm",
    "isManagedByNps": "1",
+   "isOpenToPublic": "1"
+  },
+  {
+   "id": "E13826C0-5BA0-4082-8834-FD4533271715",
+   "title": "West Pass & Melissa Coray Pass",
+   "parkCodes": [
+    "cali"
+   ],
+   "latitude": "",
+   "longitude": "",
+   "tags": [
+    "California",
+    "California National Historic Trail"
+   ],
+   "listingDescription": "From Twin Lakes (today’s Caples Lake), the Carson Trail turns south through Emigrant Valley and climbs West Pass, or Second Pass, between Covered Wagon and Melissa Coray peaks. Now within the Mokelumne Wilderness, the pass is accessible only by hiking. The trail’s general route over the pass can be viewed from the CA-88 turnout and boat ramp Silver Lake, where a plaque describes the Mormon Battalion’s role in opening the trail.",
+   "url": "https://www.nps.gov/places/west-pass-melissa-coray-pass.htm",
+   "isManagedByNps": "0",
    "isOpenToPublic": "1"
   },
   {

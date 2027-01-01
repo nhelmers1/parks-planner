@@ -1,7 +1,339 @@
 {
- "fetchedAt": "2026-12-21T23:22:57+00:00",
- "total": 1252,
+ "fetchedAt": "2027-01-01T09:41:37+00:00",
+ "total": 1253,
  "data": [
+  {
+   "id": "EC9670CE-37D0-46D2-9EB2-6717812638AE",
+   "title": "Hike the Rim Trail",
+   "parkCodes": [
+    "waca"
+   ],
+   "duration": "",
+   "durationDescription": "The trail is 0.75 miles (1.2 km) round trip. On average it takes 20-30 minutes to complete. The trail is mostly flat, and an easy walk. ",
+   "miles": 0.75,
+   "milesKind": "round-trip",
+   "short": "This page highlights the Rim Trail at Walnut Canyon National Monument.",
+   "url": "https://www.nps.gov/thingstodo/hike-the-rim-trail.htm",
+   "latitude": "35.171575551197805",
+   "longitude": "-111.50941282881641"
+  },
+  {
+   "id": "6280BBDC-9666-467A-98D6-C4D78E2E4BBD",
+   "title": "Hike to Mount Wittenberg from the Sky Trailhead",
+   "parkCodes": [
+    "pore"
+   ],
+   "duration": "2-3 Hours",
+   "durationDescription": "<p>Allow two to three hours to hike this route.</p>",
+   "miles": 4.5,
+   "milesKind": "roundtrip",
+   "short": "This hike provides the easiest route to Mount Wittenberg, the highest point on the Point Reyes Peninsula at 1407 feet (426 meters) in elevation. Allow ten minutes driving time from Bear Valley to the Sky Trailhead, which is located along Limantour Road.",
+   "url": "https://www.nps.gov/thingstodo/hike-to-mount-wittenberg-from-sky-trailhead.htm",
+   "latitude": "38.0548673921",
+   "longitude": "-122.838030892"
+  },
+  {
+   "id": "D2FE8E06-A582-45ED-B9F4-C595BBEDBFBE",
+   "title": "Hike to Bass Lake",
+   "parkCodes": [
+    "pore"
+   ],
+   "duration": "2-4 Hours",
+   "durationDescription": "<p>Allow two to three hours to hike to Bass Lake and back. Allow for more time to relax at Bass Lake.</p>",
+   "miles": 6.0,
+   "milesKind": "roundtrip",
+   "short": "Bass Lake is a great destination for a moderate day hike, or a beautiful pit stop on the way to Wildcat Beach. This hike is mostly within the Phillip Burton Wilderness. Please practice Leave No Trace principles. Allow 35 minutes driving time from Bear Valley to the Palomarin Trailhead.",
+   "url": "https://www.nps.gov/thingstodo/hike-to-bass-lake.htm",
+   "latitude": "37.934111216000005",
+   "longitude": "-122.74659098199999"
+  },
+  {
+   "id": "466157E1-8B45-4368-AE76-487A11BC73CB",
+   "title": "Hike to Wildcat Beach",
+   "parkCodes": [
+    "pore"
+   ],
+   "duration": "4-7 Hours",
+   "durationDescription": "<p>Allow 4 to 6.5 hours to hike to Wildcat Beach and back. Allow for more time to relax and/or explore Wildcat Beach.</p>",
+   "miles": 11.0,
+   "milesKind": "roundtrip",
+   "short": "Wildcat Beach is a 2.9-mile-long (4.7-kilometer-long) beach deep within the Phillip Burton Wilderness in the southern part of Point Reyes National Seashore. Many routes may be followed that lead Wildcat Beach. Walk along coastal ocean bluffs, through forested valleys, or up and over Inverness Ridge ",
+   "url": "https://www.nps.gov/thingstodo/hike-to-wildcat-beach.htm",
+   "latitude": "37.9692616287",
+   "longitude": "-122.791495341"
+  },
+  {
+   "id": "FF775761-4907-40BF-9389-C89B23664952",
+   "title": "Walk the Cross Marin Trail",
+   "parkCodes": [
+    "goga",
+    "pore"
+   ],
+   "duration": "1-5 Hours",
+   "durationDescription": "<p>The Cross Marin Trail spans 5.3 miles (8.5 km) from its <a href=\"https://www.nps.gov/places/golden-gate-cross-marin-trailhead.htm\">northern trailhead</a> along Sir Francis Drake Boulevard to its southern terminus at the Leo T Cronin Fish Viewing Area at the southeast border of Samuel P. Taylor State Park. Allow 2.5 hours for a one-way hike (if you have vehicles at both ends of the trail) or 5 hours to hike the entire 10.6 miles (17 km) roundtrip. However, it is an out-and-back trail, so it offers visitors the flexibility to choose how long they want to make their adventure. Connecting trails also offer the opportunity for loop hikes.</p>",
+   "miles": 10.6,
+   "milesKind": "roundtrip",
+   "short": "The up-to-10.6-miles- roundtrip Cross Marin Trail is a relatively flat, easy trail that follows the historic North Pacific Coast Railroad right-of-way paralleling Lagunitas Creek. Pets are permitted on the Cross Marin Trail and must be on a six-foot or shorter leash at all times. Allow about 5 minut",
+   "url": "https://www.nps.gov/thingstodo/walk-the-cross-marin-trail.htm",
+   "latitude": "38.05013229112687",
+   "longitude": "-122.76032924619358"
+  },
+  {
+   "id": "34CAC42B-6BE5-46E7-89A4-4447D6DEFE79",
+   "title": "Hike the Sky–Bear Valley Loop",
+   "parkCodes": [
+    "pore"
+   ],
+   "duration": "4-6 Hours",
+   "durationDescription": "<p>Allow four to six hours to hike the Sky–Bear Valley Loop.</p>",
+   "miles": null,
+   "milesKind": null,
+   "short": "This varied hike takes you through dense forest, meadows, chaparral, and coastal grasslands, starting with an uphill climb on the east side of Inverness Ridge to a ridgetop with ocean views. Follow the forested ridgeline to the coastline, and return on a mostly flat trail through Bear Valley. This h",
+   "url": "https://www.nps.gov/thingstodo/hike-the-sky-bear-valley-loop.htm",
+   "latitude": "38.03963009814269",
+   "longitude": "-122.79985243767545"
+  },
+  {
+   "id": "091CD6A8-72DC-4308-AC2F-51BE4635294A",
+   "title": "Hike the Bolinas Ridge Trail",
+   "parkCodes": [
+    "goga",
+    "pore"
+   ],
+   "duration": "1-11 Hours",
+   "durationDescription": "<p>The Bolinas Ridge trail spans 11 miles (17.6 km) from its <a href=\"https://www.nps.gov/places/golden-gate-bolinas-ridge-trailhead.htm\">northern trailhead</a> along Sir Francis Drake Boulevard to its southern terminus on the Fairfax-Bolinas Road. Allow 5.5 hours for a one-way hike (if you have vehicles at both ends of the trail) or 11 hours to hike the entire 22 miles (35.2 km) roundtrip. However, it is an out-and-back trail, so it offers visitors the flexibility to choose how long they want to make their adventure. Connecting trails also offer the opportunity for loop hikes.</p>",
+   "miles": 22.0,
+   "milesKind": "roundtrip",
+   "short": "Admire redwood forests and expansive views of the Olema Valley on this dog-friendly, multi-use trail. This up-to-11-mile-long trail begins at either at the Bolinas Ridge Trailhead along Sir Francis Drake Boulevard or at the trail's southern end at the Fairfax-Bolinas Road's junction with the West Ri",
+   "url": "https://www.nps.gov/thingstodo/hike-the-bolinas-ridge-trail.htm",
+   "latitude": "38.04619426684616",
+   "longitude": "-122.77082204818726"
+  },
+  {
+   "id": "61C3D5EA-F2F7-419F-89B2-B743626A4D26",
+   "title": "Hike the Rift Zone Trail",
+   "parkCodes": [
+    "pore"
+   ],
+   "duration": "1-4 Hours",
+   "durationDescription": "<p>Allow approximately four hours to hike roundtrip from the Bear Valley Trailhead to the Five Brooks Trailhead and back (or vice versa).</p>",
+   "miles": null,
+   "milesKind": null,
+   "short": "Explore the floor of a valley that follows the San Andreas Fault, passing through meadows and woods between Bear Valley and Five Brooks. This hike can begin at either the Bear Valley Trailhead or the Five Brooks Trailhead. Allow about 10 minutes to drive from Bear Valley to Five Brooks.",
+   "url": "https://www.nps.gov/thingstodo/hike-the-rift-zone-trail.htm",
+   "latitude": "38.03976110848151",
+   "longitude": "-122.79987100384358"
+  },
+  {
+   "id": "E0677DD0-737A-45E2-9C29-61170297D803",
+   "title": "Hike the Kehoe Beach Trail",
+   "parkCodes": [
+    "pore"
+   ],
+   "duration": "25-75 Minutes",
+   "durationDescription": "<p>Allow 25 to 40 minutes to hike to and from the beach. Allow for more time to explore or relax at the beach.</p>",
+   "miles": 1.2,
+   "milesKind": "roundtrip",
+   "short": "Follow this relatively flat trail from Pierce Point Road along the northern edge of Kehoe Marsh and out to Kehoe Beach. This beach is at the north end of the eleven-mile long Point Reyes Beach. Pets are permitted year-round on the Kehoe Beach Trail and on the beach to the north of the trail (e.g., t",
+   "url": "https://www.nps.gov/thingstodo/hike-the-kehoe-beach-trail.htm",
+   "latitude": "38.152664836",
+   "longitude": "-122.939053237"
+  },
+  {
+   "id": "65460F24-3323-4327-B0C0-0AD0825611F3",
+   "title": "Hike the Meadow–Horse Trails Loop",
+   "parkCodes": [
+    "pore"
+   ],
+   "duration": "2-4 Hours",
+   "durationDescription": "<p>Allow two to four hours to hike the Sky-Bear Valley Loop.</p>",
+   "miles": null,
+   "milesKind": null,
+   "short": "This hike takes you through dense forest and a few meadows, starting with an uphill climb on the east side of Inverness Ridge to a ridgetop with ocean views. Most of this hike's distance is within the Phillip Burton Wilderness. This area was burned in 2020, when lightning strikes in the Woodward Val",
+   "url": "https://www.nps.gov/thingstodo/hike-the-meadow-horse_trails-loop.htm",
+   "latitude": "",
+   "longitude": ""
+  },
+  {
+   "id": "024F4414-53C8-41F5-BF71-A17CBDE22103",
+   "title": "Hike the Sky–Woodward Valley–Fire Lane Loop",
+   "parkCodes": [
+    "pore"
+   ],
+   "duration": "4-6 Hours",
+   "durationDescription": "<p>Allow four to six hours to hike this route.</p>",
+   "miles": null,
+   "milesKind": null,
+   "short": "Descend from forested Inverness ridge through coastal scrub to the coast. However, it's a steep return through the forest back to the trailhead. Most of this hike is within the Phillip Burton Wilderness and much of this area was burned in the Woodward Fire, which was ignited by lightning strikes in ",
+   "url": "https://www.nps.gov/thingstodo/hike-the-sky-woodward-valley-fire-lane-loop.htm",
+   "latitude": "38.05479628341027",
+   "longitude": "-122.8380263314955"
+  },
+  {
+   "id": "59E507AD-D9C4-4C4C-9CBB-A5874CFB6D40",
+   "title": "Hike to Secret Beach and Skylight Cave",
+   "parkCodes": [
+    "pore"
+   ],
+   "duration": "3-4 Hours",
+   "durationDescription": "<p>Allow at least 3 hours to hike to <a href=\"https://www.nps.gov/pore/planyourvisit/secret-beach-skylight-cave.htm\">Secret Beach and Skylight Cave</a> from the <a href=\"https://www.nps.gov/places/point-reyes-limantour-beach.htm\">Limantour Beach</a> parking lot, 3.5 hours from the <a href=\"https://www.nps.gov/places/point-reyes-laguna-trailhead.htm\">Laguna Trailhead</a>, or 4.5 hours from the <a href=\"https://www.nps.gov/places/point-reyes-coast-trailhead.htm\">Coast Trailhead</a>.</p>",
+   "miles": 6.1,
+   "milesKind": "roundtrip",
+   "short": "Skylight Cave is a sea cave with a collapsed ceiling at the north end of Secret Beach, which is located within the Phillip Burton Wilderness along the eastern shore of Drakes Bay. Even though Skylight Cave is only 2.5 miles (3.8 km) from the closest parking lot at Limantour Beach, it is usually only",
+   "url": "https://www.nps.gov/thingstodo/hike-to-secret-beach-and-skylight-cave.htm",
+   "latitude": "38.00730536573998",
+   "longitude": "-122.8392505645752"
+  },
+  {
+   "id": "12904676-DBCC-4A07-A630-59C7FA31CE8F",
+   "title": "Hike the Estero–Glenbrook–Muddy Hollow Road Loop",
+   "parkCodes": [
+    "pore"
+   ],
+   "duration": "3-4 Hours",
+   "durationDescription": "<p>Allow 3 to 4 hours to hike the Estero–Glenbrook–Muddy Hollow Road Loop. Allow for more time if you wish to extend your hike by including the White Gate Trail or other routes.</p>",
+   "miles": 7.4,
+   "milesKind": "roundtrip",
+   "short": "This loop hike passes through young woodlands, coastal scrub, and grassland within the Phillip Burton Wilderness. It offers views of Estero de Limantour and the possibility of seeing tule elk and other wildlife that call this area home. It is also a great hike for spring wildflowers. Allow 15 minute",
+   "url": "https://www.nps.gov/thingstodo/hike-the-estero-glenbrook-muddy-hollow-road-loop.htm",
+   "latitude": "38.048048822989834",
+   "longitude": "-122.86936640739441"
+  },
+  {
+   "id": "DAC87853-8AB4-41D6-A3AE-675464261A91",
+   "title": "Walk the Earthquake Trail",
+   "parkCodes": [
+    "pore"
+   ],
+   "duration": "15-40 Minutes",
+   "durationDescription": "Allow 15 to 20 minutes to walk the Earthquake Trail without stopping to read the exhibits; allow 30 to 40 minutes if you do read the exhibits.",
+   "miles": 0.6,
+   "milesKind": "loop",
+   "short": "Discover the geology of the San Andreas Fault on this paved loop nature trail. A fence that was constructed half way around the trail illustrates the 16 feet (3 meters) of displacement that occurred during the infamous 1906 earthquake. The Earthquake Trail begins and ends at the northeast corner of ",
+   "url": "https://www.nps.gov/thingstodo/walk-the-earthquake-trail.htm",
+   "latitude": "38.0406",
+   "longitude": "-122.799"
+  },
+  {
+   "id": "4F67FB94-BD86-455F-825C-02B1321012F3",
+   "title": "Hike to Alamere Falls",
+   "parkCodes": [
+    "pore"
+   ],
+   "duration": "6-8 Hours",
+   "durationDescription": "<p>Allow at least 6.5 hours to hike from the <a href=\"https://www.nps.gov/places/point-reyes-palomarin-trailhead.htm\">Palomarin Trailhead</a> to <a href=\"https://www.nps.gov/places/point-reyes-alamere-falls.htm\">Alamere Falls</a> or 7.5 hours from either the <a href=\"https://www.nps.gov/places/point-reyes-bear-valley-trailhead.htm\">Bear Valley Trailhead</a> or the <a href=\"https://www.nps.gov/places/point-reyes-five-brooks-trailhead.htm\">Five Brooks Trailhead</a> to Alamere Falls.</p>",
+   "miles": 13.2,
+   "milesKind": "roundtrip",
+   "short": "Alamere Falls is an incredible sight, as water cascades over a 40 foot cliff onto a beautiful sandy beach below. Getting there is no easy trek—a 13 mile minimum roundtrip hike is required, parking fills up early and you must time your visit to the falls with low tide. The best thing you can do to gu",
+   "url": "https://www.nps.gov/thingstodo/hike-to-alamere-falls.htm",
+   "latitude": "37.95374719306596",
+   "longitude": "-122.783675611399"
+  },
+  {
+   "id": "679D7B39-308D-4C60-B275-707B21C3E01C",
+   "title": "Hike the Estero Trail to Drakes Head or Sunset Beach",
+   "parkCodes": [
+    "pore"
+   ],
+   "duration": "1-7 Hours",
+   "durationDescription": "<p>The routes described on this page are out-and-back hikes.</p> <ul> <li>Allow ~1 hour to walk to and from the footbridge at Home Bay.</li> <li>Allow ~2.5 hours to hike to and from the junction of the Estero Trail and Sunset Beach Trail.</li> <li>Allow ~4 hours to hike to and from Sunset Beach</li> <li>Allow ~5 hours to hike to and from Drakes Head.</li> <li>Allow ~6.5 hours to hike to and from both Drakes Head and Sunset Beach.</li> </ul> <p>Allow for more time to watch for birds and other wildlife or to botanize.</p>",
+   "miles": 2.4,
+   "milesKind": "roundtrip",
+   "short": "This trail through grassland and cattle pastures offers outstanding views of Drakes Estero and Estero de Limantour, and the opportunity to see the birds, bat rays, and leopard sharks that call these ecosystems home. Allow 25 minutes driving time from Bear Valley to the Estero Trailhead.",
+   "url": "https://www.nps.gov/thingstodo/hike-the-estero-trail-to-drakes-head-or-sunset-beach.htm",
+   "latitude": "38.081863697215354",
+   "longitude": "-122.91407296067506"
+  },
+  {
+   "id": "A0849331-511E-45CD-A9A2-E1066BC130D3",
+   "title": "Hike the Muddy Hollow Trail",
+   "parkCodes": [
+    "pore"
+   ],
+   "duration": "1-3 Hours",
+   "durationDescription": "<p>Allow 80 minutes to 2 hours to hike the entire length of the Muddy Hollow Trail. Allow for more time to watch for birds and other wildlife, to botanize, or relax at Limantour Beach.</p>",
+   "miles": 4.0,
+   "milesKind": "roundtrip",
+   "short": "This out-and-back trail offers an easy hike with opportunities to see diverse bird life, wildflowers, and possibly tule elk! Allow 15 minutes driving time from Bear Valley to the Muddy Hollow Trailhead and 20 minutes to Limantour Beach.",
+   "url": "https://www.nps.gov/thingstodo/hike-the-muddy-hollow-trail.htm",
+   "latitude": "38.04788829379137",
+   "longitude": "-122.86957025527954"
+  },
+  {
+   "id": "4A1487C9-9FDA-481D-9237-1979383842AE",
+   "title": "Hike to the Site of the Y Ranch",
+   "parkCodes": [
+    "pore"
+   ],
+   "duration": "4-6 Hours",
+   "durationDescription": "<p>Allow 4 to 5 hours to hike to and from the Y Ranch site.<!--Kelham Beach. Allow for more time to relax and/or explore Kelham Beach.--></p>",
+   "miles": 10.0,
+   "milesKind": "roundtrip",
+   "short": "Meander along a creek through Douglas fir forest to arrive at a beautiful stretch of coastline deep within the Phillip Burton Wilderness. This trail begins at the Bear Valley Trailhead, at the south end of the Bear Valley Parking Lot.",
+   "url": "https://www.nps.gov/thingstodo/hike-to-y-ranch-site.htm",
+   "latitude": "37.99751544814143",
+   "longitude": "-122.81996011734009"
+  },
+  {
+   "id": "9463EA81-FF0C-4EA5-9D7B-D2CD58C6F32F",
+   "title": "Hike the Abbotts Lagoon Trail to the Footbridge",
+   "parkCodes": [
+    "pore"
+   ],
+   "duration": "40-75 Minutes",
+   "durationDescription": "<p>Allow 40 to 60 minutes to walk to and from the footbridge between the middle and lower lagoons. Allow for more time to watch for birds and other wildlife or to botanize.</p>",
+   "miles": 1.8,
+   "milesKind": "roundtrip",
+   "short": "Take an easy hike that will lead you to a unique coastal lagoon bordered by sand dunes that offers great opportunities for viewing birds and wildflowers. Allow 20 to 25 minutes driving time from Bear Valley to the Abbotts Lagoon Trailhead.",
+   "url": "https://www.nps.gov/thingstodo/hike-the-abbotts-lagoon-trail-to-the-footbridge.htm",
+   "latitude": "38.1236",
+   "longitude": "-122.9356"
+  },
+  {
+   "id": "43C4E889-F040-43ED-86F0-C8B61F14CE0B",
+   "title": "Hike to Miller Point",
+   "parkCodes": [
+    "pore"
+   ],
+   "duration": "4-6 Hours",
+   "durationDescription": "Allow 4 to 5 hours to hike to and from Miller Point.",
+   "miles": 9.0,
+   "milesKind": "roundtrip",
+   "short": "Meander along a creek through Douglas fir forest to arrive at a beautiful stretch of coastline deep within the Phillip Burton Wilderness. This trail begins at the Bear Valley Trailhead, at the south end of the Bear Valley Parking Lot.",
+   "url": "https://www.nps.gov/thingstodo/hike-to-miller-point.htm",
+   "latitude": "37.986151418022466",
+   "longitude": "-122.81169891357422"
+  },
+  {
+   "id": "BC10D630-7980-4F92-8077-144DD311381D",
+   "title": "Hiking at Appomattox Court House",
+   "parkCodes": [
+    "apco"
+   ],
+   "duration": "10-240 Minutes",
+   "durationDescription": "Choose trails in length from 0.3 miles to a longer half-day hike by stringing multiple trails together.",
+   "miles": null,
+   "milesKind": null,
+   "short": "Appomattox Court House National Historical Park offers 11 hiking trails ranging in length from 0.3 to 2.4 miles with additional distances by connecting multiple trails.",
+   "url": "https://www.nps.gov/thingstodo/hiking-at-appomattox-court-house.htm",
+   "latitude": "",
+   "longitude": ""
+  },
+  {
+   "id": "EB05D47C-1BF9-4750-8913-320FE59C31AF",
+   "title": "Hike to Grotto Falls",
+   "parkCodes": [
+    "grsm"
+   ],
+   "duration": "",
+   "durationDescription": "",
+   "miles": 2.6,
+   "milesKind": "roundtrip",
+   "short": "From the trailhead on Roaring Fork Motor Nature Trail (closed seasonally) hike 2.6 miles (4.2 km) roundtrip on Trillium Gap Trail as it crosses multiple streams and sections of old-growth forest to reach a unique waterfall you can walk behind. This trail is well-traveled but prone to muddy and slipp",
+   "url": "https://www.nps.gov/thingstodo/hike-to-grotto-falls.htm",
+   "latitude": "35.680252523",
+   "longitude": "-83.462661258"
+  },
   {
    "id": "5C4E7F98-C5B7-4F65-9AE4-E47B9C306568",
    "title": "Hike Grand Portage Trails",
@@ -16,6 +348,21 @@
    "url": "https://www.nps.gov/thingstodo/hike-grand-portage-trails.htm",
    "latitude": "47.963637599401025",
    "longitude": "-89.68445670150277"
+  },
+  {
+   "id": "0348A2E9-6C99-4298-B662-B852474AC504",
+   "title": "Day Hiking",
+   "parkCodes": [
+    "deva"
+   ],
+   "duration": "",
+   "durationDescription": "",
+   "miles": null,
+   "milesKind": null,
+   "short": "Looking for somewhere to hike in Death Valley? The park has interpretive trails, hiking trails, and unofficial hiking routes, and is open to cross-country travel by foot in most places.",
+   "url": "https://www.nps.gov/thingstodo/day-hiking.htm",
+   "latitude": "",
+   "longitude": ""
   },
   {
    "id": "3D6DAA8A-36A5-4A3E-BCB5-9AEB97FE8AD4",
@@ -1619,21 +1966,6 @@
    "milesKind": "roundtrip",
    "short": "One of five routes to Mount Le Conte, Trillium Gap Trail to Mount Le Conte is 13 miles (20.9 km) roundtrip and rewards hikers with mountain views, diverse forest, and a waterfall. Near the summit, the best views are at Cliff Top and Myrtle Point, both marked with signs.",
    "url": "https://www.nps.gov/thingstodo/leconte-via-trillium-gap-trail.htm",
-   "latitude": "35.680252523",
-   "longitude": "-83.462661258"
-  },
-  {
-   "id": "EB05D47C-1BF9-4750-8913-320FE59C31AF",
-   "title": "Hike to Grotto Falls",
-   "parkCodes": [
-    "grsm"
-   ],
-   "duration": "",
-   "durationDescription": "",
-   "miles": 2.6,
-   "milesKind": "roundtrip",
-   "short": "Hike 2.6 miles (4.2 km) roundtrip on Trillium Gap Trail as it crosses multiple streams and sections of old-growth forest to reach a unique waterfall you can walk behind. This trail is well-traveled but prone to muddy and slippery conditions.",
-   "url": "https://www.nps.gov/thingstodo/hike-to-grotto-falls.htm",
    "latitude": "35.680252523",
    "longitude": "-83.462661258"
   },
@@ -5853,21 +6185,6 @@
    "longitude": ""
   },
   {
-   "id": "59E507AD-D9C4-4C4C-9CBB-A5874CFB6D40",
-   "title": "Hike to Secret Beach and Skylight Cave",
-   "parkCodes": [
-    "pore"
-   ],
-   "duration": "3-4 Hours",
-   "durationDescription": "<p>Allow at least 3 hours to hike to <a href=\"https://www.nps.gov/pore/planyourvisit/secret-beach-skylight-cave.htm\">Secret Beach and Skylight Cave</a> from the <a href=\"https://www.nps.gov/places/point-reyes-limantour-beach.htm\">Limantour Beach</a> parking lot, 3.5 hours from the <a href=\"https://www.nps.gov/places/point-reyes-laguna-trailhead.htm\">Laguna Trailhead</a>, or 4.5 hours from the <a href=\"https://www.nps.gov/places/point-reyes-coast-trailhead.htm\">Coast Trailhead</a>.</p>",
-   "miles": 6.1,
-   "milesKind": "roundtrip",
-   "short": "Skylight Cave is a sea cave with a collapsed ceiling at the north end of Secret Beach, which is located within the Phillip Burton Wilderness along the eastern shore of Drakes Bay. Even though Skylight Cave is only 2.5 miles (3.8 km) from the closest parking lot at Limantour Beach, it is usually only",
-   "url": "https://www.nps.gov/thingstodo/hike-to-secret-beach-and-skylight-cave.htm",
-   "latitude": "38.00730536573998",
-   "longitude": "-122.8392505645752"
-  },
-  {
    "id": "55EDDF46-A027-4E3A-94BD-B7126CC75C3A",
    "title": "Oceanside Trail",
    "parkCodes": [
@@ -6431,36 +6748,6 @@
    "longitude": "-109.31578063964844"
   },
   {
-   "id": "4F67FB94-BD86-455F-825C-02B1321012F3",
-   "title": "Hike to Alamere Falls",
-   "parkCodes": [
-    "pore"
-   ],
-   "duration": "6-8 Hours",
-   "durationDescription": "<p>Allow at least 6.5 hours to hike from the <a href=\"https://www.nps.gov/places/point-reyes-palomarin-trailhead.htm\">Palomarin Trailhead</a> to <a href=\"https://www.nps.gov/places/point-reyes-alamere-falls.htm\">Alamere Falls</a> or 7.5 hours from either the <a href=\"https://www.nps.gov/places/point-reyes-bear-valley-trailhead.htm\">Bear Valley Trailhead</a> or the <a href=\"https://www.nps.gov/places/point-reyes-five-brooks-trailhead.htm\">Five Brooks Trailhead</a> to Alamere Falls.</p>",
-   "miles": 13.2,
-   "milesKind": "roundtrip",
-   "short": "Alamere Falls is an incredible sight, as water cascades over a 40 foot cliff onto a beautiful sandy beach below. Getting there is no easy trek—a 13 mile minimum roundtrip hike is required, parking fills up early and you must time your visit to the falls with low tide. The best thing you can do to gu",
-   "url": "https://www.nps.gov/thingstodo/hike-to-alamere-falls.htm",
-   "latitude": "37.95374719306596",
-   "longitude": "-122.783675611399"
-  },
-  {
-   "id": "4A1487C9-9FDA-481D-9237-1979383842AE",
-   "title": "Hike to the Site of the Y Ranch",
-   "parkCodes": [
-    "pore"
-   ],
-   "duration": "4-6 Hours",
-   "durationDescription": "<p>Allow 4 to 5 hours to hike to and from the Y Ranch site.<!--Kelham Beach. Allow for more time to relax and/or explore Kelham Beach.--></p>",
-   "miles": 10.0,
-   "milesKind": "roundtrip",
-   "short": "Meander along a creek through Douglas fir forest to arrive at a beautiful stretch of coastline deep within the Phillip Burton Wilderness. This trail begins at the Bear Valley Trailhead, at the south end of the Bear Valley Parking Lot.",
-   "url": "https://www.nps.gov/thingstodo/hike-to-y-ranch-site.htm",
-   "latitude": "37.99751544814143",
-   "longitude": "-122.81996011734009"
-  },
-  {
    "id": "0BD9F813-29D5-45E4-8FBB-67727BF96D99",
    "title": "Hiking the Ancestral Sites Trail",
    "parkCodes": [
@@ -6504,21 +6791,6 @@
    "url": "https://www.nps.gov/thingstodo/hike-the-rim-rock-trail.htm",
    "latitude": "38.54476964573458",
    "longitude": "-107.68863474686691"
-  },
-  {
-   "id": "61C3D5EA-F2F7-419F-89B2-B743626A4D26",
-   "title": "Hike the Rift Zone Trail",
-   "parkCodes": [
-    "pore"
-   ],
-   "duration": "1-4 Hours",
-   "durationDescription": "<p>Allow approximately four hours to hike roundtrip from the Bear Valley Trailhead to the Five Brooks Trailhead and back (or vice versa).</p>",
-   "miles": null,
-   "milesKind": null,
-   "short": "Explore the floor of a valley that follows the San Andreas Fault, passing through meadows and woods between Bear Valley and Five Brooks. This hike can begin at either the Bear Valley Trailhead or the Five Brooks Trailhead. Allow about 10 minutes to drive from Bear Valley to Five Brooks.",
-   "url": "https://www.nps.gov/thingstodo/hike-the-rift-zone-trail.htm",
-   "latitude": "38.03976110848151",
-   "longitude": "-122.79987100384358"
   },
   {
    "id": "671CA42A-5287-4EC6-AD13-4841D2F9B724",
@@ -7451,21 +7723,6 @@
    "longitude": ""
   },
   {
-   "id": "43C4E889-F040-43ED-86F0-C8B61F14CE0B",
-   "title": "Hike to Miller Point",
-   "parkCodes": [
-    "pore"
-   ],
-   "duration": "4-6 Hours",
-   "durationDescription": "Allow 4 to 5 hours to hike to and from Miller Point.",
-   "miles": 9.0,
-   "milesKind": "roundtrip",
-   "short": "Meander along a creek through Douglas fir forest to arrive at a beautiful stretch of coastline deep within the Phillip Burton Wilderness. This trail begins at the Bear Valley Trailhead, at the south end of the Bear Valley Parking Lot.",
-   "url": "https://www.nps.gov/thingstodo/hike-to-miller-point.htm",
-   "latitude": "37.986151418022466",
-   "longitude": "-122.81169891357422"
-  },
-  {
    "id": "7E9BB57A-2014-4A14-8969-868B6B775E83",
    "title": "Short Loop: Stone Mansion",
    "parkCodes": [
@@ -7961,21 +8218,6 @@
    "longitude": "-83.45153787355746"
   },
   {
-   "id": "DAC87853-8AB4-41D6-A3AE-675464261A91",
-   "title": "Walk the Earthquake Trail",
-   "parkCodes": [
-    "pore"
-   ],
-   "duration": "15-40 Minutes",
-   "durationDescription": "Allow 15 to 20 minutes to walk the Earthquake Trail without stopping to read the exhibits; allow 30 to 40 minutes if you do read the exhibits.",
-   "miles": 0.6,
-   "milesKind": "loop",
-   "short": "Discover the geology of the San Andreas Fault on this paved loop nature trail. A fence that was constructed half way around the trail illustrates the 16 feet (3 meters) of displacement that occurred during the infamous 1906 earthquake. The Earthquake Trail begins and ends at the northeast corner of ",
-   "url": "https://www.nps.gov/thingstodo/walk-the-earthquake-trail.htm",
-   "latitude": "38.0406",
-   "longitude": "-122.799"
-  },
-  {
    "id": "9811507F-0A48-49D0-AC46-8181EF46AA82",
    "title": "Hike Devils Orchard",
    "parkCodes": [
@@ -8079,203 +8321,6 @@
    "url": "https://www.nps.gov/thingstodo/hike-the-damascus-forest-trail.htm",
    "latitude": "41.63527930742343",
    "longitude": "-75.0627698335187"
-  },
-  {
-   "id": "024F4414-53C8-41F5-BF71-A17CBDE22103",
-   "title": "Hike the Sky–Woodward Valley–Fire Lane Loop",
-   "parkCodes": [
-    "pore"
-   ],
-   "duration": "4-6 Hours",
-   "durationDescription": "<p>Allow four to six hours to hike this route.</p>",
-   "miles": null,
-   "milesKind": null,
-   "short": "Descend from forested Inverness ridge through coastal scrub to the coast. However, it's a steep return through the forest back to the trailhead. Most of this hike is within the Phillip Burton Wilderness and much of this area was burned in the Woodward Fire, which was ignited by lightning strikes in ",
-   "url": "https://www.nps.gov/thingstodo/hike-the-sky-woodward-valley-fire-lane-loop.htm",
-   "latitude": "38.05479628341027",
-   "longitude": "-122.8380263314955"
-  },
-  {
-   "id": "6280BBDC-9666-467A-98D6-C4D78E2E4BBD",
-   "title": "Hike to Mount Wittenberg from the Sky Trailhead",
-   "parkCodes": [
-    "pore"
-   ],
-   "duration": "2-3 Hours",
-   "durationDescription": "<p>Allow two to three hours to hike this route.</p>",
-   "miles": 4.5,
-   "milesKind": "roundtrip",
-   "short": "This hike provides the easiest route to Mount Wittenberg, the highest point on the Point Reyes Peninsula at 1407 feet (426 meters) in elevation. Allow ten minutes driving time from Bear Valley to the Sky Trailhead, which is located along Limantour Road.",
-   "url": "https://www.nps.gov/thingstodo/hike-to-mount-wittenberg-from-sky-trailhead.htm",
-   "latitude": "38.0548673921",
-   "longitude": "-122.838030892"
-  },
-  {
-   "id": "091CD6A8-72DC-4308-AC2F-51BE4635294A",
-   "title": "Hike the Bolinas Ridge Trail",
-   "parkCodes": [
-    "goga",
-    "pore"
-   ],
-   "duration": "1-11 Hours",
-   "durationDescription": "<p>The Bolinas Ridge trail spans 11 miles (17.6 km) from its <a href=\"https://www.nps.gov/places/golden-gate-bolinas-ridge-trailhead.htm\">northern trailhead</a> along Sir Francis Drake Boulevard to its southern terminus on the Fairfax-Bolinas Road. Allow 5.5 hours for a one-way hike (if you have vehicles at both ends of the trail) or 11 hours to hike the entire 22 miles (35.2 km) roundtrip. However, it is an out-and-back trail, so it offers visitors the flexibility to choose how long they want to make their adventure. Connecting trails also offer the opportunity for loop hikes.</p>",
-   "miles": 22.0,
-   "milesKind": "roundtrip",
-   "short": "Admire redwood forests and expansive views of the Olema Valley on this dog-friendly, multi-use trail. This up-to-11-mile-long trail begins at either at the Bolinas Ridge Trailhead along Sir Francis Drake Boulevard or at the trail's southern end at the Fairfax-Bolinas Road's junction with the West Ri",
-   "url": "https://www.nps.gov/thingstodo/hike-the-bolinas-ridge-trail.htm",
-   "latitude": "38.04619426684616",
-   "longitude": "-122.77082204818726"
-  },
-  {
-   "id": "FF775761-4907-40BF-9389-C89B23664952",
-   "title": "Walk the Cross Marin Trail",
-   "parkCodes": [
-    "goga",
-    "pore"
-   ],
-   "duration": "1-5 Hours",
-   "durationDescription": "<p>The Cross Marin Trail spans 5.3 miles (8.5 km) from its <a href=\"https://www.nps.gov/places/golden-gate-cross-marin-trailhead.htm\">northern trailhead</a> along Sir Francis Drake Boulevard to its southern terminus at the Leo T Cronin Fish Viewing Area at the southeast border of Samuel P. Taylor State Park. Allow 2.5 hours for a one-way hike (if you have vehicles at both ends of the trail) or 5 hours to hike the entire 10.6 miles (17 km) roundtrip. However, it is an out-and-back trail, so it offers visitors the flexibility to choose how long they want to make their adventure. Connecting trails also offer the opportunity for loop hikes.</p>",
-   "miles": 10.6,
-   "milesKind": "roundtrip",
-   "short": "The up-to-10.6-miles- roundtrip Cross Marin Trail is a relatively flat, easy trail that follows the historic North Pacific Coast Railroad right-of-way paralleling Lagunitas Creek. Pets are permitted on the Cross Marin Trail and must be on a six-foot or shorter leash at all times. Allow about 5 minut",
-   "url": "https://www.nps.gov/thingstodo/walk-the-cross-marin-trail.htm",
-   "latitude": "38.05013229112687",
-   "longitude": "-122.76032924619358"
-  },
-  {
-   "id": "34CAC42B-6BE5-46E7-89A4-4447D6DEFE79",
-   "title": "Hike the Sky–Bear Valley Loop",
-   "parkCodes": [
-    "pore"
-   ],
-   "duration": "4-6 Hours",
-   "durationDescription": "<p>Allow four to six hours to hike the Sky–Bear Valley Loop.</p>",
-   "miles": null,
-   "milesKind": null,
-   "short": "This varied hike takes you through dense forest, meadows, chaparral, and coastal grasslands, starting with an uphill climb on the east side of Inverness Ridge to a ridgetop with ocean views. Follow the forested ridgeline to the coastline, and return on a mostly flat trail through Bear Valley. This h",
-   "url": "https://www.nps.gov/thingstodo/hike-the-sky-bear-valley-loop.htm",
-   "latitude": "38.03963009814269",
-   "longitude": "-122.79985243767545"
-  },
-  {
-   "id": "65460F24-3323-4327-B0C0-0AD0825611F3",
-   "title": "Hike the Meadow–Horse Trails Loop",
-   "parkCodes": [
-    "pore"
-   ],
-   "duration": "2-4 Hours",
-   "durationDescription": "<p>Allow two to four hours to hike the Sky-Bear Valley Loop.</p>",
-   "miles": null,
-   "milesKind": null,
-   "short": "This hike takes you through dense forest and a few meadows, starting with an uphill climb on the east side of Inverness Ridge to a ridgetop with ocean views. Most of this hike's distance is within the Phillip Burton Wilderness. This area was burned in 2020, when lightning strikes in the Woodward Val",
-   "url": "https://www.nps.gov/thingstodo/hike-the-meadow-horse_trails-loop.htm",
-   "latitude": "",
-   "longitude": ""
-  },
-  {
-   "id": "D2FE8E06-A582-45ED-B9F4-C595BBEDBFBE",
-   "title": "Hike to Bass Lake",
-   "parkCodes": [
-    "pore"
-   ],
-   "duration": "2-4 Hours",
-   "durationDescription": "<p>Allow two to three hours to hike to Bass Lake and back. Allow for more time to relax at Bass Lake.</p>",
-   "miles": 6.0,
-   "milesKind": "roundtrip",
-   "short": "Bass Lake is a great destination for a moderate day hike, or a beautiful pit stop on the way to Wildcat Beach. This hike is mostly within the Phillip Burton Wilderness. Please practice Leave No Trace principles. Allow 35 minutes driving time from Bear Valley to the Palomarin Trailhead.",
-   "url": "https://www.nps.gov/thingstodo/hike-to-bass-lake.htm",
-   "latitude": "37.934111216000005",
-   "longitude": "-122.74659098199999"
-  },
-  {
-   "id": "466157E1-8B45-4368-AE76-487A11BC73CB",
-   "title": "Hike to Wildcat Beach",
-   "parkCodes": [
-    "pore"
-   ],
-   "duration": "4-7 Hours",
-   "durationDescription": "<p>Allow 4 to 6.5 hours to hike to Wildcat Beach and back. Allow for more time to relax and/or explore Wildcat Beach.</p>",
-   "miles": 11.0,
-   "milesKind": "roundtrip",
-   "short": "Wildcat Beach is a 2.9-mile-long (4.7-kilometer-long) beach deep within the Phillip Burton Wilderness in the southern part of Point Reyes National Seashore. Many routes may be followed that lead Wildcat Beach. Walk along coastal ocean bluffs, through forested valleys, or up and over Inverness Ridge ",
-   "url": "https://www.nps.gov/thingstodo/hike-to-wildcat-beach.htm",
-   "latitude": "37.9692616287",
-   "longitude": "-122.791495341"
-  },
-  {
-   "id": "9463EA81-FF0C-4EA5-9D7B-D2CD58C6F32F",
-   "title": "Hike the Abbotts Lagoon Trail to the Footbridge",
-   "parkCodes": [
-    "pore"
-   ],
-   "duration": "40-75 Minutes",
-   "durationDescription": "<p>Allow 40 to 60 minutes to walk to and from the footbridge between the middle and lower lagoons. Allow for more time to watch for birds and other wildlife or to botanize.</p>",
-   "miles": 1.8,
-   "milesKind": "roundtrip",
-   "short": "Take an easy hike that will lead you to a unique coastal lagoon bordered by sand dunes that offers great opportunities for viewing birds and wildflowers. Allow 20 to 25 minutes driving time from Bear Valley to the Abbotts Lagoon Trailhead.",
-   "url": "https://www.nps.gov/thingstodo/hike-the-abbotts-lagoon-trail-to-the-footbridge.htm",
-   "latitude": "38.1236",
-   "longitude": "-122.9356"
-  },
-  {
-   "id": "E0677DD0-737A-45E2-9C29-61170297D803",
-   "title": "Hike the Kehoe Beach Trail",
-   "parkCodes": [
-    "pore"
-   ],
-   "duration": "25-75 Minutes",
-   "durationDescription": "<p>Allow 25 to 40 minutes to hike to and from the beach. Allow for more time to explore or relax at the beach.</p>",
-   "miles": 1.2,
-   "milesKind": "roundtrip",
-   "short": "Follow this relatively flat trail from Pierce Point Road along the northern edge of Kehoe Marsh and out to Kehoe Beach. This beach is at the north end of the eleven-mile long Point Reyes Beach. Pets are permitted year-round on the Kehoe Beach Trail and on the beach to the north of the trail (e.g., t",
-   "url": "https://www.nps.gov/thingstodo/hike-the-kehoe-beach-trail.htm",
-   "latitude": "38.152664836",
-   "longitude": "-122.939053237"
-  },
-  {
-   "id": "12904676-DBCC-4A07-A630-59C7FA31CE8F",
-   "title": "Hike the Estero–Glenbrook–Muddy Hollow Road Loop",
-   "parkCodes": [
-    "pore"
-   ],
-   "duration": "3-4 Hours",
-   "durationDescription": "<p>Allow 3 to 4 hours to hike the Estero–Glenbrook–Muddy Hollow Road Loop. Allow for more time if you wish to extend your hike by including the White Gate Trail or other routes.</p>",
-   "miles": 7.4,
-   "milesKind": "roundtrip",
-   "short": "This loop hike passes through young woodlands, coastal scrub, and grassland within the Phillip Burton Wilderness. It offers views of Estero de Limantour and the possibility of seeing tule elk and other wildlife that call this area home. It is also a great hike for spring wildflowers. Allow 15 minute",
-   "url": "https://www.nps.gov/thingstodo/hike-the-estero-glenbrook-muddy-hollow-road-loop.htm",
-   "latitude": "38.048048822989834",
-   "longitude": "-122.86936640739441"
-  },
-  {
-   "id": "A0849331-511E-45CD-A9A2-E1066BC130D3",
-   "title": "Hike the Muddy Hollow Trail",
-   "parkCodes": [
-    "pore"
-   ],
-   "duration": "1-3 Hours",
-   "durationDescription": "<p>Allow 80 minutes to 2 hours to hike the entire length of the Muddy Hollow Trail. Allow for more time to watch for birds and other wildlife, to botanize, or relax at Limantour Beach.</p>",
-   "miles": 4.0,
-   "milesKind": "roundtrip",
-   "short": "This out-and-back trail offers an easy hike with opportunities to see diverse bird life, wildflowers, and possibly tule elk! Allow 15 minutes driving time from Bear Valley to the Muddy Hollow Trailhead and 20 minutes to Limantour Beach.",
-   "url": "https://www.nps.gov/thingstodo/hike-the-muddy-hollow-trail.htm",
-   "latitude": "38.04788829379137",
-   "longitude": "-122.86957025527954"
-  },
-  {
-   "id": "679D7B39-308D-4C60-B275-707B21C3E01C",
-   "title": "Hike the Estero Trail to Drakes Head or Sunset Beach",
-   "parkCodes": [
-    "pore"
-   ],
-   "duration": "1-7 Hours",
-   "durationDescription": "<p>The routes described on this page are out-and-back hikes.</p> <ul> <li>Allow ~1 hour to walk to and from the footbridge at Home Bay.</li> <li>Allow ~2.5 hours to hike to and from the junction of the Estero Trail and Sunset Beach Trail.</li> <li>Allow ~4 hours to hike to and from Sunset Beach</li> <li>Allow ~5 hours to hike to and from Drakes Head.</li> <li>Allow ~6.5 hours to hike to and from both Drakes Head and Sunset Beach.</li> </ul> <p>Allow for more time to watch for birds and other wildlife or to botanize.</p>",
-   "miles": 2.4,
-   "milesKind": "roundtrip",
-   "short": "This trail through grassland and cattle pastures offers outstanding views of Drakes Estero and Estero de Limantour, and the opportunity to see the birds, bat rays, and leopard sharks that call these ecosystems home. Allow 25 minutes driving time from Bear Valley to the Estero Trailhead.",
-   "url": "https://www.nps.gov/thingstodo/hike-the-estero-trail-to-drakes-head-or-sunset-beach.htm",
-   "latitude": "38.081863697215354",
-   "longitude": "-122.91407296067506"
   },
   {
    "id": "326176CA-CA60-41D8-88C3-F5092556669F",
@@ -15313,21 +15358,6 @@
    "longitude": ""
   },
   {
-   "id": "0348A2E9-6C99-4298-B662-B852474AC504",
-   "title": "Day Hiking",
-   "parkCodes": [
-    "deva"
-   ],
-   "duration": "",
-   "durationDescription": "",
-   "miles": null,
-   "milesKind": null,
-   "short": "Looking for somewhere to hike in Death Valley? The park has interpretive trails, hiking trails, and unofficial hiking routes, and is open to cross-country travel by foot in most places.",
-   "url": "https://www.nps.gov/thingstodo/day-hiking.htm",
-   "latitude": "",
-   "longitude": ""
-  },
-  {
    "id": "3664CAD4-48D2-4C35-852C-0BF68B22547B",
    "title": "The Big Loop",
    "parkCodes": [
@@ -17940,21 +17970,6 @@
    "url": "https://www.nps.gov/thingstodo/hike-the-fort-hill-trail.htm",
    "latitude": "41.81814438604202",
    "longitude": "-69.96203292906284"
-  },
-  {
-   "id": "BC10D630-7980-4F92-8077-144DD311381D",
-   "title": "Hiking at Appomattox Court House",
-   "parkCodes": [
-    "apco"
-   ],
-   "duration": "10-240 Minutes",
-   "durationDescription": "Choose trails in length from 0.3 miles to a longer half-day hike by stringing multiple trails together.",
-   "miles": null,
-   "milesKind": null,
-   "short": "Appomattox Court House NHP offers nearly eight miles of trails for hiking and exploring!",
-   "url": "https://www.nps.gov/thingstodo/hiking-at-appomattox-court-house.htm",
-   "latitude": "",
-   "longitude": ""
   },
   {
    "id": "55970900-3390-47B3-B0C5-B70662FA3921",
