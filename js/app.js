@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = '0.31.0';
+  const APP_VERSION = '0.32.0';
   const US_CENTER = [39.5, -98.35];
   const KEY_POINT_ZOOM = 10; // visitor centers, campgrounds etc. for every park
   const KEY_POINT_SELECTED_ZOOM = 8; // ...or just the open park's, from further out
@@ -124,6 +124,7 @@
     const key = placeKey(), was = placeKeyAtList;
     placeKeyAtList = null;
     if (was == null || key === was) return;
+    if (/^\|\|(US)?$/.test(key) && /^\|\|(US)?$/.test(was)) return; // US only <-> every country: same view, leave the map be
     if (key === '||') { showWholeCountry(); return; } // cleared: back to the whole country
     if (!f.region.chosen.size && !f.state.chosen.size) { showWholeCountry(); return; } // just a country picked
     const pts = [];
@@ -355,7 +356,7 @@
     el('div', {}, [el('span', { class: 'lg-shape', text: '◆' }), 'History site']),
     el('div', {}, [el('span', { class: 'lg-shape', text: '■' }), 'State or provincial park']),
     el('div', {}, [el('span', { class: 'lg-shape', text: '▲' }), 'Forest, BLM or wilderness']),
-    el('div', { class: 'lg-note', text: 'Faded = weaker match for you. Zoomed far out, only your best matches show. Zoom in to see every national park, then forests, wilderness and smaller sites, then visitor centers and campgrounds.' }),
+    el('div', { class: 'lg-note', text: 'Faded = weaker match for you. Zoomed far out, only your best matches show. Zoom in to see every national park, then forests, wilderness and smaller sites, then visitor centers and campgrounds. Countries not picked in the List show just their highlights and your best matches.' }),
     ]));
     L.DomEvent.disableClickPropagation(box);
     return box;
@@ -426,8 +427,29 @@
     const must = UserData.getPrefs().must;
     return mustCache.every(id => ((p.tags || {})[id] || 0) >= mustLevel(must[id]));
   }
-  // List filters apply to the map and searches too (the open park always shows).
-  const isShown = p => isListed(p) && passesMatch(p) && passesMust(p) && (p.id === selectedId || passesFilters(p));
+  // List filters apply to the map and searches too (the open park always shows). The countries left out
+  // of the List keep their highlights on the map, and route results show whatever country they're in.
+  const isShown = p => isListed(p) && passesMatch(p) && passesMust(p) && (p.id === selectedId
+    || (passesOtherFilters(p) && (passesCountry(p) || isAbroadHighlight(p) || !!(routeIds && routeIds.has(p.id)))));
+  // Route and "near" searches go by where you're driving: the List's usual US-only view doesn't limit them.
+  const isSearchable = p => isListed(p) && passesMatch(p) && passesMust(p) && (p.id === selectedId
+    || (passesOtherFilters(p) && (countryIsHome() || passesCountry(p))));
+  // Highlights of the countries the List leaves out: parks you marked, the hand-picked famous places,
+  // and the best matches. If the bar leaves too few (low sliders), it drops in steps of 5.
+  const ABROAD_MIN_MATCH = 80, ABROAD_MIN_PARKS = 300;
+  let abroadCutoff = ABROAD_MIN_MATCH; // worked out in updateDots
+  function findAbroadCutoff() {
+    const pcts = parks.filter(p => !passesCountry(p) && isListed(p)).map(matchPct);
+    let cut = ABROAD_MIN_MATCH;
+    while (cut > 0 && pcts.filter(x => x != null && x >= cut).length < ABROAD_MIN_PARKS) cut -= 5;
+    return cut;
+  }
+  function isAbroadHighlight(p) {
+    if (p.agency === 'FAME' || statusOf(p) !== 'none') return true;
+    const pct = matchPct(p);
+    // No preferences set: national parks and World Heritage Sites.
+    return pct == null ? p.type === 'National Park' || p.agency === 'WHS' : pct >= abroadCutoff;
+  }
   let outlineGroup = null;
 
   let selectedId = null;
@@ -659,7 +681,7 @@
   // restyle: also redo the looks of markers already on the map.
   // moved: the map only moved, so which parks qualify is the same as before.
   function updateDots(restyle, moved) {
-    if (!moved) { farCutoff = findFarCutoff(); landBest = findLandBest(); }
+    if (!moved) { abroadCutoff = findAbroadCutoff(); farCutoff = findFarCutoff(); landBest = findLandBest(); }
     const area = drawArea();
     parks.forEach(p => {
       if (p.lat == null || p.lon == null) return;
@@ -1652,15 +1674,29 @@
       setLabels(all, nounWord) { allLabel = all; noun = nounWord; render(); },
       refresh() { render(); },
       reset() { chosen.clear(); render(); close(); },
+      pick(list) { chosen.clear(); list.forEach(v => chosen.add(v)); render(); },
       has(v) { return !chosen.size || chosen.has(v); },
       any(vs) { return !chosen.size || vs.some(v => chosen.has(v)); },
     };
   }
 
+  // The List starts with US parks only; other countries are picked in the Country menu or with the
+  // link above the list. This usual view doesn't count as a filter being on.
+  const HOME = ['US'];
+  const countryIsHome = () => f.country.chosen.size === 1 && f.country.chosen.has('US') && !f.continent.chosen.size;
+  const everyCountry = () => !f.country.chosen.size && !f.continent.chosen.size;
+  const filterMenus = [];
+  const filtersPicked = () => filterMenus.filter(m => m.chosen.size && !(m === f.country && countryIsHome()));
+
   const f = {
     search: document.getElementById('f-search'),
     type: makeMulti(document.getElementById('f-type'), () => filtersChanged()),
-    continent: makeMulti(document.getElementById('f-continent'), () => { setCountryOptions(); setPlaceOptions(); filtersChanged(); }),
+    continent: makeMulti(document.getElementById('f-continent'), () => {
+      // A continent picked means all of it, not just the US. None picked: back to the US.
+      if (f.continent.chosen.size) { if (countryIsHome()) f.country.reset(); }
+      setCountryOptions();
+      if (!f.continent.chosen.size && !f.country.chosen.size) f.country.pick(HOME);
+      setPlaceOptions(); filtersChanged(); }),
     country: makeMulti(document.getElementById('f-country'), () => { setPlaceOptions(); filtersChanged(); }),
     region: makeMulti(document.getElementById('f-region'), () => filtersChanged(), 'region'),
     state: makeMulti(document.getElementById('f-state'), () => filtersChanged(), 'state'),
@@ -1668,6 +1704,7 @@
     month: makeMulti(document.getElementById('f-month'), () => filtersChanged()),
     sort: document.getElementById('f-sort'),
   };
+  filterMenus.push(f.type, f.continent, f.country, f.region, f.state, f.status, f.month);
   f.month.setOptions(['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
     .map((name, i) => ({ value: String(i + 1), label: name })));
   f.status.setOptions([
@@ -1689,9 +1726,11 @@
   loadFeatureNames.then.push(() => { if (f.search.value.trim()) filtersChanged(); });
   f.sort.addEventListener('input', renderList);
   document.getElementById('f-clear').addEventListener('click', () => {
-    const zoomOut = placeKey() !== '||' && document.getElementById('view-map').classList.contains('active');
+    const zoomOut = !/^\|\|(US)?$/.test(placeKey()) && document.getElementById('view-map').classList.contains('active');
     f.search.value = '';
-    [f.type, f.continent, f.country, f.region, f.state, f.status, f.month].forEach(m => m.reset());
+    filterMenus.forEach(m => m.reset());
+    setCountryOptions();
+    f.country.pick(HOME);
     setPlaceOptions();
     if (zoomOut) showWholeCountry();
     f.sort.value = defaultSort();
@@ -1707,7 +1746,7 @@
     fToggle.setAttribute('aria-expanded', String(open));
   });
   function updateFilterButton() {
-    const n = [f.type, f.continent, f.country, f.region, f.state, f.status, f.month].filter(m => m.chosen.size).length;
+    const n = filtersPicked().length;
     fToggle.textContent = n ? `Filters (${n})` : 'Filters';
     fToggle.classList.toggle('active', n > 0);
   }
@@ -1743,6 +1782,7 @@
     f.continent.setOptions(conts.map(k => ({ value: k, label: CONTINENT_NAMES[k] })));
     { const fc = document.getElementById('f-continent'); if (fc) fc.hidden = conts.length < 2; }
     setCountryOptions();
+    f.country.pick(HOME);
     setPlaceOptions();
   }
   // Countries of the continents picked (or all of them).
@@ -1783,14 +1823,14 @@
     return isListed(p) && passesMust(p) && passesFilters(p);
   }
   function filtersOn() {
-    return !!f.search.value.trim() || [f.type, f.continent, f.country, f.region, f.state, f.status, f.month].some(m => m.chosen.size);
+    return !!f.search.value.trim() || filtersPicked().length > 0;
   }
-  function passesFilters(p) {
+  const passesCountry = p => f.continent.has(continentOf(p)) && f.country.has(countryOf(p));
+  const passesFilters = p => passesCountry(p) && passesOtherFilters(p);
+  function passesOtherFilters(p) {
     const q = plainText(f.search.value);
     if (q && !nameHit(p, q) && !featureHits(q).has(p.id)) return false;
     if (!f.type.has(p.type)) return false;
-    if (!f.continent.has(continentOf(p))) return false;
-    if (!f.country.has(countryOf(p))) return false;
     if (!f.region.any(p.regions || [])) return false;
     if (!f.state.any(p.states || [])) return false;
     if (f.month.chosen.size && !f.month.any(((extras[p.id] || {}).bestMonths || []).map(String))) return false;
@@ -1852,13 +1892,19 @@
       const keys = new Map(shown.map(p => [p.id, sortKey(p)]));
       shown.sort((a, b) => byHit(a, b) || byText(keys.get(a.id), keys.get(b.id)));
     }
-    const total = parks.filter(isListed).length;
-    let status = `Showing ${shown.length} of ${total} parks`;
+    const home = countryIsHome();
+    const total = parks.filter(p => isListed(p) && (!home || passesCountry(p))).length;
+    let status = `Showing ${shown.length.toLocaleString()} of ${total.toLocaleString()} ${home ? 'US parks' : 'parks'}`;
     if (mustList().length) status += ' (Must have is on in Preferences)';
     if (f.sort.value === 'match' && !hasPrefs) status += '. Set your Preferences to sort by best match.';
-    document.getElementById('list-status').textContent = status;
+    // US only: one tap adds the other countries' parks (that fit the search and filters), one tap goes back.
+    const abroad = home ? parks.filter(p => !passesCountry(p) && isListed(p) && passesMust(p) && passesOtherFilters(p)).length : 0;
+    const link = abroad ? [`Show ${abroad.toLocaleString()} in other countries`, []] : everyCountry() ? ['Show US only', HOME] : null;
+    document.getElementById('list-status').replaceChildren(status, ...(link ? [' ', el('button', { type: 'button',
+      class: 'link-button list-countries', text: link[0],
+      onclick: () => { f.country.pick(link[1]); setPlaceOptions(); filtersChanged(); } })] : []));
     // Same filters as before (back from another tab): keep as many rows as you had scrolled to.
-    const key = JSON.stringify([q, f.sort.value, ...[f.type, f.continent, f.country, f.region, f.state, f.status, f.month].map(m => [...m.chosen])]);
+    const key = JSON.stringify([q, f.sort.value, ...filterMenus.map(m => [...m.chosen])]);
     const want = key === listKey ? Math.max(LIST_CHUNK, listDrawn) : LIST_CHUNK;
     listKey = key;
     listShown = shown; listDrawn = 0;
@@ -2341,7 +2387,7 @@
       const maxMiles = Number(milesInput.value);
       const stopIds = new Set(points.map(pt => pt.parkId).filter(Boolean));
       await outlinesForCoords(r.coords);
-      const list = RouteSearch.parksNear(r.coords, parks.filter(p => isShown(p) && !isPlacePark(p, points)), shapes, maxMiles);
+      const list = RouteSearch.parksNear(r.coords, parks.filter(p => isSearchable(p) && !isPlacePark(p, points)), shapes, maxMiles);
       localStorage.setItem(ROUTE_KEY, JSON.stringify({ mode: 'route', points, maxMiles, tripId: currentTrip }));
       drawRoute(r, points, list, stopIds);
       routeResults = { list, miles: r.miles, hours: r.hours, maxMiles, points, legs: r.legs || [], coords: r.coords, offline: !!r.saved,
@@ -2716,7 +2762,7 @@
       const pt = await resolvePlace(input);
       const maxMiles = Number(milesInput.value);
       await outlinesForCoords([[pt.lat - 2, pt.lon - 3], [pt.lat + 2, pt.lon + 3]]);
-      const list = RouteSearch.parksNear([[pt.lat, pt.lon], [pt.lat, pt.lon]], parks.filter(p => isShown(p) && !isPlacePark(p, [pt])), shapes, maxMiles);
+      const list = RouteSearch.parksNear([[pt.lat, pt.lon], [pt.lat, pt.lon]], parks.filter(p => isSearchable(p) && !isPlacePark(p, [pt])), shapes, maxMiles);
       localStorage.setItem(ROUTE_KEY, JSON.stringify({ mode: 'near', points: [pt], maxMiles }));
       drawCircle(pt, maxMiles, list);
       routeResults = { mode: 'near', center: { lat: pt.lat, lon: pt.lon }, list, maxMiles, label: pt.label === 'Your location' ? 'you' : pt.label.split(',')[0] };
@@ -2998,17 +3044,19 @@
   // Preferences or marks changed: weak-match hiding needs a fresh look.
   let prefTimer = null;
   let hadMust = false;
-  let lastPrefs = '';
+  let lastPrefs = '', scoresChanged = false;
   UserData.onChange(() => {
     // Scores only change with the preferences, not when a park is marked or a note is typed.
     const now = JSON.stringify(UserData.getPrefs());
-    if (now !== lastPrefs) { matchCache = null; mustCache = null; lastPrefs = now; }
+    if (now !== lastPrefs) { matchCache = null; mustCache = null; lastPrefs = now; scoresChanged = true; }
     clearTimeout(prefTimer);
     prefTimer = setTimeout(() => {
       restyleDots();
       restyleOutlines();
       if (settings.minMatch || mustList().length || hadMust) { updateDots(); applyTrailSetting(); showMinMatch(); }
-      else if (map.getZoom() <= FAR_ZOOM) updateDots(); // the zoomed-out view goes by match
+      else if (scoresChanged) { updateDots(); applyTrailSetting(); } // other countries' highlights go by match
+      else if (map.getZoom() <= FAR_ZOOM) updateDots(); // so does the zoomed-out view
+      scoresChanged = false;
       hadMust = mustList().length > 0;
     }, 300);
   });
