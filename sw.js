@@ -1,6 +1,6 @@
 // Keeps the app shell available offline. App files load network-first so
 // updates show up right away; when offline, the last saved copy is used.
-const CACHE = 'parks-planner-v114';
+const CACHE = 'parks-planner-v115';
 const DATA = 'parks-planner-data'; // park data, kept across versions: only changed files are downloaded again
 const PHOTOS = 'parks-planner-photos'; // kept across versions
 const SHELL = [
